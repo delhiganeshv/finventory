@@ -1,0 +1,20 @@
+# Local credentials and key material
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local directories reserved for sensitive material
+/secrets/
+/private/
+/statements/
+/imports/
+/exports/
+/backups/
+
+# Local editor and operating system files
+*.swp
+.DS_Store
+Thumbs.db
