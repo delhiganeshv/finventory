@@ -8,7 +8,12 @@
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs.
 - Use exclusively synthetic financial data in development and testing, including fixtures, examples and debugging.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
-- Never commit secrets or real financial records.
+
+## Public repository safeguards
+
+- Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
+- Never commit credentials, secrets, personal information or actual financial records. Keep them out of issues, pull requests, review comments and attachments.
+- Review staged changes before committing. Keep sensitive local files out of Git and use the [ignore rules](../.gitignore) as a safeguard against accidental staging.
 
 ## Pending decisions
 

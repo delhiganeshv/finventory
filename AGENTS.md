@@ -7,4 +7,18 @@
 - Prefer on-device financial statement processing. Never persist original statements on servers. Sanitise imported transaction descriptions.
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
-- Never commit secrets or real financial records. Inspect staged changes before committing. Keep real records out of agent inputs and repository workflows.
+
+## Public repository safeguards
+
+- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
+- Never commit credentials, secrets, personal information or actual financial records. Keep these out of issues, pull requests, review comments and attachments.
+- Review staged files and their contents before every commit. Keep sensitive local files out of Git and never force-add them through [ignore rules](.gitignore).
+- Select an open-source licence only with explicit user approval.
+
+## Git workflow
+
+- Never commit or push changes directly to `main`.
+- Create a dedicated branch for each task using one of these prefixes (`feature/`, `fix/`, `chore/`, `docs/`, `refactor/`).
+- Submit all changes through pull requests targeting `main`.
+- Never merge a pull request without explicit user approval.
+- Never bypass or modify branch protection rules.
