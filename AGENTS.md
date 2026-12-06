@@ -1,0 +1,24 @@
+# Contributor and agent instructions
+
+- Read [Decisions](docs/DECISIONS.md), [Privacy](docs/PRIVACY.md) and [Status](docs/STATUS.md) before making changes. Repository documentation is the single source of truth for approved decisions.
+- Mark decisions as **Approved**, **Proposed** or **Pending**. Record human approvals in the decision log and update the affected documents in the same change. Do not independently finalise requirements or architecture.
+- Keep Phase 0 documentation-only. Do not select a stack, initialise a framework, install application dependencies, implement features or provision external infrastructure.
+- Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
+- Prefer on-device financial statement processing. Never persist original statements on servers. Sanitise imported transaction descriptions.
+- Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
+- Support financial data export and permanent deletion, subject to documented backup retention policies.
+
+## Public repository safeguards
+
+- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
+- Never commit credentials, secrets, personal information or actual financial records. Keep these out of issues, pull requests, review comments and attachments.
+- Review staged files and their contents before every commit. Keep sensitive local files out of Git and never force-add them through [ignore rules](.gitignore).
+- Select an open-source licence only with explicit user approval.
+
+## Git workflow
+
+- Never commit or push changes directly to `main`.
+- Create a dedicated branch for each task using one of these prefixes (`feature/`, `fix/`, `chore/`, `docs/`, `refactor/`).
+- Submit all changes through pull requests targeting `main`.
+- Never merge a pull request without explicit user approval.
+- Never bypass or modify branch protection rules.

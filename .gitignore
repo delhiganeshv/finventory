@@ -1,0 +1,36 @@
+# Local credentials and key material
+.env
+.env.*
+.envrc
+.netrc
+.npmrc
+.pypirc
+id_rsa
+id_ed25519
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Local directories reserved for sensitive material at any depth
+secrets/
+credentials/
+private/
+personal-data/
+real-data/
+statements/
+imports/
+exports/
+backups/
+
+# Local databases and logs that may contain sensitive data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Local editor and operating system files
+*.swp
+.DS_Store
+Thumbs.db
