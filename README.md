@@ -1,8 +1,8 @@
 # Finventory
 
-Finventory is the provisional internal name for a privacy-first personal finance management application for the Indian market. The public brand, functional scope, technology stack and architecture are pending.
+Finventory is a privacy-first product for the Indian market. The long-term vision is a **Personal Finance Manager**, with an **Expense Tracker** as the Phase 0 scope.
 
-The repository is in Phase 0 and contains project documentation and Git ignore rules.
+Phase 0 is documentation-only. Individual feature requirements, the technology stack and architecture are pending approval.
 
 | Document | Purpose |
 | --- | --- |
