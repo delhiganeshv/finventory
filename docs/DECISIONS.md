@@ -12,10 +12,29 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt the Git workflow below for all repository changes. | Phase 0 follow-up and [AGENTS.md](../AGENTS.md) |
 | Proposed | Review product scope and privacy details before selecting an architecture or stack. | [Roadmap](ROADMAP.md) |
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
-| Pending | Individual feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md) |
+| Pending | Remaining Phase 0 feature requirements and acceptance criteria, including credit card payment allocation rules and billing edge cases. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
-| Pending | Permitted fields, sanitisation rules, export and deletion details, and backup retention. | [Privacy](PRIVACY.md) |
+| Pending | Remaining permitted fields, sanitisation rules, export and deletion details, and backup retention. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
+
+## Phase 0 financial account and UI/UX decisions
+
+The confirmed decisions below were recorded on 7 December 2026. The linked requirements hold the approved details and identify any remaining questions.
+
+| Decision | Status | Requirements |
+| --- | --- | --- |
+| 01.1 | Approved | [Financial account scope](REQUIREMENTS.md#011-financial-account-scope) |
+| 01.2 | Approved | [Account information](REQUIREMENTS.md#012-account-information) |
+| 01.3 | Approved | [Balance calculation and transfers](REQUIREMENTS.md#013-balance-calculation-and-transfers) |
+| 01.4 | Approved | [Account lifecycle](REQUIREMENTS.md#014-account-lifecycle) |
+| 01.5 | Approved | [Credit card billing](REQUIREMENTS.md#015-credit-card-billing). Payment allocation rules and billing edge cases remain **Pending**. |
+| 01.6 | Approved | [Account overview](REQUIREMENTS.md#016-account-overview) |
+| 02.1 | Approved | [Visual direction](REQUIREMENTS.md#021-visual-direction) |
+| 02.2 | Approved | [Typography](REQUIREMENTS.md#022-typography) |
+| 02.3 | Approved | [Platform and navigation](REQUIREMENTS.md#023-platform-and-navigation) |
+| 02.4 | Approved | [Appearance and theme](REQUIREMENTS.md#024-appearance-and-theme) |
+| 02.5 | Pending | [Design system and component styling](REQUIREMENTS.md#pending-requirements-and-designs) |
+| Design deliverables | Pending | [Final `DESIGN.md` and approved Google Stitch screen designs](REQUIREMENTS.md#pending-requirements-and-designs) |
 
 ## Approved Git workflow
 
