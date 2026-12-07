@@ -74,10 +74,28 @@ Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, 
 - Provide light, dark and system appearance, with system appearance as the default. Persist the user's manual theme preference through Settings.
 - Use semantic colour tokens and target WCAG 2.2 AA accessibility. Defer custom themes.
 
+### 02.5 Design system and component styling
+
+- Use a custom, minimal, framework-independent design system with reusable components and semantic design tokens. Apply decisions 01.1–01.6 and 02.1–02.4 alongside this decision.
+- Use a 4 px spacing base, card corner radii of 12–16 px and button corner radii of 8–12 px. Use minimal outlined input fields, thin neutral borders, minimal elevation and one consistent outlined icon family.
+- Use muted green for primary actions and a neutral outline for secondary actions. Use green for income, muted red for expenses and neutral styling for transfers. Always include a visible cue beyond colour for financial meaning.
+- Use subtle animations with reduced-motion support. Give primary interactive controls a minimum touch target of 44 × 44 px and target WCAG 2.2 AA accessibility.
+- Support loading, empty, error, offline, focus and disabled states. Avoid excessive gradients, glassmorphism and decorative effects.
+
+| Component | Mobile | Desktop |
+| --- | --- | --- |
+| Forms | Full-screen or bottom sheet | Dialog or side panel |
+| Account cards | Stacked | Responsive grid |
+| Transactions | Compact lists | Data tables |
+| Filters | Bottom sheets | Inline controls |
+| Navigation | Bottom navigation | Collapsible sidebar |
+
+Maintain feature parity and give mobile and desktop equal priority in design and testing. See the [initial Google Stitch specification](../DESIGN.md) for the consolidated design guidance.
+
 ## Pending requirements and designs
 
-- Decision 02.5 on the design system and component styling.
-- Final `DESIGN.md` and approval of the Google Stitch screen designs.
+- Review and approval of [proposed exact design tokens](../DESIGN.md#proposed-exact-design-tokens).
+- Final `DESIGN.md` and approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines.
 - Remaining Phase 0 feature requirements and acceptance criteria, including unresolved credit card payment allocation rules and billing edge cases.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
