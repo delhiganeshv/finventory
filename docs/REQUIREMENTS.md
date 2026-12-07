@@ -8,14 +8,84 @@ Finventory’s long-term vision is a **Personal Finance Manager**, with an **Exp
 
 The [privacy policy](PRIVACY.md) governs any future financial data handling. Financial data export and permanent deletion are required capabilities, subject to documented backup retention policies. Any approved statement import workflow must sanitise imported transaction descriptions.
 
-## Pending functional requirements
+## Approved financial account requirements
 
-Individual feature requirements and acceptance criteria remain pending approval.
+### 01.1 Financial account scope
 
-- Which workflows and statement formats are in scope?
+- Support multiple accounts across cash, bank accounts, digital wallets and credit cards.
+- Track individual account balances, transfers and credit card liabilities.
+
+### 01.2 Account information
+
+- Record the account name, type, opening balance and opening balance date. Use INR as the default currency.
+- Allow an optional icon and colour. For credit cards, allow an optional credit limit, billing cycle and payment due dates.
+- Calculate outstanding balance, available credit and credit utilisation for credit cards.
+- Exclude account notes and sensitive banking identifiers. The [privacy policy](PRIVACY.md) governs how account information is handled.
+
+### 01.3 Balance calculation and transfers
+
+- Derive balances from transactions and recalculate affected balances when transactions change.
+- Link both sides of each inter-account transfer. Exclude transfers, opening balances and credit card repayments from income and expense calculations. Exclude transfers from budget calculations.
+- Create a default Cash account during onboarding and support additional cash accounts.
+- Treat ATM withdrawals, cash deposits and wallet top-ups as transfers. Treat ATM charges as expenses.
+- Support explicit balance adjustments, cash reconciliation, negative bank balances and credit card overpayments.
+- Treat a refund as a reversal of its associated expense.
+
+### 01.4 Account lifecycle
+
+- Support account creation, editing, archiving and restoration. Allow changes to names, icons and colours. Restrict account type changes once transactions exist.
+- Require a zero balance to archive an account. Preserve its transaction history and exclude archived accounts from new transaction selection.
+- Allow individual account deletion only when there are no associated transactions. Users retain their permanent data deletion rights under the [privacy policy](PRIVACY.md).
+
+### 01.5 Credit card billing
+
+- Show billed and unbilled amounts, statement dues and partial payments.
+- Let users confirm or correct statement amounts. Distinguish calculated amounts from confirmed amounts.
+- Provide in-app payment reminders.
+- Defer equated monthly instalments (EMI), interest calculations and minimum amount due tracking.
+- Payment allocation rules and billing edge cases remain pending.
+
+### 01.6 Account overview
+
+- Combine summary cards with grouped account lists and display assets and liabilities separately.
+- Make the overview responsive on mobile and desktop.
+
+## Approved UI and UX requirements
+
+### 02.1 Visual direction
+
+Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, subtle green accents, restrained use of colour and generous whitespace.
+
+### 02.2 Typography
+
+- Use self-hosted Inter with a system font fallback. Use regular, medium and semibold weights and tabular numerals.
+- Use Indian currency and number formatting.
+
+### 02.3 Platform and navigation
+
+- Provide a mobile-first, online-first progressive web app (PWA). Give mobile and desktop equal priority, test both equally and maintain feature parity. Adapt layouts for mobile, tablet and desktop.
+- Use bottom navigation on mobile and a collapsible sidebar on desktop. Make quick transaction entry prominent.
+- Offer PWA installation where supported and provide a clear offline state. Defer offline financial operations and synchronisation.
+- Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
+- Obtain approval for mobile and desktop Google Stitch screen designs with tablet adaptation guidelines before implementation.
+
+### 02.4 Appearance and theme
+
+- Provide light, dark and system appearance, with system appearance as the default. Persist the user's manual theme preference through Settings.
+- Use semantic colour tokens and target WCAG 2.2 AA accessibility. Defer custom themes.
+
+## Pending requirements and designs
+
+- Decision 02.5 on the design system and component styling.
+- Final `DESIGN.md` and approval of the Google Stitch screen designs.
+- Remaining Phase 0 feature requirements and acceptance criteria, including unresolved credit card payment allocation rules and billing edge cases.
+- Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
+
+### Workflow and privacy details
+
+- Which remaining workflows and statement formats are in scope?
 - What fields may be retained after import, and how should sanitisation be verified?
 - What data, formats and user flows should export cover?
 - What should deletion cover and how should completion be communicated?
-- What are the acceptance criteria for each approved workflow?
 
 Record approvals in the [decision log](DECISIONS.md) and update this document with the agreed scope and acceptance criteria.
