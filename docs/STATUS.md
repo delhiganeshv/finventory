@@ -10,7 +10,9 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Target users and detailed first-release scope | Pending |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
 | Remaining Phase 0 feature requirements and acceptance criteria, including credit card payment allocation and billing edge cases | Pending |
-| Design system and component styling (02.5), final `DESIGN.md` and approved Google Stitch screen designs | Pending |
+| Design system and component styling (02.5) | Approved |
+| Exact design token values | Proposed for review in the [initial design specification](../DESIGN.md#proposed-exact-design-tokens) |
+| Final `DESIGN.md`, mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending |
 | Technology stack, architecture and data flows | Pending |
 | Sanitisation rules, export and deletion details, and backup retention | Pending |
 

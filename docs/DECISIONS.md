@@ -33,8 +33,9 @@ The confirmed decisions below were recorded on 7 December 2026. The linked requi
 | 02.2 | Approved | [Typography](REQUIREMENTS.md#022-typography) |
 | 02.3 | Approved | [Platform and navigation](REQUIREMENTS.md#023-platform-and-navigation) |
 | 02.4 | Approved | [Appearance and theme](REQUIREMENTS.md#024-appearance-and-theme) |
-| 02.5 | Pending | [Design system and component styling](REQUIREMENTS.md#pending-requirements-and-designs) |
-| Design deliverables | Pending | [Final `DESIGN.md` and approved Google Stitch screen designs](REQUIREMENTS.md#pending-requirements-and-designs) |
+| 02.5 | Approved | [Design system and component styling](REQUIREMENTS.md#025-design-system-and-component-styling) |
+| Exact design token values | Proposed | [Initial token values for design review](../DESIGN.md#proposed-exact-design-tokens) |
+| Design deliverables | Pending | [Final `DESIGN.md` and Google Stitch screen approval](../DESIGN.md#pending-screen-designs-and-final-specification) |
 
 ## Approved Git workflow
 
