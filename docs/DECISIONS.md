@@ -19,7 +19,7 @@ Repository documentation is the single source of truth for approved decisions. *
 
 ## Phase 0 financial account and UI/UX decisions
 
-The confirmed decisions below were recorded on 7 December 2026. The linked requirements hold the approved details and identify any remaining questions.
+Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision 02.6 records the user's approval on 8 December 2026, using the refined Google Stitch export for exact values. The linked requirements hold the approved details and identify any remaining questions.
 
 | Decision | Status | Requirements |
 | --- | --- | --- |
@@ -34,8 +34,8 @@ The confirmed decisions below were recorded on 7 December 2026. The linked requi
 | 02.3 | Approved | [Platform and navigation](REQUIREMENTS.md#023-platform-and-navigation) |
 | 02.4 | Approved | [Appearance and theme](REQUIREMENTS.md#024-appearance-and-theme) |
 | 02.5 | Approved | [Design system and component styling](REQUIREMENTS.md#025-design-system-and-component-styling) |
-| Exact design token values | Proposed | [Initial token values for design review](../DESIGN.md#proposed-exact-design-tokens) |
-| Design deliverables | Pending | [Final `DESIGN.md` and Google Stitch screen approval](../DESIGN.md#pending-screen-designs-and-final-specification) |
+| 02.6 | Approved | [Refined design tokens and component specifications](REQUIREMENTS.md#026-refined-design-tokens-and-component-specifications). See the [authoritative specification](../DESIGN.md#approved-specifications) and [Stitch reference discrepancies](../DESIGN.md#stitch-reference-discrepancies). |
+| Design deliverables | Pending | [Mobile and desktop Google Stitch screen approval, tablet adaptation guidelines and production accessibility verification](../DESIGN.md#pending-screen-designs-and-accessibility-verification) |
 
 ## Approved Git workflow
 
