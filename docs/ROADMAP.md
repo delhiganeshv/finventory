@@ -6,7 +6,7 @@ Finventory’s long-term vision is a **Personal Finance Manager**. Phase 0 is sc
 
 The [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements) cover account information, balances and transfers, lifecycle, credit card billing and the account overview. The [UI and UX requirements](REQUIREMENTS.md#approved-ui-and-ux-requirements) cover visual direction, typography, the PWA and navigation, appearance, and the design system.
 
-Decision 02.5 approves the design system and component styling. The [initial Google Stitch specification](../DESIGN.md) consolidates the approved direction and proposes exact token values for review.
+The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
 Limit current work to documentation. Implementation requires separate approval and approved mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Architectural changes require separate approval.
 
@@ -14,7 +14,7 @@ Limit current work to documentation. Implementation requires separate approval a
 
 1. Review target users, remaining expense tracking features and acceptance criteria, including credit card payment allocation rules and billing edge cases.
 2. Review privacy details for permitted data, sanitisation, export, deletion and backup retention.
-3. Review the exact token proposals, prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and seek approval for the screens and final `DESIGN.md`.
+3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending.
 
 Dates, later phase scope and implementation sequencing are pending. See [Decisions](DECISIONS.md) for approval status.

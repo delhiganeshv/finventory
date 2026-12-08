@@ -90,12 +90,21 @@ Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, 
 | Filters | Bottom sheets | Inline controls |
 | Navigation | Bottom navigation | Collapsible sidebar |
 
-Maintain feature parity and give mobile and desktop equal priority in design and testing. See the [initial Google Stitch specification](../DESIGN.md) for the consolidated design guidance.
+Maintain feature parity and give mobile and desktop equal priority in design and testing.
+
+### 02.6 Refined design tokens and component specifications
+
+- Apply the approved light and dark semantic colour palettes, self-hosted Inter hierarchy with weights 400, 500 and 600, tabular numerals and Indian currency formatting.
+- Use spacing steps of 4, 8, 12, 16, 24, 32 and 48 px, a 14 px default card radius and a 10 px default button radius.
+- Use mobile layouts below 640 px, tablet layouts at 640–1023 px and desktop layouts at 1024 px and above. Use a 240 px expanded and 72 px collapsed desktop sidebar with a maximum content width of 1200 px.
+- Apply the approved responsive component patterns and interaction states. Use functional motion tokens with reduced-motion support, 44 × 44 px minimum primary targets, offset focus indicators and contrast for essential control boundaries.
+- Support 200% browser text scaling and large financial amounts without clipping. Continue to target WCAG 2.2 AA in both appearances.
+
+See [DESIGN.md](../DESIGN.md) for exact token values, component specifications and the [Stitch reference discrepancies](../DESIGN.md#stitch-reference-discrepancies). Phase 0 remains documentation-only.
 
 ## Pending requirements and designs
 
-- Review and approval of [proposed exact design tokens](../DESIGN.md#proposed-exact-design-tokens).
-- Final `DESIGN.md` and approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines.
+- Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Remaining Phase 0 feature requirements and acceptance criteria, including unresolved credit card payment allocation rules and billing edge cases.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 

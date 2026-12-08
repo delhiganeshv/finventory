@@ -1,39 +1,121 @@
 # Finventory design specification
 
-**Initial specification for Google Stitch.** Finventory is a privacy-first product for India, with an **Expense Tracker** in Phase 0 and a **Personal Finance Manager** as the long-term vision. Phase 0 remains documentation-only. Final approval of this specification and the screen designs is pending. See the [requirements](docs/REQUIREMENTS.md) and [decision log](docs/DECISIONS.md).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern this specification. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
 
 ## Approved specifications
 
-### Visual direction and typography
+### Visual direction and appearance
 
 - Use a minimal, premium, Apple-inspired visual direction with neutral monochrome surfaces, subtle green accents, restrained colour and generous whitespace. Avoid excessive gradients, glassmorphism and decorative effects.
-- Use self-hosted Inter with a system font fallback. Use regular, medium and semibold weights and tabular numerals. Format currency and numbers for India, with INR as the default account currency.
-
-### Appearance and component styling
-
 - Support light, dark and system appearance. Default to system appearance and persist the user's manual choice through Settings. Custom themes are deferred.
-- Use a custom, framework-independent design system with reusable components and semantic design tokens. Use a 4 px spacing base, card corner radii of 12–16 px and button corner radii of 8–12 px.
-- Use minimal outlined inputs, thin neutral borders, minimal elevation and one consistent outlined icon family. Use muted green for primary actions and neutral outlines for secondary actions.
-- Use green for income, muted red for expenses and neutral styling for transfers. Always include a visible cue beyond colour, such as a text label.
-- Combine summary cards with grouped account lists and display assets and liabilities separately. Where credit card billing appears, distinguish calculated amounts from confirmed amounts. See the [account requirements](docs/REQUIREMENTS.md#approved-financial-account-requirements).
+- Use a custom, framework-independent design system with reusable components, minimal elevation and one consistent outlined icon family. Technology selection follows the [architecture decision process](docs/ARCHITECTURE.md).
+
+### Semantic colour tokens
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `canvas` | `#F7F8F7` | `#141614` | Page background |
+| `surface` | `#FFFFFF` | `#1D201E` | Cards, inputs and raised surfaces |
+| `surface-subtle` | `#EEF1EE` | `#262A27` | Subdued surfaces, table headers and neutral hover backgrounds |
+| `on-surface` | `#1D241F` | `#EDF1EE` | Main text |
+| `on-surface-muted` | `#4B584F` | `#B4C0B7` | Supporting text and neutral transfer labels |
+| `divider` | `#E0E5E1` | `#353D37` | Decorative separation |
+| `outline` | `#747E76` | `#79877D` | Essential control boundaries |
+| `primary` | `#355E49` | `#A6C7B0` | Primary action fill and tertiary action text |
+| `on-primary` | `#FFFFFF` | `#17241C` | Content on `primary` |
+| `primary-container` | `#E4EFE8` | `#25382C` | Selected controls and tertiary hover background |
+| `on-primary-container` | `#1D3B2B` | `#C8E2D0` | Content on `primary-container` |
+| `income` | `#2F6046` | `#A6C7B0` | Income amounts and labels |
+| `income-container` | `#E5F0E9` | `#22362A` | Income badge background |
+| `on-income-container` | `#214733` | `#B8D6C1` | Content on `income-container` |
+| `expense` | `#89504C` | `#E2A7A0` | Expense amounts and labels |
+| `expense-container` | `#F7EAE9` | `#3B2624` | Expense badge and error banner background |
+| `on-expense-container` | `#6B3B38` | `#F0C2BD` | Content on `expense-container` |
+| `destructive` | `#9E3B36` | `#E2928B` | Destructive action fill and validation errors |
+| `on-destructive` | `#FFFFFF` | `#2D1210` | Content on `destructive` |
+| `warning` | `#7A571D` | `#DEC088` | Warning emphasis |
+| `warning-container` | `#F7F0E2` | `#362D1D` | Warning and offline banner background |
+| `on-warning-container` | `#5C4012` | `#EDD6AA` | Content on `warning-container` |
+| `focus` | `#2C654D` | `#9BCBAB` | Keyboard focus indicator |
+
+Use green for income, muted red for expenses and neutral styling for transfers. Pair financial colours with visible text labels and use directional or status icons where illustrated. Keep assets and liabilities visually separate.
+
+### Typography and financial formatting
+
+Use self-hosted Inter with a system font fallback. The typography scale uses Regular (400), Medium (500) and Semibold (600). Enable tabular numerals (`tnum`) for financial figures, dates and numeric table columns. The display tokens also specify Inter's `cv05` feature.
+
+| Token | Size | Line height | Weight | Letter spacing |
+| --- | ---: | ---: | ---: | ---: |
+| `display-lg` | 36 px | 44 px | 600 | `-0.02em` |
+| `display-lg-mobile` | 28 px | 34 px | 600 | `-0.02em` |
+| `headline-lg` | 24 px | 30 px | 600 | `-0.015em` |
+| `headline-md` | 20 px | 26 px | 600 | `-0.01em` |
+| `title-md` | 16 px | 22 px | 600 | `-0.005em` |
+| `body-lg` | 16 px | 24 px | 400 | `0em` |
+| `body-md` | 14 px | 20 px | 400 | `0em` |
+| `label-lg` | 14 px | 20 px | 500 | `0em` |
+| `label-md` | 12 px | 16 px | 500 | `0.01em` |
+| `label-sm` | 12 px | 16 px | 500 | `0.02em` |
+
+Use Indian number grouping and currency formatting, with INR as the default account currency. A synthetic crore-scale example is `₹1,24,58,900.00`. Keep the full amount and its currency legible at narrow widths and at 200% text scaling.
+
+### Spacing and corner radii
+
+Use a 4 px spacing base.
+
+| Spacing token | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `section` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Value | 4 px | 8 px | 12 px | 16 px | 24 px | 32 px | 48 px |
+
+| Radius token | `sm` | Default | `md` | `lg` | `xl` | `full` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Value | 6 px | 10 px | 12 px | 14 px | 16 px | 9999 px |
+
+Default card radius is 14 px and default button radius is 10 px. The approved ranges in Decision 02.5 continue to describe card and button styling.
 
 ### Responsive behaviour and navigation
 
 Design for a mobile-first, online-first PWA with installation where supported. Give mobile and desktop equal design and testing priority and keep feature parity. Make quick transaction entry prominent. Adapt the layout for mobile, tablet and desktop.
 
-| Component | Mobile | Desktop |
-| --- | --- | --- |
-| Forms | Full-screen or bottom sheet | Dialog or side panel |
-| Account cards | Stacked | Responsive grid |
-| Transactions | Compact lists | Data tables |
-| Filters | Bottom sheets | Inline controls |
-| Navigation | Bottom navigation | Collapsible sidebar |
+| Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
+| --- | --- | --- | --- |
+| Page | Fluid single column, 16 px outer margins and 12 px gaps between cards | 24 px outer margins and adaptive two-column summary and account grids | Responsive 12-column grid, 24–32 px outer margins and 1200 px maximum content width |
+| Forms | Full-screen or bottom sheet | Centred dialog | Centred dialog or side panel |
+| Account cards | Stacked | Adaptive two-column grid | Responsive grid |
+| Transactions | Compact list | List or table depending on column density | Structured data table |
+| Filters | Bottom sheet | Pattern pending tablet screen review | Inline controls |
+| Navigation | Bottom navigation with prominent quick transaction entry | Compact navigation rail or collapsible sidebar | Sidebar at 240 px expanded and 72 px collapsed with quick transaction entry in either state |
+
+### Component specifications
+
+| Component | Specification |
+| --- | --- |
+| Buttons | Use the 10 px default radius. Primary uses `primary` and `on-primary`, including the text-and-icon variant. Secondary and icon buttons use `surface` with `outline` and a `surface-subtle` hover. Tertiary uses a transparent background with `primary` text and a `primary-container` hover. Destructive uses `destructive` and `on-destructive`. Text buttons in the variant sheet use 8 px vertical and 16 px horizontal padding, with 12 px horizontal padding on the tertiary variant. Standard icon buttons use a 44 × 44 px target and an accessible name. |
+| Inputs and pickers | Use labelled, minimally outlined text, icon, select, date and amount fields with a 10 px radius, 44 px minimum height, and a visible focus indicator. The standard field inset is 12 px horizontal and 8 px vertical. Amount fields leave room for the INR prefix and use tabular numerals. Pair validation styling with explicit error text associated with the field. Show the disabled state distinctly. |
+| Summary and account cards | Use 14 px corners and 16 px padding. Use `outline` and offset focus for interactive cards. Use `divider` for decorative separators on static cards. Combine summary cards with grouped accounts, separate assets from liabilities and distinguish calculated from confirmed billing amounts. Allow long currency values to wrap without clipping. See the [account requirements](docs/REQUIREMENTS.md#approved-financial-account-requirements). |
+| Transaction tables and lists | Use labelled column headers, right-aligned tabular INR amounts and decorative row dividers. The table reference uses 16 px horizontal and 12 px vertical cell padding. Use compact rows on mobile and keep the description, financial type and amount legible. The sample compact rows have a 60 px minimum height. Apply the 44 × 44 px minimum target to primary row actions. |
+| Navigation | Use the responsive patterns above. Keep the sidebar toggle keyboard accessible and give icon-only controls accessible names. Use a visible current-item state and preserve prominent quick transaction entry. |
+| Dialogs and bottom sheets | Use a labelled dialog for forms and confirmations, and make destructive confirmation actions explicit. The centred dialog uses 16 px corners and 24 px padding. The mobile sheet has 16 px top corners, 16 px padding, a subtle handle and a clear action footer. Close controls use a 44 × 44 px target. Keep contents and actions reachable when text scales. |
+| Filters and badges | Use outlined filter chips, a distinct pressed or selected state and visible offset focus. Selected chips use `primary-container` and `on-primary-container`. Pair semantic financial badges with an icon and text. Badge examples use 4 px vertical and 8 px horizontal padding. |
+| System feedback | Show a clear offline banner, actionable error feedback, empty-state guidance and a reduced-motion-safe loading placeholder. Offline financial operations and synchronisation are deferred. |
+
+### Motion tokens
+
+| Token | Duration | Delay | Easing |
+| --- | ---: | ---: | --- |
+| `state-change` | 120 ms | 0 ms | `ease-out` |
+| `surface-enter` | 220 ms | 0 ms | `cubic-bezier(0.2, 0, 0, 1)` |
+| `surface-exit` | 150 ms | 0 ms | `cubic-bezier(0.3, 0, 1, 1)` |
+
+Use subtle, functional transitions for state changes and the entry and exit of surfaces. Under `prefers-reduced-motion: reduce`, set these durations to 0 ms and remove non-essential transforms and loading animation. Keep the loading or other state distinguishable when motion is reduced.
 
 ### Accessibility and interaction states
 
-- Target WCAG 2.2 AA in light and dark appearance. Give primary interactive controls touch targets of at least 44 × 44 px and keep focus visible.
-- Use subtle animations with reduced-motion support. Provide loading, empty, error, offline, focus and disabled states.
-- Show a clear offline state. Offline financial operations and synchronisation are deferred.
+- Target WCAG 2.2 AA in both appearances. Give primary interactive controls a minimum touch target of 44 × 44 px.
+- Use a 2 px keyboard focus ring in the theme's `focus` colour with a 2 px offset in the surrounding surface colour. Apply it to all interactive controls, including buttons, inputs, chips, navigation items and interactive cards. Keep it visible against filled and outlined controls.
+- Use `outline` for essential input, select, secondary button, filter chip, icon button and interactive card boundaries. Require at least 3:1 contrast for essential boundaries against adjacent surfaces. Reserve `divider` for decorative rules and separators.
+- Support 200% browser text scaling without clipping, overlap or loss of access to controls. Use flexible heights, wrapping layouts and text wrapping for large INR amounts on narrow viewports.
+- Provide default, hover, pressed or selected, keyboard focus, disabled, loading, empty, error and offline states where applicable. Keep state and financial meaning discernible without relying on colour or motion alone.
 
 ### Privacy constraints
 
@@ -43,28 +125,20 @@ Design for a mobile-first, online-first PWA with installation where supported. G
 - Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
 - Preserve financial data export and permanent deletion rights, subject to documented backup retention policies. The [privacy policy](docs/PRIVACY.md) governs any future data handling.
 
-## Proposed exact design tokens
+## Stitch reference discrepancies
 
-These values are **proposed** starting points for Google Stitch and still require design review. Check contrast for each foreground and background pairing, including financial labels, focus indicators, outlined controls and component states.
+The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
 
-| Semantic colour role | Light | Dark |
-| --- | --- | --- |
-| Canvas | `#F7F8F7` | `#141614` |
-| Card and input surface | `#FFFFFF` | `#1D201E` |
-| Main text | `#1D241F` | `#EDF1EE` |
-| Muted text and neutral transfers | `#4B584F` | `#B4C0B7` |
-| Subtle divider | `#E0E5E1` | `#353D37` |
-| Input and secondary action outline | `#747E76` | `#79877D` |
-| Primary action fill | `#355E49` | `#A6C7B0` |
-| Text on primary action | `#FFFFFF` | `#17241C` |
-| Income label | `#2F6046` | `#A6C7B0` |
-| Expense label | `#89504C` | `#E2A7A0` |
-| Focus indicator | `#2C654D` | `#9BCBAB` |
+| Export discrepancy | Status or follow-up |
+| --- | --- |
+| The spacing prose and foundations sheet stop at 32 px, while the refined token table and foundations configuration include `section` at 48 px. The Markdown files still use older review labels. | Decision 02.6 records the explicitly approved 48 px step and the approval of this specification. |
+| Filter chips and the card billing confirmation button in the component sheets have a 36 px minimum height. | The approved minimum for primary controls is 44 × 44 px. Review affected targets in the screen designs. |
+| Some input, transaction, dialog and sheet examples lack the specified offset focus treatment. Some selected chips and sheet icon controls omit the specified outline. | Verify focus and boundaries against the approved rules during screen review. |
+| Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
+| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. Feature details such as sorting and export formats remain outside this design approval. |
 
-Proposed spacing steps are 4, 8, 12, 16, 24 and 32 px. Proposed default corner radii are 14 px for cards and 10 px for buttons.
+## Pending screen designs and accessibility verification
 
-## Pending screen designs and final specification
-
-- Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Approval of the screen designs is required before implementation.
-- Review exact tokens and check contrast, focus visibility, non-colour financial cues, motion preferences and touch targets in the proposed screens.
-- Submit the final `DESIGN.md` for approval once the review is complete. Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
+- Obtain separate approval for mobile and desktop Google Stitch screen designs with tablet adaptation guidelines before implementation.
+- Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion on the proposed screens. Production accessibility compliance remains pending verification against the implemented application.
+- Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
