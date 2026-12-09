@@ -12,7 +12,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt the Git workflow below for all repository changes. | Phase 0 follow-up and [AGENTS.md](../AGENTS.md) |
 | Proposed | Review product scope and privacy details before selecting an architecture or stack. | [Roadmap](ROADMAP.md) |
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
-| Pending | Remaining Phase 0 feature requirements and acceptance criteria, including credit card payment allocation rules and billing edge cases. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
+| Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields, sanitisation rules, export and deletion details, and backup retention. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -36,6 +36,13 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 02.5 | Approved | [Design system and component styling](REQUIREMENTS.md#025-design-system-and-component-styling) |
 | 02.6 | Approved | [Refined design tokens and component specifications](REQUIREMENTS.md#026-refined-design-tokens-and-component-specifications). See the [authoritative specification](../DESIGN.md#approved-specifications) and [Stitch reference discrepancies](../DESIGN.md#stitch-reference-discrepancies). |
 | Design deliverables | Pending | [Mobile and desktop Google Stitch screen approval, tablet adaptation guidelines and production accessibility verification](../DESIGN.md#pending-screen-designs-and-accessibility-verification) |
+
+## Phase 0 transaction decisions
+
+| Decision | Status | Source and requirements |
+| --- | --- | --- |
+| 03.1 Transaction Management and Transaction Types | Approved | The user explicitly approved the transaction types, management, financial calculation and category requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types). |
+| Transaction and category details | Pending | [Transaction fields and validation, detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases](REQUIREMENTS.md#pending-transaction-and-category-decisions). |
 
 ## Approved Git workflow
 

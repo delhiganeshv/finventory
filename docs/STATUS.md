@@ -9,9 +9,11 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Mandatory privacy and development policies | Approved in the Phase 0 brief |
 | Target users and detailed first-release scope | Pending |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
-| Remaining Phase 0 feature requirements and acceptance criteria, including credit card payment allocation and billing edge cases | Pending |
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
+| Transaction Management and Transaction Types (03.1), including financial calculation rules and category applicability | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types) |
+| Transaction fields and validation, detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |
 | Technology stack, architecture and data flows | Pending |

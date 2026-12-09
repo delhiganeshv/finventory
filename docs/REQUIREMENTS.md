@@ -30,6 +30,7 @@ The [privacy policy](PRIVACY.md) governs any future financial data handling. Fin
 - Treat ATM withdrawals, cash deposits and wallet top-ups as transfers. Treat ATM charges as expenses.
 - Support explicit balance adjustments, cash reconciliation, negative bank balances and credit card overpayments.
 - Treat a refund as a reversal of its associated expense.
+- Apply [Decision 03.1](#031-transaction-management-and-transaction-types) to transaction types, linked transaction changes and income and expense calculations.
 
 ### 01.4 Account lifecycle
 
@@ -102,11 +103,64 @@ Maintain feature parity and give mobile and desktop equal priority in design and
 
 See [DESIGN.md](../DESIGN.md) for exact token values, component specifications and the [Stitch reference discrepancies](../DESIGN.md#stitch-reference-discrepancies). Phase 0 remains documentation-only.
 
+## Approved transaction requirements
+
+### 03.1 Transaction Management and Transaction Types
+
+#### Transaction types and management
+
+- Support five system-controlled transaction types comprising Income, Expense, Transfer, Refund and Balance Adjustment. Users cannot create, rename, delete or modify transaction types or change their financial behaviour.
+- Record opening balances as account initialisation records and omit them from user-selectable transaction types.
+- Support creating, viewing, editing and deleting transactions. Automatically recalculate affected account balances when transactions change.
+- Record transaction amounts as positive values and determine financial direction from the transaction type and operation context. Support both positive and negative balance adjustments.
+- Manage both sides of each transfer as a single logical transaction. Prevent transfers between the same account.
+- Support full, partial and multiple refunds linked to the original expense. Cap cumulative refunds at the original expense amount.
+- Prevent edits and deletions from leaving orphaned linked transactions.
+
+#### Financial calculation rules
+
+- Exclude transfers, opening balances and balance adjustments from income and expense calculations.
+- Classify credit card repayments, ATM withdrawals, cash deposits and wallet top-ups as transfers. Classify ATM charges and credit card fees as expenses.
+- Apply refunds as reversals of their original expenses and exclude refunds from income.
+
+#### Categories
+
+- Provide default income and expense categories. Support user-defined categories with custom names and colours and no product-imposed limit on their number.
+- Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances in line with the [approved design specification](../DESIGN.md#semantic-colour-tokens).
+- Preserve historical transactions when categories are archived.
+
+| Transaction type | Category |
+| --- | --- |
+| Income | Income category |
+| Expense | Expense category |
+| Transfer | Not applicable |
+| Refund | Inherited from the original expense |
+| Balance Adjustment | Not applicable |
+
+#### Acceptance criteria
+
+- The system supports exactly Income, Expense, Transfer, Refund and Balance Adjustment. Users cannot add, rename, delete or modify those types or their financial behaviour. An opening balance sets the account's starting balance and is absent from transaction type selection.
+- A user can create, view, edit and delete transactions. Each successful creation, edit or deletion automatically recalculates all affected account balances.
+- Recorded transaction amounts are positive. Transaction type and operation context determine the balance effect. A balance adjustment can raise or lower the affected balance.
+- Creating, editing or deleting a transfer manages both sides together and recalculates the affected balances. A transfer with the same source and destination account is rejected.
+- An expense can have a single full refund, a single partial refund or multiple refunds. Every refund remains linked to its original expense, and cumulative refunds stay at or below the original expense amount. Transaction edits and deletions never leave one side of a transfer orphaned or a refund without its original expense.
+- Income and expense totals exclude transfers, opening balances and balance adjustments. Credit card repayments, ATM withdrawals, cash deposits and wallet top-ups follow the transfer rule. ATM charges and credit card fees count as expenses. Refunds reduce expense totals and contribute zero to income totals.
+- Default income and expense categories are available. Users can create custom categories with their own names and colours without a product-imposed category count limit. Each transaction type follows the category applicability table.
+- Category colour changes apply independently of transaction semantic colours. Category names remain readable in light and dark appearances, and users can identify the category without relying on colour alone. Archiving a category preserves its historical transactions.
+
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- Remaining Phase 0 feature requirements and acceptance criteria, including unresolved credit card payment allocation rules and billing edge cases.
+- Other remaining Phase 0 feature requirements and acceptance criteria.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
+
+### Pending transaction and category decisions
+
+- Transaction fields and validation.
+- Detailed category management and subcategories.
+- Optional category icons.
+- Refund, transfer and reconciliation edge cases.
+- Credit card payment allocation and billing edge cases.
 
 ### Workflow and privacy details
 
