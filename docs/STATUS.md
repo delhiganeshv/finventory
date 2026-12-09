@@ -14,7 +14,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Transaction Management and Transaction Types (03.1), including financial calculation rules and category applicability | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types) |
 | Transaction Fields and Validation (03.2), including category-derived types, field defaults, payment methods, system-managed information and transaction privacy restrictions | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) |
 | Categories and Subcategories (03.3), including the hierarchy, lifecycle, colours and icons, defaults and reporting | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#033-categories-and-subcategories) |
-| Default account selection and transaction entry experience, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Transaction Entry Experience (03.4), including default account selection, form behaviour, validation and unsaved changes | Approved in the [functional requirements and acceptance criteria](REQUIREMENTS.md#034-transaction-entry-experience) |
+| Transaction history, search and filtering, recurring transactions, statement imports and detailed duplicate detection, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

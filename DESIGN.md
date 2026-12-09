@@ -79,6 +79,8 @@ Default card radius is 14 px and default button radius is 10 px. The approved ra
 
 Design for a mobile-first, online-first PWA with installation where supported. Give mobile and desktop equal design and testing priority and keep feature parity. Make quick transaction entry prominent. Adapt the layout for mobile, tablet and desktop.
 
+Apply the [Decision 03.4 transaction entry requirements](docs/REQUIREMENTS.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
+
 | Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
 | --- | --- | --- | --- |
 | Page | Fluid single column, 16 px outer margins and 12 px gaps between cards | 24 px outer margins and adaptive two-column summary and account grids | Responsive 12-column grid, 24–32 px outer margins and 1200 px maximum content width |

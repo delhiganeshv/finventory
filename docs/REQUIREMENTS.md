@@ -161,10 +161,10 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 | Field | Requirement | Default |
 | --- | --- | --- |
 | Amount | Mandatory for all transaction types | Empty |
-| Transaction date | Mandatory for all transaction types | Today |
+| Transaction date | Mandatory for all transaction types | Current local date |
 | Transaction type | Automatically determined from category selection for Income and Expense or from the explicit operation | Expense entry |
 | Category | Mandatory for Income and Expense, inherited for Refund and inapplicable to Transfer and Balance Adjustment | Type-specific Uncategorized for Income and Expense |
-| Account | Mandatory for Income, Expense, Refund and Balance Adjustment. Transfer requires source and destination accounts. | Pending Decision 03.4 |
+| Account | Mandatory for Income, Expense, Refund and Balance Adjustment. Transfer requires source and destination accounts. | See the [account selection rules in Decision 03.4](#default-account-selection) |
 | Subcategory | Optional, as specified in [Decision 03.3](#033-categories-and-subcategories) | None |
 | Description | Optional for all transaction types | Empty |
 | Payment method | Optional for all types except Balance Adjustment, where it is inapplicable | None |
@@ -320,6 +320,110 @@ Support up to two levels, Category and Subcategory, with no product-imposed limi
 - Onboarding provisions every category and subcategory in the default tables with design-system colours and icons. Ordinary defaults follow lifecycle rules, and intentionally deleted categories are not recreated. Each type has its own Uncategorized category, with deletion, archiving and type changes blocked.
 - Parent totals count transactions assigned directly and through subcategories once each. Refunds reverse expenses in the inherited category and subcategory according to Decisions 03.1 and 03.2.
 
+### 03.4 Transaction Entry Experience
+
+#### Entry points and interaction
+
+Provide a prominent global transaction entry action and a unified form for Income and Expense. Derive the type from the selected category as specified in [Decision 03.2](#032-transaction-fields-and-validation). Give transfers, refunds and balance adjustments dedicated flows. Reveal optional fields progressively. Maintain mobile and desktop feature parity and use the responsive interaction patterns from [Decisions 02.3–02.6](#023-platform-and-navigation).
+
+| Operation | Entry point |
+| --- | --- |
+| Income and Expense | Global Add Transaction action |
+| Transfer | Global Add action or account details |
+| Refund | Original expense transaction details |
+| Balance Adjustment | Account details and reconciliation |
+| Credit Card Repayment | Transfer flow or credit card details |
+
+#### Default account selection
+
+Apply this priority, skipping any candidate that is ineligible.
+
+1. Eligible account from which entry was initiated.
+2. User-configured default account for the transaction type.
+3. Last-used eligible account for the transaction type.
+4. The sole eligible account, if there is exactly one.
+5. Manual selection.
+
+- Provide separate optional default account preferences for Income and Expense in Settings. Keep automatically selected accounts visible and editable. Continue through the priority list when a preferred account is archived or deleted.
+- When the transaction type changes, re-evaluate automatic selection and preserve an eligible manual selection. When the account changes, clear any incompatible payment method and notify the user.
+- For a transfer started from account details, preselect only the source account. For a refund, preselect the original expense account if eligible and allow the user to change it. For a balance adjustment, use the account being reconciled.
+
+#### Category selection
+
+- Provide a searchable hierarchical selector that searches categories and subcategories. Offer All, Income and Expense filters, with All selected by default. Show up to five recently used eligible categories or subcategories.
+- Allow direct parent category selection and entry under Uncategorized. Display category colours and optional icons, follow the user-configured display order, and exclude archived categories and unavailable subcategories.
+- Allow inline creation of categories and subcategories while preserving entered transaction details. Enforce the [Decision 03.3 category validation rules](#033-categories-and-subcategories).
+
+#### Field order and defaults
+
+| Operation | Field order |
+| --- | --- |
+| Income and Expense | Amount → Category → Account → Date → Additional Details |
+| Transfer | Amount → Source Account → Destination Account → Date |
+| Refund | Original Expense → Refund Amount → Receiving Account → Date |
+| Balance Adjustment | Account → Adjustment Direction → Amount → Date |
+
+Use these defaults for a new ordinary transaction.
+
+| Field | Default |
+| --- | --- |
+| Amount | Empty |
+| Category | Expense → Uncategorized |
+| Subcategory | None |
+| Transaction type | Derived from category |
+| Account | Apply the approved account selection priority |
+| Date | Current local date |
+| Description | Empty |
+| Payment method | None |
+| Transaction time | None |
+| Additional Details | Collapsed |
+
+- Focus Amount automatically for new ordinary transactions. Present a decimal numeric keyboard on mobile and use Indian currency and number formatting. Clearly indicate the derived transaction type and update eligible accounts and payment methods when the category changes.
+- Start new entries with the approved defaults instead of reusing previous amounts, categories, descriptions or payment methods. When editing, preserve existing values and keep populated optional fields visible.
+
+#### Save and cancellation
+
+| Action | Behaviour |
+| --- | --- |
+| Save | Save the transaction, close the form and return to the originating screen. After a successful edit, show updated information on that screen. |
+| Save & Add Another | Available only for new Income and Expense transactions. Save the current transaction and reset the form for another entry. |
+| Cancel | Close the form, applying the unsaved changes rules. |
+
+- After Save & Add Another, retain the selected date. Reset amount, subcategory, description, payment method and transaction time. Reset the category to Expense → Uncategorized, apply the approved account selection priority and collapse Additional Details.
+- Show a brief success notification. Disable save actions and show loading feedback while saving. Prevent duplicate transaction creation from repeated submissions.
+- Preserve entered values on a failed save or network interruption. Allow retry once the failure is resolved.
+
+#### Validation and error handling
+
+- Validate fields after user interaction and again on submission. Keep untouched forms free of validation errors. Apply the rules from Decisions 03.1–03.3, block saving when mandatory validation fails, and keep insufficient balance and exceeded credit limits as non-blocking warnings.
+- Warn about a possible duplicate and allow saving after explicit confirmation. Detailed duplicate detection rules remain pending under Decision 03.8.
+- Show descriptive errors below the affected fields. Expand collapsed sections containing errors, focus the first invalid field after unsuccessful submission and clear errors when resolved. Provide a cue beyond colour and keep sensitive data and internal system details out of messages.
+- Apply the same validation on mobile and desktop. Enforce mandatory validation at the server boundary and revalidate account eligibility, category eligibility and refund limits before completing a save.
+
+| Form state | Save action |
+| --- | --- |
+| Empty or incomplete | Enabled. Validate on submission. |
+| Valid | Enabled |
+| Financial warnings | Enabled |
+| Saving | Disabled with loading feedback |
+| Offline | Disabled with connection status |
+| Failed save | Enabled for retry when appropriate |
+
+#### Unsaved changes
+
+- Apply the same behaviour to creation and editing. Track changes relative to the form's initial values and exclude untouched automatic defaults. Close untouched forms without confirmation. Ask for discard confirmation when the user closes or navigates away from a modified form, defaulting to **Keep Editing**. Use browser-native warnings for refresh or tab closure where supported.
+- Preserve entered values during inline category creation, network interruptions and save failures. Clear unsaved state after successful saving or confirmed discard. After a successful save, close the form when the action calls for it without prompting to discard.
+- Apply the [unsaved transaction privacy policy](PRIVACY.md#unsaved-transaction-information). Draft recovery after refresh, browser closure or application termination is not guaranteed.
+
+#### Acceptance criteria
+
+- On mobile and desktop, each listed entry point opens the approved form or flow. New ordinary entry uses the specified field sequence, amount focus, defaults and derived type indicator. Edits retain values and expose populated optional fields.
+- When an account candidate is unavailable, automatic selection advances through the approved priority. Category changes refresh eligible choices. A type change preserves an eligible manual account selection. Account changes clear incompatible payment methods and notify the user. Special operations apply their own preselection rules.
+- The category selector searches both levels, defaults to All and respects eligibility, display order and the five-item limit for recent choices. Inline creation validates the new category or subcategory without losing entered transaction values.
+- Save returns to the originating screen and reflects successful edits. Save & Add Another is available only on new Income and Expense entries and retains only the specified date while applying the reset and account rules. Repeated submissions create one transaction. Failed saves preserve entered values for retry.
+- Before interaction, the form shows no validation errors. On invalid submission, the form expands affected sections, shows field errors and focuses the first invalid field. Mandatory rules apply at both the form and server boundary. Financial warnings allow saving, possible duplicates require confirmation, and offline or in-flight saves are disabled as specified.
+- An untouched form closes directly. Leaving a modified creation or edit prompts with Keep Editing selected. Successful saving, confirmed discard, logout and session expiry clear unsaved data as specified. Inline creation and recoverable network failures preserve entered values in temporary memory only.
+
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
@@ -328,7 +432,9 @@ Support up to two levels, Category and Subcategory, with no product-imposed limi
 
 ### Pending transaction and category decisions
 
-- Default account selection and transaction entry experience (Decision 03.4).
+- Transaction history, search and filtering.
+- Recurring transactions.
+- Statement imports and detailed duplicate detection (Decision 03.8 for duplicate detection).
 - Detailed description sanitisation rules. See the [privacy policy](PRIVACY.md#pending-decisions).
 - Refund, transfer and reconciliation edge cases.
 - Credit card payment allocation and billing edge cases.

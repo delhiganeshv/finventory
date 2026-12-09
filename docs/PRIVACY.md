@@ -25,6 +25,10 @@ Apply privacy validation and sanitisation to descriptions from both manual entry
 
 Apply the approved privacy policies to category and subcategory names. Prevent prohibited financial identifiers from being retained in either field. See [Decision 03.3](REQUIREMENTS.md#033-categories-and-subcategories).
 
+## Unsaved transaction information
+
+Keep unsaved financial details only in temporary application memory. Never persist them in `localStorage`, `sessionStorage`, IndexedDB, service worker caches or server-side draft storage. Clear unsaved financial information on session expiry or logout. See [Decision 03.4](REQUIREMENTS.md#034-transaction-entry-experience) for form behaviour on interruptions, saving and discard.
+
 ## Public repository safeguards
 
 - Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
