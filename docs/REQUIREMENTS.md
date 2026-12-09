@@ -6,7 +6,7 @@ Finventory’s long-term vision is a **Personal Finance Manager**, with an **Exp
 
 ## Approved constraints
 
-The [privacy policy](PRIVACY.md) governs any future financial data handling. Financial data export and permanent deletion are required capabilities, subject to documented backup retention policies. Any approved statement import workflow must sanitise imported transaction descriptions.
+The [privacy policy](PRIVACY.md) governs any future financial data handling. Financial data export and permanent deletion are required capabilities, subject to documented backup retention policies. Apply privacy validation and sanitisation to manually entered and imported transaction descriptions.
 
 ## Approved financial account requirements
 
@@ -158,7 +158,56 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 - When a user creates a custom category, let them specify its name, associated type (Income or Expense) and custom colour. Provide separate default Uncategorized categories for Income and Expense.
 - Prevent changes to a category's associated transaction type once transactions reference it. Preserve historical financial calculations when categories are renamed, recoloured or archived.
 - Require explicit confirmation to change an existing transaction between Income and Expense. Apply the linked transaction rules in [Decision 03.1](#031-transaction-management-and-transaction-types) to edits.
-- Keep transfers, refunds and balance adjustments as explicit operations. A refund inherits the original expense category and retains the Refund type. Transfers and balance adjustments can be recorded without a category.
+- Keep transfers, refunds and balance adjustments as explicit operations. A refund retains the Refund type and inherits its classification as specified below.
+
+#### Transaction fields and defaults
+
+| Field | Requirement | Default |
+| --- | --- | --- |
+| Amount | Mandatory for all transaction types | Empty |
+| Transaction date | Mandatory for all transaction types | Today |
+| Transaction type | Automatically determined from category selection for Income and Expense or from the explicit operation | Expense entry |
+| Category | Mandatory for Income and Expense, inherited for Refund and inapplicable to Transfer and Balance Adjustment | Type-specific Uncategorized for Income and Expense |
+| Account | Mandatory for Income, Expense, Refund and Balance Adjustment. Transfer requires source and destination accounts. | Pending Decision 03.4 |
+| Subcategory | Optional, subject to Decision 03.3 | None |
+| Description | Optional for all transaction types | Empty |
+| Payment method | Optional for all types except Balance Adjustment, where it is inapplicable | None |
+| Transaction time | Optional for all transaction types | None |
+
+#### Transaction-specific fields
+
+| Transaction type | Required information |
+| --- | --- |
+| Income | Account and income category |
+| Expense | Account and expense category |
+| Transfer | Source account and destination account |
+| Refund | Original expense reference and refund receiving account. Inherit the category and any subcategory from the original expense. The receiving account may differ from the original payment account. |
+| Balance Adjustment | Account and explicit increase or decrease direction |
+
+#### Payment methods
+
+- Provide an optional, system-controlled list of payment methods. Filter available methods by account type and transaction operation. Support relevant methods such as Cash, UPI, Debit Card, Credit Card, NEFT, IMPS, RTGS and Digital Wallet.
+- Keep payment methods logically separate from financial accounts and transaction types. Apply the [transaction privacy restrictions](PRIVACY.md#transaction-privacy-restrictions) to payment information.
+
+#### System-managed information
+
+Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, entry source (manual or statement import), and transaction relationships for transfers and refunds. These requirements describe application behaviour. Database schema design remains an architecture decision.
+
+#### Validation rules
+
+- Require an amount greater than zero. Support up to two decimal places for INR amounts.
+- Require the transaction date to be today or earlier and on or after the opening balance date of every affected account. Require a refund date to be on or after the original expense date.
+- Require accounts and categories to belong to the authenticated user. Exclude archived accounts from selection for new transactions. Require category selection to match the transaction's financial behaviour and any selected payment method to be compatible with the account and operation.
+- Require distinct source and destination accounts for transfers. Limit each refund to the remaining refundable amount. Require an explicit increase or decrease direction for balance adjustments.
+- Limit descriptions to 250 characters and apply the [privacy validation and sanitisation requirements](PRIVACY.md#transaction-privacy-restrictions) to both entry sources.
+- Show warnings for insufficient account balances and exceeded credit limits while allowing otherwise valid transactions to be recorded.
+
+#### Deferred features
+
+- Custom transaction fields.
+- Transaction tags.
+- Future-dated transactions.
+- A separate merchant field.
 
 #### Acceptance criteria
 
@@ -166,7 +215,14 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 - A user creating a custom category can set its name, choose Income or Expense as its associated type and select its colour. Two default categories are named Uncategorized, one associated with Income and one with Expense. Selecting either during entry yields its associated type.
 - Any attempt to change the associated type of a category that transactions reference is rejected. Renaming, recolouring or archiving a referenced category preserves historical financial calculations.
 - An edit that would change an existing transaction from Income to Expense or from Expense to Income requires explicit confirmation before the new type takes effect.
-- An explicit refund operation yields a Refund transaction with the original expense category. Explicit transfer and balance adjustment operations yield their respective types without requiring a category.
+- Entry applies the approved defaults in the field table. Each operation requires its listed fields and can be recorded with applicable optional fields empty. Balance Adjustment has no payment method.
+- A refund can be recorded into an eligible account different from the original payment account and keeps its Refund type while inheriting the original category and any subcategory. Transfers and balance adjustments can be recorded without a category.
+- Payment method choices follow the account type and operation. Incompatible choices are rejected, and selecting a valid method preserves the account and transaction type as distinct properties.
+- Recorded transactions receive a unique identifier, their system-determined type, creation and modification timestamps, and the correct entry source. Edits update the modification timestamp. Transfers and refunds retain the relationships required by Decision 03.1.
+- Validation rejects zero or negative amounts, INR amounts with more than two decimal places, future dates, and dates before any affected account's opening balance date. A refund before the original expense date or above the remaining refundable amount is rejected.
+- Accounts and categories outside the authenticated user's ownership are rejected. Archived accounts are unavailable for new transactions, and categories incompatible with the financial behaviour are rejected. Transfers between the same account and balance adjustments missing a direction fail validation.
+- Both manual and imported descriptions are checked against the 250-character limit and undergo privacy validation and sanitisation. Transaction entry and import keep the prohibited information listed in the privacy policy out of retained transaction data.
+- Otherwise valid transactions can be recorded when a balance is insufficient or a credit limit is exceeded, with the applicable warning shown.
 
 ## Pending requirements and designs
 
@@ -176,8 +232,9 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 
 ### Pending transaction and category decisions
 
-- Remaining transaction fields and validation requirements under Decision 03.2.
-- Detailed category management and subcategories.
+- Detailed category and subcategory management (Decision 03.3).
+- Default account selection and transaction entry experience (Decision 03.4).
+- Detailed description sanitisation rules. See the [privacy policy](PRIVACY.md#pending-decisions).
 - Optional category icons.
 - Refund, transfer and reconciliation edge cases.
 - Credit card payment allocation and billing edge cases.

@@ -123,7 +123,7 @@ Use subtle, functional transitions for state changes and the entry and exit of s
 
 - Use only synthetic financial data in Google Stitch prompts, screen designs, screenshots, fixtures and demos. Keep customer financial data out of AI tools, analytics and application logs.
 - Exclude account notes and sensitive banking identifiers from account designs. Never collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
-- Prefer on-device financial statement processing. Never persist original statements on servers, including temporary files and backups. Sanitise imported transaction descriptions and keep prohibited identifiers and credentials out of retained descriptions.
+- Prefer on-device financial statement processing. Never persist original statements on servers, including temporary files and backups. Validate and sanitise manually entered and imported transaction descriptions, and keep prohibited identifiers and credentials out of retained descriptions.
 - Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
 - Preserve financial data export and permanent deletion rights, subject to documented backup retention policies. The [privacy policy](docs/PRIVACY.md) governs any future data handling.
 

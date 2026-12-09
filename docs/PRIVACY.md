@@ -4,10 +4,22 @@
 
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
 - Prefer on-device financial statement processing. Never persist original financial statements on servers, including in temporary files or backups.
-- Sanitise imported transaction descriptions. Prevent prohibited identifiers and credentials from entering retained transaction descriptions.
+- Validate and sanitise manually entered and imported transaction descriptions. Prevent prohibited identifiers and credentials from entering retained transaction descriptions.
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs.
 - Use exclusively synthetic financial data in development and testing, including fixtures, examples and debugging.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
+
+## Transaction privacy restrictions
+
+Decision 03.2 prohibits collecting or retaining the following through transaction entry and import.
+
+- Bank account numbers, card numbers and UPI IDs.
+- UTR numbers and other external transaction reference identifiers.
+- Receipt images and financial document attachments.
+- Merchant contact information and geolocation.
+- Any identifiers or credentials prohibited by the approved policies above. Payment methods must never collect payment credentials or sensitive payment identifiers.
+
+Apply privacy validation and sanitisation to descriptions from both manual entry and statement import. See [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
 
 ## Public repository safeguards
 
@@ -17,6 +29,6 @@
 
 ## Pending decisions
 
-- Which financial fields are permitted and what sanitisation rules apply to them?
+- Which remaining financial fields are permitted, and what detailed sanitisation rules apply to transaction descriptions and other permitted fields?
 - What data is included in export and permanent deletion?
 - Will backups exist? If so, what retention period applies, when do deleted records expire from backups, and how will restores respect earlier deletions?

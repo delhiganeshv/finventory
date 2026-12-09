@@ -12,13 +12,12 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
 | Transaction Management and Transaction Types (03.1), including financial calculation rules and category applicability | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types) |
-| Category-derived transaction types under Transaction Fields and Validation (03.2) | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) |
-| Remaining Transaction Fields and Validation requirements (03.2) | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
-| Detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Transaction Fields and Validation (03.2), including category-derived types, field defaults, payment methods, system-managed information and transaction privacy restrictions | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) |
+| Detailed category and subcategory management, optional category icons, default account selection and transaction entry experience, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |
 | Technology stack, architecture and data flows | Pending |
-| Sanitisation rules, export and deletion details, and backup retention | Pending |
+| Detailed description sanitisation rules, export and deletion details, and backup retention | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 
 See [Decisions](DECISIONS.md) for the decision record.
