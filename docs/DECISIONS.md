@@ -51,3 +51,12 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 - Submit all changes through pull requests targeting `main`.
 - Never merge a pull request without explicit user approval.
 - Never bypass or modify branch protection rules.
+
+### Decision 03 Git workflow
+
+**Approved** by the user on 9 December 2026 as a task-specific exception to the standard pull request timing.
+
+- Use `docs/decision-03-transaction-management` for all Decision 03.x documentation updates.
+- Commit each approved Decision 03.x separately on that branch.
+- Wait until all Decision 03.x requirements are finalised before opening a pull request targeting `main` or merging into `main`. Each action requires an explicit user instruction after finalisation.
+- Follow all other [AGENTS.md](../AGENTS.md) instructions.
