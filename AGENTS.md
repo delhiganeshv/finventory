@@ -8,6 +8,17 @@
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## Approved decision documentation
+
+Document each human-approved product or architectural decision and its effects in the same change.
+
+- Record the decision, its **Approved** status and the human approval in [Decisions](docs/DECISIONS.md).
+- Update the affected functional requirements and acceptance criteria in [Requirements](docs/REQUIREMENTS.md).
+- Update [Status](docs/STATUS.md) when the decision changes current project progress.
+- Update other documentation only where the decision affects it.
+
+Apply this workflow to decision-specific Codex prompts automatically. Those prompts can focus on the decision and its approval details.
+
 ## Public repository safeguards
 
 - The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
