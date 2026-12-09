@@ -81,6 +81,8 @@ Design for a mobile-first, online-first PWA with installation where supported. G
 
 Apply the [Decision 03.4 transaction entry requirements](docs/REQUIREMENTS.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
 
+Apply the [Decision 03.5 responsive history requirements](docs/REQUIREMENTS.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
+
 | Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
 | --- | --- | --- | --- |
 | Page | Fluid single column, 16 px outer margins and 12 px gaps between cards | 24 px outer margins and adaptive two-column summary and account grids | Responsive 12-column grid, 24–32 px outer margins and 1200 px maximum content width |
@@ -139,7 +141,7 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 | Filter chips and the card billing confirmation button in the component sheets have a 36 px minimum height. | The approved minimum for primary controls is 44 × 44 px. Review affected targets in the screen designs. |
 | Some input, transaction, dialog and sheet examples lack the specified offset focus treatment. Some selected chips and sheet icon controls omit the specified outline. | Verify focus and boundaries against the approved rules during screen review. |
 | Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
-| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. Feature details such as sorting and export formats remain outside this design approval. |
+| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/REQUIREMENTS.md#sorting-and-pagination) defines the approved history sort options. Final screen designs and export formats remain pending. |
 
 ## Pending screen designs and accessibility verification
 

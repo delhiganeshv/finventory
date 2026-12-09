@@ -424,6 +424,136 @@ Use these defaults for a new ordinary transaction.
 - Before interaction, the form shows no validation errors. On invalid submission, the form expands affected sections, shows field errors and focuses the first invalid field. Mandatory rules apply at both the form and server boundary. Financial warnings allow saving, possible duplicates require confirmation, and offline or in-flight saves are disabled as specified.
 - An untouched form closes directly. Leaving a modified creation or edit prompts with Keep Editing selected. Successful saving, confirmed discard, logout and session expiry clear unsaved data as specified. Inline creation and recoverable network failures preserve entered values in temporary memory only.
 
+### 03.5 Transaction History, Search and Filtering
+
+#### History and responsive presentation
+
+Provide unified history for all five system-controlled transaction types and account-specific history through account details. Show a transfer once in unified history and show its incoming or outgoing direction in account-specific history. Preserve historical references to archived accounts and categories. Distinguish transaction types with semantic colours and visible indicators. Maintain mobile and desktop feature parity and apply the [approved design system](../DESIGN.md#approved-specifications).
+
+| Component | Mobile | Desktop |
+| --- | --- | --- |
+| Transaction history | Compact list | Data table |
+| Date grouping | Grouped list sections | Grouped table rows |
+| Search | Expandable search field | Visible search field |
+| Filters | Bottom sheet | Inline controls |
+| Transaction details | Full-screen or bottom sheet | Side panel |
+| Summary | Compact summary cards | Horizontal summary cards |
+
+#### History rows and transaction details
+
+- Show the current category name, colour and icon, using a fallback icon when unavailable. Use the subcategory as the primary label and its parent as secondary information when a subcategory is available.
+- Display the amount, transaction type, account information and transaction date. Show payment method and description when available, truncating the description where needed. Hide unavailable optional fields and use Indian currency formatting and visible financial direction indicators.
+- Give refunds a presentation distinct from income. Keep internal transaction identifiers out of ordinary transaction views.
+- In details, show applicable transaction information, including the full description, transaction date and optional time, creation and last modification timestamps, and entry source. Mark archived accounts or categories.
+- Show the original expense for a refund and the associated refunds and remaining refundable amount for an expense. Provide navigation between linked expenses and refunds. Show source and destination accounts for transfers and adjustment direction for balance adjustments.
+
+#### Date navigation and grouping
+
+- Default to the current calendar month. Offer Today, Yesterday, This week, This month, Last month, Last 3 months, This financial year, Last financial year, All time and Custom date range. Use 1 April through 31 March for the Indian financial year.
+- Support previous and next month navigation through the current month. Use inclusive start and end dates and reject invalid or future selections. Filter by transaction date.
+- Group chronological results by transaction date and default to newest first. Use Today and Yesterday labels where applicable, show the year when needed and omit empty date groups. Show daily net expenses for matching transactions and apply refunds on their own transaction date.
+- Preserve the date range, search and filters while navigating and when returning from transaction details or editing.
+
+#### Search
+
+- Search category and subcategory names, account names, both transfer accounts, descriptions, payment methods and transaction types. Use partial, case-insensitive text matching and support Unicode and regional languages. Match amounts as exact numeric values. Apply AND matching across keywords, even when the keywords match different fields.
+- Update results after a short typing delay. Combine search with the active date range and filters, include eligible historical records linked to archived accounts or categories, show the matching count and offer a clear-search action.
+- Omit internal transaction identifiers from the searchable fields. Apply the [history search privacy policy](PRIVACY.md#transaction-history-search-and-summaries).
+
+#### Filtering
+
+| Filter | Selection |
+| --- | --- |
+| Transaction type | Multiple |
+| Accounts | Multiple |
+| Categories | Multiple |
+| Subcategories | Multiple |
+| Payment methods | Multiple, including unspecified |
+| Amount range | Minimum and maximum |
+| Entry source | Manual or Imported |
+| Archived accounts and categories | Include or Exclude, with Include as the default |
+
+- Use OR within a filter group and AND across groups. Selecting a parent includes its subcategories. Count a match once when both parent and subcategory are selected. Match refunds by their inherited category and exclude transfers and balance adjustments when category filters apply.
+- Match transfers involving a selected account and count each matching transfer once, including when both accounts are selected. Compare amount ranges to absolute amounts. Reject negative bounds and a minimum above the maximum.
+- Show active filters with individual removal controls. Clear All Filters preserves search and date range. Provide Apply and Reset on mobile and apply desktop inline filters immediately. Keep filter selections within the current session.
+
+#### Sorting and pagination
+
+- Offer Newest first (default), Oldest first, Highest absolute amount first, Lowest absolute amount first, Category A–Z and Account A–Z. Show date groups only for chronological sorting. Within a date, order by transaction time when available and use the creation timestamp as a fallback. Resolve ties deterministically. Keep sorting preferences within the current session.
+
+| Requirement | Mobile | Desktop |
+| --- | --- | --- |
+| Initial record count | 25 | 25 |
+| Additional loading | Load More | Page navigation |
+| Page size | 25 | 25, 50 or 100 |
+| Matching record count | Visible | Visible |
+| Loading indicator | Supported | Supported |
+
+- Apply sorting, search and filters to the entire matching dataset. Reset pagination when search, filters, sort order or date range changes. Preserve scroll position and pagination state when returning from transaction details.
+- Refresh affected results after transaction creation, editing or deletion. Prevent missing or duplicate records during incremental loading. Preserve loaded records and allow retry if additional loading fails.
+
+#### Transaction actions
+
+- Provide view details, edit, delete subject to dependency validation, duplicate for ordinary Income and Expense transactions, record a refund for eligible expenses, and navigate between linked expenses and refunds. Use mobile context menus and desktop row action menus. Avoid destructive gesture shortcuts.
+- Duplicate opens a prefilled new form and requires an explicit save to create a record.
+
+| Field | Duplication behaviour |
+| --- | --- |
+| Amount | Copy |
+| Category and subcategory | Copy if eligible |
+| Account | Copy if eligible |
+| Description | Copy |
+| Payment method | Copy if compatible |
+| Transaction date | Current local date |
+| Transaction time | Reset |
+| Entry source | Manual |
+| Transaction relationships | Omit |
+
+- Require explicit deletion confirmation showing the affected amount, account and category or operation. Apply [Decision 03.1](#031-transaction-management-and-transaction-types) to preserve linked transaction integrity and recalculate affected balances. Refresh summaries after changes and preserve active search, filters and date range. Preserve the approved [permanent financial data deletion rights](PRIVACY.md#approved-policies).
+
+#### Summary calculations
+
+Calculate summaries over the full matching dataset, including eligible transactions from archived accounts, independently of pagination. For account-specific history, use matching account transactions.
+
+| Metric | Calculation |
+| --- | --- |
+| Total Income | Sum of income transactions |
+| Net Expenses | Gross expenses minus refunds |
+| Net Savings | Total Income minus Net Expenses |
+| Transaction Count | Number of matching logical transactions, counting each transfer once |
+
+- Apply the [Decision 03.1 financial calculation rules](#financial-calculation-rules). Exclude transfers, credit card repayments, opening balances and balance adjustments from Total Income, Net Expenses and Net Savings. Apply refunds as expense reversals on the refund transaction date. Allow negative Net Expenses and Net Savings.
+- Indicate when summaries reflect filtered results. Distinguish Net Savings from changes in account balances. Refresh summaries after a transaction, date range, search or filter change.
+- Show zero only when a successful calculation returns zero. Use loading or failure states until a result is available. Apply the [summary privacy policy](PRIVACY.md#transaction-history-search-and-summaries).
+
+#### Empty and application states
+
+| State | Required behaviour |
+| --- | --- |
+| No transactions recorded | Offer Add Transaction |
+| No transactions in selected period | Offer a date range change |
+| No search results | Offer clear search |
+| No filter results | Offer clear filters |
+| Initial loading | Show skeleton placeholders |
+| Loading failure | Show an error and offer retry |
+| Offline | Show a connection-required state |
+| Additional loading failure | Preserve existing results and offer retry |
+
+#### Deferred features
+
+- Fuzzy matching, spelling correction, natural language search and saved searches.
+- Saved filters and custom presets.
+- Bulk transaction modifications, transaction recovery, undo deletion and revision history. Import-specific bulk categorisation remains pending.
+
+#### Acceptance criteria
+
+- Unified history includes all five types and shows each transfer once. Each relevant account view shows its transfer direction. Archived references remain visible when included. History and details display the approved fields, linked transactions and responsive layouts.
+- Date presets, month navigation and inclusive custom ranges use transaction dates. Chronological results group by date and daily net expenses apply refunds on their own dates. Other sort orders omit grouping, and ties produce stable results.
+- Search matches eligible records across approved fields and works with the date range and filters. Parent and subcategory selections and transfers involving two selected accounts do not duplicate results. Clear All Filters preserves search and dates.
+- Result counts, sorting and summaries cover matching records beyond the first page. Changing search, filters, sort or date resets pagination. Returning from details preserves scroll and pagination, and an additional loading failure preserves loaded records for retry.
+- Duplicate opens the approved prefilled form, and only an explicit save creates a transaction. Deletion requires confirmation and dependency validation. A successful transaction change updates affected balances, results and summaries while preserving the active history context.
+- Summary values use the approved exclusions and count each transfer once. A negative result displays as negative. Loading and failure display their own states, and zero displays only for a successful zero result. Empty and offline states provide the approved actions or status on mobile and desktop.
+
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
@@ -432,12 +562,12 @@ Use these defaults for a new ordinary transaction.
 
 ### Pending transaction and category decisions
 
-- Transaction history, search and filtering.
 - Recurring transactions.
-- Statement imports and detailed duplicate detection (Decision 03.8 for duplicate detection).
+- Statement imports, detailed duplicate detection (Decision 03.8 for duplicate detection) and import-specific bulk categorisation.
 - Detailed description sanitisation rules. See the [privacy policy](PRIVACY.md#pending-decisions).
-- Refund, transfer and reconciliation edge cases.
+- Refund, transfer and reconciliation edge cases, including detailed linked transaction editing and deletion restrictions.
 - Credit card payment allocation and billing edge cases.
+- Technical search, filtering and pagination implementation and database optimisation.
 
 ### Workflow and privacy details
 

@@ -45,6 +45,7 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.2 Transaction Fields and Validation | Approved | The user approved Decision 03.2 on 9 December 2026, including the previously approved category-derived transaction type requirements. See [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) and [transaction privacy restrictions](PRIVACY.md#transaction-privacy-restrictions). |
 | 03.3 Categories and Subcategories | Approved | The user approved this decision on 9 December 2026. See [requirements, default categories and acceptance criteria](REQUIREMENTS.md#033-categories-and-subcategories). |
 | 03.4 Transaction Entry Experience | Approved | The user approved the functional interaction requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#034-transaction-entry-experience). Final Google Stitch screen designs and technical architecture remain pending. |
+| 03.5 Transaction History, Search and Filtering | Approved | The user approved the functional requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#035-transaction-history-search-and-filtering). Final Google Stitch screen designs and technical implementation remain pending. |
 | Transaction and category details | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) for the open follow-up decisions. |
 
 ## Approved Git workflow

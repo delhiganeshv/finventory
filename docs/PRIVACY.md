@@ -29,6 +29,10 @@ Apply the approved privacy policies to category and subcategory names. Prevent p
 
 Keep unsaved financial details only in temporary application memory. Never persist them in `localStorage`, `sessionStorage`, IndexedDB, service worker caches or server-side draft storage. Clear unsaved financial information on session expiry or logout. See [Decision 03.4](REQUIREMENTS.md#034-transaction-entry-experience) for form behaviour on interruptions, saving and discard.
 
+## Transaction history search and summaries
+
+Keep search history temporary. Never persist it or expose transaction search queries to logs, analytics, external search services or AI services. Do not persistently cache financial summaries on the device. See [Decision 03.5](REQUIREMENTS.md#035-transaction-history-search-and-filtering).
+
 ## Public repository safeguards
 
 - Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
