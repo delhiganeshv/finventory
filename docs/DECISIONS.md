@@ -42,7 +42,9 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | Decision | Status | Source and requirements |
 | --- | --- | --- |
 | 03.1 Transaction Management and Transaction Types | Approved | The user explicitly approved the transaction types, management, financial calculation and category requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types). |
-| Transaction and category details | Pending | [Transaction fields and validation, detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases](REQUIREMENTS.md#pending-transaction-and-category-decisions). |
+| 03.2 Transaction Fields and Validation — Category-derived transaction types | Approved | The user explicitly approved the category-derived transaction type requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation). |
+| 03.2 Transaction Fields and Validation — Remaining requirements | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions). |
+| Transaction and category details | Pending | [Detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases](REQUIREMENTS.md#pending-transaction-and-category-decisions). |
 
 ## Approved Git workflow
 

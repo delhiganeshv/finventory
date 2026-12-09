@@ -12,7 +12,9 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
 | Transaction Management and Transaction Types (03.1), including financial calculation rules and category applicability | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types) |
-| Transaction fields and validation, detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Category-derived transaction types under Transaction Fields and Validation (03.2) | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) |
+| Remaining Transaction Fields and Validation requirements (03.2) | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Detailed category management and subcategories, optional category icons, refund, transfer and reconciliation edge cases, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

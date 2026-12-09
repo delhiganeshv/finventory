@@ -137,6 +137,8 @@ See [DESIGN.md](../DESIGN.md) for exact token values, component specifications a
 | Refund | Inherited from the original expense |
 | Balance Adjustment | Not applicable |
 
+See [Decision 03.2](#032-transaction-fields-and-validation) for how category selection determines Income or Expense during entry.
+
 #### Acceptance criteria
 
 - The system supports exactly Income, Expense, Transfer, Refund and Balance Adjustment. Users cannot add, rename, delete or modify those types or their financial behaviour. An opening balance sets the account's starting balance and is absent from transaction type selection.
@@ -148,6 +150,24 @@ See [DESIGN.md](../DESIGN.md) for exact token values, component specifications a
 - Default income and expense categories are available. Users can create custom categories with their own names and colours without a product-imposed category count limit. Each transaction type follows the category applicability table.
 - Category colour changes apply independently of transaction semantic colours. Category names remain readable in light and dark appearances, and users can identify the category without relying on colour alone. Archiving a category preserves its historical transactions.
 
+### 03.2 Transaction Fields and Validation
+
+#### Category-derived transaction types
+
+- Associate each income category with the system-controlled Income type and each expense category with the system-controlled Expense type. During transaction entry, automatically determine Income or Expense from the selected category. Keep the transaction type and category logically separate.
+- When a user creates a custom category, let them specify its name, associated type (Income or Expense) and custom colour. Provide separate default Uncategorized categories for Income and Expense.
+- Prevent changes to a category's associated transaction type once transactions reference it. Preserve historical financial calculations when categories are renamed, recoloured or archived.
+- Require explicit confirmation to change an existing transaction between Income and Expense. Apply the linked transaction rules in [Decision 03.1](#031-transaction-management-and-transaction-types) to edits.
+- Keep transfers, refunds and balance adjustments as explicit operations. A refund inherits the original expense category and retains the Refund type. Transfers and balance adjustments can be recorded without a category.
+
+#### Acceptance criteria
+
+- Selecting an income category during transaction entry yields an Income transaction. Selecting an expense category yields an Expense transaction. The selected category and resulting type are distinct properties of the transaction.
+- A user creating a custom category can set its name, choose Income or Expense as its associated type and select its colour. Two default categories are named Uncategorized, one associated with Income and one with Expense. Selecting either during entry yields its associated type.
+- Any attempt to change the associated type of a category that transactions reference is rejected. Renaming, recolouring or archiving a referenced category preserves historical financial calculations.
+- An edit that would change an existing transaction from Income to Expense or from Expense to Income requires explicit confirmation before the new type takes effect.
+- An explicit refund operation yields a Refund transaction with the original expense category. Explicit transfer and balance adjustment operations yield their respective types without requiring a category.
+
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
@@ -156,7 +176,7 @@ See [DESIGN.md](../DESIGN.md) for exact token values, component specifications a
 
 ### Pending transaction and category decisions
 
-- Transaction fields and validation.
+- Remaining transaction fields and validation requirements under Decision 03.2.
 - Detailed category management and subcategories.
 - Optional category icons.
 - Refund, transfer and reconciliation edge cases.
