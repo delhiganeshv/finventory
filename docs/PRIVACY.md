@@ -33,6 +33,10 @@ Keep unsaved financial details only in temporary application memory. Never persi
 
 Keep search history temporary. Never persist it or expose transaction search queries to logs, analytics, external search services or AI services. Do not persistently cache financial summaries on the device. See [Decision 03.5](REQUIREMENTS.md#035-transaction-history-search-and-filtering).
 
+## Recurring transactions and notifications
+
+Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve the approved permanent financial data deletion rights for recurring data. See [Decision 03.7](REQUIREMENTS.md#037-recurring-transactions).
+
 ## Public repository safeguards
 
 - Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.

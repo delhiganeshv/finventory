@@ -53,6 +53,13 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.6.4 Transfer Editing and Deletion | Approved | Project owner approval on 9 December 2026. See [transfer editing and deletion](REQUIREMENTS.md#0364-transfer-editing-and-deletion). |
 | 03.6.5 Balance Reconciliation and Adjustments | Approved | Project owner approval on 9 December 2026. See [balance reconciliation and adjustments](REQUIREMENTS.md#0365-balance-reconciliation-and-adjustments). |
 | 03.6.6 Credit Card Payment Allocation and Billing Edge Cases | Approved | Project owner approval on 9 December 2026. See [credit card payment allocation and billing edge cases](REQUIREMENTS.md#0366-credit-card-payment-allocation-and-billing-edge-cases). |
+| 03.7 Recurring Transactions | Approved | The project owner explicitly approved all six subdecisions on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#037-recurring-transactions). |
+| 03.7.1 Recurring Transaction Behaviour | Approved | Project owner approval on 9 December 2026. See [recurring transaction behaviour](REQUIREMENTS.md#0371-recurring-transaction-behaviour). |
+| 03.7.2 Supported Transaction Types and Fields | Approved | Project owner approval on 9 December 2026. See [supported transaction types and fields](REQUIREMENTS.md#0372-supported-transaction-types-and-fields). |
+| 03.7.3 Frequency and Scheduling Rules | Approved | Project owner approval on 9 December 2026. See [frequency and scheduling rules](REQUIREMENTS.md#0373-frequency-and-scheduling-rules). |
+| 03.7.4 Execution and Missed Occurrences | Approved | Project owner approval on 9 December 2026. See [execution and missed occurrences](REQUIREMENTS.md#0374-execution-and-missed-occurrences). |
+| 03.7.5 Editing, Pausing and Deletion | Approved | Project owner approval on 9 December 2026. See [editing, pausing and deletion](REQUIREMENTS.md#0375-editing-pausing-and-deletion). |
+| 03.7.6 Notifications and Recurring Transaction Overview | Approved | Project owner approval on 9 December 2026. See [notifications and recurring transaction overview](REQUIREMENTS.md#0376-notifications-and-recurring-transaction-overview). |
 | Transaction and category details | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) for the open follow-up decisions. |
 
 ## Approved Git workflow
