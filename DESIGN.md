@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decision 03.1 governs category colour presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
 
 ## Approved specifications
 
@@ -40,7 +40,7 @@ This is the authoritative design specification for Finventory, a privacy-first p
 
 Use green for income, muted red for expenses and neutral styling for transfers. Pair financial colours with visible text labels and use directional or status icons where illustrated. Keep assets and liabilities visually separate.
 
-Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances and keep category labels readable without relying on colour alone. See [Decision 03.1](docs/REQUIREMENTS.md#031-transaction-management-and-transaction-types).
+Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances and keep category labels readable without relying on colour alone. Apply [Decision 03.3](docs/REQUIREMENTS.md#033-categories-and-subcategories) for colour selection, inheritance, resets and optional outlined icons.
 
 ### Typography and financial formatting
 

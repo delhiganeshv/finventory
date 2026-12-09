@@ -21,6 +21,10 @@ Decision 03.2 prohibits collecting or retaining the following through transactio
 
 Apply privacy validation and sanitisation to descriptions from both manual entry and statement import. See [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
 
+## Category name privacy
+
+Apply the approved privacy policies to category and subcategory names. Prevent prohibited financial identifiers from being retained in either field. See [Decision 03.3](REQUIREMENTS.md#033-categories-and-subcategories).
+
 ## Public repository safeguards
 
 - Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
