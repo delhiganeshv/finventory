@@ -31,6 +31,7 @@ The [privacy policy](PRIVACY.md) governs any future financial data handling. Fin
 - Support explicit balance adjustments, cash reconciliation, negative bank balances and credit card overpayments.
 - Treat a refund as a reversal of its associated expense.
 - Apply [Decision 03.1](#031-transaction-management-and-transaction-types) to transaction types, linked transaction changes and income and expense calculations.
+- Apply [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) to refund and transfer dependencies, linked charges and reversals, and reconciliation across account types.
 
 ### 01.4 Account lifecycle
 
@@ -44,7 +45,7 @@ The [privacy policy](PRIVACY.md) governs any future financial data handling. Fin
 - Let users confirm or correct statement amounts. Distinguish calculated amounts from confirmed amounts.
 - Provide in-app payment reminders.
 - Defer equated monthly instalments (EMI), interest calculations and minimum amount due tracking.
-- Payment allocation rules and billing edge cases remain pending.
+- Apply the [approved statement-cycle billing and payment allocation rules](#0366-credit-card-payment-allocation-and-billing-edge-cases), including the treatment of refunds, reversals and historical changes.
 
 ### 01.6 Account overview
 
@@ -116,6 +117,7 @@ See [DESIGN.md](../DESIGN.md) for exact token values, component specifications a
 - Manage both sides of each transfer as a single logical transaction. Prevent transfers between the same account.
 - Support full, partial and multiple refunds linked to the original expense. Cap cumulative refunds at the original expense amount.
 - Prevent edits and deletions from leaving orphaned linked transactions.
+- See [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) for completed refunds, linked transfer charges and reversals, and detailed edit and deletion restrictions.
 
 #### Financial calculation rules
 
@@ -218,6 +220,7 @@ Automatically maintain a unique transaction identifier, transaction type, creati
 - Accounts and categories outside the authenticated user's ownership are rejected. Archived accounts are unavailable for new transactions, and categories incompatible with the financial behaviour are rejected. Transfers between the same account and balance adjustments missing a direction fail validation.
 - Both manual and imported descriptions are checked against the 250-character limit and undergo privacy validation and sanitisation. Transaction entry and import keep the prohibited information listed in the privacy policy out of retained transaction data.
 - Otherwise valid transactions can be recorded when a balance is insufficient or a credit limit is exceeded, with the applicable warning shown.
+- Apply [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) to dependency checks, concurrent refunds, linked transfer updates and reconciliation.
 
 ### 03.3 Categories and Subcategories
 
@@ -510,6 +513,7 @@ Provide unified history for all five system-controlled transaction types and acc
 | Transaction relationships | Omit |
 
 - Require explicit deletion confirmation showing the affected amount, account and category or operation. Apply [Decision 03.1](#031-transaction-management-and-transaction-types) to preserve linked transaction integrity and recalculate affected balances. Refresh summaries after changes and preserve active search, filters and date range. Preserve the approved [permanent financial data deletion rights](PRIVACY.md#approved-policies).
+- Apply [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) for linked-record navigation, dependency messages and financial impact before destructive operations.
 
 #### Summary calculations
 
@@ -554,6 +558,70 @@ Calculate summaries over the full matching dataset, including eligible transacti
 - Duplicate opens the approved prefilled form, and only an explicit save creates a transaction. Deletion requires confirmation and dependency validation. A successful transaction change updates affected balances, results and summaries while preserving the active history context.
 - Summary values use the approved exclusions and count each transfer once. A negative result displays as negative. Loading and failure display their own states, and zero displays only for a successful zero result. Empty and offline states provide the approved actions or status on mobile and desktop.
 
+### 03.6 Refund, Transfer and Reconciliation Edge Cases
+
+#### 03.6.1 Refund Handling and Reporting
+
+- Record completed refunds only, with an existing expense reference. Support full, partial and multiple refunds up to the original expense amount. Reject standalone refunds and any refund beyond the remaining refundable amount.
+- Allow any eligible receiving account, including an active account different from an archived original payment account. Preserve the inherited category and subcategory even when archived.
+- For refunds relating to purchases before the account opening date, allow an explicit balance adjustment in place of an invalid historical expense.
+- Classify cashback and promotional rewards unrelated to expense reversals as Income. Treat final successful chargebacks as refunds. Omit failed or cancelled payments without an actual debit. When a debit and reversal both occurred, record the actual financial events.
+- Derive **Not Refunded**, **Partially Refunded** and **Fully Refunded** from the cumulative refund amount. Apply refunds on their actual transaction dates and preserve earlier reporting periods. Allow negative net expenses.
+- Defer pending refund tracking, reminders, dispute management and standalone refunds. Consider automated refund matching under Decision 03.8.
+
+#### 03.6.2 Refund Editing and Deletion
+
+- Allow edits to refund amount, receiving account, date, description and payment method subject to the existing validation rules. Keep the original expense reference fixed. To correct an incorrect association, delete and recreate the refund.
+- Inherit category and subcategory changes from the original expense automatically. Allow changes to the expense amount only if cumulative refunds fit within the revised amount. Allow expense account changes subject to existing validation and reject an expense date change that places a linked refund before the expense.
+- Block conversion of an expense to Income and deletion of the expense while associated refunds exist. Explain dependency restrictions and provide navigation to linked records. Allow refund deletion after confirmation.
+- Show financial impact before destructive operations. Recalculate affected balances, expense totals, remaining refundable amounts and refund statuses after changes. Revalidate cumulative refund limits during concurrent changes and apply related updates in full or preserve the prior records. Preserve [permanent data deletion rights](PRIVACY.md#approved-policies).
+
+#### 03.6.3 Transfer Edge Cases and Charges
+
+- Support transfers between distinct eligible accounts owned by the user, including credit card repayments and cash withdrawals. Classify external payments by actual financial purpose. Reject new transfers involving archived accounts and warn about insufficient balances while allowing otherwise valid transfers.
+- Allow an optional charge as a separate linked Expense. Default the charged account to the source and allow either source or destination. Require an expense category and use the transfer date as the charge date.
+- Omit failed transfers without a debit. Record completed reversals as new linked reverse transfers. Apply the standard refund rules to refunded transfer charges.
+- Count each transfer once in unified history. Include charges in expense and budget calculations and exclude the transfer amounts. Provide navigation between transfers, charges and reversals.
+- Defer pending transfer tracking and foreign exchange handling.
+
+#### 03.6.4 Transfer Editing and Deletion
+
+- Keep both sides together as one logical transaction and keep the Transfer type fixed. Allow edits to amount, accounts, date, description and payment method subject to the dependency rules below. Recalculate balances for all affected accounts, including previously associated accounts.
+- Preserve the charge amount when the transfer amount changes. Synchronise charge dates with transfer date changes and update the linked expense when its charged account changes. Apply refund dependency checks to charge edits and removals. Propagate charge category changes to linked refunds.
+- When deleting a transfer, explicitly offer to retain its charge as an independent expense or delete the charge. Remove the association when retaining it. Block charge deletion while associated refunds exist.
+- Allow partial and multiple reversals up to the original transfer amount, in the opposite direction between the original accounts. While linked reversals exist, block edits to the original amount, accounts and date and block deletion of the original. Allow description corrections. Allow reversal deletion after confirmation and applicable dependency validation.
+- Show financial impact before destructive operations. Prevent orphaned relationships and apply linked transaction changes in full or preserve the prior records.
+
+#### 03.6.5 Balance Reconciliation and Adjustments
+
+- Support reconciliation for cash, bank, digital wallet and credit card accounts. Require restoration before reconciling an archived account. Accept an actual balance from the user and calculate the difference against the read-only calculated balance as of the selected date. For credit cards, use actual outstanding liability and exclude available credit from the reconciliation input.
+- Default the date to today and allow valid historical dates. Revalidate the calculated balance before saving. Encourage recording or correcting known transactions before using an adjustment. On confirmation, record an explicit Balance Adjustment for a non-zero difference. Preserve transaction-derived balances and skip adjustment creation for zero differences.
+- Allow adjustment edits, confirmed deletion and repeat reconciliation through new adjustments. Recalculate subsequent balances following backdated changes. Preserve existing adjustment records when historical transactions change unless the user explicitly edits or deletes them.
+- Include adjustments in account balances and net financial position. Exclude them from income, expenses, budgets, net savings and transfer totals.
+- Defer detailed statement reconciliation, transaction-level reconciliation statuses, reconciliation locks and automated discrepancy resolution.
+
+#### 03.6.6 Credit Card Payment Allocation and Billing Edge Cases
+
+- Use a statement-cycle-based model. Calculate expected statement amounts from configured billing cycles and use the last calendar day when a configured billing date is unavailable in a shorter month. Keep opening credit card liabilities outside automatic billing-cycle allocation.
+- Track total outstanding liability, statement amount, remaining statement due, unbilled amount, calculated available credit and excess credit. Calculate available credit using the credit limit and signed outstanding balance.
+- Allocate payments automatically to the oldest outstanding statement dues first, then to unbilled outstanding amounts. Count carried-forward dues only once. Support partial payments, full payments and overpayments. Apply pre-statement payments against current outstanding amounts. Apply excess credit toward subsequent purchases.
+- Let users confirm or correct statement amounts and due dates. Distinguish calculated values, user-confirmed values and actual issuer values. Correcting a statement amount alone leaves account balances unchanged. Offer reconciliation when a confirmed statement exposes a discrepancy.
+- Apply refunds before statement generation against unbilled amounts. After statement generation, apply refunds against outstanding liability. Reduce billed dues for those refunds only with user confirmation.
+- Restore outstanding liability and recalculate allocations after payment reversal. Classify issuer-charged interest and late payment fees as expenses. Recalculate affected billing values following historical transaction changes and flag discrepancies with confirmed statements.
+- Derive **Unpaid**, **Partially Paid** and **Paid** statement statuses. Show **Overdue** independently when dues remain unpaid after the due date. Base existing in-app reminders on remaining statement dues and due dates.
+- Defer EMI management, automatic interest and penalty calculations, minimum amount due tracking, issuer-specific allocation rules, reward points and automatic statement retrieval.
+
+#### Acceptance criteria
+
+- **Refund reporting.** A synthetic ₹1,000 expense in January with completed refunds of ₹300 in February and ₹700 in March progresses through Not Refunded, Partially Refunded and Fully Refunded. January expenses remain ₹1,000. If the ₹300 refund is February's only expense-related event, February net expenses are −₹300. A further refund fails validation. An eligible active receiving account remains available even if the original payment account is archived, and archived inherited category references are preserved.
+- **Refund dependencies and concurrency.** With ₹700 already refunded on a synthetic ₹1,000 expense, simultaneous refund requests for ₹200 and ₹150 cannot both succeed. A rejected change leaves balances, links and totals intact. An expense edit below the refunded total, an expense date after a refund, an Income conversion, and expense deletion while a refund exists all fail. Correcting category information propagates to refunds. Confirmed refund deletion shows impact and restores the refundable amount and derived status after recalculation.
+- **Transfer charges and history.** A synthetic ₹1,000 transfer with a ₹20 source charge changes the source by −₹1,020 and destination by ₹1,000. Unified history has one logical transfer and a separate linked expense. Only the ₹20 enters expense and budget totals. Changing the transfer amount preserves the charge amount, changing the date updates the charge date, and reassigning the charged account updates the expense and relevant balances. Invalid linked changes leave the prior records intact.
+- **Transfer reversals and deletion.** A synthetic ₹1,000 transfer can have linked reverse transfers of ₹300 and ₹700. Attempts to exceed ₹1,000 or use a different routing fail. While the reversals exist, changing the original amount, date or accounts and deleting the original are blocked. Destructive actions show financial impact. After the reversals are removed, retaining a charge when deleting the transfer detaches it as an expense and preserves any refund links. The delete-charge option is blocked while the charge has refunds.
+- **Reconciliation and historical changes.** A synthetic account calculated at ₹500 on the selected date with an actual balance of ₹450 yields a confirmed decrease adjustment of ₹50. Equal balances produce no adjustment. Revalidation uses the balance as of the selected date. Backdated changes recalculate later balances without rewriting earlier adjustments. Credit card reconciliation compares outstanding liabilities. Adjustments affect balances and net financial position and contribute zero to income, expenses, budgets, net savings and transfer totals.
+- **Credit card allocation and billing.** With synthetic outstanding dues of ₹600 and ₹400 in successive statements and ₹300 unbilled, a payment of ₹1,100 clears both statements and leaves ₹200 unbilled without duplicating any carried-forward due. Reversing the payment restores liability and recalculates allocation. A partial payment leaves remaining dues and a Partially Paid status, while overdue is shown independently after the due date. Overpayment yields excess credit that offsets subsequent purchases. For a synthetic cycle configured on day 31, February uses its last calendar day.
+- **Credit card corrections and refunds.** A pre-statement refund reduces unbilled amounts. A post-statement refund reduces outstanding liability, and billed dues change for that refund only upon user confirmation. A statement-only correction leaves the account balance unchanged. Historical changes recalculate billing values and flag discrepancies with confirmed statements. Reminders use remaining dues and due dates.
+- **Classification and opening balances.** A final chargeback follows refund rules, a reward unrelated to an expense reversal counts as income and an issuer-charged late fee counts as an expense. Failed payments or transfers with no debit create no transaction. Actual debits and completed reversals appear as separate linked events where applicable. Opening card liabilities count toward outstanding liability without automatic statement allocation.
+
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
@@ -565,9 +633,14 @@ Calculate summaries over the full matching dataset, including eligible transacti
 - Recurring transactions.
 - Statement imports, detailed duplicate detection (Decision 03.8 for duplicate detection) and import-specific bulk categorisation.
 - Detailed description sanitisation rules. See the [privacy policy](PRIVACY.md#pending-decisions).
-- Refund, transfer and reconciliation edge cases, including detailed linked transaction editing and deletion restrictions.
-- Credit card payment allocation and billing edge cases.
+- [Human review of unresolved Decision 03.6 details](#decision-036-details-for-human-review).
 - Technical search, filtering and pagination implementation and database optimisation.
+
+### Decision 03.6 details for human review
+
+- Transfer reversal eligibility when an original account was archived after the transfer. A new transfer requires eligible accounts, and a linked reversal must use the original account pair.
+- Statement assignment and allocation order for a user-confirmed post-statement refund when multiple statement dues remain outstanding, including how to present billed dues that temporarily exceed outstanding liability before confirmation.
+- Presentation of calculated available credit above the credit limit when the signed outstanding balance represents excess credit. The approved calculation and separate excess credit tracking apply.
 
 ### Workflow and privacy details
 

@@ -27,7 +27,7 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 01.2 | Approved | [Account information](REQUIREMENTS.md#012-account-information) |
 | 01.3 | Approved | [Balance calculation and transfers](REQUIREMENTS.md#013-balance-calculation-and-transfers) |
 | 01.4 | Approved | [Account lifecycle](REQUIREMENTS.md#014-account-lifecycle) |
-| 01.5 | Approved | [Credit card billing](REQUIREMENTS.md#015-credit-card-billing). Payment allocation rules and billing edge cases remain **Pending**. |
+| 01.5 | Approved | [Credit card billing](REQUIREMENTS.md#015-credit-card-billing). See also the [approved payment allocation and billing rules in 03.6.6](REQUIREMENTS.md#0366-credit-card-payment-allocation-and-billing-edge-cases). |
 | 01.6 | Approved | [Account overview](REQUIREMENTS.md#016-account-overview) |
 | 02.1 | Approved | [Visual direction](REQUIREMENTS.md#021-visual-direction) |
 | 02.2 | Approved | [Typography](REQUIREMENTS.md#022-typography) |
@@ -46,6 +46,13 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.3 Categories and Subcategories | Approved | The user approved this decision on 9 December 2026. See [requirements, default categories and acceptance criteria](REQUIREMENTS.md#033-categories-and-subcategories). |
 | 03.4 Transaction Entry Experience | Approved | The user approved the functional interaction requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#034-transaction-entry-experience). Final Google Stitch screen designs and technical architecture remain pending. |
 | 03.5 Transaction History, Search and Filtering | Approved | The user approved the functional requirements on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#035-transaction-history-search-and-filtering). Final Google Stitch screen designs and technical implementation remain pending. |
+| 03.6 Refund, Transfer and Reconciliation Edge Cases | Approved | The project owner explicitly approved all six subdecisions on 9 December 2026. See [requirements and acceptance criteria](REQUIREMENTS.md#036-refund-transfer-and-reconciliation-edge-cases). |
+| 03.6.1 Refund Handling and Reporting | Approved | Project owner approval on 9 December 2026. See [refund handling and reporting](REQUIREMENTS.md#0361-refund-handling-and-reporting). |
+| 03.6.2 Refund Editing and Deletion | Approved | Project owner approval on 9 December 2026. See [refund editing and deletion](REQUIREMENTS.md#0362-refund-editing-and-deletion). |
+| 03.6.3 Transfer Edge Cases and Charges | Approved | Project owner approval on 9 December 2026. See [transfer edge cases and charges](REQUIREMENTS.md#0363-transfer-edge-cases-and-charges). |
+| 03.6.4 Transfer Editing and Deletion | Approved | Project owner approval on 9 December 2026. See [transfer editing and deletion](REQUIREMENTS.md#0364-transfer-editing-and-deletion). |
+| 03.6.5 Balance Reconciliation and Adjustments | Approved | Project owner approval on 9 December 2026. See [balance reconciliation and adjustments](REQUIREMENTS.md#0365-balance-reconciliation-and-adjustments). |
+| 03.6.6 Credit Card Payment Allocation and Billing Edge Cases | Approved | Project owner approval on 9 December 2026. See [credit card payment allocation and billing edge cases](REQUIREMENTS.md#0366-credit-card-payment-allocation-and-billing-edge-cases). |
 | Transaction and category details | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) for the open follow-up decisions. |
 
 ## Approved Git workflow

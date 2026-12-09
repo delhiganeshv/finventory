@@ -8,13 +8,15 @@ The [financial account requirements](REQUIREMENTS.md#approved-financial-account-
 
 The [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) cover transaction types and management, financial calculations and categories. [Transaction and category details](REQUIREMENTS.md#pending-transaction-and-category-decisions) remain open for review.
 
+[Decision 03.6](REQUIREMENTS.md#036-refund-transfer-and-reconciliation-edge-cases) approves completed refund handling, transfer charges and reversals, linked transaction edits and deletion, balance reconciliation and adjustments, and statement-cycle credit card billing and payment allocation. Pending refund and transfer tracking, foreign exchange, automated reconciliation and advanced credit card billing features remain deferred as specified in the decision.
+
 The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
 Limit current work to documentation. Implementation requires separate approval and approved mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Architectural changes require separate approval.
 
 ## Proposed follow-on work
 
-1. Review target users, remaining expense tracking features and acceptance criteria, including credit card payment allocation rules and billing edge cases.
+1. Review target users, remaining expense tracking features and acceptance criteria, including the [Decision 03.6 details for human review](REQUIREMENTS.md#decision-036-details-for-human-review).
 2. Review privacy details for permitted data, sanitisation, export, deletion and backup retention.
 3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending.

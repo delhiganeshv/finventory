@@ -17,7 +17,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Transaction Entry Experience (03.4), including default account selection, form behaviour, validation and unsaved changes | Approved in the [functional requirements and acceptance criteria](REQUIREMENTS.md#034-transaction-entry-experience) |
 | Transaction History, Search and Filtering (03.5), including transaction actions, summaries and application states | Approved in the [functional requirements and acceptance criteria](REQUIREMENTS.md#035-transaction-history-search-and-filtering) |
 | Recurring transactions, statement imports, duplicate detection and import-specific bulk categorisation, and technical search, filtering and pagination implementation | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
-| Refund, transfer and reconciliation edge cases, detailed linked transaction editing and deletion restrictions, and credit card payment allocation and billing edge cases | Pending in the [transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) |
+| Refund, Transfer and Reconciliation Edge Cases (03.6), including linked transaction editing and deletion, balance adjustments, and credit card billing and payment allocation | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#036-refund-transfer-and-reconciliation-edge-cases) |
+| Archived-account reversal eligibility, allocation of confirmed refunds across billed statements, and above-limit available credit presentation | Pending in the [Decision 03.6 details for human review](REQUIREMENTS.md#decision-036-details-for-human-review) |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |
