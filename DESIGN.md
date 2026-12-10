@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
 
 ## Approved specifications
 
@@ -40,7 +40,7 @@ This is the authoritative design specification for Finventory, a privacy-first p
 
 Use green for income, muted red for expenses and neutral styling for transfers. Pair financial colours with visible text labels and use directional or status icons where illustrated. Keep assets and liabilities visually separate.
 
-Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances and keep category labels readable without relying on colour alone. Apply [Decision 03.3](docs/REQUIREMENTS.md#033-categories-and-subcategories) for colour selection, inheritance, resets and optional outlined icons.
+Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances and keep category labels readable without relying on colour alone. Apply [Decision 03.3](docs/requirements/categories.md#033-categories-and-subcategories) for colour selection, inheritance, resets and optional outlined icons.
 
 ### Typography and financial formatting
 
@@ -79,11 +79,11 @@ Default card radius is 14 px and default button radius is 10 px. The approved ra
 
 Design for a mobile-first, online-first PWA with installation where supported. Give mobile and desktop equal design and testing priority and keep feature parity. Make quick transaction entry prominent. Adapt the layout for mobile, tablet and desktop.
 
-Apply the [Decision 03.4 transaction entry requirements](docs/REQUIREMENTS.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
+Apply the [Decision 03.4 transaction entry requirements](docs/requirements/transactions.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
 
-Apply the [Decision 03.5 responsive history requirements](docs/REQUIREMENTS.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
+Apply the [Decision 03.5 responsive history requirements](docs/requirements/transactions.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
 
-Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports](docs/REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements). Preserve access to filters, subcategory expansion and drill-down across viewport sizes. Pair charts with accessible numerical equivalents, make signs and incomplete periods discernible without colour, and make interactive chart items and their equivalent controls keyboard accessible.
+Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports](docs/requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements). Preserve access to filters, subcategory expansion and drill-down across viewport sizes. Pair charts with accessible numerical equivalents, make signs and incomplete periods discernible without colour, and make interactive chart items and their equivalent controls keyboard accessible.
 
 | Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports
 | --- | --- |
 | Buttons | Use the 10 px default radius. Primary uses `primary` and `on-primary`, including the text-and-icon variant. Secondary and icon buttons use `surface` with `outline` and a `surface-subtle` hover. Tertiary uses a transparent background with `primary` text and a `primary-container` hover. Destructive uses `destructive` and `on-destructive`. Text buttons in the variant sheet use 8 px vertical and 16 px horizontal padding, with 12 px horizontal padding on the tertiary variant. Standard icon buttons use a 44 × 44 px target and an accessible name. |
 | Inputs and pickers | Use labelled, minimally outlined text, icon, select, date and amount fields with a 10 px radius, 44 px minimum height, and a visible focus indicator. The standard field inset is 12 px horizontal and 8 px vertical. Amount fields leave room for the INR prefix and use tabular numerals. Pair validation styling with explicit error text associated with the field. Show the disabled state distinctly. |
-| Summary and account cards | Use 14 px corners and 16 px padding. Use `outline` and offset focus for interactive cards. Use `divider` for decorative separators on static cards. Combine summary cards with grouped accounts, separate assets from liabilities and distinguish calculated from confirmed billing amounts. Allow long currency values to wrap without clipping. See the [account requirements](docs/REQUIREMENTS.md#approved-financial-account-requirements). |
+| Summary and account cards | Use 14 px corners and 16 px padding. Use `outline` and offset focus for interactive cards. Use `divider` for decorative separators on static cards. Combine summary cards with grouped accounts, separate assets from liabilities and distinguish calculated from confirmed billing amounts. Allow long currency values to wrap without clipping. See the [account requirements](docs/requirements/accounts.md#approved-financial-account-requirements). |
 | Transaction tables and lists | Use labelled column headers, right-aligned tabular INR amounts and decorative row dividers. The table reference uses 16 px horizontal and 12 px vertical cell padding. Use compact rows on mobile and keep the description, financial type and amount legible. The sample compact rows have a 60 px minimum height. Apply the 44 × 44 px minimum target to primary row actions. |
 | Navigation | Use the responsive patterns above. Keep the sidebar toggle keyboard accessible and give icon-only controls accessible names. Use a visible current-item state and preserve prominent quick transaction entry. |
 | Dialogs and bottom sheets | Use a labelled dialog for forms and confirmations, and make destructive confirmation actions explicit. The centred dialog uses 16 px corners and 24 px padding. The mobile sheet has 16 px top corners, 16 px padding, a subtle handle and a clear action footer. Close controls use a 44 × 44 px target. Keep contents and actions reachable when text scales. |
@@ -143,7 +143,7 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 | Filter chips and the card billing confirmation button in the component sheets have a 36 px minimum height. | The approved minimum for primary controls is 44 × 44 px. Review affected targets in the screen designs. |
 | Some input, transaction, dialog and sheet examples lack the specified offset focus treatment. Some selected chips and sheet icon controls omit the specified outline. | Verify focus and boundaries against the approved rules during screen review. |
 | Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
-| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/REQUIREMENTS.md#sorting-and-pagination) defines the approved history sort options. Final screen designs and export formats remain pending. |
+| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/requirements/transactions.md#sorting-and-pagination) defines the approved history sort options. Final screen designs and export formats remain pending. |
 
 ## Pending screen designs and accessibility verification
 

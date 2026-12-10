@@ -1,0 +1,374 @@
+# Approved transaction requirements
+
+[Requirements index](../REQUIREMENTS.md)
+
+## 03.1 Transaction Management and Transaction Types
+
+### Transaction types and management
+
+- Support five system-controlled transaction types comprising Income, Expense, Transfer, Refund and Balance Adjustment. Users cannot create, rename, delete or modify transaction types or change their financial behaviour.
+- Record opening balances as account initialisation records and omit them from user-selectable transaction types.
+- Support creating, viewing, editing and deleting transactions. Automatically recalculate affected account balances when transactions change.
+- Record transaction amounts as positive values and determine financial direction from the transaction type and operation context. Support both positive and negative balance adjustments.
+- Manage both sides of each transfer as a single logical transaction. Prevent transfers between the same account.
+- Support full, partial and multiple refunds linked to the original expense. Cap cumulative refunds at the original expense amount.
+- Prevent edits and deletions from leaving orphaned linked transactions.
+- See [Decision 03.6](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) for completed refunds, linked transfer charges and reversals, and detailed edit and deletion restrictions. See [Decision 03.8](statement-imports.md#038-statement-imports-and-duplicate-detection) for importing and matching these transactions.
+
+### Financial calculation rules
+
+- Exclude transfers, opening balances and balance adjustments from income and expense calculations.
+- Classify credit card repayments, ATM withdrawals, cash deposits and wallet top-ups as transfers. Classify ATM charges and credit card fees as expenses.
+- Apply refunds as reversals of their original expenses and exclude refunds from income.
+
+### Categories
+
+See [Decision 03.3](categories.md#033-categories-and-subcategories) for category management, defaults and historical presentation.
+
+| Transaction type | Category |
+| --- | --- |
+| Income | Income category |
+| Expense | Expense category |
+| Transfer | Not applicable |
+| Refund | Inherited from the original expense |
+| Balance Adjustment | Not applicable |
+
+See [Decision 03.2](#032-transaction-fields-and-validation) for how category selection determines Income or Expense during entry.
+
+### Acceptance criteria
+
+- The system supports exactly Income, Expense, Transfer, Refund and Balance Adjustment. Users cannot add, rename, delete or modify those types or their financial behaviour. An opening balance sets the account's starting balance and is absent from transaction type selection.
+- A user can create, view, edit and delete transactions. Each successful creation, edit or deletion automatically recalculates all affected account balances.
+- Recorded transaction amounts are positive. Transaction type and operation context determine the balance effect. A balance adjustment can raise or lower the affected balance.
+- Creating, editing or deleting a transfer manages both sides together and recalculates the affected balances. A transfer with the same source and destination account is rejected.
+- An expense can have a single full refund, a single partial refund or multiple refunds. Every refund remains linked to its original expense, and cumulative refunds stay at or below the original expense amount. Transaction edits and deletions never leave one side of a transfer orphaned or a refund without its original expense.
+- Income and expense totals exclude transfers, opening balances and balance adjustments. Credit card repayments, ATM withdrawals, cash deposits and wallet top-ups follow the transfer rule. ATM charges and credit card fees count as expenses. Refunds reduce expense totals and contribute zero to income totals.
+- Each transaction type follows the category applicability table.
+
+## 03.2 Transaction Fields and Validation
+
+### Category-derived transaction types
+
+- Associate each income category with the system-controlled Income type and each expense category with the system-controlled Expense type. During transaction entry, automatically determine Income or Expense from the selected category. Keep the transaction type and category logically separate.
+- Apply the [category attributes, lifecycle rules and defaults in Decision 03.3](categories.md#033-categories-and-subcategories).
+- Require explicit confirmation to change an existing transaction between Income and Expense. Apply the linked transaction rules in [Decision 03.1](#031-transaction-management-and-transaction-types) to edits.
+- Keep transfers, refunds and balance adjustments as explicit operations. A refund retains the Refund type and inherits its classification as specified below.
+
+### Transaction fields and defaults
+
+| Field | Requirement | Default |
+| --- | --- | --- |
+| Amount | Mandatory for all transaction types | Empty |
+| Transaction date | Mandatory for all transaction types | Today in the financial timezone |
+| Transaction type | Automatically determined from category selection for Income and Expense or from the explicit operation | Expense entry |
+| Category | Mandatory for Income and Expense, inherited for Refund and inapplicable to Transfer and Balance Adjustment | Type-specific Uncategorized for Income and Expense |
+| Account | Mandatory for Income, Expense, Refund and Balance Adjustment. Transfer requires source and destination accounts. | See the [account selection rules in Decision 03.4](#default-account-selection) |
+| Subcategory | Optional, as specified in [Decision 03.3](categories.md#033-categories-and-subcategories) | None |
+| Description | Optional for all transaction types | Empty |
+| Payment method | Optional for all types except Balance Adjustment, where it is inapplicable | None |
+| Transaction time | Optional for all transaction types | None |
+
+### Transaction-specific fields
+
+| Transaction type | Required information |
+| --- | --- |
+| Income | Account and income category |
+| Expense | Account and expense category |
+| Transfer | Source account and destination account |
+| Refund | Original expense reference and refund receiving account. Inherit the category and any subcategory from the original expense. The receiving account may differ from the original payment account. |
+| Balance Adjustment | Account and explicit increase or decrease direction |
+
+### Payment methods
+
+- Provide an optional, system-controlled list of payment methods. Filter available methods by account type and transaction operation. Support relevant methods such as Cash, UPI, Debit Card, Credit Card, NEFT, IMPS, RTGS and Digital Wallet.
+- Keep payment methods logically separate from financial accounts and transaction types. Apply the [transaction privacy restrictions](../PRIVACY.md#transaction-privacy-restrictions) to payment information.
+
+### System-managed information
+
+Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, [entry source](#entry-source-classification), and transaction relationships for transfers and refunds. See [Decision 03.7](recurring-transactions.md#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. These requirements describe application behaviour. Database schema design remains an architecture decision.
+
+### Validation rules
+
+- Require an amount greater than zero. Support up to two decimal places for INR amounts.
+- Require the transaction date to be today or earlier in the [financial timezone](recurring-transactions.md#financial-timezone) and on or after the opening balance date of every affected account. Require a refund date to be on or after the original expense date.
+- Require accounts and categories to belong to the authenticated user. Exclude archived accounts from selection for new transactions. Require category selection to match the transaction's financial behaviour and any selected payment method to be compatible with the account and operation.
+- Require distinct source and destination accounts for transfers. Limit each refund to the remaining refundable amount. Require an explicit increase or decrease direction for balance adjustments.
+- Limit descriptions to 250 characters and apply the [privacy validation and sanitisation requirements](../PRIVACY.md#financial-text-validation) to transaction descriptions across entry sources and edits.
+- Show warnings for insufficient account balances and exceeded credit limits while allowing otherwise valid transactions to be recorded.
+
+### Deferred features
+
+- Custom transaction fields.
+- Transaction tags.
+- Future-dated transactions.
+- A separate merchant field.
+
+### Acceptance criteria
+
+- Selecting an income category during transaction entry yields an Income transaction. Selecting an expense category yields an Expense transaction. The selected category and resulting type are distinct properties of the transaction.
+- Selecting either type-specific Uncategorized category during entry yields its associated type.
+- An edit that would change an existing transaction from Income to Expense or from Expense to Income requires explicit confirmation before the new type takes effect.
+- Entry applies the approved defaults in the field table. Each operation requires its listed fields and can be recorded with applicable optional fields empty. Balance Adjustment has no payment method.
+- A refund can be recorded into an eligible account different from the original payment account and keeps its Refund type while inheriting the original category and any subcategory. Transfers and balance adjustments can be recorded without a category.
+- Payment method choices follow the account type and operation. Incompatible choices are rejected, and selecting a valid method preserves the account and transaction type as distinct properties.
+- Recorded transactions receive a unique identifier, their system-determined type, creation and modification timestamps, and the correct entry source. Edits update the modification timestamp. Transfers and refunds retain the relationships required by Decision 03.1.
+- Validation rejects zero or negative amounts, INR amounts with more than two decimal places, future dates in the financial timezone, and dates before any affected account's opening balance date. A refund before the original expense date or above the remaining refundable amount is rejected.
+- Accounts and categories outside the authenticated user's ownership are rejected. Archived accounts are unavailable for new transactions, and categories incompatible with the financial behaviour are rejected. Transfers between the same account and balance adjustments missing a direction fail validation.
+- Manual and imported descriptions, including edits, pass the [financial text validation policy](../PRIVACY.md#financial-text-validation) and the 250-character limit. A locally rejected description is never sent, and a permitted optional description can be cleared.
+- Otherwise valid transactions can be recorded when a balance is insufficient or a credit limit is exceeded, with the applicable warning shown.
+- Apply [Decision 03.6](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) to dependency checks, concurrent refunds, linked transfer updates and reconciliation.
+
+## 03.4 Transaction Entry Experience
+
+### Entry points and interaction
+
+Provide a prominent global transaction entry action and a unified form for Income and Expense. Derive the type from the selected category as specified in [Decision 03.2](#032-transaction-fields-and-validation). Give transfers, refunds and balance adjustments dedicated flows. Reveal optional fields progressively. Maintain mobile and desktop feature parity and use the responsive interaction patterns from [Decisions 02.3–02.6](ui-ux.md#023-platform-and-navigation).
+
+| Operation | Entry point |
+| --- | --- |
+| Income and Expense | Global Add Transaction action |
+| Transfer | Global Add action or account details |
+| Refund | Original expense transaction details |
+| Balance Adjustment | Account details and reconciliation |
+| Credit Card Repayment | Transfer flow or credit card details |
+
+### Default account selection
+
+Apply this priority, skipping any candidate that is ineligible.
+
+1. Eligible account from which entry was initiated.
+2. User-configured default account for the transaction type.
+3. Last-used eligible account for the transaction type.
+4. The sole eligible account, if there is exactly one.
+5. Manual selection.
+
+- Provide separate optional default account preferences for Income and Expense in Settings. Keep automatically selected accounts visible and editable. Continue through the priority list when a preferred account is archived or deleted.
+- When the transaction type changes, re-evaluate automatic selection and preserve an eligible manual selection. When the account changes, clear any incompatible payment method and notify the user.
+- For a transfer started from account details, preselect only the source account. For a refund, preselect the original expense account if eligible and allow the user to change it. For a balance adjustment, use the account being reconciled.
+
+### Category selection
+
+- Provide a searchable hierarchical selector that searches categories and subcategories. Offer All, Income and Expense filters, with All selected by default. Show up to five recently used eligible categories or subcategories.
+- Allow direct parent category selection and entry under Uncategorized. Display category colours and optional icons, follow the user-configured display order, and exclude archived categories and unavailable subcategories.
+- Allow inline creation of categories and subcategories while preserving entered transaction details. Enforce the [Decision 03.3 category validation rules](categories.md#033-categories-and-subcategories).
+
+### Field order and defaults
+
+| Operation | Field order |
+| --- | --- |
+| Income and Expense | Amount → Category → Account → Date → Additional Details |
+| Transfer | Amount → Source Account → Destination Account → Date |
+| Refund | Original Expense → Refund Amount → Receiving Account → Date |
+| Balance Adjustment | Account → Adjustment Direction → Amount → Date |
+
+Use these defaults for a new ordinary transaction.
+
+| Field | Default |
+| --- | --- |
+| Amount | Empty |
+| Category | Expense → Uncategorized |
+| Subcategory | None |
+| Transaction type | Derived from category |
+| Account | Apply the approved account selection priority |
+| Date | Today in the financial timezone |
+| Description | Empty |
+| Payment method | None |
+| Transaction time | None |
+| Additional Details | Collapsed |
+
+- Focus Amount automatically for new ordinary transactions. Present a decimal numeric keyboard on mobile and use Indian currency and number formatting. Clearly indicate the derived transaction type and update eligible accounts and payment methods when the category changes.
+- Start new entries with the approved defaults instead of reusing previous amounts, categories, descriptions or payment methods. When editing, preserve existing values and keep populated optional fields visible.
+
+### Save and cancellation
+
+| Action | Behaviour |
+| --- | --- |
+| Save | Save the transaction, close the form and return to the originating screen. After a successful edit, show updated information on that screen. |
+| Save & Add Another | Available only for new Income and Expense transactions. Save the current transaction and reset the form for another entry. |
+| Cancel | Close the form, applying the unsaved changes rules. |
+
+- After Save & Add Another, retain the selected date. Reset amount, subcategory, description, payment method and transaction time. Reset the category to Expense → Uncategorized, apply the approved account selection priority and collapse Additional Details.
+- Show a brief success notification. Disable save actions and show loading feedback while saving. Prevent duplicate transaction creation from repeated submissions.
+- Preserve entered values on a failed save or network interruption. Allow retry once the failure is resolved.
+
+### Validation and error handling
+
+- Validate fields after user interaction and again on submission. Keep untouched forms free of validation errors. Apply the rules from Decisions 03.1–03.3, block saving when mandatory validation fails, and keep insufficient balance and exceeded credit limits as non-blocking warnings.
+- Warn about a possible duplicate and allow saving after explicit confirmation. Apply the [Decision 03.8 duplicate matching rules](statement-imports.md#0385-duplicate-detection-across-entry-sources).
+- Show descriptive errors below the affected fields. Expand collapsed sections containing errors, focus the first invalid field after unsuccessful submission and clear errors when resolved. Provide a cue beyond colour and keep sensitive data and internal system details out of messages.
+- Apply the same validation on mobile and desktop. Enforce mandatory validation at the server boundary and revalidate account eligibility, category eligibility and refund limits before completing a save.
+
+| Form state | Save action |
+| --- | --- |
+| Empty or incomplete | Enabled. Validate on submission. |
+| Valid | Enabled |
+| Financial warnings | Enabled |
+| Saving | Disabled with loading feedback |
+| Offline | Disabled with connection status |
+| Failed save | Enabled for retry when appropriate |
+
+### Unsaved changes
+
+- Apply the same behaviour to creation and editing. Track changes relative to the form's initial values and exclude untouched automatic defaults. Close untouched forms without confirmation. Ask for discard confirmation when the user closes or navigates away from a modified form, defaulting to **Keep Editing**. Use browser-native warnings for refresh or tab closure where supported.
+- Preserve entered values during inline category creation, network interruptions and save failures. Clear unsaved state after successful saving or confirmed discard. After a successful save, close the form when the action calls for it without prompting to discard.
+- Apply the [unsaved transaction privacy policy](../PRIVACY.md#unsaved-transaction-information). Draft recovery after refresh, browser closure or application termination is not guaranteed.
+
+### Acceptance criteria
+
+- On mobile and desktop, each listed entry point opens the approved form or flow. New ordinary entry uses the specified field sequence, amount focus, defaults and derived type indicator. Edits retain values and expose populated optional fields.
+- When an account candidate is unavailable, automatic selection advances through the approved priority. Category changes refresh eligible choices. A type change preserves an eligible manual account selection. Account changes clear incompatible payment methods and notify the user. Special operations apply their own preselection rules.
+- The category selector searches both levels, defaults to All and respects eligibility, display order and the five-item limit for recent choices. Inline creation validates the new category or subcategory without losing entered transaction values.
+- Save returns to the originating screen and reflects successful edits. Save & Add Another is available only on new Income and Expense entries and retains only the specified date while applying the reset and account rules. Repeated submissions create one transaction. Failed saves preserve entered values for retry.
+- Before interaction, the form shows no validation errors. On invalid submission, the form expands affected sections, shows field errors and focuses the first invalid field. Mandatory rules apply at both the form and server boundary. Financial warnings allow saving, possible duplicates require confirmation, and offline or in-flight saves are disabled as specified.
+- An untouched form closes directly. Leaving a modified creation or edit prompts with Keep Editing selected. Successful saving, confirmed discard, logout and session expiry clear unsaved data as specified. Inline creation and recoverable network failures preserve entered values in temporary memory only.
+
+## 03.5 Transaction History, Search and Filtering
+
+### History and responsive presentation
+
+Provide unified history for all five system-controlled transaction types and account-specific history through account details. Show a transfer once in unified history and show its incoming or outgoing direction in account-specific history. Preserve historical references to archived accounts and categories. Distinguish transaction types with semantic colours and visible indicators. Maintain mobile and desktop feature parity and apply the [approved design system](../../DESIGN.md#approved-specifications).
+
+| Component | Mobile | Desktop |
+| --- | --- | --- |
+| Transaction history | Compact list | Data table |
+| Date grouping | Grouped list sections | Grouped table rows |
+| Search | Expandable search field | Visible search field |
+| Filters | Bottom sheet | Inline controls |
+| Transaction details | Full-screen or bottom sheet | Side panel |
+| Summary | Compact summary cards | Horizontal summary cards |
+
+### History rows and transaction details
+
+- Show the current category name, colour and icon, using a fallback icon when unavailable. Use the subcategory as the primary label and its parent as secondary information when a subcategory is available.
+- Display the amount, transaction type, account information and transaction date. Show payment method and description when available, truncating the description where needed. Hide unavailable optional fields and use Indian currency formatting and visible financial direction indicators.
+- Give refunds a presentation distinct from income. Keep internal transaction identifiers out of ordinary transaction views.
+- In details, show applicable transaction information, including the full description, transaction date and optional time, creation and last modification timestamps, and entry source. Mark archived accounts or categories.
+- Show the original expense for a refund and the associated refunds and remaining refundable amount for an expense. Provide navigation between linked expenses and refunds. Show source and destination accounts for transfers and adjustment direction for balance adjustments.
+
+### Date navigation and grouping
+
+- Default to the current calendar month. Offer Today, Yesterday, This week, This month, Last month, Last 3 months, This financial year, Last financial year, All time and Custom date range. Use 1 April through 31 March for the Indian financial year.
+- Support previous and next month navigation through the current month. Use inclusive start and end dates and reject invalid or future selections. Filter by transaction date.
+- Group chronological results by transaction date and default to newest first. Use Today and Yesterday labels where applicable, show the year when needed and omit empty date groups. Show daily net expenses for matching transactions and apply refunds on their own transaction date.
+- Preserve the date range, search and filters while navigating and when returning from transaction details or editing.
+- Resolve relative filters and Today and Yesterday group labels in the [financial timezone](recurring-transactions.md#financial-timezone).
+
+### Search
+
+- Search category and subcategory names, account names, both transfer accounts, descriptions, payment methods and transaction types. Use partial, case-insensitive text matching and support Unicode and regional languages. Match amounts as exact numeric values. Apply AND matching across keywords, even when the keywords match different fields.
+- Update results after a short typing delay. Combine search with the active date range and filters, include eligible historical records linked to archived accounts or categories, show the matching count and offer a clear-search action.
+- Omit internal transaction identifiers from the searchable fields. Apply the [history search privacy policy](../PRIVACY.md#transaction-history-search-and-summaries).
+
+### Filtering
+
+| Filter | Selection |
+| --- | --- |
+| Transaction type | Multiple |
+| Accounts | Multiple |
+| Categories | Multiple |
+| Subcategories | Multiple |
+| Payment methods | Multiple, including unspecified |
+| Amount range | Minimum and maximum |
+| Entry source | Multiple, with Manual, Imported and Recurring all included by default |
+| Archived accounts and categories | Include or Exclude, with Include as the default |
+
+#### Entry source classification
+
+| Source | Transactions |
+| --- | --- |
+| Manual | Ordinary manual entries and transactions created with Duplicate, including existing manual records associated with recurring occurrences |
+| Imported | Statement imports, including imports that fulfil recurring occurrences |
+| Recurring | Records generated by automatic or user-confirmed recurring workflows |
+
+Preserve the original source through edits and relationship changes. Apply OR across selected sources and AND across filter groups. Use the same source criteria for matching records, counts and summaries. Show recurring rule relationships, scheduled dates and applicable recording modes separately in transaction details.
+
+Provide [Import History with navigation to associated transactions](statement-imports.md#0388-import-history-failure-recovery-and-rollback). Defer individual recurring rule filtering, recording-mode filtering and source analytics.
+
+- Use OR within a filter group and AND across groups. Selecting a parent includes its subcategories. Count a match once when both parent and subcategory are selected. Match refunds by their inherited category and exclude transfers and balance adjustments when category filters apply.
+- Match transfers involving a selected account and count each matching transfer once, including when both accounts are selected. Compare amount ranges to absolute amounts. Reject negative bounds and a minimum above the maximum.
+- Show active filters with individual removal controls. Clear All Filters preserves search and date range. Provide Apply and Reset on mobile and apply desktop inline filters immediately. Keep filter selections within the current session.
+
+### Sorting and pagination
+
+- Offer Newest first (default), Oldest first, Highest absolute amount first, Lowest absolute amount first, Category A–Z and Account A–Z. Show date groups only for chronological sorting. Within a date, order by transaction time when available and use the creation timestamp as a fallback. Resolve ties deterministically. Keep sorting preferences within the current session.
+
+| Requirement | Mobile | Desktop |
+| --- | --- | --- |
+| Initial record count | 25 | 25 |
+| Additional loading | Load More | Page navigation |
+| Page size | 25 | 25, 50 or 100 |
+| Matching record count | Visible | Visible |
+| Loading indicator | Supported | Supported |
+
+- Apply sorting, search and filters to the entire matching dataset. Reset pagination when search, filters, sort order or date range changes. Preserve scroll position and pagination state when returning from transaction details.
+- Refresh affected results after transaction creation, editing or deletion. Prevent missing or duplicate records during incremental loading. Preserve loaded records and allow retry if additional loading fails.
+
+### Transaction actions
+
+- Provide view details, edit, delete subject to dependency validation, duplicate for ordinary Income and Expense transactions, record a refund for eligible expenses, and navigate between linked expenses and refunds. Use mobile context menus and desktop row action menus. Avoid destructive gesture shortcuts.
+- Duplicate opens a prefilled new form and requires an explicit save to create a record.
+
+| Field | Duplication behaviour |
+| --- | --- |
+| Amount | Copy |
+| Category and subcategory | Copy if eligible |
+| Account | Copy if eligible |
+| Description | Copy |
+| Payment method | Copy if compatible |
+| Transaction date | Today in the financial timezone |
+| Transaction time | Reset |
+| Entry source | Manual |
+| Transaction relationships | Omit |
+
+- Require explicit deletion confirmation showing the affected amount, account and category or operation. Apply [Decision 03.1](#031-transaction-management-and-transaction-types) to preserve linked transaction integrity and recalculate affected balances. Refresh summaries after changes and preserve active search, filters and date range. Preserve the approved [permanent financial data deletion rights](../PRIVACY.md#approved-policies).
+- Apply [Decision 03.6](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) for linked-record navigation, dependency messages and financial impact before destructive operations. If the record fulfilled a recurring occurrence, apply the [Record Deleted rules](recurring-transactions.md#record-deleted-and-manual-recovery).
+
+### Summary calculations
+
+Calculate summaries over the full matching dataset, including eligible transactions from archived accounts, independently of pagination. For account-specific history, use matching account transactions.
+
+| Metric | Calculation |
+| --- | --- |
+| Total Income | Sum of income transactions |
+| Net Expenses | Gross expenses minus refunds |
+| Net Savings | Total Income minus Net Expenses |
+| Transaction Count | Number of matching logical transactions, counting each transfer once |
+
+- Apply the [Decision 03.1 financial calculation rules](#financial-calculation-rules). Exclude transfers, credit card repayments, opening balances and balance adjustments from Total Income, Net Expenses and Net Savings. Apply refunds as expense reversals on the refund transaction date. Allow negative Net Expenses and Net Savings.
+- Indicate when summaries reflect filtered results. Distinguish Net Savings from changes in account balances. Refresh summaries after a transaction, date range, search or filter change.
+- Show zero only when a successful calculation returns zero. Use loading or failure states until a result is available. Apply the [summary privacy policy](../PRIVACY.md#transaction-history-search-and-summaries).
+
+### Empty and application states
+
+| State | Required behaviour |
+| --- | --- |
+| No transactions recorded | Offer Add Transaction |
+| No transactions in selected period | Offer a date range change |
+| No search results | Offer clear search |
+| No filter results | Offer clear filters |
+| Initial loading | Show skeleton placeholders |
+| Loading failure | Show an error and offer retry |
+| Offline | Show a connection-required state |
+| Additional loading failure | Preserve existing results and offer retry |
+
+### Deferred features
+
+- Fuzzy matching, spelling correction, natural language search and saved searches.
+- Saved filters and custom presets.
+- Defer bulk modifications of saved transactions, general transaction recovery, undo deletion and revision history. Apply the specific flows for [import review](statement-imports.md#0387-import-review-validation-and-confirmation), [import rollback](statement-imports.md#cross-batch-rollback-and-dependency-resolution) and [manual recovery of recurring occurrences](recurring-transactions.md#record-deleted-and-manual-recovery).
+
+### Acceptance criteria
+
+- Unified history includes all five types and shows each transfer once. Each relevant account view shows its transfer direction. Archived references remain visible when included. History and details display the approved fields, linked transactions and responsive layouts.
+- Date presets, month navigation and inclusive custom ranges use transaction dates. Chronological results group by date and daily net expenses apply refunds on their own dates. Other sort orders omit grouping, and ties produce stable results.
+- Search matches eligible records across approved fields and works with the date range and filters. Parent and subcategory selections and transfers involving two selected accounts do not duplicate results. Clear All Filters preserves search and dates.
+- **Entry source filtering.** History initially includes all three sources. Selecting Manual and Imported with an account filter includes matching records from either source for that account, with the same criteria for counts and summaries. Editing or newly associating a manual payment with a recurring rule keeps Manual. An imported fulfilment remains Imported. A user-confirmed recurring record is Recurring, and Duplicate creates a Manual record only when saved. Details present recurring links, scheduled dates and applicable recording modes separately.
+- Result counts, sorting and summaries cover matching records beyond the first page. Changing search, filters, sort or date resets pagination. Returning from details preserves scroll and pagination, and an additional loading failure preserves loaded records for retry.
+- Duplicate opens the approved prefilled form, and only an explicit save creates a transaction. Deletion requires confirmation and dependency validation. A successful transaction change updates affected balances, results and summaries while preserving the active history context.
+- Summary values use the approved exclusions and count each transfer once. A negative result displays as negative. Loading and failure display their own states, and zero displays only for a successful zero result. Empty and offline states provide the approved actions or status on mobile and desktop.
+
+## Deferred Decision 03 technical design
+
+See also the [shared technical design topics](../REQUIREMENTS.md#deferred-decision-03-technical-design).
+
+- Search, filtering, pagination and database optimisation, including deterministic description normalisation, meaningfulness and match ranking within the approved rules.
