@@ -8,7 +8,7 @@ Prioritise simplicity, privacy, maintainability and extensibility. The [privacy 
 
 The [requirements index](REQUIREMENTS.md) maps approved Phase 0 scope to the feature modules, including [financial accounts](requirements/accounts.md), [transactions](requirements/transactions.md), [categories](requirements/categories.md) and the [PWA and UI/UX direction](requirements/ui-ux.md).
 
-The [approved dashboard and financial reporting requirements](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. Budget management remains a separate decision.
+The [approved dashboard and financial reporting requirements](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. [Approved budget management](requirements/budgets.md) adds optional monthly overall and expense category budgets, utilisation based on actual net expenses, and in-app monitoring and warnings.
 
 ## Pending decisions
 

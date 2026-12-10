@@ -110,6 +110,16 @@ On 10 December 2026, the project owner explicitly approved Decision 05.1 — Bud
 
 Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred design and technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
 
+## Phase 0 user management decisions
+
+On 10 December 2026, the project owner explicitly approved Decision 06.1 — Authentication and Session Management in the Decision 06.1 documentation brief. The approval covers email and password authentication, verification and policy acceptance, minimal data collection, password policy and recovery, session management, and financial data security and privacy.
+
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 06.1 — Authentication and Session Management | Approved | [User management requirements and essential acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [authentication and session privacy](PRIVACY.md#authentication-and-session-privacy) |
+| 06.2 — Onboarding | Pending | Product requirements and acceptance criteria await project owner approval. |
+| 06.3 — Settings | Pending | Product requirements and acceptance criteria await project owner approval. |
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

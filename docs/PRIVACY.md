@@ -9,6 +9,15 @@
 - Use exclusively synthetic financial data in development and testing, including fixtures, examples and debugging.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## Authentication and session privacy
+
+[Decision 06.1](requirements/user-management.md#061-authentication-and-session-management) governs authentication and financial access.
+
+- Collect only essential authentication information. Require email verification for financial access and acceptance of the applicable Terms of Service and Privacy Policy for account activation. Do not require a display name or collect mobile numbers, dates of birth or identity verification documents. Exclude recovery phone numbers, security questions and identity document verification from recovery.
+- Use secure salted password hashing. Never retain plaintext passwords or registration password confirmations. Keep authentication secrets and financial information out of application logs, analytics, AI agents, external AI services and persistent browser caches.
+- Require HTTPS, server-side authentication and resource-level authorisation to isolate each user's financial data. Require recent authentication for sensitive operations, including email changes, financial data export and account deletion.
+- Prohibit offline access to financial records. Keep financial records and authenticated responses out of persistent browser caches, including service worker caches. Clear temporary financial information and unsaved drafts on logout or session expiry. Invalidate all existing authenticated sessions after a successful password reset.
+
 ## Transaction privacy restrictions
 
 Decision 03.2 prohibits collecting or retaining the following through transaction entry and import.

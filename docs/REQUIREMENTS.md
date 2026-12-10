@@ -23,6 +23,7 @@ Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3 |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
+| [User management](requirements/user-management.md) | 06.1 Approved. 06.2 and 06.3 Pending. |
 
 ## Cross-feature dependencies
 
@@ -35,11 +36,12 @@ Follow the links in each feature module for the applicable rules. Use these entr
 - **Budget monitoring and lifecycle** link the [Dashboard budget summary](requirements/dashboard-reporting.md#budget-summary-053) to Budgets and use the [approved utilisation rules](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules) for status and transaction drill-down. Apply the [category lifecycle dependencies](requirements/categories.md#lifecycle-management), [financial timezone](requirements/recurring-transactions.md#financial-timezone) for renewal and [budget privacy restrictions](PRIVACY.md#budget-privacy) for summaries, warnings and management.
 - **Manual entry, recurring records and statement imports** share [field validation](requirements/transactions.md#032-transaction-fields-and-validation), [entry source classification](requirements/transactions.md#entry-source-classification) and [duplicate detection](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources). For linked records and destructive actions, check [import relationship matching](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching), [import rollback](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback), [reconciliation](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [recurring recovery](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).
 - **User-facing workflows** use the [UI and UX requirements](requirements/ui-ux.md) and the [design specification](../DESIGN.md) for responsive interaction and accessibility. **Financial data workflows** use the [privacy policy](PRIVACY.md), including [financial text validation](PRIVACY.md#financial-text-validation) and the applicable feature-specific policies.
+- **Financial feature access** depends on [authentication and session management](requirements/user-management.md#061-authentication-and-session-management) for verification, server-side authorisation and user-level data isolation across financial accounts, transactions, categories, recurring records, statement imports, Dashboard and Reports, and budgets. Apply the [PWA offline and caching requirements](requirements/ui-ux.md#023-platform-and-navigation) and the [session cleanup policies](PRIVACY.md#authentication-and-session-privacy) to financial screens, drafts and temporary state. Email changes, financial data export and account deletion require recent authentication.
 
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- Other remaining Phase 0 feature requirements and acceptance criteria.
+- Decisions 06.2 and 06.3 and other remaining Phase 0 feature requirements and acceptance criteria. See the [Decision 06 record](DECISIONS.md#phase-0-user-management-decisions).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements
