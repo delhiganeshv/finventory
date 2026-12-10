@@ -118,7 +118,7 @@ See [DESIGN.md](../DESIGN.md) for exact token values, component specifications a
 - Manage both sides of each transfer as a single logical transaction. Prevent transfers between the same account.
 - Support full, partial and multiple refunds linked to the original expense. Cap cumulative refunds at the original expense amount.
 - Prevent edits and deletions from leaving orphaned linked transactions.
-- See [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) for completed refunds, linked transfer charges and reversals, and detailed edit and deletion restrictions.
+- See [Decision 03.6](#036-refund-transfer-and-reconciliation-edge-cases) for completed refunds, linked transfer charges and reversals, and detailed edit and deletion restrictions. See [Decision 03.8](#038-statement-imports-and-duplicate-detection) for importing and matching these transactions.
 
 #### Financial calculation rules
 
@@ -190,7 +190,7 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 
 #### System-managed information
 
-Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, entry source (manual, statement import or recurring-generated), and transaction relationships for transfers and refunds. See [Decision 03.7](#0372-supported-transaction-types-and-fields) for recurring links and recording modes. These requirements describe application behaviour. Database schema design remains an architecture decision.
+Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, entry source (manual, statement import or recurring-generated), and transaction relationships for transfers and refunds. See [Decision 03.7](#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. These requirements describe application behaviour. Database schema design remains an architecture decision.
 
 #### Validation rules
 
@@ -246,7 +246,7 @@ Support up to two levels, Category and Subcategory, with no product-imposed limi
 - Allow deletion only when there are no associated transactions or dependent subcategories. Resolve dependent subcategories before deleting their parent.
 - Allow a parent category's transaction type to change only if neither the category nor any of its subcategories has associated transactions.
 - Allow an unused subcategory to move only between parents of the same transaction type. Prevent moving a subcategory with historical transactions, including an archived subcategory.
-- Apply [Decision 03.7](#0375-editing-pausing-and-deletion) to recurring rules referencing categories being renamed, archived, restored, deleted or changed to another transaction type.
+- Apply [Decision 03.7](#0375-editing-pausing-and-deletion) to recurring rules referencing categories being renamed, archived, restored, deleted or changed to another transaction type. Apply [Decision 03.8](#0384-categorisation-and-bulk-editing) to categorisation rules referencing archived categories.
 
 #### Colours and icons
 
@@ -401,7 +401,7 @@ Use these defaults for a new ordinary transaction.
 #### Validation and error handling
 
 - Validate fields after user interaction and again on submission. Keep untouched forms free of validation errors. Apply the rules from Decisions 03.1–03.3, block saving when mandatory validation fails, and keep insufficient balance and exceeded credit limits as non-blocking warnings.
-- Warn about a possible duplicate and allow saving after explicit confirmation. Detailed duplicate detection rules remain pending under Decision 03.8.
+- Warn about a possible duplicate and allow saving after explicit confirmation. Apply the [Decision 03.8 duplicate matching rules](#0385-duplicate-detection-across-entry-sources).
 - Show descriptive errors below the affected fields. Expand collapsed sections containing errors, focus the first invalid field after unsuccessful submission and clear errors when resolved. Provide a cue beyond colour and keep sensitive data and internal system details out of messages.
 - Apply the same validation on mobile and desktop. Enforce mandatory validation at the server boundary and revalidate account eligibility, category eligibility and refund limits before completing a save.
 
@@ -478,7 +478,7 @@ Provide unified history for all five system-controlled transaction types and acc
 | Entry source | Manual or Imported |
 | Archived accounts and categories | Include or Exclude, with Include as the default |
 
-Decision 03.7 adds recurring-generated entry source information. See the [pending filter behaviour](#decision-037-details-for-human-review).
+Decision 03.7 adds recurring-generated entry source information. Decision 03.8 adds [Import History with navigation to associated transactions](#0388-import-history-failure-recovery-and-rollback). See the [pending filter behaviour](#decision-037-details-for-human-review).
 
 - Use OR within a filter group and AND across groups. Selecting a parent includes its subcategories. Count a match once when both parent and subcategory are selected. Match refunds by their inherited category and exclude transfers and balance adjustments when category filters apply.
 - Match transfers involving a selected account and count each matching transfer once, including when both accounts are selected. Compare amount ranges to absolute amounts. Reject negative bounds and a minimum above the maximum.
@@ -571,7 +571,7 @@ Calculate summaries over the full matching dataset, including eligible transacti
 - For refunds relating to purchases before the account opening date, allow an explicit balance adjustment in place of an invalid historical expense.
 - Classify cashback and promotional rewards unrelated to expense reversals as Income. Treat final successful chargebacks as refunds. Omit failed or cancelled payments without an actual debit. When a debit and reversal both occurred, record the actual financial events.
 - Derive **Not Refunded**, **Partially Refunded** and **Fully Refunded** from the cumulative refund amount. Apply refunds on their actual transaction dates and preserve earlier reporting periods. Allow negative net expenses.
-- Defer pending refund tracking, reminders, dispute management and standalone refunds. Consider automated refund matching under Decision 03.8.
+- Defer pending refund tracking, reminders, dispute management and standalone refunds. Apply [Decision 03.8](#0386-transfer-refund-and-recurring-transaction-matching) to refund suggestions during statement review.
 
 #### 03.6.2 Refund Editing and Deletion
 
@@ -602,7 +602,7 @@ Calculate summaries over the full matching dataset, including eligible transacti
 - Default the date to today and allow valid historical dates. Revalidate the calculated balance before saving. Encourage recording or correcting known transactions before using an adjustment. On confirmation, record an explicit Balance Adjustment for a non-zero difference. Preserve transaction-derived balances and skip adjustment creation for zero differences.
 - Allow adjustment edits, confirmed deletion and repeat reconciliation through new adjustments. Recalculate subsequent balances following backdated changes. Preserve existing adjustment records when historical transactions change unless the user explicitly edits or deletes them.
 - Include adjustments in account balances and net financial position. Exclude them from income, expenses, budgets, net savings and transfer totals.
-- Defer detailed statement reconciliation, transaction-level reconciliation statuses, reconciliation locks and automated discrepancy resolution.
+- Defer detailed statement reconciliation, transaction-level reconciliation statuses, reconciliation locks and automated discrepancy resolution. [Decision 03.8 import consistency checks](#0383-transaction-extraction-and-normalisation) can warn about discrepancies during review.
 
 #### 03.6.6 Credit Card Payment Allocation and Billing Edge Cases
 
@@ -657,7 +657,7 @@ Support recurring Income, Expense and Transfer, including fixed credit card repa
 
 - Transfers require source and destination accounts in place of a single account and category. Require active accounts and applicable active categories. Apply existing category-derived behaviour and transaction validation. Allow duplicate rule names and apply [recurring privacy rules](PRIVACY.md#recurring-transactions-and-notifications) to names and descriptions.
 - Allow direct creation and a prefilled form from an existing eligible transaction. Creating a rule from a transaction does not itself duplicate that transaction. Future start dates are available for rules only.
-- Maintain internal links between the recorded transaction, occurrence and rule. Use recurring-generated as the entry source, distinct from manual entry and statement imports, and distinguish automatic from user-confirmed recording.
+- Maintain internal links between the recorded transaction, occurrence and rule. Use recurring-generated as the entry source when the recurring workflow generates a record, and distinguish automatic from user-confirmed recording. For import fulfilment and association with an existing transaction, follow the [Decision 03.8 entry source rules](#0386-transfer-refund-and-recurring-transaction-matching).
 - Defer automatically calculated variable amounts, recurring refunds, recurring balance adjustments, dynamic credit card repayments, recurring transfer charge templates and custom fields.
 
 #### 03.7.3 Frequency and Scheduling Rules
@@ -675,7 +675,7 @@ Support recurring Income, Expense and Transfer, including fixed credit card repa
 - Let the user confirm an occurrence with predefined values or edit its amount, date, account, category and applicable optional fields first. Apply changes only to that occurrence. Allow individual confirmation of overdue occurrences and require confirmation before skipping an individual occurrence.
 - Revalidate transaction requirements during execution. Preserve non-blocking insufficient balance and exceeded credit limit warnings. Block generation with archived accounts or categories. Retry temporary failures automatically and require user correction for invalid configurations. Never silently substitute an account or category.
 - Stop scheduling at the end condition and retain unresolved occurrences. Give each occurrence a unique internal identity. Prevent duplicate generation and concurrent duplicate confirmations. Failed execution must leave no partial financial records. A failed occurrence counts toward the occurrence limit and can still recover. Never automatically regenerate a deleted transaction.
-- Recalculate affected balances and summaries after successful recording. Exclude upcoming, pending, skipped and failed occurrences from actual financial calculations. Consider matching against imported and manually entered transactions under Decision 03.8.
+- Recalculate affected balances and summaries after successful recording. Exclude upcoming, pending, skipped and failed occurrences from actual financial calculations. Apply [Decision 03.8 matching and duplicate prevention](#0386-transfer-refund-and-recurring-transaction-matching). Move an automatic occurrence with a possible duplicate to Pending Confirmation.
 - Defer bulk confirmation, bulk skipping, exact-time guarantees, configurable retry policies and automatic correction of invalid rules.
 
 #### 03.7.5 Editing, Pausing and Deletion
@@ -719,10 +719,485 @@ Provide a dedicated section within transaction management and keep the existing 
 
 - **Rule setup and recording.** Fixed rules can use either mode and default to manual confirmation. Variable rules accept an optional estimate and require manual confirmation. A prefilled rule does not immediately duplicate its source. A future schedule is accepted, while a future-dated financial record is blocked. Recurring records identify their source and distinguish the recording modes. Automatic recording never sends a payment or accesses a banking service.
 - **Calendar and limits.** A synthetic monthly rule anchored on 31 January 2027 previews 31 January, 28 February and 31 March. A yearly rule anchored on 29 February 2028 falls on 28 February in 2029 and returns to 29 February in 2032. Last Day of Month continues to select each month's final calendar date. A start date of today is due today in the configured timezone, past starts are rejected, and the inclusive end date and next-three-date preview respect the end condition. For a limit of three, one recorded, one skipped and one failed occurrence exhaust the limit, while paused dates contribute zero. Recovering the failed occurrence does not increment the occurrence count again.
-- **Recovery and duplicate protection.** Eligible missed occurrences are processed chronologically after an interruption, including while the user is logged out. Automatic records retain their original scheduled dates, and overdue manual occurrences can be confirmed individually with changes limited to that occurrence. Repeated execution or concurrent confirmations create at most one record. A failed execution leaves no partial financial records, a retry can recover the same occurrence, and a deleted financial record is never automatically recreated.
+- **Recovery and duplicate protection.** Eligible missed occurrences are processed chronologically after an interruption, including while the user is logged out. Automatic records retain their original scheduled dates, and overdue manual occurrences can be confirmed individually with changes limited to that occurrence. If a possible duplicate already exists, automatic recording follows [Decision 03.8](#0386-transfer-refund-and-recurring-transaction-matching) and moves the occurrence to Pending Confirmation. Repeated execution or concurrent confirmations create at most one record. A failed execution leaves no partial financial records, a retry can recover the same occurrence, and a deleted financial record is never automatically recreated.
 - **Editing and dependencies.** A schedule edit previews the revised dates and leaves prior transactions, counts and pending or failed values intact. Archiving a referenced account or category pauses the rule with a reason. Restoration requires manual resumption, and missed dates during the pause are excluded. Active and paused dependencies block deletion of their account or category. Used rules can be cancelled with a choice for unresolved occurrences and keep historical links.
 - **Actuals and projections.** A synthetic ₹1,000 fixed expense and ₹500 variable estimate in the selected period contribute ₹1,500 in expected expenses with an estimate indicator. A variable occurrence with no amount is identified. Unrecorded occurrences contribute zero to actual spending and balances, and a recorded occurrence appears only once when actuals and projections are combined. Paused dates, skipped occurrences, cancelled future occurrences and transfers are excluded from expected income and expenses.
 - **Overview and privacy.** The overview shows the approved sections, counts and default view. In-app notifications follow the event defaults, use the selected reminder lead time and avoid duplicates across retries. Financial details are visible only within the authenticated application, and rule search follows the existing query privacy restrictions.
+
+### 03.8 Statement Imports and Duplicate Detection
+
+The project owner approved all eight subdecisions on 10 December 2026. These are functional requirements for the Expense Tracker. Implementation and technical design remain pending.
+
+#### 03.8.1 Import Scope and Supported Formats
+
+- Support CSV, XLSX, text-based PDF and password-protected text-based PDF.
+- Use generic spreadsheet imports with configurable column mapping and institution-specific PDF extraction.
+- Reject unsupported PDF layouts rather than producing unreliable transaction records.
+- Introduce additional institution-specific compatibility incrementally.
+- Support bank accounts, credit cards, compatible digital wallet statements and cash transaction imports through CSV/XLSX.
+- Require an existing active financial account. Apply the [account lifecycle and eligibility requirements](#014-account-lifecycle).
+- Support one file and one selected account per import session.
+- Allow sequential imports and overlapping statement periods with duplicate detection.
+- Process statements entirely on the user's device.
+- Require explicit approval before saving extracted transactions.
+- Maintain mobile and desktop feature parity.
+- Display imported, skipped and failed transaction counts in the completion experience.
+
+##### Deferred scope
+
+Defer XLS, scanned PDFs, screenshots, XML, OFX, QIF, investment account imports, multi-file and multi-account imports, direct banking integrations, RBI Account Aggregator integration, email and SMS extraction, scheduled imports, OCR and AI-based statement interpretation.
+
+Specific supported institutions, parser libraries, resource limits and performance requirements remain undecided.
+
+#### 03.8.2 Statement Processing and Privacy
+
+Process statement imports on the user’s device as required by the [statement import privacy policy](PRIVACY.md#statement-import-privacy).
+
+##### Data boundaries
+
+- Never transmit original statements, passwords or unsanitised statement contents to servers.
+- Extract, sanitise, categorise and review candidates locally.
+- Transmit only explicitly approved, sanitised transaction records for persistence.
+- Revalidate approved records at the server boundary.
+- Never fall back to server-side statement processing.
+- Never use external AI, OCR or document-processing services.
+
+##### Permitted information
+
+Retain only approved transaction fields, including transaction date, optional time, amount, financial direction, sanitised description, payment method, category, subcategory and internal account relationships.
+
+Use running balances and statement periods only during temporary local processing.
+
+##### Prohibited information
+
+Never persist or transmit original statements, raw extracted text, original filenames, statement passwords, account holder names extracted from statements, account and card numbers, UPI IDs, UTR numbers, customer identifiers or other prohibited external references.
+
+Do not retain hashes of external transaction identifiers or original statement fingerprints.
+
+##### Description sanitisation
+
+- Use deterministic, non-AI sanitisation.
+- Remove prohibited identifiers while preserving meaningful transaction context.
+- Flag uncertain sanitisation results.
+- Allow users to correct or remove flagged descriptions.
+- Allow transactions without descriptions.
+- Reject descriptions that fail privacy validation.
+- Apply the [Decision 03.2 description limit](#032-transaction-fields-and-validation) of 250 characters.
+- Revalidate descriptions at the server boundary.
+- Never include prohibited values in server-side error messages.
+
+##### Password-protected statements
+
+- Request passwords only when required.
+- Unlock and validate passwords locally.
+- Mask passwords by default and offer visibility toggling.
+- Allow retries after incorrect passwords.
+- Clear passwords immediately after unlocking or cancellation.
+- Never transmit, log or persist passwords.
+
+##### Temporary data lifecycle
+
+- Keep temporary import data exclusively in application memory.
+- Clear it after completion, cancellation, logout or session expiry.
+- Do not restore unsaved import sessions after browser refresh.
+- Preserve temporary review data during recoverable network failures while the authenticated session remains valid.
+- Prohibit persistence in browser storage, service worker caches, server-side drafts, logs, analytics and crash reports.
+
+##### Security
+
+- Treat all imported files as untrusted.
+- Validate file contents rather than relying solely on extensions.
+- Never execute spreadsheet macros, formulas or embedded scripts.
+- Prevent automatic retrieval of externally referenced resources.
+- Reject malformed, unsupported or unsafe files.
+- Use exclusively synthetic statements for development and testing.
+
+Detailed sanitisation patterns, parser security mechanisms and resource limits remain pending.
+
+#### 03.8.3 Transaction Extraction and Normalisation
+
+##### Column mapping
+
+- Automatically suggest spreadsheet column mappings and require user confirmation.
+- Allow users to correct suggested mappings.
+- Use predefined extraction rules for recognised PDF layouts.
+- Allow reviewing and correcting extracted candidates regardless of file format.
+- Support separate debit/credit columns, signed amounts and amounts with direction indicators.
+- Require sufficient information to establish date, amount and financial direction.
+- Support optional descriptions, transaction times, payment methods and temporary running balances.
+- Allow selecting one worksheet per XLSX import.
+
+##### Dates
+
+- Support common numeric, ISO, month-name and Excel date formats.
+- Default ambiguous numeric dates to DD/MM/YYYY with explicit confirmation.
+- Allow alternative date format selection.
+- Prefer transaction dates over value or settlement dates.
+- Reject invalid dates and flag dates outside the [existing transaction validation limits](#032-transaction-fields-and-validation).
+- Never substitute missing dates with today's date.
+
+##### Amounts and direction
+
+- Support Indian and international number grouping, signed amounts, parentheses and debit/credit indicators.
+- Require confirmation of ambiguous sign conventions.
+- Normalise amounts to positive values with up to two decimal places.
+- Reject zero amounts and invalid precision without silent rounding.
+- Interpret bank debits as balance reductions and credits as balance increases.
+- Interpret credit card debits as liability increases and credits as liability reductions, accounting for institution-specific conventions.
+- Keep financial direction separate from final transaction classification.
+
+##### Extraction validation
+
+- Exclude confidently identified headers, footers, empty rows, opening and closing balances, carried-forward balances and statement totals.
+- Retain actual fee and interest transactions.
+- Flag unrecognised or ambiguous rows for review.
+- Display excluded row counts.
+- Use available statement totals and running balances for temporary consistency checks.
+- Warn about inconsistencies without automatically creating balance adjustments.
+- Describe these checks as consistency checks only.
+- Allow correction or exclusion of invalid candidates.
+- Never invent missing financial information or silently merge similar rows.
+
+Defer saved mapping templates, multi-worksheet aggregation, foreign currency conversion, OCR, AI extraction and automatic discrepancy correction.
+
+#### 03.8.4 Categorisation and Bulk Editing
+
+Use deterministic categorisation suggestions with user review.
+
+##### Suggestion priority
+
+1. User-defined categorisation rules.
+2. Previously confirmed matching sanitised descriptions.
+3. Built-in keyword rules.
+4. Type-specific Uncategorized fallback.
+
+Flag conflicting suggestions for review rather than arbitrarily selecting a category.
+
+##### Categorisation rules
+
+Each rule supports the following fields.
+
+- Matching keyword or phrase.
+- Exact Match or Contains condition.
+- Income or Expense transaction type.
+- Category and optional subcategory.
+- All accounts or selected accounts.
+- Active or Disabled status.
+
+Apply case-insensitive matching against sanitised descriptions.
+
+- Offer an optional Remember This Categorisation action, disabled by default.
+- Persist only explicitly approved rules.
+- Suggest active and financially compatible categories.
+- Support [inline category creation under Decision 03.4](#034-transaction-entry-experience) and apply [Decision 03.3 category eligibility and lifecycle rules](#033-categories-and-subcategories).
+- Never automatically create categories.
+- Never overwrite explicit user selections.
+- Do not classify Transfers or Refunds automatically using keyword rules.
+
+##### Bulk editing
+
+Support bulk category, subcategory and payment method changes, exclusion, restoration and clearing descriptions.
+
+Restrict operations to financially compatible selected candidates.
+
+Do not support bulk changes to amounts, dates, accounts or financial direction. Require individual review for Transfers and Refunds.
+
+##### Rule management
+
+- Provide categorisation rule management within Settings.
+- Support creation, editing, enabling, disabling, deletion and search by keyword or category.
+- Apply changes only to future suggestions.
+- Automatically disable rules referencing archived accounts or categories.
+- Require manual reactivation after restoration.
+- Never modify saved transactions retroactively.
+- Apply privacy validation to rule keywords and phrases.
+- Perform categorisation processing locally.
+- Do not retain raw descriptions, merchant profiles or behavioural datasets.
+
+Defer AI categorisation, regular expressions, advanced conditions, automatic category creation, retroactive bulk categorisation and shared rule libraries.
+
+#### 03.8.5 Duplicate Detection Across Entry Sources
+
+Use deterministic exact and probable matching across manual, imported and recurring-generated transactions. Use the [entry source recorded under Decision 03.2](#032-transaction-fields-and-validation).
+
+##### Matching fields
+
+Require matching account, exact amount and financial direction.
+
+Use transaction date and sanitised description as primary matching information. Use time, payment method and category as supporting information. Treat entry source as context only.
+
+Category differences must not prevent duplicate detection.
+
+##### Confidence levels
+
+- High: same account, amount, direction, date and meaningful normalised description.
+- Possible: same account, amount, direction and date, with differing or unavailable descriptions.
+- Possible: same account, amount and direction, with matching descriptions within plus or minus one calendar day.
+- No Match: applicable matching conditions are not satisfied.
+
+Default high-confidence candidates to proposed exclusion pending review. Require review of possible duplicates.
+
+Never treat matching confidence as proof of duplication.
+
+##### Resolution
+
+- Allow skipping candidates, importing anyway after confirmation, viewing existing records and editing candidates.
+- Repeat validation and duplicate detection after relevant edits.
+- Never automatically replace, merge or delete existing transactions.
+- Warn about possible duplicates during [manual entry](#034-transaction-entry-experience) and require explicit confirmation before saving.
+- Detect repeated and overlapping imports.
+- Detect duplicates involving recurring-generated transactions.
+
+##### Identical legitimate transactions
+
+- Use one-to-one matching between existing records and candidates within an import session.
+- Never collapse identical rows solely because their fields match.
+- Flag potentially repeated rows for review.
+- Allow users to confirm legitimate identical transactions.
+
+##### Privacy and integrity
+
+- Match statement candidates locally against relevant existing records retrieved through authenticated access.
+- Never transmit unapproved candidates for matching.
+- Do not retain external identifiers, their hashes or statement fingerprints.
+- Revalidate duplicate risks before persistence.
+- Prevent accidental duplicates caused by repeated submissions, concurrent requests and retries.
+- Distinguish accidental duplicate submissions from intentional identical transactions.
+
+Defer AI similarity detection, configurable thresholds, automatic merging, cross-currency matching and advanced merchant matching.
+
+#### 03.8.6 Transfer, Refund and Recurring Transaction Matching
+
+Use deterministic relationship suggestions with explicit user confirmation.
+
+##### Transfers
+
+Use the following information to suggest matches.
+
+- Distinct tracked accounts.
+- Identical amounts.
+- Opposite financial effects, accounting for credit card liabilities.
+- Same date or plus or minus one calendar day.
+- Compatible descriptions or payment methods where available.
+
+Support matching existing transfer sides and creating a complete logical transfer when the first statement is imported. Apply [Decision 03.1 financial classification](#031-transaction-management-and-transaction-types) and [Decision 03.6 transfer eligibility](#0363-transfer-edge-cases-and-charges).
+
+- Never create an additional transfer side when the logical transfer already exists.
+- Match each existing transfer side to at most one candidate per import session.
+- Require selection when multiple destination accounts are possible.
+- Treat credit card repayments, ATM withdrawals and wallet top-ups as internal transfer candidates.
+- Require review of transfers involving untracked accounts.
+- Require review of differing transfer dates and retain one logical transfer date.
+- Apply the [approved separate linked expense rules for transfer charges](#0363-transfer-edge-cases-and-charges). Follow the approved [credit card payment allocation and billing rules](#0366-credit-card-payment-allocation-and-billing-edge-cases) for recorded card repayments.
+- Offer navigation to correct existing misclassified transactions explicitly.
+
+##### Refunds
+
+Suggest original expenses using sanitised descriptions, eligible original expense dates and remaining refundable amounts.
+
+Use account and payment method compatibility as supporting information.
+
+- Detect already recorded refunds as possible duplicates.
+- Require confirmation of original expense associations.
+- Allow partial refunds and different eligible receiving accounts.
+- Reject refunds exceeding remaining refundable amounts.
+- Apply [Decision 03.6.1](#0361-refund-handling-and-reporting) when an original expense is unavailable. A refund requires an existing expense. For a purchase before the account opening date, offer the explicit balance adjustment allowed by that decision.
+- Never create missing historical expenses automatically.
+- Never automatically classify unidentified credits as Income.
+
+##### Recurring occurrences
+
+Apply these suggestions to the [occurrence statuses defined in Decision 03.7](#0374-execution-and-missed-occurrences).
+
+- Upcoming: do not automatically fulfil.
+- Pending Confirmation: suggest fulfilment.
+- Recorded: check existing transactions for duplicates.
+- Failed: allow resolution through matching imports.
+- Skipped: do not automatically reopen.
+
+When an import fulfils an unresolved occurrence by recording a transaction, apply the following requirements.
+
+- Create only one financial transaction.
+- Mark the occurrence Recorded.
+- Preserve internal transaction, occurrence and rule relationships.
+- Preserve Statement Import as the transaction entry source.
+- Do not modify the recurring rule.
+
+##### Automatic recurring duplicate prevention
+
+When a possible duplicate already exists, move an automatic occurrence to Pending Confirmation instead of generating another transaction.
+
+Allow users to associate the existing record, confirm a separate legitimate transaction or skip the occurrence.
+
+Do not permanently change the rule's recording mode.
+
+##### Relationship safeguards
+
+- Never automatically convert existing Income or Expense records into Transfers or Refunds.
+- Never silently alter existing financial records.
+- Prevent one transaction from fulfilling multiple recurring occurrences.
+- Preserve existing entry sources when matching saved records.
+- Revalidate linked relationships and apply the [Decision 03.6 dependency requirements](#036-refund-transfer-and-reconciliation-edge-cases).
+- Perform statement candidate matching locally.
+
+Defer automatic linking without confirmation, split transfers, refunds spanning multiple original expenses, cross-currency matching and AI relationship detection.
+
+#### 03.8.7 Import Review, Validation and Confirmation
+
+Provide bulk review with exception-based validation.
+
+##### Temporary candidate statuses
+
+- Ready
+- Needs Review
+- Possible Duplicate
+- Invalid
+- Excluded
+- Matched Existing
+
+These statuses apply only to the temporary import review. The [system-controlled transaction types](#031-transaction-management-and-transaction-types) govern saved financial records.
+
+##### Review workspace
+
+- Display extracted candidate counts and review status summaries.
+- Search sanitised descriptions.
+- Filter by status, date, direction, category and transaction type.
+- Default to Needs Review when unresolved candidates exist.
+- Sort by date, amount and review status.
+- Allow individual editing of applicable permitted fields.
+- Support approved bulk editing.
+- Provide side-by-side duplicate comparisons.
+- Allow viewing and restoring excluded candidates.
+- Support individual selection, all visible and all matching candidates.
+- Maintain mobile and desktop feature parity.
+
+##### Confirmation
+
+- Require resolution or explicit exclusion of unresolved candidates before confirmation.
+- Allow bulk exclusion after reviewing affected counts.
+- Never silently discard unresolved candidates.
+- Require explicit final import approval.
+
+##### Financial impact preview
+
+Show the following counts, totals and balances before approval.
+
+- New transaction count.
+- Matched existing transaction count.
+- Excluded candidate count.
+- Income, gross expenses, refunds and transfer amounts.
+- Current and expected balances for every affected account.
+
+Existing matched transactions must not affect balances again.
+
+##### Final validation
+
+Revalidate mandatory fields, privacy restrictions, account and category eligibility, dates, amounts, duplicate risks, concurrent changes, refund limits, transfer relationships and recurring occurrence fulfilment.
+
+Preserve the [existing non-blocking insufficient balance and exceeded credit limit warnings](#034-transaction-entry-experience).
+
+Require renewed confirmation when relevant changes alter the approved result.
+
+##### Session behaviour
+
+- Confirm discard when cancelling.
+- Clear temporary data after cancellation, completion or session expiry.
+- Lose unsaved sessions after browser refresh.
+- Preserve temporary review data during recoverable network failures while the session remains valid.
+- Disable repeated submissions while processing.
+- Return validation failures for correction.
+- Show completion summaries after successful imports.
+
+Defer persistent import drafts, cross-device continuation, automatic approval, custom layouts and unsanitised error exports.
+
+#### 03.8.8 Import History, Failure Recovery and Rollback
+
+##### Persistence
+
+- Use all-or-nothing persistence for an approved import.
+- Include financial records, linked transfers, refunds and recurring occurrence associations in the same logical operation.
+- Leave existing records unchanged if the operation fails.
+
+##### Minimal import history
+
+Limit permanent import history to the following metadata.
+
+- Internal import batch ID.
+- Import timestamp.
+- Associated Finventory account.
+- File format.
+- Extracted, imported, matched and excluded counts.
+- Internal transaction associations.
+- Import status.
+
+Do not retain original filenames, statement periods, original contents, statement fingerprints, hashes or excluded candidate details.
+
+Provide Import History within transaction management, defaulting to newest first. Link to the associated records in [Transaction History](#035-transaction-history-search-and-filtering).
+
+Support filtering by account, import date, file format and status, and navigation to associated transactions.
+
+##### Failure recovery
+
+- Allow another file selection after processing failure.
+- Return validation failures to review without persistence.
+- Preserve temporary review data during recoverable network failures.
+- Check submission outcomes before retrying uncertain submissions.
+- Recover previously committed results when responses are lost.
+- Prevent duplicate creation during retries.
+- Use a unique internal import operation identifier.
+- Clear local data after session expiry while preserving successfully committed imports.
+- Do not persist failed drafts or raw extraction errors.
+
+##### Dependency-aware rollback
+
+- Allow rollback after explicit confirmation and financial impact preview.
+- Remove eligible newly imported transactions.
+- Preserve previously existing matched transactions.
+- Remove both sides of imported transfers together.
+- Recalculate original expenses when imported refunds are removed.
+- Block rollback when imported expenses have unresolved refund dependencies.
+- Block rollback when subsequently edited transactions require individual resolution.
+- Do not delete already-deleted transactions again.
+- Apply the [existing transfer reversal and deletion restrictions](#0364-transfer-editing-and-deletion) and [refund dependency rules](#0362-refund-editing-and-deletion).
+- Safely restore recurring occurrences to their prior unresolved status where applicable.
+- Require manual review of restored occurrences rather than automatically regenerating transactions.
+- Apply rollback as an all-or-nothing operation.
+- Never reverse actual banking transactions or initiate payments.
+
+##### Import batch statuses
+
+- Completed.
+- Partially Modified when associated imported records are subsequently edited or deleted.
+- Rolled Back.
+
+Failed and cancelled imports do not require permanent history entries.
+
+##### Privacy and deletion
+
+- Allow independent deletion of import history metadata without deleting financial transactions.
+- Warn that metadata deletion removes batch rollback capability.
+- Continue field-based duplicate detection after history deletion.
+- Preserve permanent financial data deletion rights.
+- Never retain original statements for recovery or rollback.
+- Keep financial import information out of logs and analytics.
+
+Defer partial rollback, automatic rollback, restoration of rolled-back batches, persistent failed import history, import analytics and cross-device recovery.
+
+#### Acceptance criteria
+
+- **Supported inputs.** On mobile and desktop, a user can import multiple files sequentially, choosing one file and one active account each time. A synthetic CSV or XLSX can populate a cash account. Recognised statements from bank accounts, credit cards and compatible wallets work in their supported formats. An unsupported PDF layout, a scanned PDF, a malformed file and a file with misleading extension and unsupported contents each fail safely. After failure, the user can select another file.
+- **Spreadsheet and PDF extraction.** A synthetic XLSX with two worksheets processes only the selected sheet, after the user confirms or corrects suggested mappings. Separate debit and credit columns, signed amounts, and amount-plus-direction columns identify the same financial effects when correctly mapped. A recognised text PDF uses its layout rules and produces the expected dates, amounts and directions for the synthetic statement, with every genuine transaction represented and corrections available. Opening balances, totals, empty rows and other recognised metadata contribute to the excluded row count. Fees and interest remain transactions. Unrecognised rows require review. An inconsistent running balance prompts a warning without creating an adjustment.
+- **Date and amount fidelity.** An ambiguous date such as `03/04/2026` defaults to 3 April after confirmation and changes to 4 March if the user selects month-first for the same year. Valid Excel, ISO and month-name dates resolve to the expected calendar date. Transaction dates take precedence over settlement dates. Missing dates never become today's date. Invalid dates are rejected and dates outside existing limits are flagged. Synthetic amounts using Indian and international grouping normalise to the expected positive amount with up to two decimal places. Zero, excess precision and unknown direction require correction or exclusion. Bank debits reduce balance and bank credits increase it. Credit card debits increase liability and card credits reduce it under the applicable confirmed convention.
+- **Local security and passwords.** A synthetic protected statement prompts only when needed, masks the password with an optional visibility toggle, allows retry and clears the password after unlocking or cancellation. Files, passwords, raw text, filenames and unapproved candidates never appear in network requests, server storage, client persistent storage, logs, analytics or crash reports. Embedded macros, formulas and scripts never run and external references are never fetched. There is no server processing fallback.
+- **Sanitisation and privacy validation.** A candidate with synthetic prohibited identifiers never persists those values or their hashes. An uncertain description can be corrected or cleared. An empty description is accepted. A description that fails privacy validation or exceeds 250 characters cannot be saved. Only approved sanitised records are submitted for persistence, and the server rejects prohibited values without echoing them. Running balances and statement periods remain temporary and local.
+- **Categorisation and editing.** A compatible user-defined rule takes precedence over confirmed descriptions and built-in keywords. Conflicting suggestions require review. An unmatched Income or Expense uses its type-specific Uncategorized option. A user selection survives repeated suggestions. Remember This Categorisation is off by default. A confirmed rule can be managed in Settings, respects account scope and case-insensitive matching, and is disabled on archive until manually reactivated after restoration. Changes leave previously saved transactions unchanged. Bulk category, subcategory and payment method edits, exclusion, restoration and description clearing apply to compatible selections. Changes to dates, amounts, accounts and direction and review of Transfers or Refunds are individual.
+- **Duplicate confidence and resolution.** A saved synthetic ₹300 record with the same account, date, direction and meaningful normalised description yields High confidence despite a different category or source. A missing or different description on the same date, or a matching description one calendar day away, yields Possible. A different account, amount or direction yields No Match. High confidence proposes exclusion, and possible matches require review. The user can compare, view, skip, edit or explicitly import anyway. A relevant edit reruns matching. Manual entry warns, and repeat and overlapping imports check Manual, Statement Import and recurring-generated records without changing the existing records.
+- **Legitimate identical transactions.** When two identical synthetic candidate rows overlap one saved record, the saved record is matched at most once. The second row can be reviewed and confirmed as a legitimate separate transaction. Repeating an approved operation creates no extra records, while intentionally approved identical transactions remain possible.
+- **Transfer and refund integrity.** A synthetic ₹1,000 repayment from a bank account to an eligible credit card can create one complete logical transfer after confirmation. Importing the card side later matches the existing side once and has no second balance effect. Multiple possible accounts or differing dates require review. A transfer charge uses a separate linked Expense. A synthetic ₹200 partial refund of an eligible ₹500 expense can go to a different eligible account, with confirmation and inheritance of category. A further refund above the remaining cap or with an invalid relationship is rejected. An unidentified credit does not automatically become Income, and a missing historical expense is never fabricated.
+- **Recurring integrity.** Upcoming and Skipped occurrences are not automatically fulfilled or reopened. Pending Confirmation and eligible Failed occurrences can be resolved by a confirmed import. Recorded occurrences trigger duplicate checks. Fulfilment that creates a transaction creates one record with Statement Import as its source, marks the occurrence Recorded and preserves internal links without modifying the rule. A possible duplicate during automatic execution moves the occurrence to Pending Confirmation. The user can associate the existing record with its original source, confirm a separate transaction or skip. One transaction cannot fulfil two occurrences.
+- **Review and financial approval.** Both form factors provide search, filters, sorting, selection, comparison and restoration with the specified review statuses. The review defaults to Needs Review when candidates are unresolved. The user must resolve or explicitly exclude every unresolved candidate and confirm the final import. For a batch with one matched existing transaction, its value contributes nothing to the previewed balance changes. The preview shows the required counts, financial totals and balances of every affected account. Non-blocking warnings remain visible. A concurrent change that invalidates a category, account, duplicate decision, link or amount is revalidated before persistence. When a change alters the approved result, renewed confirmation is required.
+- **Atomic commit and retry.** If a synthetic batch includes a transfer, refund and recurring association and one operation fails final validation, the batch leaves no partial records, associations or balance changes. Concurrent submissions revalidate affected records, refundable amounts and occurrence fulfilment. If the successful response is lost, checking the operation identifier recovers the committed outcome and a retry creates no records again. A recoverable network failure preserves temporary review while authenticated. Completion, confirmed cancellation, logout, expiry and refresh clear unsaved data as specified. Completion shows imported, skipped and failed transaction counts.
+- **History and rollback.** A completed synthetic batch is discoverable by date, account, format and status and links to its transactions. Its metadata contains only the approved fields. Later edits or deletions mark it Partially Modified. Confirmed rollback previews the effects, preserves matched existing transactions, removes an eligible imported transfer as a unit, recalculates the refundable amount when a refund is removed, skips already-deleted records and restores eligible recurring occurrences to their prior unresolved status for manual review. An unresolved refund, reversal or subsequent edit that blocks rollback leaves the entire batch unchanged. A successful rollback marks the batch Rolled Back and creates no banking activity. Deleting its history separately warns that batch rollback will become unavailable, preserves financial transactions, and leaves field-based duplicate detection available.
 
 ## Pending requirements and designs
 
@@ -732,10 +1207,10 @@ Provide a dedicated section within transaction management and keep the existing 
 
 ### Pending transaction and category decisions
 
-- Statement imports, detailed duplicate detection (Decision 03.8 for duplicate detection) and import-specific bulk categorisation.
 - Detailed description sanitisation rules. See the [privacy policy](PRIVACY.md#pending-decisions).
 - [Human review of unresolved Decision 03.6 details](#decision-036-details-for-human-review).
 - [Human review of unresolved Decision 03.7 details](#decision-037-details-for-human-review).
+- [Human review of unresolved Decision 03.8 details](#decision-038-details-for-human-review).
 - Technical search, filtering and pagination implementation and database optimisation.
 - Recurring scheduling infrastructure, execution mechanisms and data design.
 
@@ -751,10 +1226,21 @@ Provide a dedicated section within transaction management and keep the existing 
 - How to calculate the default next scheduled occurrence when a rule is created from an existing transaction whose date is several intervals in the past, including whether a date due today is the default or the next date strictly after today.
 - How expected totals treat failed occurrences awaiting recovery. Failed occurrences are excluded from actuals and remain recoverable. Their projection treatment was not specified.
 
+### Decision 03.8 details for human review
+
+- Which institutions and PDF layouts are supported first, and which file, worksheet, row, memory and processing limits and performance targets apply?
+- Which detailed sanitisation patterns, description normalisation and meaningfulness criteria, and parser security controls are required? How should the review present conflicts when several candidates could match the same existing record?
+- How should the preview and completion counts distinguish excluded non-transaction rows, skipped transaction candidates, matched existing records and failed candidates when persistence is all-or-nothing? How should a batch count a logical transfer and its separate linked charge?
+- How should categorisation rules behave on subcategory archival, category or account deletion, and type changes that make a reference ineligible?
+- How should the user classify a credit whose purpose cannot be determined, and which choices should review offer when a potential transfer involves an untracked account or when statement dates differ?
+- When an import matches an existing record and also suggests recurring fulfilment, when may the import associate that record with the occurrence? How does rollback handle recurring associations added to existing records and newly imported transactions linked to records outside the batch, including transfer charges?
+- How should server revalidation report a concurrent change and obtain renewed approval without receiving unapproved candidates? Which confirmed identical records can still be saved when another submission commits first?
+- What technical stack, parser libraries, matching and sanitisation mechanisms, database design and infrastructure should support the approved behaviour?
+
 ### Workflow and privacy details
 
-- Which remaining workflows and statement formats are in scope?
-- What fields may be retained after import, and how should sanitisation be verified?
+- Which other Expense Tracker workflows are in scope?
+- How should detailed sanitisation rules be verified for permitted fields?
 - What data, formats and user flows should export cover?
 - What should deletion cover and how should completion be communicated?
 

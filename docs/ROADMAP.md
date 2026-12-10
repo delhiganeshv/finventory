@@ -12,13 +12,15 @@ The [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements
 
 [Decision 03.7](REQUIREMENTS.md#037-recurring-transactions) approves recurring Income, Expense and Transfer rules, calendar scheduling and recovery, in-app notifications and projections kept separate from actuals. Automatic payments, external notification channels and advanced forecasting remain deferred. Scheduler technology, execution mechanisms and database design remain pending.
 
+[Decision 03.8](REQUIREMENTS.md#038-statement-imports-and-duplicate-detection) approves on-device statement imports, local categorisation and duplicate and relationship matching, explicit review and approval, minimal history, safe retry and dependency-aware rollback. CSV, XLSX and recognised text PDF layouts, including password-protected statements, are in scope. Additional institution layouts can follow incrementally. Scanned files and OCR, other file formats, multiple files or accounts per session, banking integrations, scheduled import, AI-assisted processing, and persistent or cross-device drafts and recovery remain deferred. Review the deferred scope listed under each subdecision.
+
 The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
 Limit current work to documentation. Implementation requires separate approval and approved mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Architectural changes require separate approval.
 
 ## Proposed follow-on work
 
-1. Review target users, remaining expense tracking features and acceptance criteria, including the [Decision 03.6 details for human review](REQUIREMENTS.md#decision-036-details-for-human-review) and [Decision 03.7 details for human review](REQUIREMENTS.md#decision-037-details-for-human-review).
+1. Review target users, remaining expense tracking features and acceptance criteria, including the [Decision 03.6 details for human review](REQUIREMENTS.md#decision-036-details-for-human-review), [Decision 03.7 details for human review](REQUIREMENTS.md#decision-037-details-for-human-review) and [Decision 03.8 details for human review](REQUIREMENTS.md#decision-038-details-for-human-review).
 2. Review privacy details for permitted data, sanitisation, export, deletion and backup retention.
 3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending.

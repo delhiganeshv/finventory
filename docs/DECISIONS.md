@@ -7,7 +7,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Use **Finventory** as the product name for a privacy-first personal finance application for the Indian market. | Product direction recorded 7 December 2026. See [Product](PRODUCT.md). |
 | Approved | Set **Personal Finance Manager** as the long-term vision and **Expense Tracker** as the Phase 0 scope. Prioritise simplicity, privacy, maintainability and extensibility under the existing privacy and security policies. Keep Phase 0 work documentation-only. | Product direction recorded 7 December 2026. See [Requirements](REQUIREMENTS.md) and [Roadmap](ROADMAP.md). |
 | Approved | Initialise a documentation-only repository and use repository documentation as the source of truth. Human approval is required to finalise requirements and architecture. | Phase 0 brief and [AGENTS.md](../AGENTS.md) |
-| Approved | Adopt the mandatory privacy and development policies, including the on-device processing preference, server persistence ban for original statements, transaction description sanitisation, export and permanent deletion. | Phase 0 brief and [Privacy](PRIVACY.md) |
+| Approved | Adopt the mandatory privacy and development policies, including the on-device processing preference, server persistence ban for original statements, transaction description sanitisation, export and permanent deletion. Decision 03.8 makes on-device statement processing mandatory. | Phase 0 brief and [Privacy](PRIVACY.md) |
 | Approved | Keep the repository public to support competition participation and evaluation. Use exclusively synthetic financial data and never commit credentials, secrets, personal information or actual financial records. | Phase 0 follow-up and [Privacy](PRIVACY.md) |
 | Approved | Adopt the Git workflow below for all repository changes. | Phase 0 follow-up and [AGENTS.md](../AGENTS.md) |
 | Proposed | Review product scope and privacy details before selecting an architecture or stack. | [Roadmap](ROADMAP.md) |
@@ -60,6 +60,15 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.7.4 Execution and Missed Occurrences | Approved | Project owner approval on 9 December 2026. See [execution and missed occurrences](REQUIREMENTS.md#0374-execution-and-missed-occurrences). |
 | 03.7.5 Editing, Pausing and Deletion | Approved | Project owner approval on 9 December 2026. See [editing, pausing and deletion](REQUIREMENTS.md#0375-editing-pausing-and-deletion). |
 | 03.7.6 Notifications and Recurring Transaction Overview | Approved | Project owner approval on 9 December 2026. See [notifications and recurring transaction overview](REQUIREMENTS.md#0376-notifications-and-recurring-transaction-overview). |
+| 03.8 Statement Imports and Duplicate Detection | Approved | The project owner explicitly approved all eight subdecisions on 10 December 2026. See [Statement Imports and Duplicate Detection](REQUIREMENTS.md#038-statement-imports-and-duplicate-detection). |
+| 03.8.1 Import Scope and Supported Formats | Approved | Project owner approval on 10 December 2026. See [Import Scope and Supported Formats](REQUIREMENTS.md#0381-import-scope-and-supported-formats). |
+| 03.8.2 Statement Processing and Privacy | Approved | Project owner approval on 10 December 2026. See [Statement Processing and Privacy](REQUIREMENTS.md#0382-statement-processing-and-privacy). |
+| 03.8.3 Transaction Extraction and Normalisation | Approved | Project owner approval on 10 December 2026. See [Transaction Extraction and Normalisation](REQUIREMENTS.md#0383-transaction-extraction-and-normalisation). |
+| 03.8.4 Categorisation and Bulk Editing | Approved | Project owner approval on 10 December 2026. See [Categorisation and Bulk Editing](REQUIREMENTS.md#0384-categorisation-and-bulk-editing). |
+| 03.8.5 Duplicate Detection Across Entry Sources | Approved | Project owner approval on 10 December 2026. See [Duplicate Detection Across Entry Sources](REQUIREMENTS.md#0385-duplicate-detection-across-entry-sources). |
+| 03.8.6 Transfer, Refund and Recurring Transaction Matching | Approved | Project owner approval on 10 December 2026. See [Transfer, Refund and Recurring Transaction Matching](REQUIREMENTS.md#0386-transfer-refund-and-recurring-transaction-matching). |
+| 03.8.7 Import Review, Validation and Confirmation | Approved | Project owner approval on 10 December 2026. See [Import Review, Validation and Confirmation](REQUIREMENTS.md#0387-import-review-validation-and-confirmation). |
+| 03.8.8 Import History, Failure Recovery and Rollback | Approved | Project owner approval on 10 December 2026. See [Import History, Failure Recovery and Rollback](REQUIREMENTS.md#0388-import-history-failure-recovery-and-rollback). |
 | Transaction and category details | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) for the open follow-up decisions. |
 
 ## Approved Git workflow

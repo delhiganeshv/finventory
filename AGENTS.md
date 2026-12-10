@@ -4,7 +4,7 @@
 - Mark decisions as **Approved**, **Proposed** or **Pending**. Record human approvals in the decision log and update the affected documents in the same change. Do not independently finalise requirements or architecture.
 - Keep Phase 0 documentation-only. Do not select a stack, initialise a framework, install application dependencies, implement features or provision external infrastructure.
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
-- Prefer on-device financial statement processing. Never persist original statements on servers. Sanitise imported transaction descriptions.
+- Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
