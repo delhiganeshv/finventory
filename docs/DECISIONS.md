@@ -10,6 +10,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt the mandatory privacy and development policies, including the on-device processing preference, server persistence ban for original statements, transaction description sanitisation, export and permanent deletion. Decision 03.8 makes on-device statement processing mandatory. | Phase 0 brief and [Privacy](PRIVACY.md) |
 | Approved | Keep the repository public to support competition participation and evaluation. Use exclusively synthetic financial data and never commit credentials, secrets, personal information or actual financial records. | Phase 0 follow-up and [Privacy](PRIVACY.md) |
 | Approved | Adopt the Git workflow below for all repository changes. | Phase 0 follow-up and [AGENTS.md](../AGENTS.md) |
+| Approved | Adopt mandatory MVP and anti-overengineering principles for product decisions, requirements prioritisation and completion, architecture, development, testing and code review. Preserve existing safeguards and human approval requirements. | Project owner approval. See [contributor and agent guidance](../AGENTS.md#mvp-product-decisions). |
 | Proposed | Review product scope and privacy details before selecting an architecture or stack. | [Roadmap](ROADMAP.md) |
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
 | Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |

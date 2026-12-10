@@ -19,13 +19,45 @@ Document each human-approved product or architectural decision and its effects i
 
 Apply this workflow to decision-specific Codex prompts automatically. Those prompts can focus on the decision and its approval details.
 
+## MVP product decisions
+
+Build the simplest viable version of Finventory, validate its usefulness and improve it incrementally. Prioritise practical usability and timely MVP delivery while keeping the product reliable, secure and maintainable.
+
+- Apply KISS (Keep It Simple) and YAGNI (You Aren’t Gonna Need It). Choose the simplest solution that satisfies approved requirements and focus on essential behaviour. Leave hypothetical functionality out of the current scope.
+- Constructively challenge unnecessary complexity, including suggestions from the project owner. Explain the practical trade-offs when they matter.
+
 ## Requirements discussions
 
-- Prioritise essential functional requirements.
-- Resolve significant financial integrity, privacy and user experience concerns.
-- Defer non-critical refinements to the relevant design or implementation planning stage. Record each deferred question and its context and obtain human approval before implementing the affected functionality.
-- Consolidate related decisions where practical.
-- Avoid recursive ambiguity reviews unless a critical contradiction is identified.
+- Consolidate closely related requirements into one discussion and approval where practical. Present alternatives only when they involve meaningful trade-offs. Keep straightforward decisions together.
+- Use existing approvals for minor implementation details that follow directly from approved requirements. Reopen an approved decision only for a material contradiction or a security, privacy or financial integrity concern.
+- Resolve significant financial integrity, security, privacy and user experience concerns. Limit consistency checks to relevant requirements and material risks. Avoid recursive ambiguity reviews unless a critical contradiction warrants one, and keep edge-case discussions proportional to the risk.
+
+Classify requirements by release priority.
+
+| Level | Meaning |
+| --- | --- |
+| Essential | Required for MVP functionality, financial integrity, security, privacy or core usability |
+| Deferred | Non-blocking refinement for the relevant design or implementation planning stage |
+| Future | Enhancement outside the current release scope |
+
+Only unresolved essential requirements should block completion of a product decision. Record deferred questions with their context and intended resolution stage. Obtain human approval before implementing deferred product behaviour.
+
+A product decision is sufficiently complete when its core behaviour is clear, significant financial integrity, security and privacy risks are addressed, essential acceptance criteria are documented, non-critical questions are explicitly deferred, and the decision is consistent with previously approved requirements on critical points.
+
+## Architecture and development
+
+- Make technology and architecture choices once the relevant requirements are understood and approved. Avoid premature abstractions and optimisations, unnecessary design patterns or layers, and microservices or infrastructure without a demonstrated need.
+- Prefer established, maintainable solutions. Introduce dependencies or external services only when justified by approved requirements. Prefer open-source technologies and cost-effective services where practical, weighing development effort, operating costs, performance and long-term maintenance.
+- Allow reasonable extensibility within the approved scope. Avoid speculative functionality, unrelated refactoring and scope expansion.
+
+## Testing and code review
+
+- Prioritise coverage of core functionality, financial calculations, data integrity, security, privacy and critical user journeys. Add tests that provide meaningful coverage and keep test infrastructure proportional to application complexity. Choose tests for the behaviour and risks they cover, regardless of arbitrary coverage targets.
+- In code review, challenge unnecessary abstractions, dependencies and implementation complexity. Apply the synthetic financial data policy above to all tests.
+
+## Safeguards
+
+MVP trade-offs must preserve financial calculation accuracy, transaction and relationship integrity, authentication and authorisation, data privacy and security, financial data minimisation, accessibility requirements, permanent data deletion rights and existing human approval requirements. Obtain human approval before changing approved product requirements, architecture or privacy policies.
 
 ## Public repository safeguards
 
