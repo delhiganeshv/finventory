@@ -19,7 +19,7 @@ Decision 03.2 prohibits collecting or retaining the following through transactio
 - Merchant contact information and geolocation.
 - Any identifiers or credentials prohibited by the approved policies above. Payment methods must never collect payment credentials or sensitive payment identifiers.
 
-Apply [financial text validation](#financial-text-validation) to descriptions from both manual entry and statement import, including edits. See [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
+Apply [financial text validation](#financial-text-validation) to descriptions from both manual entry and statement import, including edits. See [Decision 03.2](requirements/transactions.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
 
 ## Financial text validation
 
@@ -38,40 +38,40 @@ Apply Decision 03.R.09 to manual and imported transaction descriptions and edits
 
 ## Financial timezone preference
 
-Store only the selected financial timezone. Never request location permission, track location or retain timezone history. The setting changes only with explicit user confirmation. See the [financial timezone requirements](REQUIREMENTS.md#financial-timezone).
+Store only the selected financial timezone. Never request location permission, track location or retain timezone history. The setting changes only with explicit user confirmation. See the [financial timezone requirements](requirements/recurring-transactions.md#financial-timezone).
 
 ## Category name privacy
 
-Apply the approved privacy policies to category and subcategory names. Prevent prohibited financial identifiers from being retained in either field. See [Decision 03.3](REQUIREMENTS.md#033-categories-and-subcategories).
+Apply the approved privacy policies to category and subcategory names. Prevent prohibited financial identifiers from being retained in either field. See [Decision 03.3](requirements/categories.md#033-categories-and-subcategories).
 
 ## Unsaved transaction information
 
-Keep unsaved financial details only in temporary application memory. Never persist them in `localStorage`, `sessionStorage`, IndexedDB, service worker caches or server-side draft storage. Clear unsaved financial information on session expiry or logout. See [Decision 03.4](REQUIREMENTS.md#034-transaction-entry-experience) for form behaviour on interruptions, saving and discard.
+Keep unsaved financial details only in temporary application memory. Never persist them in `localStorage`, `sessionStorage`, IndexedDB, service worker caches or server-side draft storage. Clear unsaved financial information on session expiry or logout. See [Decision 03.4](requirements/transactions.md#034-transaction-entry-experience) for form behaviour on interruptions, saving and discard.
 
 ## Transaction history search and summaries
 
-Keep search history temporary. Never persist it or expose transaction search queries to logs, analytics, external search services or AI services. Do not persistently cache financial summaries on the device. See [Decision 03.5](REQUIREMENTS.md#035-transaction-history-search-and-filtering).
+Keep search history temporary. Never persist it or expose transaction search queries to logs, analytics, external search services or AI services. Do not persistently cache financial summaries on the device. See [Decision 03.5](requirements/transactions.md#035-transaction-history-search-and-filtering).
 
-Apply the same financial summary restrictions to the [Dashboard and Reports](REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements). Limit summaries and drill-down records to the authorised user in the authenticated application. Keep report filters in temporary session state and clear them on logout or session expiry. Keep financial report data and filter values out of logs, analytics and external AI services. Exclude financial data and authenticated responses from service worker caches.
+Apply the same financial summary restrictions to the [Dashboard and Reports](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements). Limit summaries and drill-down records to the authorised user in the authenticated application. Keep report filters in temporary session state and clear them on logout or session expiry. Keep financial report data and filter values out of logs, analytics and external AI services. Exclude financial data and authenticated responses from service worker caches.
 
 ## Recurring transactions and notifications
 
-Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve permanent financial data deletion rights for recurring data. On transaction deletion, remove its occurrence association and keep no hidden copy of the deleted transaction. Use only permitted occurrence information when offering Record Again. Import rollback may restore a prior unresolved occurrence where safe. See [Record Deleted and manual recovery](REQUIREMENTS.md#record-deleted-and-manual-recovery).
+Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve permanent financial data deletion rights for recurring data. On transaction deletion, remove its occurrence association and keep no hidden copy of the deleted transaction. Use only permitted occurrence information when offering Record Again. Import rollback may restore a prior unresolved occurrence where safe. See [Record Deleted and manual recovery](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).
 
 ## Statement import privacy
 
-[Decision 03.8](REQUIREMENTS.md#038-statement-imports-and-duplicate-detection) requires on-device unlocking, extraction, sanitisation, categorisation, duplicate and relationship matching, and review. Server-side statement processing and external AI, OCR and document processing services are prohibited.
+[Decision 03.8](requirements/statement-imports.md#038-statement-imports-and-duplicate-detection) requires on-device unlocking, extraction, sanitisation, categorisation, duplicate and relationship matching, and review. Server-side statement processing and external AI, OCR and document processing services are prohibited.
 
 ### Permitted information and prohibited data
 
 - Submit only explicitly approved, sanitised transaction records for persistence. Approved fields include transaction date, optional time, amount, financial direction, sanitised description, payment method, category, subcategory and internal account relationships. The server revalidates the approved records before saving.
 - Use running balances and statement periods only for temporary local processing.
 - Never transmit or persist originals, original filenames, passwords, raw extracted text, account holder names extracted from statements, account or card numbers, UPI IDs, UTR numbers, customer identifiers or other prohibited external references. Never retain hashes of external transaction identifiers or original statement fingerprints.
-- Retain only the [approved minimal batch metadata and internal associations](REQUIREMENTS.md#0388-import-history-failure-recovery-and-rollback) for history. Keep excluded candidate details out of permanent history. Allow independent deletion of selected import history metadata and matching associations. Warn that this removes batch rollback capability and import provenance. Preserve financial transactions and refund, transfer and recurring relationships. Revalidate remaining dependencies before subsequent rollback and preserve financial data deletion rights. See [cross-batch rollback](REQUIREMENTS.md#cross-batch-rollback-and-dependency-resolution).
+- Retain only the [approved minimal batch metadata and internal associations](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback) for history. Keep excluded candidate details out of permanent history. Allow independent deletion of selected import history metadata and matching associations. Warn that this removes batch rollback capability and import provenance. Preserve financial transactions and refund, transfer and recurring relationships. Revalidate remaining dependencies before subsequent rollback and preserve financial data deletion rights. See [cross-batch rollback](requirements/statement-imports.md#cross-batch-rollback-and-dependency-resolution).
 
 ### Sanitisation and password handling
 
-- Use the deterministic, non-AI [financial text validation rules](#financial-text-validation). Flag uncertain results and let users correct or clear descriptions. Descriptions are optional. Reject descriptions that fail privacy validation and enforce the 250-character limit under [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation). Revalidate at the server boundary and keep prohibited values out of error messages.
+- Use the deterministic, non-AI [financial text validation rules](#financial-text-validation). Flag uncertain results and let users correct or clear descriptions. Descriptions are optional. Reject descriptions that fail privacy validation and enforce the 250-character limit under [Decision 03.2](requirements/transactions.md#032-transaction-fields-and-validation). Revalidate at the server boundary and keep prohibited values out of error messages.
 - Request passwords only when needed and handle validation and unlocking locally. Mask passwords by default, offer a visibility toggle and allow retries after incorrect passwords. Clear them immediately after unlocking or cancellation. Never transmit, persist or log them.
 
 ### Temporary processing and file safety
@@ -82,8 +82,8 @@ Apply the approved financial data and privacy validation rules to recurring rule
 
 ### Categorisation and matching
 
-- Categorise locally using sanitised descriptions. Persist only explicitly approved categorisation rules and validate keywords and phrases for privacy. Never retain raw descriptions, merchant profiles or behavioural datasets. See [Decision 03.8.4](REQUIREMENTS.md#0384-categorisation-and-bulk-editing).
-- Match statement candidates locally against relevant records retrieved through authenticated access. Never transmit unapproved candidates for duplicate or relationship matching. Revalidate duplicate risks and linked relationships before saving approved records. Field-based matching remains available after import history deletion. See [Decision 03.8.5](REQUIREMENTS.md#0385-duplicate-detection-across-entry-sources) and [Decision 03.8.6](REQUIREMENTS.md#0386-transfer-refund-and-recurring-transaction-matching).
+- Categorise locally using sanitised descriptions. Persist only explicitly approved categorisation rules and validate keywords and phrases for privacy. Never retain raw descriptions, merchant profiles or behavioural datasets. See [Decision 03.8.4](requirements/statement-imports.md#0384-categorisation-and-bulk-editing).
+- Match statement candidates locally against relevant records retrieved through authenticated access. Never transmit unapproved candidates for duplicate or relationship matching. Revalidate duplicate risks and linked relationships before saving approved records. Field-based matching remains available after import history deletion. See [Decision 03.8.5](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources) and [Decision 03.8.6](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching).
 
 ## Public repository safeguards
 

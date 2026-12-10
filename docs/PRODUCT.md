@@ -6,9 +6,9 @@
 
 Prioritise simplicity, privacy, maintainability and extensibility. The [privacy policy](PRIVACY.md) applies to product discovery and future designs.
 
-Phase 0 includes approved [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements), [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) and a [PWA and UI/UX direction](REQUIREMENTS.md#approved-ui-and-ux-requirements).
+The [requirements index](REQUIREMENTS.md) maps approved Phase 0 scope to the feature modules, including [financial accounts](requirements/accounts.md), [transactions](requirements/transactions.md), [categories](requirements/categories.md) and the [PWA and UI/UX direction](requirements/ui-ux.md).
 
-The [approved dashboard and financial reporting requirements](REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. Budget management remains a separate decision.
+The [approved dashboard and financial reporting requirements](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. Budget management remains a separate decision.
 
 ## Pending decisions
 

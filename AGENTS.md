@@ -1,6 +1,5 @@
 # Contributor and agent instructions
 
-- Read [Decisions](docs/DECISIONS.md), [Privacy](docs/PRIVACY.md) and [Status](docs/STATUS.md) before making changes. Repository documentation is the single source of truth for approved decisions.
 - Mark decisions as **Approved**, **Proposed** or **Pending**. Record human approvals in the decision log and update the affected documents in the same change. Do not independently finalise requirements or architecture.
 - Keep Phase 0 documentation-only. Do not select a stack, initialise a framework, install application dependencies, implement features or provision external infrastructure.
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
@@ -8,12 +7,20 @@
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## Load project context in stages
+
+Repository documentation is the single source of truth for approved decisions. Before making changes, load context in this order.
+
+1. Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
+2. Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
+3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
+
 ## Approved decision documentation
 
 Document each human-approved product or architectural decision and its effects in the same change.
 
 - Record the decision, its **Approved** status and the human approval in [Decisions](docs/DECISIONS.md).
-- Update the affected functional requirements and acceptance criteria in [Requirements](docs/REQUIREMENTS.md).
+- Update functional requirements and acceptance criteria in the relevant module linked from the [requirements index](docs/REQUIREMENTS.md). Keep shared product constraints, feature links, decision mappings and cross-feature planning in the index.
 - Update [Status](docs/STATUS.md) when the decision changes current project progress.
 - Update other documentation only where the decision affects it.
 
