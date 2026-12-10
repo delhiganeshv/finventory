@@ -6,7 +6,7 @@ Finventory’s long-term vision is a **Personal Finance Manager**. Phase 0 is sc
 
 The [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements) cover account information, balances and transfers, lifecycle, credit card billing and the account overview. The [UI and UX requirements](REQUIREMENTS.md#approved-ui-and-ux-requirements) cover visual direction, typography, the PWA and navigation, appearance, and the design system.
 
-The [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) cover transaction types and management, financial calculations and categories. The project owner approved all ten [Decision 03 final clarifications](DECISIONS.md#phase-0-transaction-decisions), completing the primary requirements discussions. The clarifications cover archived-account reversals, card refund allocation and credit metrics, recurring entry sources and projections, financial timezone, deleted occurrences, text validation and cross-batch rollback.
+The [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) cover transaction types and management, financial calculations and categories. The project owner approved all eleven [Decision 03 clarifications](DECISIONS.md#phase-0-transaction-decisions), completing the primary requirements and closure review. The clarifications cover archived-account reversals, card refund allocation, credit metrics and signed credit card reconciliation, recurring entry sources and projections, financial timezone, deleted occurrences, text validation and cross-batch rollback.
 
 [Decision 03.6](REQUIREMENTS.md#036-refund-transfer-and-reconciliation-edge-cases) approves completed refund handling, transfer charges and reversals, linked transaction edits and deletion, balance reconciliation and adjustments, and statement-cycle credit card billing and payment allocation. Pending refund and transfer tracking, foreign exchange, automated reconciliation and advanced credit card billing features remain deferred as specified in the decision.
 
@@ -20,7 +20,7 @@ Limit current work to documentation. Implementation requires separate approval a
 
 ## Proposed follow-on work
 
-1. Review target users, remaining expense tracking features and acceptance criteria, including the [remaining Decision 03 product questions](REQUIREMENTS.md#decision-03-product-questions-for-human-review).
+1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) at their designated stages and obtain human approval before implementing the affected functionality.
 2. Review export, permanent deletion and backup retention under the approved privacy policy.
 3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).

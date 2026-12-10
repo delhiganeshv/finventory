@@ -79,7 +79,11 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.R.08 Occurrence Status After Transaction Deletion | Approved | The project owner explicitly approved this clarification. See [Record Deleted and manual recovery](REQUIREMENTS.md#record-deleted-and-manual-recovery). |
 | 03.R.09 Description Sanitisation Verification | Approved | The project owner explicitly approved this clarification. See [financial text validation](PRIVACY.md#financial-text-validation). |
 | 03.R.10 Cross-Batch Rollback Dependencies | Approved | The project owner explicitly approved this clarification. See [cross-batch rollback and dependency resolution](REQUIREMENTS.md#cross-batch-rollback-and-dependency-resolution). |
-| Remaining Decision 03 product questions and technical design | Pending | See [product questions](REQUIREMENTS.md#decision-03-product-questions-for-human-review) and [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
+| 03.R.11 Signed Credit Card Balance Reconciliation | Approved | The project owner explicitly approved signed reconciliation, completing the Decision 03 functional clarifications. See [signed credit card balance reconciliation](REQUIREMENTS.md#signed-credit-card-balance-reconciliation). |
+| Decision 03 final closure and deferral of remaining refinements | Approved | The project owner closed the primary requirements and closure review. The [deferred refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) may remain open for the documentation pull request and require human approval before implementing the affected functionality. |
+| Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
+| Decision 03 technical design | Pending | See [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
+| Revised requirements discussion workflow | Approved | The project owner approved the [requirements discussion principles](../AGENTS.md#requirements-discussions). |
 
 ## Approved Git workflow
 
@@ -95,5 +99,5 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 
 - Use `docs/decision-03-transaction-management` for all Decision 03.x documentation updates.
 - Commit each approved Decision 03.x separately on that branch.
-- Wait until all Decision 03.x requirements are finalised before opening a pull request targeting `main` or merging into `main`. Each action requires an explicit user instruction after finalisation.
+- The Decision 03 primary requirements and closure review are complete. The [deferred product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) may remain open for the documentation pull request. Opening the pull request targeting `main` and merging into `main` each require explicit user instruction.
 - Follow all other [AGENTS.md](../AGENTS.md) instructions.

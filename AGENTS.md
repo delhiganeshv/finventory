@@ -19,6 +19,14 @@ Document each human-approved product or architectural decision and its effects i
 
 Apply this workflow to decision-specific Codex prompts automatically. Those prompts can focus on the decision and its approval details.
 
+## Requirements discussions
+
+- Prioritise essential functional requirements.
+- Resolve significant financial integrity, privacy and user experience concerns.
+- Defer non-critical refinements to the relevant design or implementation planning stage. Record each deferred question and its context and obtain human approval before implementing the affected functionality.
+- Consolidate related decisions where practical.
+- Avoid recursive ambiguity reviews unless a critical contradiction is identified.
+
 ## Public repository safeguards
 
 - The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
