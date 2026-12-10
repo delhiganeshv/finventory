@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern this specification. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/REQUIREMENTS.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
 
 ## Approved specifications
 
@@ -40,6 +40,8 @@ This is the authoritative design specification for Finventory, a privacy-first p
 
 Use green for income, muted red for expenses and neutral styling for transfers. Pair financial colours with visible text labels and use directional or status icons where illustrated. Keep assets and liabilities visually separate.
 
+Keep category colours independent of transaction semantic colours. Present category colours accessibly in light and dark appearances and keep category labels readable without relying on colour alone. Apply [Decision 03.3](docs/REQUIREMENTS.md#033-categories-and-subcategories) for colour selection, inheritance, resets and optional outlined icons.
+
 ### Typography and financial formatting
 
 Use self-hosted Inter with a system font fallback. The typography scale uses Regular (400), Medium (500) and Semibold (600). Enable tabular numerals (`tnum`) for financial figures, dates and numeric table columns. The display tokens also specify Inter's `cv05` feature.
@@ -76,6 +78,10 @@ Default card radius is 14 px and default button radius is 10 px. The approved ra
 ### Responsive behaviour and navigation
 
 Design for a mobile-first, online-first PWA with installation where supported. Give mobile and desktop equal design and testing priority and keep feature parity. Make quick transaction entry prominent. Adapt the layout for mobile, tablet and desktop.
+
+Apply the [Decision 03.4 transaction entry requirements](docs/REQUIREMENTS.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
+
+Apply the [Decision 03.5 responsive history requirements](docs/REQUIREMENTS.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
 
 | Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
 | --- | --- | --- | --- |
@@ -121,7 +127,7 @@ Use subtle, functional transitions for state changes and the entry and exit of s
 
 - Use only synthetic financial data in Google Stitch prompts, screen designs, screenshots, fixtures and demos. Keep customer financial data out of AI tools, analytics and application logs.
 - Exclude account notes and sensitive banking identifiers from account designs. Never collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
-- Prefer on-device financial statement processing. Never persist original statements on servers, including temporary files and backups. Sanitise imported transaction descriptions and keep prohibited identifiers and credentials out of retained descriptions.
+- Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Validate and sanitise manually entered and imported transaction descriptions, and keep prohibited identifiers and credentials out of retained descriptions. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
 - Preserve financial data export and permanent deletion rights, subject to documented backup retention policies. The [privacy policy](docs/PRIVACY.md) governs any future data handling.
 
@@ -135,7 +141,7 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 | Filter chips and the card billing confirmation button in the component sheets have a 36 px minimum height. | The approved minimum for primary controls is 44 × 44 px. Review affected targets in the screen designs. |
 | Some input, transaction, dialog and sheet examples lack the specified offset focus treatment. Some selected chips and sheet icon controls omit the specified outline. | Verify focus and boundaries against the approved rules during screen review. |
 | Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
-| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. Feature details such as sorting and export formats remain outside this design approval. |
+| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/REQUIREMENTS.md#sorting-and-pagination) defines the approved history sort options. Final screen designs and export formats remain pending. |
 
 ## Pending screen designs and accessibility verification
 

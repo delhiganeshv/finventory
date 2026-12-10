@@ -9,12 +9,24 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Mandatory privacy and development policies | Approved in the Phase 0 brief |
 | Target users and detailed first-release scope | Pending |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
-| Remaining Phase 0 feature requirements and acceptance criteria, including credit card payment allocation and billing edge cases | Pending |
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
+| Transaction Management and Transaction Types (03.1), including financial calculation rules and category applicability | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#031-transaction-management-and-transaction-types) |
+| Transaction Fields and Validation (03.2), including category-derived types, field defaults, payment methods, system-managed information and transaction privacy restrictions | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#032-transaction-fields-and-validation) |
+| Categories and Subcategories (03.3), including the hierarchy, lifecycle, colours and icons, defaults and reporting | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#033-categories-and-subcategories) |
+| Transaction Entry Experience (03.4), including default account selection, form behaviour, validation and unsaved changes | Approved in the [functional requirements and acceptance criteria](REQUIREMENTS.md#034-transaction-entry-experience) |
+| Transaction History, Search and Filtering (03.5), including transaction actions, summaries and application states | Approved in the [functional requirements and acceptance criteria](REQUIREMENTS.md#035-transaction-history-search-and-filtering) |
+| Refund, Transfer and Reconciliation Edge Cases (03.6), including linked transaction editing and deletion, balance adjustments, and credit card billing and payment allocation | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#036-refund-transfer-and-reconciliation-edge-cases) |
+| Recurring Transactions (03.7), including recording modes, calendar scheduling, execution recovery, lifecycle, in-app notifications and projections | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#037-recurring-transactions) |
+| Statement Imports and Duplicate Detection (03.8.1–03.8.8), including local processing, extraction, categorisation, cross-source duplicate and relationship checks, review, recovery and rollback | Approved in the [requirements and acceptance criteria](REQUIREMENTS.md#038-statement-imports-and-duplicate-detection) |
+| Decision 03 primary requirements and closure review | Complete. All eleven clarifications 03.R.01–03.R.11 are [Approved](DECISIONS.md#phase-0-transaction-decisions). The documentation is ready for a pull request on explicit instruction. |
+| Remaining Decision 03 product refinements | Deferred — Pending Approval at the [design or planning stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). Human approval is required before implementing the affected functionality. |
+| Search, filtering, pagination, recurring scheduling, import parsing and other Decision 03 implementation details | Pending [technical design](REQUIREMENTS.md#deferred-decision-03-technical-design) |
+| Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |
 | Technology stack, architecture and data flows | Pending |
-| Sanitisation rules, export and deletion details, and backup retention | Pending |
+| Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
+| Technical sanitisation mechanisms, export and deletion details, and backup retention | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 
 See [Decisions](DECISIONS.md) for the decision record.

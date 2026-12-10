@@ -6,7 +6,7 @@
 
 Prioritise simplicity, privacy, maintainability and extensibility. The [privacy policy](PRIVACY.md) applies to product discovery and future designs.
 
-Phase 0 includes approved [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements) and an approved [PWA and UI/UX direction](REQUIREMENTS.md#approved-ui-and-ux-requirements).
+Phase 0 includes approved [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements), [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) and a [PWA and UI/UX direction](REQUIREMENTS.md#approved-ui-and-ux-requirements).
 
 ## Pending decisions
 
