@@ -14,7 +14,7 @@ Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md
 
 | Feature | Decisions |
 | --- | --- |
-| [Accounts](requirements/accounts.md) | 01.1–01.6 |
+| [Accounts](requirements/accounts.md) | 01.1–01.6, 06.2 (default Cash account) |
 | [UI and UX](requirements/ui-ux.md) | 02.1–02.6 |
 | [Transactions](requirements/transactions.md) | 03.1, 03.2, 03.4, 03.5 |
 | [Categories](requirements/categories.md) | 03.3 |
@@ -23,7 +23,7 @@ Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3 |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
-| [User management](requirements/user-management.md) | 06.1 Approved. 06.2 and 06.3 Pending. |
+| [User management](requirements/user-management.md) | 06.1 and 06.2 Approved. 06.3 Pending. |
 
 ## Cross-feature dependencies
 
@@ -37,11 +37,12 @@ Follow the links in each feature module for the applicable rules. Use these entr
 - **Manual entry, recurring records and statement imports** share [field validation](requirements/transactions.md#032-transaction-fields-and-validation), [entry source classification](requirements/transactions.md#entry-source-classification) and [duplicate detection](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources). For linked records and destructive actions, check [import relationship matching](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching), [import rollback](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback), [reconciliation](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [recurring recovery](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).
 - **User-facing workflows** use the [UI and UX requirements](requirements/ui-ux.md) and the [design specification](../DESIGN.md) for responsive interaction and accessibility. **Financial data workflows** use the [privacy policy](PRIVACY.md), including [financial text validation](PRIVACY.md#financial-text-validation) and the applicable feature-specific policies.
 - **Financial feature access** depends on [authentication and session management](requirements/user-management.md#061-authentication-and-session-management) for verification, server-side authorisation and user-level data isolation across financial accounts, transactions, categories, recurring records, statement imports, Dashboard and Reports, and budgets. Apply the [PWA offline and caching requirements](requirements/ui-ux.md#023-platform-and-navigation) and the [session cleanup policies](PRIVACY.md#authentication-and-session-privacy) to financial screens, drafts and temporary state. Email changes, financial data export and account deletion require recent authentication.
+- **User onboarding** follows email verification and applies the approved [Cash account](requirements/accounts.md#default-cash-account-initialisation-and-correction), [category and subcategory defaults](requirements/categories.md#default-provisioning), [financial timezone](requirements/recurring-transactions.md#financial-timezone) and [appearance](requirements/ui-ux.md#024-appearance-and-theme). Transaction entry retains the [account selection priority](requirements/transactions.md#default-account-selection) with Income and Expense account preferences unset. After successful [workspace provisioning](requirements/user-management.md#provisioning-integrity), users can reach [Dashboard](requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) directly or use optional shortcuts to the approved account, transaction, statement import and budget workflows.
 
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- Decisions 06.2 and 06.3 and other remaining Phase 0 feature requirements and acceptance criteria. See the [Decision 06 record](DECISIONS.md#phase-0-user-management-decisions).
+- Decision 06.3 and other remaining Phase 0 feature requirements and acceptance criteria. See the [Decision 06 record](DECISIONS.md#phase-0-user-management-decisions).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements

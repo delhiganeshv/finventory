@@ -18,12 +18,18 @@
 
 - Derive balances from transactions and recalculate affected balances when transactions change.
 - Link both sides of each inter-account transfer. Exclude transfers, opening balances and credit card repayments from income and expense calculations. Exclude transfers from budget calculations.
-- Create a default Cash account during onboarding and support additional cash accounts.
+- Create the [default Cash account](#default-cash-account-initialisation-and-correction) during onboarding and support additional cash accounts.
 - Treat ATM withdrawals, cash deposits and wallet top-ups as transfers. Treat ATM charges as expenses.
 - Support explicit balance adjustments, cash reconciliation, negative bank balances and credit card overpayments.
 - Treat a refund as a reversal of its associated expense.
 - Apply [Decision 03.1](transactions.md#031-transaction-management-and-transaction-types) to transaction types, linked transaction changes and income and expense calculations.
 - Apply [Decision 03.6](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) to refund and transfer dependencies, linked charges and reversals, and reconciliation across account types.
+
+### Default Cash account initialisation and correction
+
+- Under [Decision 06.2](user-management.md#062-user-onboarding), initialise one default Cash account with a ₹0 opening balance and the current financial date in the initial `Asia/Kolkata` timezone as its opening balance date. Create it once per verified user as part of workspace provisioning. Preserve intentional deletion under the [approved account lifecycle](#014-account-lifecycle).
+- Allow the user to correct both the opening balance and opening balance date before associated transactions exist. Enforce this restriction when saving the correction. Use the updated amount as the account's starting balance and the updated date under the [existing transaction date validation rules](transactions.md#032-transaction-fields-and-validation).
+- Keep the opening balance as an account initialisation record under [Decision 03.1](transactions.md#031-transaction-management-and-transaction-types). Creating the Cash account or correcting its opening fields creates no financial transaction and does not contribute to income, expenses or budget utilisation.
 
 ## 01.4 Account lifecycle
 

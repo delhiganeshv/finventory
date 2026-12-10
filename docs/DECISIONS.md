@@ -117,7 +117,7 @@ On 10 December 2026, the project owner explicitly approved Decision 06.1 — Aut
 | Decision | Status | Requirements and acceptance criteria |
 | --- | --- | --- |
 | 06.1 — Authentication and Session Management | Approved | [User management requirements and essential acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [authentication and session privacy](PRIVACY.md#authentication-and-session-privacy) |
-| 06.2 — Onboarding | Pending | Product requirements and acceptance criteria await project owner approval. |
+| 06.2 — User Onboarding | Approved | The project owner explicitly approved the onboarding flow, workspace defaults, dismissible welcome guidance, provisioning integrity and privacy in the Decision 06.2 documentation brief on 10 December 2026. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding) and [Cash account rules](requirements/accounts.md#default-cash-account-initialisation-and-correction). |
 | 06.3 — Settings | Pending | Product requirements and acceptance criteria await project owner approval. |
 
 ## Approved Git workflow

@@ -29,7 +29,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Budget Monitoring, Alerts and Lifecycle (05.3) | Approved by the project owner. See the [monitoring, thresholds, lifecycle and category dependencies](requirements/budgets.md#053-budget-monitoring-alerts-and-lifecycle). |
 | Decision 05 Budget Management closure | Complete. The project owner approved all three decisions [05.1–05.3](DECISIONS.md#phase-0-budget-management-decisions). [Screen layouts, component styling and technical design](requirements/budgets.md#scope-and-deferred-work) remain deferred. |
 | Authentication and Session Management (06.1) | Approved by the project owner. See the [requirements and essential acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [privacy policy](PRIVACY.md#authentication-and-session-privacy). [Technical choices](requirements/user-management.md#scope-and-deferred-work) are deferred. |
-| Onboarding (06.2) and Settings (06.3) | Pending [project owner approval](DECISIONS.md#phase-0-user-management-decisions). |
+| User Onboarding (06.2) | Approved by the project owner. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding). [Google Stitch screen design, welcome component styling and provisioning implementation](requirements/user-management.md#onboarding-scope-and-deferred-work) are deferred. |
+| Settings (06.3) | Pending [project owner approval](DECISIONS.md#phase-0-user-management-decisions). |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

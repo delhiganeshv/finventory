@@ -18,6 +18,11 @@
 - Require HTTPS, server-side authentication and resource-level authorisation to isolate each user's financial data. Require recent authentication for sensitive operations, including email changes, financial data export and account deletion.
 - Prohibit offline access to financial records. Keep financial records and authenticated responses out of persistent browser caches, including service worker caches. Clear temporary financial information and unsaved drafts on logout or session expiry. Invalidate all existing authenticated sessions after a successful password reset.
 
+## Onboarding privacy
+
+- [Decision 06.2](requirements/user-management.md#062-user-onboarding) requires email verification before workspace initialisation. Onboarding collects no additional personal information, financial profiles, location information or banking credentials and includes no surveys or tracking permission requests.
+- Initialise `Asia/Kolkata` directly as the [financial timezone preference](#financial-timezone-preference). Do not infer it from device location. Any future onboarding profiling requires separate approval and must comply with the approved privacy policies.
+
 ## Transaction privacy restrictions
 
 Decision 03.2 prohibits collecting or retaining the following through transaction entry and import.

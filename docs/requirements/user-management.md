@@ -53,3 +53,54 @@ Use synthetic accounts and financial records for verification.
 | Essential | Email authentication, verification, password recovery, session management and financial data isolation. |
 | Deferred | At technical design and implementation planning, resolve authentication provider, hashing algorithms, token management, session storage, email delivery provider, exact rate limits and technical security mechanisms. |
 | Future | Social login, email magic links, passkeys, MFA, device management dashboard and biometric application lock. |
+
+## 06.2 User Onboarding
+
+### Onboarding flow
+
+- Complete email verification under [Decision 06.1](#061-authentication-and-session-management) before initialising the financial workspace. Automatically provision the approved accounts, categories, subcategories and preferences.
+- After successful provisioning, take the user to [Dashboard](dashboard-reporting.md#041-dashboard-content-and-financial-overview) without requiring any additional financial setup. Offer optional, dismissible welcome guidance.
+
+### Default workspace
+
+| Area | Initial configuration |
+| --- | --- |
+| Accounts | One default Cash account with a ₹0 opening balance dated on the current financial date at initialisation. Allow the user to correct the amount and date before associated transactions exist. See the [Cash account rules](accounts.md#default-cash-account-initialisation-and-correction). |
+| Currency and timezone | INR and [Asia/Kolkata](recurring-transactions.md#financial-timezone). |
+| Appearance | [System appearance](ui-ux.md#024-appearance-and-theme). |
+| Categories and subcategories | The [approved Decision 03.3 defaults](categories.md#default-provisioning), including separate system-required Income and Expense Uncategorized categories. |
+| Default transaction accounts | Leave the default Income and Expense account preferences unset. Apply the existing [account selection priority](transactions.md#default-account-selection) during transaction entry. |
+| Financial activity | Start with no budgets, recurring rules or financial transactions. Never automatically create sample financial transactions. |
+
+### Welcome guidance
+
+Offer optional shortcuts to [add a financial account](accounts.md#014-account-lifecycle), [record a transaction](transactions.md#034-transaction-entry-experience), [import a statement](statement-imports.md#038-statement-imports-and-duplicate-detection), [create a budget](budgets.md#051-budget-types-limits-and-periods) or go directly to Dashboard. Allow users to dismiss the guidance and continue to Dashboard without choosing a setup action. Keep dismissed guidance from reappearing on subsequent visits. Apply the approved [responsive and accessibility requirements](ui-ux.md) and defer final screen design to Google Stitch.
+
+### Provisioning integrity
+
+- Initialise default records only once per user. Prevent duplicates during retries and concurrent logins.
+- Keep partially initialised workspaces inaccessible, including through direct financial requests. Let users retry safely after a provisioning failure.
+- Never recreate intentionally deleted default accounts, categories or subcategories during later logins or retries. Apply the approved lifecycle and deletion rules for these records.
+
+### Onboarding privacy
+
+Collect no additional personal information, financial profiles, location information or banking credentials. Include no surveys or tracking permission requests. Use the approved timezone default directly. Apply the [onboarding privacy policy](../PRIVACY.md#onboarding-privacy) and the authentication and session requirements in Decision 06.1.
+
+### Essential onboarding acceptance criteria
+
+Use synthetic users and financial data for verification.
+
+- **Verification and access.** An unverified user has no provisioned workspace and cannot access financial features. After verification and completion of the Decision 06.1 account activation requirements, a user can reach Dashboard as soon as provisioning succeeds, without completing any financial setup.
+- **Approved defaults.** A new workspace has one Cash account with an opening balance of ₹0 and an opening date matching the current date in `Asia/Kolkata`, even when the device shows a different date. Currency is INR, appearance is System, and the Decision 03.3 categories and subcategories are present with the approved hierarchy. The Income and Expense account preferences are unset. There are no budgets, recurring rules or financial transactions, including samples.
+- **Cash corrections.** Before any associated transaction exists, a user can correct the Cash account's opening balance and date. The corrected amount sets its starting balance and contributes no income, expense or transaction activity. While an associated transaction exists, both opening fields reject edits.
+- **Welcome guidance.** Each of the five shortcuts is available and opens its corresponding approved workflow or Dashboard. Skipping or dismissing guidance reaches Dashboard without creating any additional financial records. Dismissed guidance stays hidden on return and subsequent sign-ins.
+- **Safe provisioning and recovery.** Concurrent logins and repeated requests create one complete set of defaults per user. A simulated provisioning failure leaves no accessible partial workspace. A safe retry makes the workspace accessible with one complete set of defaults and no duplicate records. Later retries and sign-ins preserve existing data and do not restore default accounts, categories or subcategories intentionally deleted under their approved lifecycle rules.
+- **Privacy.** Verification and provisioning complete without additional personal information, financial profiles, location information, banking credentials or surveys. Onboarding requests no location or tracking permission, and device location is unnecessary to set the financial timezone.
+
+### Onboarding scope and deferred work
+
+| Classification | Scope |
+| --- | --- |
+| Essential | Automatic provisioning, approved defaults, dismissible welcome guidance and safe provisioning recovery. |
+| Deferred | Final Google Stitch screen design and welcome component styling during design. Provisioning implementation mechanism during technical design. |
+| Future | Interactive tours, personalised onboarding, demo workspaces and guided financial planning. Any future profiling requires separate approval and must comply with the approved privacy policies. |
