@@ -4,7 +4,7 @@
 
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
 - Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. See [Statement import privacy](#statement-import-privacy).
-- Validate and sanitise manually entered and imported transaction descriptions. Prevent prohibited identifiers and credentials from entering retained transaction descriptions.
+- Apply layered, deterministic policy to financial text as described in [Financial text validation](#financial-text-validation).
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs.
 - Use exclusively synthetic financial data in development and testing, including fixtures, examples and debugging.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
@@ -19,7 +19,26 @@ Decision 03.2 prohibits collecting or retaining the following through transactio
 - Merchant contact information and geolocation.
 - Any identifiers or credentials prohibited by the approved policies above. Payment methods must never collect payment credentials or sensitive payment identifiers.
 
-Apply privacy validation and sanitisation to descriptions from both manual entry and statement import. See [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
+Apply [financial text validation](#financial-text-validation) to descriptions from both manual entry and statement import, including edits. See [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation) for the description length limit and related validation requirements.
+
+## Financial text validation
+
+Apply Decision 03.R.09 to manual and imported transaction descriptions and edits, account names, category and subcategory names, recurring rule names and descriptions, and categorisation keywords and phrases.
+
+- Use deterministic local sanitisation and validation with fail-closed behaviour. Revalidate permitted submitted fields at the server boundary. Never transmit locally rejected descriptions or allow privacy validation to be bypassed.
+- Remove or reject PAN, Aadhaar, bank account numbers, full or masked card numbers, UPI IDs, UTR numbers and other external references, mobile numbers, email addresses, banking credentials, OTPs, names of people identified in statements, and any other potentially sensitive identifiers that cannot safely be retained. Preserve safe merchant names and meaningful general transaction context.
+- Use the temporary outcomes **Safe**, **Sanitised**, **Uncertain** and **Prohibited**. An uncertain value requires correction or removal. Reject prohibited values. Allow optional descriptions to be cleared if safe sanitisation is uncertain. Require correction of mandatory names and never silently clear them.
+- Reject affected submissions when server validation fails. Apply all-or-nothing persistence to imports. Never keep rejected values for debugging or reproduce them in errors, logs or analytics. Deterministic sanitisation has limited coverage and must never be presented as detecting every possible sensitive value.
+
+### Acceptance criteria
+
+- Use only synthetic inputs. Cover standard, masked and separated identifiers, several identifiers in one field, Unicode, whitespace and punctuation variations, and legitimate merchant names and numbers. Safe values retain meaningful context and repeating sanitisation yields the same result.
+- Locally rejected descriptions produce no network submission. An uncertain optional description can be cleared, and a mandatory name needs correction. In synthetic client validation bypass checks, server validation rejects unsafe permitted fields without reproducing the rejected values. One failing approved import candidate blocks persistence of the entire batch. Inspect logs, analytics and errors for leakage and verify rejected text is absent.
+- Exact patterns, algorithms, shared validation mechanisms and measurable accuracy criteria remain pending technical design.
+
+## Financial timezone preference
+
+Store only the selected financial timezone. Never request location permission, track location or retain timezone history. The setting changes only with explicit user confirmation. See the [financial timezone requirements](REQUIREMENTS.md#financial-timezone).
 
 ## Category name privacy
 
@@ -35,7 +54,7 @@ Keep search history temporary. Never persist it or expose transaction search que
 
 ## Recurring transactions and notifications
 
-Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve the approved permanent financial data deletion rights for recurring data. See [Decision 03.7](REQUIREMENTS.md#037-recurring-transactions).
+Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve permanent financial data deletion rights for recurring data. On transaction deletion, remove its occurrence association and keep no hidden copy of the deleted transaction. Use only permitted occurrence information when offering Record Again. Import rollback may restore a prior unresolved occurrence where safe. See [Record Deleted and manual recovery](REQUIREMENTS.md#record-deleted-and-manual-recovery).
 
 ## Statement import privacy
 
@@ -46,11 +65,11 @@ Apply the approved financial data and privacy validation rules to recurring rule
 - Submit only explicitly approved, sanitised transaction records for persistence. Approved fields include transaction date, optional time, amount, financial direction, sanitised description, payment method, category, subcategory and internal account relationships. The server revalidates the approved records before saving.
 - Use running balances and statement periods only for temporary local processing.
 - Never transmit or persist originals, original filenames, passwords, raw extracted text, account holder names extracted from statements, account or card numbers, UPI IDs, UTR numbers, customer identifiers or other prohibited external references. Never retain hashes of external transaction identifiers or original statement fingerprints.
-- Retain only the [approved minimal batch metadata and internal associations](REQUIREMENTS.md#0388-import-history-failure-recovery-and-rollback) for history. Keep excluded candidate details out of permanent history. Allow independent history deletion, which removes batch rollback capability. Preserve financial data deletion rights.
+- Retain only the [approved minimal batch metadata and internal associations](REQUIREMENTS.md#0388-import-history-failure-recovery-and-rollback) for history. Keep excluded candidate details out of permanent history. Allow independent deletion of selected import history metadata and matching associations. Warn that this removes batch rollback capability and import provenance. Preserve financial transactions and refund, transfer and recurring relationships. Revalidate remaining dependencies before subsequent rollback and preserve financial data deletion rights. See [cross-batch rollback](REQUIREMENTS.md#cross-batch-rollback-and-dependency-resolution).
 
 ### Sanitisation and password handling
 
-- Use deterministic, non-AI sanitisation that removes prohibited identifiers while preserving meaningful context. Flag uncertain results and let users correct or clear descriptions. Descriptions are optional. Reject descriptions that fail privacy validation and enforce the 250-character limit under [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation). Revalidate at the server boundary and keep prohibited values out of error messages.
+- Use the deterministic, non-AI [financial text validation rules](#financial-text-validation). Flag uncertain results and let users correct or clear descriptions. Descriptions are optional. Reject descriptions that fail privacy validation and enforce the 250-character limit under [Decision 03.2](REQUIREMENTS.md#032-transaction-fields-and-validation). Revalidate at the server boundary and keep prohibited values out of error messages.
 - Request passwords only when needed and handle validation and unlocking locally. Mask passwords by default, offer a visibility toggle and allow retries after incorrect passwords. Clear them immediately after unlocking or cancellation. Never transmit, persist or log them.
 
 ### Temporary processing and file safety
@@ -72,6 +91,6 @@ Apply the approved financial data and privacy validation rules to recurring rule
 
 ## Pending decisions
 
-- Which remaining financial fields are permitted, and what detailed sanitisation patterns and validation methods apply to transaction descriptions and rule text? See the [Decision 03.8 details for human review](REQUIREMENTS.md#decision-038-details-for-human-review).
+- Which remaining fields are permitted outside the approved scope, and which technical sanitisation and verification mechanisms should apply? See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
 - What data is included in export and permanent deletion?
 - Will backups exist? If so, what retention period applies, when do deleted records expire from backups, and how will restores respect earlier deletions?

@@ -69,7 +69,17 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.8.6 Transfer, Refund and Recurring Transaction Matching | Approved | Project owner approval on 10 December 2026. See [Transfer, Refund and Recurring Transaction Matching](REQUIREMENTS.md#0386-transfer-refund-and-recurring-transaction-matching). |
 | 03.8.7 Import Review, Validation and Confirmation | Approved | Project owner approval on 10 December 2026. See [Import Review, Validation and Confirmation](REQUIREMENTS.md#0387-import-review-validation-and-confirmation). |
 | 03.8.8 Import History, Failure Recovery and Rollback | Approved | Project owner approval on 10 December 2026. See [Import History, Failure Recovery and Rollback](REQUIREMENTS.md#0388-import-history-failure-recovery-and-rollback). |
-| Transaction and category details | Pending | See [pending transaction and category decisions](REQUIREMENTS.md#pending-transaction-and-category-decisions) for the open follow-up decisions. |
+| 03.R.01 Transfer Reversals Involving Archived Accounts | Approved | The project owner explicitly approved this clarification. See [transfer editing and deletion](REQUIREMENTS.md#0364-transfer-editing-and-deletion). |
+| 03.R.02 Credit Card Refund Allocation Across Statements | Approved | The project owner explicitly approved this clarification. See [credit card refund allocation](REQUIREMENTS.md#credit-card-refund-allocation). |
+| 03.R.03 Available Credit Presentation After Overpayment | Approved | The project owner explicitly approved this clarification. See [credit card metrics and presentation](REQUIREMENTS.md#credit-card-metrics-and-presentation). |
+| 03.R.04 Recurring Transaction Source Filter | Approved | The project owner explicitly approved this clarification. See [entry source classification](REQUIREMENTS.md#entry-source-classification). |
+| 03.R.05 Default Next Recurring Occurrence | Approved | The project owner explicitly approved this clarification. See [frequency and scheduling rules](REQUIREMENTS.md#0373-frequency-and-scheduling-rules). |
+| 03.R.06 Failed Occurrences in Projected Totals | Approved | The project owner explicitly approved this clarification. See [actual and expected totals](REQUIREMENTS.md#actual-and-expected-totals). |
+| 03.R.07 Financial Timezone and Timezone Changes | Approved | The project owner explicitly approved this clarification. See [financial timezone](REQUIREMENTS.md#financial-timezone). |
+| 03.R.08 Occurrence Status After Transaction Deletion | Approved | The project owner explicitly approved this clarification. See [Record Deleted and manual recovery](REQUIREMENTS.md#record-deleted-and-manual-recovery). |
+| 03.R.09 Description Sanitisation Verification | Approved | The project owner explicitly approved this clarification. See [financial text validation](PRIVACY.md#financial-text-validation). |
+| 03.R.10 Cross-Batch Rollback Dependencies | Approved | The project owner explicitly approved this clarification. See [cross-batch rollback and dependency resolution](REQUIREMENTS.md#cross-batch-rollback-and-dependency-resolution). |
+| Remaining Decision 03 product questions and technical design | Pending | See [product questions](REQUIREMENTS.md#decision-03-product-questions-for-human-review) and [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
 
 ## Approved Git workflow
 
