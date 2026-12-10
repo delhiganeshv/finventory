@@ -22,8 +22,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Decision 03 primary requirements and closure review | Complete. All eleven clarifications 03.R.01–03.R.11 are [Approved](DECISIONS.md#phase-0-transaction-decisions). The documentation was merged into `main` in [PR #8](https://github.com/delhiganeshv/finventory/pull/8). |
 | Remaining Decision 03 product refinements | Deferred — Pending Approval at the [design or planning stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). Human approval is required before implementing the affected functionality. |
 | Search, filtering, pagination, recurring scheduling, import parsing and other Decision 03 implementation details | Pending [technical design](REQUIREMENTS.md#deferred-decision-03-technical-design) |
-| Decision 04 dashboard and reporting discussion scope | Approved for topics 04.1–04.3. Budget management remains a separate decision. See [Decision 04](DECISIONS.md#phase-0-dashboard-and-reporting-decisions). |
-| Decision 04 functional requirements and acceptance criteria | Pending human approval for all three topics. |
+| Decision 04 dashboard and financial reporting product discussions | Complete. The project owner approved 04.1–04.3. See the [functional requirements and essential acceptance criteria](REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements). |
+| Decision 04 product refinements and report downloads | Deferred — Pending Approval at the [design, planning or data export stages](REQUIREMENTS.md#deferred-decision-04-product-refinements-and-future-scope). Budget management remains a separate decision. |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

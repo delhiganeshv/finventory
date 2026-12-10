@@ -88,13 +88,14 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 
 ## Phase 0 dashboard and reporting decisions
 
-The Decision 04 discussion scope is **Approved** (project owner, 10 December 2026). Functional requirements and acceptance criteria for each topic remain pending human approval. Budget management remains a separate decision.
+The project owner approved the discussion scope and explicitly approved all three Decision 04 functional decisions. The functional approvals were recorded on 10 December 2026. Decision 04 product discussions are complete. Budget management remains a separate decision.
 
-| Decision | Functional requirements and acceptance criteria |
-| --- | --- |
-| 04.1 — Dashboard Content and Financial Overview | Pending |
-| 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Pending |
-| 04.3 — Reporting Periods, Filters and Transaction Drill-down | Pending |
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 04.1 — Dashboard Content and Financial Overview | Approved | [Dashboard Content and Financial Overview](REQUIREMENTS.md#041-dashboard-content-and-financial-overview) |
+| 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Approved | [Income and Expense Reporting](REQUIREMENTS.md#042-income-and-expense-reporting) |
+| 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](REQUIREMENTS.md#043-reporting-periods-filters-and-transaction-drill-down) |
+| Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements, report downloads and future scope](REQUIREMENTS.md#deferred-decision-04-product-refinements-and-future-scope) |
 
 ## Approved Git workflow
 

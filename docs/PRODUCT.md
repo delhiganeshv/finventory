@@ -8,6 +8,8 @@ Prioritise simplicity, privacy, maintainability and extensibility. The [privacy 
 
 Phase 0 includes approved [financial account requirements](REQUIREMENTS.md#approved-financial-account-requirements), [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements) and a [PWA and UI/UX direction](REQUIREMENTS.md#approved-ui-and-ux-requirements).
 
+The [approved dashboard and financial reporting requirements](REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. Budget management remains a separate decision.
+
 ## Pending decisions
 
 - Which users and expense tracking needs should the first release serve?

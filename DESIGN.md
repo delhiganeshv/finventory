@@ -83,6 +83,8 @@ Apply the [Decision 03.4 transaction entry requirements](docs/REQUIREMENTS.md#03
 
 Apply the [Decision 03.5 responsive history requirements](docs/REQUIREMENTS.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
 
+Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports](docs/REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements). Preserve access to filters, subcategory expansion and drill-down across viewport sizes. Pair charts with accessible numerical equivalents, make signs and incomplete periods discernible without colour, and make interactive chart items and their equivalent controls keyboard accessible.
+
 | Layout | Mobile, below 640 px | Tablet, 640–1023 px | Desktop, 1024 px and above |
 | --- | --- | --- | --- |
 | Page | Fluid single column, 16 px outer margins and 12 px gaps between cards | 24 px outer margins and adaptive two-column summary and account grids | Responsive 12-column grid, 24–32 px outer margins and 1200 px maximum content width |
