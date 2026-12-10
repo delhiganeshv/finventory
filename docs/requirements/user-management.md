@@ -1,0 +1,164 @@
+# User management
+
+[Requirements index](../REQUIREMENTS.md) · [Decision log](../DECISIONS.md#phase-0-user-management-decisions) · [Privacy policy](../PRIVACY.md#authentication-and-session-privacy)
+
+## 06.1 Authentication and Session Management
+
+### Registration and login
+
+- Support registration and login with email and password. Collect only essential authentication information.
+- Require password confirmation during registration and discard the confirmation value without storing it. Do not require a display name or collect mobile numbers, dates of birth or identity verification documents.
+- Require acceptance of the applicable Terms of Service and Privacy Policy before account activation. Require email verification before granting access to financial features.
+
+### Password policy
+
+- Require at least 15 characters and support passwords of at least 64 characters without truncation. Do not impose character composition rules or periodic password changes. Reject common or compromised passwords.
+- Support password visibility controls, password managers and autofill. Apply the approved [responsive interaction and accessibility requirements](ui-ux.md).
+- Rate-limit failed authentication attempts. Store passwords only as secure salted hashes and never retain plaintext passwords.
+
+### Verification and recovery
+
+- Allow users to request another verification email, subject to rate limits.
+- Provide password recovery through time-limited, single-use email reset links. Invalidate all existing authenticated sessions on successful password reset.
+- Use generic responses for failed login, password reset requests and verification email resend requests to prevent account enumeration.
+- Exclude security questions, recovery phone numbers and identity document verification.
+
+### Sessions and financial access
+
+- Expire sessions after 30 minutes of inactivity or 7 days from authentication, whichever comes first. Require authentication again after expiry.
+- Allow concurrent authenticated sessions on multiple devices. Provide logout for the current device and logout for all devices.
+- On logout or session expiry, clear temporary financial information and unsaved drafts, including [transaction drafts](../PRIVACY.md#unsaved-transaction-information), [import review data](../PRIVACY.md#temporary-processing-and-file-safety) and [report filters](../PRIVACY.md#transaction-history-search-and-summaries). Prohibit offline access to financial records.
+
+### Security and privacy
+
+- Require HTTPS. Enforce authentication and resource-level authorisation on the server and strictly isolate each user's financial data.
+- Require recent authentication before sensitive operations, including email changes, financial data export and account deletion.
+- Keep authentication secrets and financial information out of application logs, analytics, AI services and persistent browser caches. Apply the [authentication and session privacy policy](../PRIVACY.md#authentication-and-session-privacy).
+
+### Essential acceptance criteria
+
+Use synthetic accounts and financial records for verification.
+
+- **Registration and activation.** A user can register with an email, a valid password and matching confirmation, without a display name, mobile number, date of birth or identity document. A mismatched confirmation blocks registration and the confirmation is never stored. Omitting either required policy acceptance prevents activation. An unverified user cannot access financial features, including through direct server requests. After fulfilling both gates, the user can log in with email and password and access their financial features.
+- **Password rules and usability.** Reject a 14-character password and accept otherwise valid 15- and 64-character passwords without truncation or mandatory character mixes. Reject common or compromised passwords at registration and reset. Verify there is no periodic change requirement. Verify visibility controls, password manager use and autofill. Repeated failed login attempts are rate-limited. Stored credentials use secure salted hashes and contain no plaintext passwords or confirmation values.
+- **Verification and recovery.** Verification email resends are rate-limited. A valid reset link works once, and expired or used links cannot reset a password. After a successful reset, previously authenticated sessions on all devices lose access. Failed login, reset request and verification resend responses do not reveal whether an email is registered. Recovery requires no security questions, phone numbers or identity documents.
+- **Session lifecycle.** With two devices signed in, logging out from one ends only its session. Logging out from all devices ends both. A session expires at 30 minutes of inactivity, and continued activity cannot extend it past 7 days. Expired sessions require authentication again. Logout and expiry clear temporary financial information and drafts. Financial records cannot be viewed offline, including from previously visited screens or cached responses.
+- **Authorisation and recent authentication.** Financial access requires HTTPS and valid server-side authentication. With two synthetic users, direct requests for the other user's financial resources cannot read or change them. An otherwise valid session without recent authentication cannot change the email address, export financial data or delete the account until the user authenticates again.
+- **Data exposure.** Inspect application logs, analytics, AI service payloads and persistent browser caches, including service worker caches, during normal and failed flows. Verify that authentication secrets and financial information are absent.
+
+### Scope and deferred work
+
+| Classification | Scope |
+| --- | --- |
+| Essential | Email authentication, verification, password recovery, session management and financial data isolation. |
+| Deferred | At technical design and implementation planning, resolve authentication provider, hashing algorithms, token management, session storage, email delivery provider, exact rate limits and technical security mechanisms. |
+| Future | Social login, email magic links, passkeys, MFA, device management dashboard and biometric application lock. |
+
+## 06.2 User Onboarding
+
+### Onboarding flow
+
+- Complete email verification under [Decision 06.1](#061-authentication-and-session-management) before initialising the financial workspace. Automatically provision the approved accounts, categories, subcategories and preferences.
+- After successful provisioning, take the user to [Dashboard](dashboard-reporting.md#041-dashboard-content-and-financial-overview) without requiring any additional financial setup. Offer optional, dismissible welcome guidance.
+
+### Default workspace
+
+| Area | Initial configuration |
+| --- | --- |
+| Accounts | One default Cash account with a ₹0 opening balance dated on the current financial date at initialisation. Allow the user to correct the amount and date before associated transactions exist. See the [Cash account rules](accounts.md#default-cash-account-initialisation-and-correction). |
+| Currency and timezone | INR and [Asia/Kolkata](recurring-transactions.md#financial-timezone). |
+| Appearance | [System appearance](ui-ux.md#024-appearance-and-theme). |
+| Categories and subcategories | The [approved Decision 03.3 defaults](categories.md#default-provisioning), including separate system-required Income and Expense Uncategorized categories. |
+| Default transaction accounts | Leave the default Income and Expense account preferences unset. Apply the existing [account selection priority](transactions.md#default-account-selection) during transaction entry. |
+| Financial activity | Start with no budgets, recurring rules or financial transactions. Never automatically create sample financial transactions. |
+
+### Welcome guidance
+
+Offer optional shortcuts to [add a financial account](accounts.md#014-account-lifecycle), [record a transaction](transactions.md#034-transaction-entry-experience), [import a statement](statement-imports.md#038-statement-imports-and-duplicate-detection), [create a budget](budgets.md#051-budget-types-limits-and-periods) or go directly to Dashboard. Allow users to dismiss the guidance and continue to Dashboard without choosing a setup action. Keep dismissed guidance from reappearing on subsequent visits. Apply the approved [responsive and accessibility requirements](ui-ux.md) and defer final screen design to Google Stitch.
+
+### Provisioning integrity
+
+- Initialise default records only once per user. Prevent duplicates during retries and concurrent logins.
+- Keep partially initialised workspaces inaccessible, including through direct financial requests. Let users retry safely after a provisioning failure.
+- Never recreate intentionally deleted default accounts, categories or subcategories during later logins or retries. Apply the approved lifecycle and deletion rules for these records.
+
+### Onboarding privacy
+
+Collect no additional personal information, financial profiles, location information or banking credentials. Include no surveys or tracking permission requests. Use the approved timezone default directly. Apply the [onboarding privacy policy](../PRIVACY.md#onboarding-privacy) and the authentication and session requirements in Decision 06.1.
+
+### Essential onboarding acceptance criteria
+
+Use synthetic users and financial data for verification.
+
+- **Verification and access.** An unverified user has no provisioned workspace and cannot access financial features. After verification and completion of the Decision 06.1 account activation requirements, a user can reach Dashboard as soon as provisioning succeeds, without completing any financial setup.
+- **Approved defaults.** A new workspace has one Cash account with an opening balance of ₹0 and an opening date matching the current date in `Asia/Kolkata`, even when the device shows a different date. Currency is INR, appearance is System, and the Decision 03.3 categories and subcategories are present with the approved hierarchy. The Income and Expense account preferences are unset. There are no budgets, recurring rules or financial transactions, including samples.
+- **Cash corrections.** Before any associated transaction exists, a user can correct the Cash account's opening balance and date. The corrected amount sets its starting balance and contributes no income, expense or transaction activity. While an associated transaction exists, both opening fields reject edits.
+- **Welcome guidance.** Each of the five shortcuts is available and opens its corresponding approved workflow or Dashboard. Skipping or dismissing guidance reaches Dashboard without creating any additional financial records. Dismissed guidance stays hidden on return and subsequent sign-ins.
+- **Safe provisioning and recovery.** Concurrent logins and repeated requests create one complete set of defaults per user. A simulated provisioning failure leaves no accessible partial workspace. A safe retry makes the workspace accessible with one complete set of defaults and no duplicate records. Later retries and sign-ins preserve existing data and do not restore default accounts, categories or subcategories intentionally deleted under their approved lifecycle rules.
+- **Privacy.** Verification and provisioning complete without additional personal information, financial profiles, location information, banking credentials or surveys. Onboarding requests no location or tracking permission, and device location is unnecessary to set the financial timezone.
+
+### Onboarding scope and deferred work
+
+| Classification | Scope |
+| --- | --- |
+| Essential | Automatic provisioning, approved defaults, dismissible welcome guidance and safe provisioning recovery. |
+| Deferred | Final Google Stitch screen design and welcome component styling during design. Provisioning implementation mechanism during technical design. |
+| Future | Interactive tours, personalised onboarding, demo workspaces and guided financial planning. Any future profiling requires separate approval and must comply with the approved privacy policies. |
+
+## 06.3 User Settings
+
+### Settings organisation
+
+Provide a central Settings page with Account, Security, Appearance, Financial Preferences, and Data & Privacy. Provide equivalent functionality on mobile and desktop under the approved [responsive and accessibility requirements](ui-ux.md). Keep [statement categorisation rule management](statement-imports.md#rule-management) accessible within Settings as approved in Decision 03.8.
+
+### Account
+
+- Let users view and change their registered email address. Require recent authentication and verify the new address before it replaces the current one. If the change fails or remains incomplete, preserve access using the current address. Notify the previous address after a successful change.
+- Exclude display names, profile pictures, mobile numbers and additional personal information.
+
+### Security
+
+- Let users change their password after confirming their existing password. Apply the [approved password policy](#password-policy). After a successful password change, invalidate other authenticated sessions. Password recovery continues to follow the [Decision 06.1 reset rules](#verification-and-recovery).
+- Provide current-device logout and logout from all devices under the [approved session rules](#sessions-and-financial-access). Require recent authentication for sensitive operations under [Decision 06.1](#security-and-privacy).
+
+### Appearance
+
+- Reuse the approved [Light, Dark and System appearance options](ui-ux.md#024-appearance-and-theme). Default to System.
+- Synchronise the selected appearance across authenticated devices. In System mode, each device follows its own system appearance preference.
+
+### Financial preferences
+
+- Use INR, Indian number formatting and the Indian financial year from 1 April through 31 March as fixed application conventions. Apply the existing [financial year date presets](transactions.md#date-navigation-and-grouping).
+- Support the approved [financial timezone preference](recurring-transactions.md#financial-timezone), defaulting to `Asia/Kolkata`. Preserve explicit confirmation, the rules for future scheduling and reminder eligibility, and the treatment of historical transaction dates, scheduling anchors and existing occurrence dates.
+- Let users independently set or clear optional default Income and Expense accounts. Accept only eligible active accounts. Apply the approved [transaction account selection priority](transactions.md#default-account-selection), including fallback when a preferred account is unavailable.
+
+### Data & Privacy
+
+- Provide access to financial data export, permanent user account deletion, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion.
+- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Defer the detailed requirements for export, deletion and backups to Decision 07. Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
+
+### Settings persistence
+
+- Save each setting independently, without a global Save action. Require explicit confirmation for sensitive changes.
+- Apply successfully saved preferences immediately on the device that saved them and synchronise them across authenticated devices. Preserve previously saved values when an update fails.
+- Enforce server-side validation and authorisation. Persist only approved preferences and essential authentication information.
+
+### Essential Settings acceptance criteria
+
+Use synthetic users and financial data for verification.
+
+- **Settings access.** The five sections provide equivalent functionality on mobile and desktop. Statement categorisation rule management remains accessible. Account shows the registered email address and offers no display name, profile picture, mobile number or other personal profile fields.
+- **Email changes.** Without recent authentication or verification of the new address, the registered address cannot be replaced. Failed and incomplete changes preserve access through the current address. A successfully verified change updates the registered address and sends notice to the previous address.
+- **Password and sessions.** Reject a password change with an incorrect current password or a new password that fails the approved policy. A successful change invalidates other sessions while preserving the session that made the change. Verify that current-device logout and logout from all devices follow Decision 06.1, including revocation for other devices when all-device logout is chosen.
+- **Appearance and persistence.** A new workspace defaults to System. With two authenticated devices using different system appearances, System follows each device's preference. Saving Light or Dark applies immediately on the device making the change and synchronises the selected option to the other device. Settings save independently, and a failed update preserves the last saved value.
+- **Financial conventions and timezone.** Display INR using Indian number formatting and use 1 April through 31 March for financial year periods. The timezone defaults to `Asia/Kolkata`. A confirmed change synchronises across authenticated devices and preserves historical transaction dates, scheduling anchors and existing occurrence dates while applying the approved scheduling and reminder rules. An unconfirmed change leaves the saved timezone in use.
+- **Default transaction accounts.** Set and clear the Income and Expense preferences independently and verify the saved choices on another authenticated device. Reject ineligible, archived and other users' accounts on the server. If a preference is cleared or becomes ineligible, transaction entry follows the approved priority and uses the next eligible option.
+- **Privacy and authorisation.** Data & Privacy provides access to export, permanent user account deletion and both policies. User account deletion and individual financial account deletion are separate actions. Export and user account deletion require recent authentication. Sensitive changes require explicit confirmation. The server rejects invalid or unauthorised updates, and persisted Settings data contains only approved preferences and essential authentication information.
+
+### Settings scope and deferred work
+
+| Classification | Scope |
+| --- | --- |
+| Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
+| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. Detailed export, deletion and backup requirements in Decision 07. |
+| Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |

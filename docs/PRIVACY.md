@@ -9,6 +9,26 @@
 - Use exclusively synthetic financial data in development and testing, including fixtures, examples and debugging.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## Authentication and session privacy
+
+[Decision 06.1](requirements/user-management.md#061-authentication-and-session-management) governs authentication and financial access.
+
+- Collect only essential authentication information. Require email verification for financial access and acceptance of the applicable Terms of Service and Privacy Policy for account activation. Do not require a display name or collect mobile numbers, dates of birth or identity verification documents. Exclude recovery phone numbers, security questions and identity document verification from recovery.
+- Use secure salted password hashing. Never retain plaintext passwords or registration password confirmations. Keep authentication secrets and financial information out of application logs, analytics, AI agents, external AI services and persistent browser caches.
+- Require HTTPS, server-side authentication and resource-level authorisation to isolate each user's financial data. Require recent authentication for sensitive operations, including email changes, financial data export and account deletion.
+- Prohibit offline access to financial records. Keep financial records and authenticated responses out of persistent browser caches, including service worker caches. Clear temporary financial information and unsaved drafts on logout or session expiry. Invalidate all existing authenticated sessions after a successful password reset.
+
+## Onboarding privacy
+
+- [Decision 06.2](requirements/user-management.md#062-user-onboarding) requires email verification before workspace initialisation. Onboarding collects no additional personal information, financial profiles, location information or banking credentials and includes no surveys or tracking permission requests.
+- Initialise `Asia/Kolkata` directly as the [financial timezone preference](#financial-timezone-preference). Do not infer it from device location. Any future onboarding profiling requires separate approval and must comply with the approved privacy policies.
+
+## Settings privacy
+
+- [Decision 06.3](requirements/user-management.md#063-user-settings) limits Settings persistence to approved preferences and essential authentication information. Synchronise saved preferences across authenticated devices and enforce server-side validation and authorisation. Exclude display names, profile pictures, mobile numbers and additional personal information. Apply the [financial timezone privacy policy](#financial-timezone-preference) to the stored timezone preference.
+- Require recent authentication for email changes and verify the new email address before replacing the current one. Preserve access through the current address when a change fails or remains incomplete. Notify the previous address after a successful change. Apply the [authentication and session privacy policy](#authentication-and-session-privacy) to password changes and session management.
+- Provide access to the Privacy Policy, Terms of Service, financial data export and permanent user account deletion. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion. Apply the approved privacy and data isolation policies. Decision 07 covers the detailed export, deletion and backup requirements.
+
 ## Transaction privacy restrictions
 
 Decision 03.2 prohibits collecting or retaining the following through transaction entry and import.

@@ -110,6 +110,18 @@ On 10 December 2026, the project owner explicitly approved Decision 05.1 — Bud
 
 Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred design and technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
 
+## Phase 0 user management decisions
+
+On 10 December 2026, the project owner explicitly approved Decision 06.1 — Authentication and Session Management in the Decision 06.1 documentation brief. The approval covers email and password authentication, verification and policy acceptance, minimal data collection, password policy and recovery, session management, and financial data security and privacy.
+
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 06.1 — Authentication and Session Management | Approved | [User management requirements and essential acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [authentication and session privacy](PRIVACY.md#authentication-and-session-privacy) |
+| 06.2 — User Onboarding | Approved | The project owner explicitly approved the onboarding flow, workspace defaults, dismissible welcome guidance, provisioning integrity and privacy in the Decision 06.2 documentation brief on 10 December 2026. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding) and [Cash account rules](requirements/accounts.md#default-cash-account-initialisation-and-correction). |
+| 06.3 — User Settings | Approved | The project owner explicitly approved Settings organisation, email and password management, appearance, financial preferences, data and privacy controls, and preference persistence and synchronisation in the Decision 06.3 documentation brief on 10 December 2026. See the [Settings requirements and essential acceptance criteria](requirements/user-management.md#063-user-settings) and [Settings privacy policy](PRIVACY.md#settings-privacy). |
+
+Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. Deferred screen design and technical choices remain open at their designated stages. Decision 07 covers detailed export, deletion and backup requirements.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.
