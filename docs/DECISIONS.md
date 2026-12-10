@@ -98,6 +98,18 @@ The project owner approved the discussion scope and explicitly approved all thre
 | 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) |
 | Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements, report downloads and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
 
+## Phase 0 budget management decisions
+
+On 10 December 2026, the project owner explicitly approved Decision 05.1 — Budget Types, Limits and Periods in the Decision 05.1 documentation brief.
+
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 05.1 — Budget Types, Limits and Periods | Approved | [Monthly overall and expense category budgets, limits and renewal](requirements/budgets.md#051-budget-types-limits-and-periods) |
+| 05.2 — Budget Utilisation and Financial Calculation Rules | Approved | The project owner explicitly approved the actual net expense basis, refund-date attribution, utilisation metrics, aggregation, recalculation and privacy in the Decision 05.2 documentation brief on 10 December 2026. See the [requirements and synthetic acceptance criteria](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules). |
+| 05.3 — Budget Monitoring, Alerts and Lifecycle | Approved | The project owner explicitly approved budget monitoring, Dashboard integration, fixed status thresholds, contextual warnings, lifecycle management and category dependencies in the Decision 05.3 documentation brief on 10 December 2026. See the [requirements and essential acceptance criteria](requirements/budgets.md#053-budget-monitoring-alerts-and-lifecycle). |
+
+Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred design and technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

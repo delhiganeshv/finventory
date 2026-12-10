@@ -44,6 +44,14 @@
 - Each drill-down shows the authorised records contributing to the selected value with the applicable filters. Net expense drill-down includes matching expenses and refund reversals. Returning restores the report period and filters during the same session.
 - Loading and failures have distinct states. No matching transactions show an actionable empty state, and a successful calculation that nets to zero shows zero. Session expiry and logout clear report filter state. Financial summaries and authenticated responses are unavailable from persistent device caches, and a user cannot access another user's reports or underlying transactions.
 
+## Budget summary (05.3)
+
+Under [Decision 05.3](budgets.md#053-budget-monitoring-alerts-and-lifecycle), show a compact summary of the configured current-month overall budget on Dashboard. Link it to the Budgets page and use the same overall budget calculations, status labels and [privacy rules](../PRIVACY.md#budget-privacy).
+
+### Essential acceptance criteria
+
+- With a current-month overall budget, Dashboard shows the compact summary and its link opens Budgets. Figures and status agree with the overall budget for that month on Budgets after financial changes. A category-only setup has no overall budget summary.
+
 ## Deferred Decision 04 product refinements and future scope
 
 These refinements are **Deferred — Pending Approval**. Obtain human approval before implementing the affected functionality.
@@ -54,4 +62,4 @@ These refinements are **Deferred — Pending Approval**. Obtain human approval b
 | Advanced filters, previous-period comparisons, merchant analytics, saved reports, configurable chart grouping and scheduled reports | Reporting design or later release planning |
 | Report downloads | Data export discussion |
 
-Savings goals, advanced forecasting, personalised recommendations and custom report builders are future enhancements outside the current scope. Budget management remains a separate decision. The [deferred Decision 03 product refinements](../REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their designated stages and approval requirements, including recurring projections across reporting periods.
+Savings goals, advanced forecasting, personalised recommendations and custom report builders are future enhancements outside the current scope. See [Decision 05](budgets.md) for budget management. The [deferred Decision 03 product refinements](../REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their designated stages and approval requirements, including recurring projections across reporting periods.
