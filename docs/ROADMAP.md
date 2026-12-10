@@ -20,9 +20,15 @@ Limit current work to documentation. Implementation requires separate approval a
 
 ## Proposed follow-on work
 
-1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) at their designated stages and obtain human approval before implementing the affected functionality.
-2. Review export, permanent deletion and backup retention under the approved privacy policy.
-3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
-4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
+1. Discuss functional requirements and acceptance criteria within the [approved Decision 04 discussion scope](DECISIONS.md#phase-0-dashboard-and-reporting-decisions).
+   - 04.1 — Dashboard Content and Financial Overview.
+   - 04.2 — Income and Expense Reporting, Category Breakdowns and Trends.
+   - 04.3 — Reporting Periods, Filters and Transaction Drill-down.
+
+   Functional requirements and acceptance criteria for all three topics remain pending human approval. Budget management remains a separate decision.
+2. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) at their designated stages and obtain human approval before implementing the affected functionality.
+3. Review export, permanent deletion and backup retention under the approved privacy policy.
+4. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
+5. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
 
 Dates, later phase scope and implementation sequencing are pending. See [Decisions](DECISIONS.md) for approval status.

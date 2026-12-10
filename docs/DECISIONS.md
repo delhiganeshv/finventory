@@ -81,10 +81,20 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.R.09 Description Sanitisation Verification | Approved | The project owner explicitly approved this clarification. See [financial text validation](PRIVACY.md#financial-text-validation). |
 | 03.R.10 Cross-Batch Rollback Dependencies | Approved | The project owner explicitly approved this clarification. See [cross-batch rollback and dependency resolution](REQUIREMENTS.md#cross-batch-rollback-and-dependency-resolution). |
 | 03.R.11 Signed Credit Card Balance Reconciliation | Approved | The project owner explicitly approved signed reconciliation, completing the Decision 03 functional clarifications. See [signed credit card balance reconciliation](REQUIREMENTS.md#signed-credit-card-balance-reconciliation). |
-| Decision 03 final closure and deferral of remaining refinements | Approved | The project owner closed the primary requirements and closure review. The [deferred refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) may remain open for the documentation pull request and require human approval before implementing the affected functionality. |
+| Decision 03 final closure and deferral of remaining refinements | Approved | The project owner closed the primary requirements and closure review. The documentation was merged into `main` in [PR #8](https://github.com/delhiganeshv/finventory/pull/8). The [deferred refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) still require human approval before implementation. |
 | Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
 | Decision 03 technical design | Pending | See [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
 | Revised requirements discussion workflow | Approved | The project owner approved the [requirements discussion principles](../AGENTS.md#requirements-discussions). |
+
+## Phase 0 dashboard and reporting decisions
+
+The Decision 04 discussion scope is **Approved** (project owner, 10 December 2026). Functional requirements and acceptance criteria for each topic remain pending human approval. Budget management remains a separate decision.
+
+| Decision | Functional requirements and acceptance criteria |
+| --- | --- |
+| 04.1 — Dashboard Content and Financial Overview | Pending |
+| 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Pending |
+| 04.3 — Reporting Periods, Filters and Transaction Drill-down | Pending |
 
 ## Approved Git workflow
 
@@ -100,5 +110,5 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 
 - Use `docs/decision-03-transaction-management` for all Decision 03.x documentation updates.
 - Commit each approved Decision 03.x separately on that branch.
-- The Decision 03 primary requirements and closure review are complete. The [deferred product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) may remain open for the documentation pull request. Opening the pull request targeting `main` and merging into `main` each require explicit user instruction.
+- Opening the pull request targeting `main` and merging into `main` each required explicit user instruction. The Decision 03 documentation was merged in [PR #8](https://github.com/delhiganeshv/finventory/pull/8).
 - Follow all other [AGENTS.md](../AGENTS.md) instructions.
