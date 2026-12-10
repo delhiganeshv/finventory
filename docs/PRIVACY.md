@@ -54,6 +54,10 @@ Keep search history temporary. Never persist it or expose transaction search que
 
 Apply the same financial summary restrictions to the [Dashboard and Reports](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements). Limit summaries and drill-down records to the authorised user in the authenticated application. Keep report filters in temporary session state and clear them on logout or session expiry. Keep financial report data and filter values out of logs, analytics and external AI services. Exclude financial data and authenticated responses from service worker caches.
 
+## Budget privacy
+
+Apply the [financial summary restrictions](#transaction-history-search-and-summaries) to budget limits, utilisation metrics and related financial information. Make budget information accessible only to the authorised user in the authenticated application. Keep it out of persistent device caches, service worker caches, application logs, analytics, AI agents and external AI services. See the [budget calculation requirements](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules).
+
 ## Recurring transactions and notifications
 
 Apply the approved financial data and privacy validation rules to recurring rule names and descriptions. Recurring searches inherit the [transaction search privacy rules](#transaction-history-search-and-summaries). Deliver recurring notifications only in the app and show financial details only inside the authenticated application. Automatic recording creates Finventory records and must never access banking services or initiate actual payments. Preserve permanent financial data deletion rights for recurring data. On transaction deletion, remove its occurrence association and keep no hidden copy of the deleted transaction. Use only permitted occurrence information when offering Record Again. Import rollback may restore a prior unresolved occurrence where safe. See [Record Deleted and manual recovery](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).

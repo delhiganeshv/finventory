@@ -105,7 +105,8 @@ On 10 December 2026, the project owner explicitly approved Decision 05.1 — Bud
 | Decision | Status | Requirements and acceptance criteria |
 | --- | --- | --- |
 | 05.1 — Budget Types, Limits and Periods | Approved | [Monthly overall and expense category budgets, limits and renewal](requirements/budgets.md#051-budget-types-limits-and-periods) |
-| 05.2 and 05.3 | Pending | [Utilisation calculations, alerts, historical limits and budget lifecycle behaviour](requirements/budgets.md#scope-and-pending-decisions) |
+| 05.2 — Budget Utilisation and Financial Calculation Rules | Approved | The project owner explicitly approved the actual net expense basis, refund-date attribution, utilisation metrics, aggregation, recalculation and privacy in the Decision 05.2 documentation brief on 10 December 2026. See the [requirements and synthetic acceptance criteria](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules). |
+| 05.3 | Pending | [Budget editing, historical limit handling, alerts and lifecycle behaviour](requirements/budgets.md#scope-and-pending-decisions) |
 
 ## Approved Git workflow
 
