@@ -14,15 +14,17 @@ The [transaction requirements](REQUIREMENTS.md#approved-transaction-requirements
 
 [Decision 03.8](REQUIREMENTS.md#038-statement-imports-and-duplicate-detection) approves on-device statement imports, local categorisation and duplicate and relationship matching, explicit review and approval, minimal history, safe retry and dependency-aware rollback. CSV, XLSX and recognised text PDF layouts, including password-protected statements, are in scope. Additional institution layouts can follow incrementally. Scanned files and OCR, other file formats, multiple files or accounts per session, banking integrations, scheduled import, AI-assisted processing, and persistent or cross-device drafts and recovery remain deferred. Review the deferred scope listed under each subdecision.
 
+[Decision 04](REQUIREMENTS.md#approved-dashboard-and-financial-reporting-requirements) approves the post-login Dashboard, income and expense reporting, and reporting periods, filters and transaction drill-down. Product discussions are complete. Budget management remains a separate decision.
+
 The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
 Limit current work to documentation. Implementation requires separate approval and approved mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Architectural changes require separate approval.
 
 ## Proposed follow-on work
 
-1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) at their designated stages and obtain human approval before implementing the affected functionality.
-2. Review export, permanent deletion and backup retention under the approved privacy policy.
-3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements. Production accessibility verification remains pending.
+1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) and [deferred Decision 04 product refinements](REQUIREMENTS.md#deferred-decision-04-product-refinements-and-future-scope) at their designated stages and obtain human approval before implementing the affected functionality.
+2. Review report downloads alongside data export, and review permanent deletion and backup retention under the approved privacy policy.
+3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements, including chart values, filter controls and report drill-down. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
 
 Dates, later phase scope and implementation sequencing are pending. See [Decisions](DECISIONS.md) for approval status.
