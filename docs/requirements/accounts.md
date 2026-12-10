@@ -9,7 +9,7 @@
 
 ## 01.2 Account information
 
-- Record the account name, type, opening balance and opening balance date. Use INR as the default currency.
+- Record the account name, type, opening balance and opening balance date. Use INR as the fixed currency under the [approved financial conventions](user-management.md#financial-preferences).
 - Allow an optional icon and colour. For credit cards, allow an optional credit limit, billing cycle and payment due dates.
 - Calculate outstanding liability, excess credit, available credit and utilisation under the [approved credit card metric rules](reconciliation.md#credit-card-metrics-and-presentation). Reject a configured credit limit of zero or less. Apply the [financial text validation policy](../PRIVACY.md#financial-text-validation) to account names.
 - Exclude account notes and sensitive banking identifiers. The [privacy policy](../PRIVACY.md) governs how account information is handled.

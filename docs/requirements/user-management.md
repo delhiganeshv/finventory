@@ -104,3 +104,61 @@ Use synthetic users and financial data for verification.
 | Essential | Automatic provisioning, approved defaults, dismissible welcome guidance and safe provisioning recovery. |
 | Deferred | Final Google Stitch screen design and welcome component styling during design. Provisioning implementation mechanism during technical design. |
 | Future | Interactive tours, personalised onboarding, demo workspaces and guided financial planning. Any future profiling requires separate approval and must comply with the approved privacy policies. |
+
+## 06.3 User Settings
+
+### Settings organisation
+
+Provide a central Settings page with Account, Security, Appearance, Financial Preferences, and Data & Privacy. Provide equivalent functionality on mobile and desktop under the approved [responsive and accessibility requirements](ui-ux.md). Keep [statement categorisation rule management](statement-imports.md#rule-management) accessible within Settings as approved in Decision 03.8.
+
+### Account
+
+- Let users view and change their registered email address. Require recent authentication and verify the new address before it replaces the current one. If the change fails or remains incomplete, preserve access using the current address. Notify the previous address after a successful change.
+- Exclude display names, profile pictures, mobile numbers and additional personal information.
+
+### Security
+
+- Let users change their password after confirming their existing password. Apply the [approved password policy](#password-policy). After a successful password change, invalidate other authenticated sessions. Password recovery continues to follow the [Decision 06.1 reset rules](#verification-and-recovery).
+- Provide current-device logout and logout from all devices under the [approved session rules](#sessions-and-financial-access). Require recent authentication for sensitive operations under [Decision 06.1](#security-and-privacy).
+
+### Appearance
+
+- Reuse the approved [Light, Dark and System appearance options](ui-ux.md#024-appearance-and-theme). Default to System.
+- Synchronise the selected appearance across authenticated devices. In System mode, each device follows its own system appearance preference.
+
+### Financial preferences
+
+- Use INR, Indian number formatting and the Indian financial year from 1 April through 31 March as fixed application conventions. Apply the existing [financial year date presets](transactions.md#date-navigation-and-grouping).
+- Support the approved [financial timezone preference](recurring-transactions.md#financial-timezone), defaulting to `Asia/Kolkata`. Preserve explicit confirmation, the rules for future scheduling and reminder eligibility, and the treatment of historical transaction dates, scheduling anchors and existing occurrence dates.
+- Let users independently set or clear optional default Income and Expense accounts. Accept only eligible active accounts. Apply the approved [transaction account selection priority](transactions.md#default-account-selection), including fallback when a preferred account is unavailable.
+
+### Data & Privacy
+
+- Provide access to financial data export, permanent user account deletion, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion.
+- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Defer the detailed requirements for export, deletion and backups to Decision 07. Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
+
+### Settings persistence
+
+- Save each setting independently, without a global Save action. Require explicit confirmation for sensitive changes.
+- Apply successfully saved preferences immediately on the device that saved them and synchronise them across authenticated devices. Preserve previously saved values when an update fails.
+- Enforce server-side validation and authorisation. Persist only approved preferences and essential authentication information.
+
+### Essential Settings acceptance criteria
+
+Use synthetic users and financial data for verification.
+
+- **Settings access.** The five sections provide equivalent functionality on mobile and desktop. Statement categorisation rule management remains accessible. Account shows the registered email address and offers no display name, profile picture, mobile number or other personal profile fields.
+- **Email changes.** Without recent authentication or verification of the new address, the registered address cannot be replaced. Failed and incomplete changes preserve access through the current address. A successfully verified change updates the registered address and sends notice to the previous address.
+- **Password and sessions.** Reject a password change with an incorrect current password or a new password that fails the approved policy. A successful change invalidates other sessions while preserving the session that made the change. Verify that current-device logout and logout from all devices follow Decision 06.1, including revocation for other devices when all-device logout is chosen.
+- **Appearance and persistence.** A new workspace defaults to System. With two authenticated devices using different system appearances, System follows each device's preference. Saving Light or Dark applies immediately on the device making the change and synchronises the selected option to the other device. Settings save independently, and a failed update preserves the last saved value.
+- **Financial conventions and timezone.** Display INR using Indian number formatting and use 1 April through 31 March for financial year periods. The timezone defaults to `Asia/Kolkata`. A confirmed change synchronises across authenticated devices and preserves historical transaction dates, scheduling anchors and existing occurrence dates while applying the approved scheduling and reminder rules. An unconfirmed change leaves the saved timezone in use.
+- **Default transaction accounts.** Set and clear the Income and Expense preferences independently and verify the saved choices on another authenticated device. Reject ineligible, archived and other users' accounts on the server. If a preference is cleared or becomes ineligible, transaction entry follows the approved priority and uses the next eligible option.
+- **Privacy and authorisation.** Data & Privacy provides access to export, permanent user account deletion and both policies. User account deletion and individual financial account deletion are separate actions. Export and user account deletion require recent authentication. Sensitive changes require explicit confirmation. The server rejects invalid or unauthorised updates, and persisted Settings data contains only approved preferences and essential authentication information.
+
+### Settings scope and deferred work
+
+| Classification | Scope |
+| --- | --- |
+| Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
+| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. Detailed export, deletion and backup requirements in Decision 07. |
+| Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |
