@@ -24,6 +24,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Search, filtering, pagination, recurring scheduling, import parsing and other Decision 03 implementation details | Pending [technical design](REQUIREMENTS.md#deferred-decision-03-technical-design) |
 | Decision 04 dashboard and financial reporting product discussions and closure | Complete. The project owner approved 04.1–04.3. The documentation was merged into `main` in [PR #9](https://github.com/delhiganeshv/finventory/pull/9). See the [functional requirements and essential acceptance criteria](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements). |
 | Decision 04 product refinements and report downloads | Deferred — Pending Approval at the [design, planning or data export stages](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope). Budget management remains a separate decision. |
+| Budget Types, Limits and Periods (05.1) | Approved by the project owner. See the [budget requirements and essential acceptance criteria](requirements/budgets.md#051-budget-types-limits-and-periods). |
+| Budget management decisions 05.2 and 05.3 | Pending. See [open budget decisions and scope](requirements/budgets.md#scope-and-pending-decisions) for utilisation calculations, alerts, historical limits and lifecycle behaviour. Budget screens, component specifications and the technical data model are deferred. |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

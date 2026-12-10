@@ -98,6 +98,15 @@ The project owner approved the discussion scope and explicitly approved all thre
 | 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) |
 | Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements, report downloads and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
 
+## Phase 0 budget management decisions
+
+On 10 December 2026, the project owner explicitly approved Decision 05.1 — Budget Types, Limits and Periods in the Decision 05.1 documentation brief.
+
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 05.1 — Budget Types, Limits and Periods | Approved | [Monthly overall and expense category budgets, limits and renewal](requirements/budgets.md#051-budget-types-limits-and-periods) |
+| 05.2 and 05.3 | Pending | [Utilisation calculations, alerts, historical limits and budget lifecycle behaviour](requirements/budgets.md#scope-and-pending-decisions) |
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.
