@@ -33,7 +33,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
-| [User management](requirements/user-management.md) | 06.1–06.3 Approved |
+| [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design) |
 | [Data management](requirements/data-management.md) | 07.1–07.3 Approved |
 
 ## Cross-feature dependencies
@@ -56,7 +56,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 
 ## Pending requirements and designs
 
-- Screen design approval for Google Stitch Batches 2–8, browser-rendered verification for Batch 1 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
+- Screen design approval for Google Stitch Batches 3–8, browser-rendered verification for Batches 1–2 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements

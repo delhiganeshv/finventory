@@ -124,7 +124,7 @@ On 10 December 2026, the project owner explicitly approved Decision 06.1 — Aut
 | 06.2 — User Onboarding | Approved | The project owner explicitly approved the onboarding flow, workspace defaults, dismissible welcome guidance, provisioning integrity and privacy in the Decision 06.2 documentation brief on 10 December 2026. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding) and [Cash account rules](requirements/accounts.md#default-cash-account-initialisation-and-correction). |
 | 06.3 — User Settings | Approved | The project owner explicitly approved Settings organisation, email and password management, appearance, financial preferences, data and privacy controls, and preference persistence and synchronisation in the Decision 06.3 documentation brief on 10 December 2026. See the [Settings requirements and essential acceptance criteria](requirements/user-management.md#063-user-settings) and [Settings privacy policy](PRIVACY.md#settings-privacy). |
 
-Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. Deferred screen design and technical choices remain open at their designated stages. See [Decision 07](#phase-0-data-management-decisions) for data management.
+Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. [Decision 10.2](#decision-102--authentication-and-onboarding) records the authentication and onboarding screen approval. Settings screen design and technical choices remain open at their designated stages. See [Decision 07](#phase-0-data-management-decisions) for data management.
 
 ## Phase 0 data management decisions
 
@@ -169,6 +169,12 @@ On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6
 **Approved by the project owner on 11 December 2026.** The Decision 10.1 documentation brief approves Batch 1 using the regenerated Google Stitch export. The approval covers light and dark mobile and desktop Dashboards, tablet adaptation, the mobile More menu, both desktop sidebar states, the empty Dashboard, and representative loading, recoverable error, offline and session expiry states. See the [archived references](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) and [mandatory implementation considerations](../DESIGN.md#batch-1-implementation-considerations).
 
 Phase 0 remains documentation-only. Approved functional requirements, privacy policies and design specifications govern implementation. Browser-rendered accessibility, responsiveness and interaction testing remain pending.
+
+## Decision 10.2 — Authentication and Onboarding
+
+**Approved by the project owner on 11 December 2026.** The approval covers the Batch 2 Google Stitch screen references for login, registration, email verification, password recovery and reset, automatic workspace provisioning and failure recovery, optional dismissible welcome guidance, and authentication, validation and security states. It includes mobile and desktop layouts, tablet adaptation, and light and dark appearance guidance. See the [archived references](../DESIGN.md#batch-2--authentication-and-onboarding) and [mandatory implementation considerations](../DESIGN.md#batch-2-implementation-considerations).
+
+[Decisions 06.1 and 06.2 and the applicable privacy policies](requirements/user-management.md#102-authentication-and-onboarding-screen-design) continue to govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and authentication security testing remain pending.
 
 ## Approved Git workflow
 

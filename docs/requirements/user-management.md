@@ -4,6 +4,8 @@
 
 ## 06.1 Authentication and Session Management
 
+See the [Decision 10.2 screen approval](#102-authentication-and-onboarding-screen-design) for the authentication references and their implementation considerations.
+
 ### Registration and login
 
 - Support registration and login with email and password. Collect only essential authentication information.
@@ -58,7 +60,7 @@ Use synthetic accounts and financial records for verification.
 
 ### Onboarding flow
 
-- Complete email verification under [Decision 06.1](#061-authentication-and-session-management) before initialising the financial workspace. Automatically provision the approved accounts, categories, subcategories and preferences.
+- Automatically provision the approved accounts, categories, subcategories and preferences once account activation requirements and email verification are complete under [Decision 06.1](#061-authentication-and-session-management). Begin initial provisioning without a user action.
 - After successful provisioning, take the user to [Dashboard](dashboard-reporting.md#041-dashboard-content-and-financial-overview) without requiring any additional financial setup. Offer optional, dismissible welcome guidance.
 
 ### Default workspace
@@ -74,7 +76,7 @@ Use synthetic accounts and financial records for verification.
 
 ### Welcome guidance
 
-Offer optional shortcuts to [add a financial account](accounts.md#014-account-lifecycle), [record a transaction](transactions.md#034-transaction-entry-experience), [import a statement](statement-imports.md#038-statement-imports-and-duplicate-detection), [create a budget](budgets.md#051-budget-types-limits-and-periods) or go directly to Dashboard. Allow users to dismiss the guidance and continue to Dashboard without choosing a setup action. Keep dismissed guidance from reappearing on subsequent visits. Apply the approved [responsive and accessibility requirements](ui-ux.md) and defer final screen design to Google Stitch.
+Offer optional shortcuts to [add a financial account](accounts.md#014-account-lifecycle), [record a transaction](transactions.md#034-transaction-entry-experience), [import a statement](statement-imports.md#038-statement-imports-and-duplicate-detection), [create a budget](budgets.md#051-budget-types-limits-and-periods) or go directly to Dashboard. Allow users to dismiss the guidance and continue to Dashboard without choosing a setup action. Keep dismissed guidance from reappearing on subsequent visits. Apply the approved [responsive and accessibility requirements](ui-ux.md) and the [Batch 2 welcome guidance references](../../DESIGN.md#batch-2--authentication-and-onboarding).
 
 ### Provisioning integrity
 
@@ -90,7 +92,7 @@ Collect no additional personal information, financial profiles, location informa
 
 Use synthetic users and financial data for verification.
 
-- **Verification and access.** An unverified user has no provisioned workspace and cannot access financial features. After verification and completion of the Decision 06.1 account activation requirements, a user can reach Dashboard as soon as provisioning succeeds, without completing any financial setup.
+- **Verification and access.** An unverified user has no provisioned workspace and cannot access financial features. After verification and completion of the Decision 06.1 account activation requirements, provisioning begins automatically. The user can reach Dashboard as soon as provisioning succeeds, without completing any financial setup.
 - **Approved defaults.** A new workspace has one Cash account with an opening balance of ₹0 and an opening date matching the current date in `Asia/Kolkata`, even when the device shows a different date. Currency is INR, appearance is System, and the Decision 03.3 categories and subcategories are present with the approved hierarchy. The Income and Expense account preferences are unset. There are no budgets, recurring rules or financial transactions, including samples.
 - **Cash corrections.** Before any associated transaction exists, a user can correct the Cash account's opening balance and date. The corrected amount sets its starting balance and contributes no income, expense or transaction activity. While an associated transaction exists, both opening fields reject edits.
 - **Welcome guidance.** Each of the five shortcuts is available and opens its corresponding approved workflow or Dashboard. Skipping or dismissing guidance reaches Dashboard without creating any additional financial records. Dismissed guidance stays hidden on return and subsequent sign-ins.
@@ -102,7 +104,7 @@ Use synthetic users and financial data for verification.
 | Classification | Scope |
 | --- | --- |
 | Essential | Automatic provisioning, approved defaults, dismissible welcome guidance and safe provisioning recovery. |
-| Deferred | Final Google Stitch screen design and welcome component styling during design. Provisioning implementation mechanism during technical design. |
+| Deferred | Provisioning implementation mechanism during technical design. |
 | Future | Interactive tours, personalised onboarding, demo workspaces and guided financial planning. Any future profiling requires separate approval and must comply with the approved privacy policies. |
 
 ## 06.3 User Settings
@@ -162,3 +164,9 @@ Use synthetic users and financial data for verification.
 | Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
 | Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. See [Decision 07.2](data-management.md#deferred-and-outside-mvp-scope-for-deletion) for deferred deletion work and [Decision 07.3](data-management.md#073-backup-and-retention) for the approved backup requirements. |
 | Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |
+
+## 10.2 Authentication and Onboarding Screen Design
+
+The project owner approved the [Batch 2 references](../../DESIGN.md#batch-2--authentication-and-onboarding) in [Decision 10.2](../DECISIONS.md#decision-102--authentication-and-onboarding). Apply the [implementation considerations](../../DESIGN.md#batch-2-implementation-considerations) alongside the essential acceptance criteria for [authentication and sessions](#essential-acceptance-criteria) and [onboarding](#essential-onboarding-acceptance-criteria). Follow the approved [authentication and session privacy policy](../PRIVACY.md#authentication-and-session-privacy) and [onboarding privacy policy](../PRIVACY.md#onboarding-privacy).
+
+Browser-rendered accessibility, responsiveness, interaction and authentication security testing remain pending. Verify generic authentication, resend and recovery responses, automatic provisioning and safe retry, dismissible guidance, and the approved target sizes and focus treatment across viewports and appearances.

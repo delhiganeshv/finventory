@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication, Validation &amp; Security States — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-divider" style="max-width: 1200px;">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Finventory</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Privacy, Security &amp; Validation States (No financial records exposed)</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Session limits: 30 min inactivity • 7 days max</span>
+    </header>
+
+    <main class="w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl items-stretch" style="max-width: 1200px;">
+
+      <!-- 1. Generic Authentication Failure -->
+      <section aria-labelledby="state-auth-fail" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 1 • Authentication Failure</span>
+          <h2 id="state-auth-fail" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Generic failure feedback</h2>
+          <div class="p-md rounded bg-light-expense-container text-light-on-expense-container flex items-start gap-sm" role="alert">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">Invalid email or password. Please check your details and try again.</p>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Never reveals whether the email address is registered.</p>
+        </div>
+        <button type="button" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+        </button>
+      </section>
+
+      <!-- 2. Rate-Limited Authentication -->
+      <section aria-labelledby="state-rate-limit" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 2 • Rate-Limited</span>
+          <h2 id="state-rate-limit" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Too many sign-in attempts</h2>
+          <div class="p-md rounded bg-light-warning-container text-light-on-warning-container flex items-start gap-sm" role="alert">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty tabular-nums">Sign-in temporarily paused. Try again in 15 minutes or reset your password.</p>
+          </div>
+        </div>
+        <button type="button" disabled aria-disabled="true" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted cursor-not-allowed inline-flex items-center justify-center">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Try again in 15:00</span>
+        </button>
+      </section>
+
+      <!-- 3. Unverified Account Access Restriction -->
+      <section aria-labelledby="state-unverified" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 3 • Unverified Restriction</span>
+          <h2 id="state-unverified" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Email verification required</h2>
+          <div class="p-md rounded bg-light-warning-container text-light-on-warning-container flex items-start gap-sm" role="alert">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">mark_email_unread</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">Verify your email address and accept required policies before accessing financial records.</p>
+          </div>
+        </div>
+        <button type="button" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Resend verification email</span>
+        </button>
+      </section>
+
+      <!-- 4. Session Expiry & Reauthentication -->
+      <section aria-labelledby="state-session-expired" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 4 • Session Expiry</span>
+          <h2 id="state-session-expired" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Session expired</h2>
+          <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-start gap-sm" role="status">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">lock_clock</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Your session ended after 30 minutes of inactivity or 7 days from sign-in. Sign in again to continue.</p>
+          </div>
+        </div>
+        <a href="#login" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in again</span>
+        </a>
+      </section>
+
+      <!-- 5. Offline Authentication Unavailable -->
+      <section aria-labelledby="state-offline-auth" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 5 • Offline Auth</span>
+          <h2 id="state-offline-auth" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">You are offline</h2>
+          <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-start gap-sm" role="status">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Sign-in requires an internet connection. Financial records remain hidden until you reconnect and authenticate.</p>
+          </div>
+        </div>
+        <button type="button" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center justify-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Retry connection</span>
+        </button>
+      </section>
+
+      <!-- 6. Registration Validation (Mismatch & Compromised Password) -->
+      <section aria-labelledby="state-reg-validation" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 6 • Field Validation</span>
+          <h2 id="state-reg-validation" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Password validation</h2>
+          <div class="flex flex-col gap-xs">
+            <label for="val-pw-demo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+            <input id="val-pw-demo" type="password" value="correcthorsebatterystaple" aria-invalid="true" aria-describedby="val-pw-err" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-destructive text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-focus">
+            <p id="val-pw-err" data-design-text-token="label-sm" class="font-label text-label-sm text-light-destructive flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              This password appears in known breaches. Choose a different passphrase.
+            </p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="val-confirm-demo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+            <input id="val-confirm-demo" type="password" value="differentpassphrase" aria-invalid="true" aria-describedby="val-confirm-err" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-destructive text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-focus">
+            <p id="val-confirm-err" data-design-text-token="label-sm" class="font-label text-label-sm text-light-destructive flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              Passwords do not match.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

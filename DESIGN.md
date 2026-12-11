@@ -191,7 +191,7 @@ Apply the [offline and caching requirements](docs/requirements/ui-ux.md#023-plat
 Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adaptation and relevant application states in each batch. Apply the [approved design specifications](#approved-specifications) and use exclusively synthetic financial data.
 
 1. [Application shell, navigation and Dashboard](#batch-1--application-shell-navigation-and-dashboard).
-2. Authentication and onboarding.
+2. [Authentication and onboarding](#batch-2--authentication-and-onboarding).
 3. Accounts and credit card management.
 4. Transactions and categories.
 5. Budgets and Reports.
@@ -228,6 +228,33 @@ Phase 0 remains documentation-only. The archived HTML serves as design reference
 | The supplied guide refers to workspace screen paths and a `components/` directory absent from the export. | The archived guide links to the extracted mockups and the approved component specifications. |
 | The HTML loads Tailwind CSS and Google-hosted fonts and icons. | Keep those dependencies and framework choices out of production architecture. Follow the [approved design system](docs/requirements/ui-ux.md#025-design-system-and-component-styling) and the separate technology approval process. |
 
+## Batch 2 — Authentication and Onboarding
+
+**Approved by the project owner on 11 December 2026.** [Decision 10.2](docs/DECISIONS.md#decision-102--authentication-and-onboarding) approves the Batch 2 screen references and the [adaptation guide](docs/design/screens/batch-02-authentication-onboarding/batch_2_auth_onboarding_guide.md), including tablet layouts and light, dark and System appearance guidance.
+
+| Approved coverage | Archived references |
+| --- | --- |
+| Login | [Mobile light](docs/design/screens/batch-02-authentication-onboarding/login_mobile_light/code.html), [desktop light](docs/design/screens/batch-02-authentication-onboarding/login_desktop_light/code.html), [desktop dark](docs/design/screens/batch-02-authentication-onboarding/login_desktop_dark/code.html) |
+| Registration | [Mobile light](docs/design/screens/batch-02-authentication-onboarding/registration_mobile_light/code.html), [mobile dark](docs/design/screens/batch-02-authentication-onboarding/registration_mobile_dark/code.html), [desktop light](docs/design/screens/batch-02-authentication-onboarding/registration_desktop_light/code.html) |
+| Verification, recovery and reset | [Email verification states](docs/design/screens/batch-02-authentication-onboarding/email_verification_states/code.html), [password recovery](docs/design/screens/batch-02-authentication-onboarding/password_recovery/code.html), [password reset states](docs/design/screens/batch-02-authentication-onboarding/password_reset_states/code.html) |
+| Workspace provisioning and failure recovery | [Provisioning and retry states](docs/design/screens/batch-02-authentication-onboarding/workspace_provisioning_retry/code.html) |
+| Optional, dismissible welcome guidance | [Mobile](docs/design/screens/batch-02-authentication-onboarding/welcome_guidance_mobile/code.html), [desktop](docs/design/screens/batch-02-authentication-onboarding/welcome_guidance_desktop/code.html) |
+| Authentication, validation and security states | [Application states](docs/design/screens/batch-02-authentication-onboarding/authentication_validation_security_states/code.html) |
+
+### Batch 2 implementation considerations
+
+The HTML serves as Phase 0 design reference material. Apply the approved [authentication and session requirements](docs/requirements/user-management.md#061-authentication-and-session-management), [onboarding requirements](docs/requirements/user-management.md#062-user-onboarding), [privacy policies](docs/PRIVACY.md#authentication-and-session-privacy) and [design specifications](#approved-specifications) wherever the export differs.
+
+| Export discrepancy | Required treatment |
+| --- | --- |
+| Verification success includes an “Initialise workspace” action. | Start provisioning automatically after successful account activation and email verification. Display progress and offer a safe retry after a failure. After success, provide direct access to Dashboard and optional, dismissible welcome guidance. |
+| Provisioning failure says “No partial data was saved.” | Keep incomplete workspaces inaccessible, including through direct requests, and support safe retries without duplicate defaults. Use failure copy that reflects what the system can verify. |
+| The export illustrates verification-specific and rate-limited states alongside generic feedback. | Keep unauthenticated failed login, verification resend and password reset request responses generic to prevent account enumeration. Use account-specific verification guidance only in an appropriate verified context, such as after successful credential validation. |
+| Resend and sign-in examples show a 60-second cooldown and a 15-minute restriction. | Treat those values as illustrative. Exact rate limits remain pending technical design. The approved session expiry of 30 minutes of inactivity or 7 days from sign-in still applies. |
+| Registration and reset fields use `maxlength="128"`. | Treat 128 as illustrative. Preserve the approved password policy, including a minimum of 15 characters and support for at least 64 characters without truncation. |
+| Several controls, including password visibility toggles and the welcome dismiss action, omit the focus offset. Some inline links and checkbox glyphs rely on their surrounding layout for target size. | Enforce 44 × 44 px minimum primary interactive targets and consistent 2 px focus indicators with 2 px offsets. Verify effective hit areas, labels, error associations and other [accessibility requirements](#accessibility-and-interaction-states) across viewports and appearances. |
+| The guide lists workspace paths absent from the export. The HTML loads Tailwind CSS and Google-hosted fonts and icons. | The archived guide links to the extracted references. Keep generated dependencies and framework choices out of production technology decisions. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -242,6 +269,7 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 2–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batches 3–8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
+- Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
