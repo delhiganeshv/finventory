@@ -176,6 +176,12 @@ Phase 0 remains documentation-only. Approved functional requirements, privacy po
 
 [Decisions 06.1 and 06.2 and the applicable privacy policies](requirements/user-management.md#102-authentication-and-onboarding-screen-design) continue to govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and authentication security testing remain pending.
 
+## Decision 10.3 — Accounts and Credit Card Management
+
+**Approved by the project owner on 11 December 2026.** The approval covers Batch 3 account overview, details, creation, editing, archival, restoration and lifecycle states, plus credit card metrics, billing, statement history, confirmation, discrepancies, repayment, reconciliation and edge cases. It includes responsive and appearance adaptation guidance. See the [archived references](../DESIGN.md#batch-3--accounts-and-credit-card-management) and [mandatory implementation considerations](../DESIGN.md#batch-3-implementation-considerations).
+
+The [approved account requirements](requirements/accounts.md#approved-financial-account-requirements), [reconciliation and allocation rules](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [privacy policy](PRIVACY.md) govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

@@ -51,3 +51,9 @@
 
 - Combine summary cards with grouped account lists and display assets and liabilities separately.
 - Make the overview responsive on mobile and desktop. Include credit card excess credit once as a positive financial position and omit available credit from assets.
+
+## 10.3 Accounts and Credit Card Management screen design
+
+The project owner approved the [Batch 3 design references](../../DESIGN.md#batch-3--accounts-and-credit-card-management) in [Decision 10.3](../DECISIONS.md#decision-103--accounts-and-credit-card-management). Apply the [implementation considerations](../../DESIGN.md#batch-3-implementation-considerations) alongside Decisions 01.1–01.6, the approved [reconciliation rules](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [privacy policy](../PRIVACY.md).
+
+Browser verification remains pending. Verify that account forms offer the approved fields and optional settings and that editing, transaction history, lifecycle actions and other approved workflows remain accessible across viewports and appearances.

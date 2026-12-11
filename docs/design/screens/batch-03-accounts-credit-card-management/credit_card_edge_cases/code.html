@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Edge Cases — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-divider" style="max-width: 1200px;">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Credit Card Calculation States &amp; Edge Cases</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Consistent synthetic examples verifying approved liability, excess credit, available credit, and utilisation formulas</p>
+      </div>
+    </header>
+
+    <main class="w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl items-stretch" style="max-width: 1200px;">
+
+      <!-- 1. Normal Outstanding Liability -->
+      <section aria-labelledby="edge-normal" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 1 • Normal Liability</span>
+          <h2 id="edge-normal" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rewards Credit Card</h2>
+          <dl class="grid grid-cols-2 gap-sm pt-sm border-t border-light-divider text-body-md">
+            <div><dt class="text-label-sm text-light-on-surface-muted">Liability</dt><dd class="font-medium text-light-expense tabular-nums">₹18,500.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Excess Credit</dt><dd class="font-medium tabular-nums">₹0.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Limit</dt><dd class="font-medium tabular-nums">₹1,00,000.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Calculated Available Credit</dt><dd class="font-medium tabular-nums">₹81,500.00</dd></div>
+          </dl>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="flex justify-between text-label-sm tabular-nums"><span>Utilisation</span><span class="font-medium">18.5%</span></div>
+          <div class="w-full h-2 rounded-full bg-light-surface-subtle overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 18.5%;"></div></div>
+        </div>
+      </section>
+
+      <!-- 2. Fully Repaid Card -->
+      <section aria-labelledby="edge-repaid" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 2 • Fully Repaid</span>
+          <h2 id="edge-repaid" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Everyday Cashback Card</h2>
+          <dl class="grid grid-cols-2 gap-sm pt-sm border-t border-light-divider text-body-md">
+            <div><dt class="text-label-sm text-light-on-surface-muted">Liability</dt><dd class="font-medium text-light-on-surface tabular-nums">₹0.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Excess Credit</dt><dd class="font-medium tabular-nums">₹0.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Limit</dt><dd class="font-medium tabular-nums">₹1,00,000.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Calculated Available Credit</dt><dd class="font-medium text-light-income tabular-nums">₹1,00,000.00</dd></div>
+          </dl>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="flex justify-between text-label-sm tabular-nums"><span>Utilisation</span><span class="font-medium">0.0%</span></div>
+          <div class="w-full h-2 rounded-full bg-light-surface-subtle overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 0%;"></div></div>
+        </div>
+      </section>
+
+      <!-- 3. Overpaid Card with Excess Credit -->
+      <section aria-labelledby="edge-overpaid" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 3 • Overpaid (Excess Credit)</span>
+          <h2 id="edge-overpaid" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fuel &amp; Transit Card</h2>
+          <dl class="grid grid-cols-2 gap-sm pt-sm border-t border-light-divider text-body-md">
+            <div><dt class="text-label-sm text-light-on-surface-muted">Liability</dt><dd class="font-medium text-light-on-surface tabular-nums">₹0.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Excess Credit</dt><dd class="font-medium text-light-income tabular-nums">₹4,500.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Limit</dt><dd class="font-medium tabular-nums">₹1,00,000.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Calculated Available Credit</dt><dd class="font-medium text-light-income tabular-nums">₹1,04,500.00</dd></div>
+          </dl>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="flex justify-between text-label-sm tabular-nums"><span>Utilisation (floored at 0%)</span><span class="font-medium">0.0%</span></div>
+          <div class="w-full h-2 rounded-full bg-light-surface-subtle overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 0%;"></div></div>
+        </div>
+      </section>
+
+      <!-- 4. Exceeded Credit Limit -->
+      <section aria-labelledby="edge-exceeded" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 4 • Limit Exceeded</span>
+            <span class="px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container text-label-sm">Over limit</span>
+          </div>
+          <h2 id="edge-exceeded" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Platinum Travel Card</h2>
+          <dl class="grid grid-cols-2 gap-sm pt-sm border-t border-light-divider text-body-md">
+            <div><dt class="text-label-sm text-light-on-surface-muted">Liability</dt><dd class="font-medium text-light-expense tabular-nums">₹1,12,000.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Excess Credit</dt><dd class="font-medium tabular-nums">₹0.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Limit</dt><dd class="font-medium tabular-nums">₹1,00,000.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Calculated Available Credit</dt><dd class="font-medium text-light-expense tabular-nums">−₹12,000.00</dd></div>
+          </dl>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="flex justify-between text-label-sm tabular-nums"><span>Utilisation (visual bar capped 100%)</span><span class="font-medium text-light-expense">112.0%</span></div>
+          <div class="w-full h-2 rounded-full bg-light-surface-subtle overflow-hidden"><div class="h-full bg-light-destructive rounded-full" style="width: 100%;"></div></div>
+        </div>
+      </section>
+
+      <!-- 5. No Configured Credit Limit -->
+      <section aria-labelledby="edge-nolimit" class="h-full p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 5 • No Credit Limit</span>
+          <h2 id="edge-nolimit" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Charge / Uncapped Card</h2>
+          <dl class="grid grid-cols-2 gap-sm pt-sm border-t border-light-divider text-body-md">
+            <div><dt class="text-label-sm text-light-on-surface-muted">Liability</dt><dd class="font-medium text-light-expense tabular-nums">₹18,500.00</dd></div>
+            <div><dt class="text-label-sm text-light-on-surface-muted">Excess Credit</dt><dd class="font-medium tabular-nums">₹0.00</dd></div>
+            <div class="col-span-2"><dt class="text-label-sm text-light-on-surface-muted">Configured Limit</dt><dd class="font-medium text-light-on-surface-muted">Not configured</dd></div>
+          </dl>
+        </div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted pt-sm border-t border-light-divider">
+          Calculated available credit and credit utilisation are hidden when no limit is configured.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -4,6 +4,8 @@
 
 ## 03.6 Refund, Transfer and Reconciliation Edge Cases
 
+The project owner approved the [Batch 3 reconciliation and credit card design references](../../DESIGN.md#batch-3--accounts-and-credit-card-management) in [Decision 10.3](../DECISIONS.md#decision-103--accounts-and-credit-card-management). Follow the [implementation considerations](../../DESIGN.md#batch-3-implementation-considerations) and the [existing acceptance criteria](#acceptance-criteria) for balance reconciliation, billing, confirmation, discrepancies, repayment allocation and card metrics.
+
 ### 03.6.1 Refund Handling and Reporting
 
 - Record completed refunds only, with an existing expense reference. Support full, partial and multiple refunds up to the original expense amount. Reject standalone refunds and any refund beyond the remaining refundable amount.

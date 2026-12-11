@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Details — Desktop — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline hover:bg-light-surface-subtle text-light-on-surface-muted inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Transaction</span>
+        </button>
+
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#accounts" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Accounts</span>
+          </a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Transactions</span>
+          </a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Budgets</span>
+          </a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recurring</span>
+          </a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Statement Imports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-light-divider">
+          <div class="flex items-center gap-md">
+            <a href="#accounts" aria-label="Back to accounts" class="w-11 h-11 rounded border border-light-outline hover:bg-light-surface-subtle inline-flex items-center justify-center text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </a>
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Primary Savings</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Bank Account • Asset • INR (₹)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <a href="#edit-account" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit</span>
+            </a>
+            <a href="#transfer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Transfer</span>
+            </a>
+            <a href="#reconcile" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reconcile</span>
+            </a>
+            <a href="#add-tx" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Transaction</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-12 gap-xl">
+          <!-- Balance & Configuration -->
+          <section aria-labelledby="desktop-acct-bal" class="col-span-12 lg:col-span-5 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+            <div>
+              <span id="desktop-acct-bal" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted block">Current Calculated Balance</span>
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-income tabular-nums mt-xs">₹2,20,000.00</p>
+            </div>
+            <div class="pt-md border-t border-light-divider flex flex-col gap-xs text-body-md">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-muted">Opening Balance (Initialisation)</span>
+                <span class="font-medium tabular-nums">₹1,50,000.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-muted">Opening Date</span>
+                <span class="font-medium tabular-nums">01 Apr 2026</span>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted pt-xs">Opening balances are initialisation records, not financial activity.</p>
+            </div>
+          </section>
+
+          <!-- Lifecycle & Eligibility -->
+          <section aria-labelledby="desktop-acct-lifecycle" class="col-span-12 lg:col-span-7 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+            <div>
+              <h2 id="desktop-acct-lifecycle" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Account Lifecycle</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted mt-xs text-pretty">
+                Accounts can be archived only when their balance is ₹0.00. Deletion is permitted only when no associated transactions or recurring-rule dependencies exist.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-md pt-md border-t border-light-divider">
+              <button type="button" disabled aria-disabled="true" class="min-h-[44px] px-lg py-sm rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted cursor-not-allowed inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">archive</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Archive (Balance must be ₹0.00)</span>
+              </button>
+              <button type="button" disabled aria-disabled="true" class="min-h-[44px] px-lg py-sm rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted cursor-not-allowed inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete (Has transactions)</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Transaction History Table -->
+          <section aria-labelledby="desktop-acct-history" class="col-span-12 flex flex-col gap-sm">
+            <h2 id="desktop-acct-history" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Account Transaction History</h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="rounded-lg bg-light-surface border border-light-divider overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-subtle border-b border-light-divider">
+                    <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Date</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Description</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Category / Type</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted text-right">Amount (INR)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-divider">
+                  <tr class="hover:bg-light-canvas">
+                    <td class="px-lg py-md text-body-md text-light-on-surface-muted tabular-nums">08 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-light-on-surface"><a href="#tx-3" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Savings to UPI Wallet</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>Transfer</span></td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-light-on-surface-muted tabular-nums">−₹5,000.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-canvas">
+                    <td class="px-lg py-md text-body-md text-light-on-surface-muted tabular-nums">05 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-light-on-surface"><a href="#tx-4" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">City Power &amp; Water</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span>Utilities</span></td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-light-expense tabular-nums">−₹2,400.00</td>
+                  </tr>
+                  <tr class="hover:bg-light-canvas">
+                    <td class="px-lg py-md text-body-md text-light-on-surface-muted tabular-nums">01 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-light-on-surface"><a href="#tx-5" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Monthly Salary Credit</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-income-container text-light-on-income-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span>Income</span></td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-light-income tabular-nums">+₹85,000.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

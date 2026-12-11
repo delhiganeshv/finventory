@@ -24,11 +24,11 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 
 | Feature | Decisions |
 | --- | --- |
-| [Accounts](requirements/accounts.md) | 01.1–01.6, 06.2 (default Cash account) |
+| [Accounts](requirements/accounts.md) | 01.1–01.6, 06.2 (default Cash account), [10.3 screen design](requirements/accounts.md#103-accounts-and-credit-card-management-screen-design) |
 | [UI and UX](requirements/ui-ux.md) | 02.1–02.6, [09.1–09.6](requirements/ui-ux.md#091096-screen-inventory-and-navigation-planning), [10.1](requirements/ui-ux.md#101-application-shell-navigation-and-dashboard) |
 | [Transactions](requirements/transactions.md) | 03.1, 03.2, 03.4, 03.5 |
 | [Categories](requirements/categories.md) | 03.3 |
-| [Reconciliation](requirements/reconciliation.md) | 03.6 |
+| [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management) |
 | [Recurring transactions](requirements/recurring-transactions.md) | 03.7 |
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) |
@@ -56,7 +56,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 
 ## Pending requirements and designs
 
-- Screen design approval for Google Stitch Batches 3–8, browser-rendered verification for Batches 1–2 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
+- Screen design approval for Google Stitch Batches 4–8, browser-rendered verification for Batches 1–3 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements

@@ -192,7 +192,7 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 
 1. [Application shell, navigation and Dashboard](#batch-1--application-shell-navigation-and-dashboard).
 2. [Authentication and onboarding](#batch-2--authentication-and-onboarding).
-3. Accounts and credit card management.
+3. [Accounts and credit card management](#batch-3--accounts-and-credit-card-management).
 4. Transactions and categories.
 5. Budgets and Reports.
 6. Recurring transactions.
@@ -255,6 +255,34 @@ The HTML serves as Phase 0 design reference material. Apply the approved [authen
 | Several controls, including password visibility toggles and the welcome dismiss action, omit the focus offset. Some inline links and checkbox glyphs rely on their surrounding layout for target size. | Enforce 44 × 44 px minimum primary interactive targets and consistent 2 px focus indicators with 2 px offsets. Verify effective hit areas, labels, error associations and other [accessibility requirements](#accessibility-and-interaction-states) across viewports and appearances. |
 | The guide lists workspace paths absent from the export. The HTML loads Tailwind CSS and Google-hosted fonts and icons. | The archived guide links to the extracted references. Keep generated dependencies and framework choices out of production technology decisions. |
 
+## Batch 3 — Accounts and Credit Card Management
+
+**Approved by the project owner on 11 December 2026.** [Decision 10.3](docs/DECISIONS.md#decision-103--accounts-and-credit-card-management) approves the Batch 3 screen references and [adaptation guide](docs/design/screens/batch-03-accounts-credit-card-management/batch_3_accounts_credit_card_guide.md), including tablet navigation and appearance guidance.
+
+| Approved coverage | Archived references |
+| --- | --- |
+| Account overview | [Mobile light](docs/design/screens/batch-03-accounts-credit-card-management/account_overview_mobile_light/code.html), [desktop light](docs/design/screens/batch-03-accounts-credit-card-management/account_overview_desktop_light/code.html), [desktop dark](docs/design/screens/batch-03-accounts-credit-card-management/account_overview_desktop_dark/code.html) |
+| Account details, creation and editing | [Mobile details](docs/design/screens/batch-03-accounts-credit-card-management/account_details_mobile/code.html), [desktop details](docs/design/screens/batch-03-accounts-credit-card-management/account_details_desktop/code.html), [add and edit forms](docs/design/screens/batch-03-accounts-credit-card-management/add_edit_account_forms/code.html) |
+| Archived accounts and lifecycle | [Archive management and restoration](docs/design/screens/batch-03-accounts-credit-card-management/archived_account_management/code.html), [confirmations and restrictions](docs/design/screens/batch-03-accounts-credit-card-management/account_lifecycle_confirmations_restrictions/code.html) |
+| Credit card details, metrics and edge cases | [Mobile details](docs/design/screens/batch-03-accounts-credit-card-management/credit_card_details_mobile/code.html), [desktop details](docs/design/screens/batch-03-accounts-credit-card-management/credit_card_details_desktop/code.html), [edge cases](docs/design/screens/batch-03-accounts-credit-card-management/credit_card_edge_cases/code.html) |
+| Billing, statements and repayment | [Billing and statement history](docs/design/screens/batch-03-accounts-credit-card-management/credit_card_billing_statement_history/code.html), [statement confirmation and discrepancies](docs/design/screens/batch-03-accounts-credit-card-management/statement_confirmation_discrepancy_states/code.html), [repayment transfer](docs/design/screens/batch-03-accounts-credit-card-management/credit_card_repayment_transfer/code.html) |
+| Balance reconciliation | [Cash, bank, wallet and card forms](docs/design/screens/batch-03-accounts-credit-card-management/balance_reconciliation_cash_bank_wallet_card/code.html) |
+
+### Batch 3 implementation considerations
+
+The HTML serves as Phase 0 design reference material. The approved [account requirements](docs/requirements/accounts.md), [reconciliation and billing rules](docs/requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases), [privacy policy](docs/PRIVACY.md) and [design specifications](#approved-specifications) govern implementation.
+
+The primary Rewards Credit Card example has ₹12,000 remaining statement due and ₹6,500 unbilled, totalling ₹18,500 in outstanding liability. Its ₹1,00,000 limit yields ₹81,500 calculated available credit and 18.5% utilisation. The archived history moves the ₹4,200 overdue statement to a separate illustrative card and retains the paid older statement in the primary example. Allocate repayments to the oldest outstanding statement dues first, then to unbilled amounts, and count carried-forward dues once. Follow the [approved allocation rules](docs/requirements/reconciliation.md#0366-credit-card-payment-allocation-and-billing-edge-cases).
+
+| Export discrepancy | Reference correction or implementation requirement |
+| --- | --- |
+| The credit card form omits the opening balance date and optional icon and colour. Billing and due day selectors offer a few preset values. | The archived mockup adds the opening balance date, optional icon and colour, and unconfigured options. Support all valid billing and due date configurations and apply the shorter-month billing rule. Keep opening credit card liabilities outside automatic billing-cycle allocation. |
+| The repayment label invites a reference, and some screens use “Available” or “Available Credit” for a calculated figure. | The archived mockups use “Description (optional)” and “Calculated Available Credit”. Apply [financial text validation](docs/PRIVACY.md#financial-text-validation) to the description and preserve the [approved credit card metrics](docs/requirements/reconciliation.md#credit-card-metrics-and-presentation). |
+| The overview says one archived account while the archive lists two. A lifecycle heading implies restoration is required before account editing. | The archived overviews show two archived accounts. The lifecycle example now refers to restoration before resuming financial activity. Apply the approved lifecycle and dependency rules, including restoration for new transactions, reversals and reconciliation. Preserve permitted metadata edits. |
+| The desktop card detail lacks an edit entry point shown on mobile. The detail mockups show different action sets. | Preserve editing, account-specific transaction history and lifecycle management on desktop and mobile. Keep tablet navigation and the same features across viewport sizes. Follow the [approved navigation and responsive patterns](#responsive-behaviour-and-navigation). |
+| The export includes a 36 px reconciliation action, missing focus offsets and divider borders on interactive account cards. The card details report 19% to assistive technology while showing 18.5%. | The archived example increases that action to 44 px, uses outlines on clickable account cards and reports 18.5% consistently. Enforce 44 × 44 px minimum primary targets, 2 px focus indicators with 2 px offsets and approved interactive control boundaries across screens and appearances. |
+| The guide lists workspace paths absent from the export. The HTML loads Tailwind CSS and Google-hosted fonts and icons. | The archived guide links to the extracted mockups. Keep generated dependencies and framework choices out of production technology decisions. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -269,7 +297,8 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 3–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batches 4–8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
+- Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
