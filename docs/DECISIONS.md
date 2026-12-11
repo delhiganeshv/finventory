@@ -12,9 +12,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt the Git workflow below for all repository changes. | Phase 0 follow-up and [AGENTS.md](../AGENTS.md) |
 | Approved | Adopt mandatory MVP and anti-overengineering principles for product decisions, requirements prioritisation and completion, architecture, development, testing and code review. Preserve existing safeguards and human approval requirements. | Project owner approval. See [contributor and agent guidance](../AGENTS.md#mvp-product-decisions). |
 | Approved | Adopt the documentation architecture and progressive AI context loading workflow. Keep global constraints, decision mappings, cross-feature dependencies and shared planning in the requirements index. Maintain feature details, acceptance criteria and feature-specific deferrals in the relevant modules. | Project owner approval in the documentation refactor brief. See the [requirements index](REQUIREMENTS.md) and [context loading instructions](../AGENTS.md#load-project-context-in-stages). |
-| Proposed | Review product scope and privacy details before selecting an architecture or stack. | [Roadmap](ROADMAP.md) |
-| Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
-| Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
+| Approved | Consolidate the target audience, first-release scope and MVP success criteria. | Project owner approval. See [Decision 08](#decision-08--mvp-scope-consolidation). |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -139,6 +137,19 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | 07.3 — Backup and Retention | Approved | The project owner explicitly approved daily disaster recovery backups, the 30-day retention maximum and deletion-aware restoration safeguards in the Decision 07.3 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention) and [backup privacy policy](PRIVACY.md#backup-and-retention-privacy). |
 
 Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Deferred screen design, technical mechanisms and recovery target feasibility remain open at their designated stages.
+
+## Decision 08 — MVP Scope Consolidation
+
+On 11 December 2026, the project owner explicitly approved Decisions 08.1–08.6 in the Decision 08 documentation brief.
+
+| Decision | Status | Approved outcome |
+| --- | --- | --- |
+| 08.1 — Target users | Approved | Serve personal expense trackers through individual workspaces with common workflows across the [approved user segments](PRODUCT.md#target-users). |
+| 08.2 — Primary use cases | Approved | Cover personal tracking, account management, analysis, budgeting, recurring transactions, on-device imports and data control as defined in [MVP scope](PRODUCT.md#mvp-scope). |
+| 08.3 — Essential MVP requirements | Approved | Retain all previously approved Essential requirements from Decisions 01–07. The [feature modules](REQUIREMENTS.md#feature-requirements) remain authoritative for requirements and acceptance criteria. This consolidation closes Decision 08 with existing feature approvals intact. |
+| 08.4 — Market and release boundaries | Approved | Apply the [approved release boundaries](PRODUCT.md#release-boundaries) for market, financial conventions, devices, privacy, workspaces, price and operating costs. |
+| 08.5 — Deferred and future functionality | Approved | Preserve existing deferrals and their resolution stages, expand statement layout support incrementally and apply the approval and privacy evaluation requirements in [deferred and future scope](PRODUCT.md#deferred-and-future-scope). |
+| 08.6 — MVP success criteria | Approved | Apply the [MVP success criteria](PRODUCT.md#mvp-success-criteria) and defer quantitative growth, retention and revenue targets to Phase 4. |
 
 ## Approved Git workflow
 

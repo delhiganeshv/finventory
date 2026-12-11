@@ -9,7 +9,6 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Mandatory privacy and development policies | Approved in the Phase 0 brief |
 | Development phase structure (Phases 0–4) | Explicitly approved by the project owner. See the [development roadmap](ROADMAP.md#approved-development-phases). |
 | Phase 0 closure and Phase 1 development approval | Pending |
-| Target users and detailed first-release scope | Pending |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
@@ -38,7 +37,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Data Deletion (07.2) | Approved by the project owner. See the [individual record and permanent user account deletion requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). Screen design, retained occurrence fields and technical mechanisms are [deferred](requirements/data-management.md#deferred-and-outside-mvp-scope-for-deletion). |
 | Backup and Retention (07.3) | Approved by the project owner. See the [daily backup, 30-day retention and restoration requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention). Recovery target feasibility and implementation details are [deferred](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention). |
 | Decision 07 Data Management closure | Complete. The project owner approved all three decisions [07.1–07.3](DECISIONS.md#phase-0-data-management-decisions). Deferred design and technical planning remain open. |
-| Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
+| Decision 08 MVP Scope Consolidation | Complete. The project owner approved [Decisions 08.1–08.6](DECISIONS.md#decision-08--mvp-scope-consolidation). See the [consolidated MVP scope and success criteria](PRODUCT.md). |
+| Screen inventory and navigation planning | Next Phase 0 activity. See the [remaining milestones](ROADMAP.md#remaining-phase-0-milestones). |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending Phase 2 verification |
 | Technology stack, architecture and data flows | Pending |
