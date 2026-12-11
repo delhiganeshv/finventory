@@ -2,13 +2,23 @@
 
 ## Approved product direction
 
-Finventory’s long-term vision is a **Personal Finance Manager**, with an **Expense Tracker** as the Phase 0 scope. Phase 0 work is limited to documentation. Prioritise simplicity, privacy, maintainability and extensibility when defining requirements.
+Finventory’s long-term vision is a **Personal Finance Manager**. The first release is an **Expense Tracker**, with its scope consolidated in [Decision 08](DECISIONS.md#decision-08--mvp-scope-consolidation). Phase 0 remains documentation-only. See [Product](PRODUCT.md) for the audience, use cases and success criteria.
 
-## Approved constraints
+## Shared MVP constraints
 
-The [privacy policy](PRIVACY.md) governs any future financial data handling. Financial data export and permanent deletion are required capabilities, subject to documented backup retention policies. Apply privacy validation and sanitisation to manually entered and imported transaction descriptions.
+- Apply the [release boundaries](PRODUCT.md#release-boundaries) across feature modules, including the Indian market, English, INR, approved financial conventions and individual workspaces.
+- Follow the [approved responsive and online-first PWA requirements](requirements/ui-ux.md#023-platform-and-navigation), the [design specification](../DESIGN.md#approved-specifications) and the [privacy policy](PRIVACY.md). Preserve on-device statement processing, financial text validation, and financial data export and permanent deletion subject to documented backup retention.
+- Keep the initial release free and operating costs as close to ₹0 as practical while preserving approved safeguards.
 
-Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md) for current progress. Record detailed requirements and acceptance criteria in the relevant feature module.
+## Requirement classifications
+
+| Level | Meaning |
+| --- | --- |
+| Essential | Required for MVP functionality, financial integrity, security, privacy or core usability. |
+| Deferred | Non-blocking refinement for its designated design or implementation planning stage. |
+| Future | Enhancement outside the current release scope that requires separate approval and privacy evaluation. |
+
+All previously approved Essential requirements from Decisions 01–07 remain in scope. The feature modules are authoritative for detailed requirements and acceptance criteria. Existing deferrals retain their resolution stages and approval requirements. See the [decision log](DECISIONS.md) for approvals and [Status](STATUS.md) for progress.
 
 ## Feature requirements
 
@@ -47,7 +57,6 @@ Follow the links in each feature module for the applicable rules. Use these entr
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- Other remaining Phase 0 feature requirements and acceptance criteria.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements
@@ -70,8 +79,4 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 
 See the technical design topics for [transaction history](requirements/transactions.md#deferred-decision-03-technical-design), [recurring transactions](requirements/recurring-transactions.md#deferred-decision-03-technical-design) and [statement imports](requirements/statement-imports.md#deferred-decision-03-technical-design).
 
-### Workflow and privacy details
-
-- Which other Expense Tracker workflows are in scope?
-
-See the [Decision 04 deferred refinements and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope), the [product questions](PRODUCT.md#pending-decisions), the [privacy decisions](PRIVACY.md#pending-decisions) and the [roadmap](ROADMAP.md#proposed-follow-on-work). Record approvals in the [decision log](DECISIONS.md) and update the relevant feature module or the index for shared requirements.
+See also the [Decision 04 deferred refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope), the [product's deferred and future scope](PRODUCT.md#deferred-and-future-scope), the [pending privacy decisions](PRIVACY.md#pending-decisions) and the [remaining Phase 0 milestones](ROADMAP.md#remaining-phase-0-milestones).
