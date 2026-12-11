@@ -81,6 +81,7 @@ Defer per-account and per-rule timezones, travel-based switching and exact-time 
 - Show the occurrence in Occurrence History and omit it from Needs Attention by default. Provide an explicit **Record Again** action that opens manual confirmation for historical occurrences on active, paused, completed or cancelled rules.
 - Prefill only permitted occurrence information. Keep no hidden copy of the deleted transaction. Revalidate the transaction and check for duplicates before recreating it. Reuse the occurrence without increasing the occurrence count, mark it Recorded on success and recalculate affected balances and summaries. Preserve [permanent financial data deletion rights](../PRIVACY.md#recurring-transactions-and-notifications).
 - Apply the [import rollback exception](statement-imports.md#cross-batch-rollback-and-dependency-resolution) when it safely restores an occurrence to its prior unresolved status. Require manual review in that case.
+- The exact retained occurrence fields remain [deferred under Decision 07.2](data-management.md#deferred-and-outside-mvp-scope-for-deletion).
 
 ### 03.7.6 Notifications and Recurring Transaction Overview
 

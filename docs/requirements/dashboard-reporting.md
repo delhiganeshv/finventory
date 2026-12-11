@@ -35,6 +35,7 @@
 - Group a selected Reports trend period daily through 31 days inclusive, monthly for longer durations through 12 months inclusive, and yearly beyond 12 months. Trend values include only dates within the selected period.
 - Provide date range, accounts, categories, subcategories and archived-account/category inclusion filters. Include archived accounts and categories by default. Reuse [Decision 03.5 filtering](transactions.md#filtering), including OR within each group, AND across groups, parent category matching and deduplication. Apply reporting filters to financial activity metrics and keep current financial position independent.
 - Support drill-down from Total Income, Net Expenses, category bars and trend bars to the corresponding transactions. Carry the applicable report filters and the selected metric, category or period into the result. Restore the report state on return. Navigate from assets and liabilities to the account overview and from recent transactions to transaction details.
+- Provide a [filtered transaction CSV download](data-management.md#filtered-transaction-csv) for report drill-down records, preserving the carried report filters and the selected metric, category or period.
 - Keep report filter state temporary within the authenticated session. Show active-filter indicators and provide reset controls using the existing [filter patterns](transactions.md#filtering). Distinguish missing activity and no filter matches from loading, failure and a successfully calculated zero. Offer an applicable action for empty states and retry for failures.
 
 ### Essential acceptance criteria
@@ -60,6 +61,5 @@ These refinements are **Deferred — Pending Approval**. Obtain human approval b
 | --- | --- |
 | Dashboard customisation | Dashboard design planning |
 | Advanced filters, previous-period comparisons, merchant analytics, saved reports, configurable chart grouping and scheduled reports | Reporting design or later release planning |
-| Report downloads | Data export discussion |
 
-Savings goals, advanced forecasting, personalised recommendations and custom report builders are future enhancements outside the current scope. See [Decision 05](budgets.md) for budget management. The [deferred Decision 03 product refinements](../REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their designated stages and approval requirements, including recurring projections across reporting periods.
+[Dedicated formatted report downloads](data-management.md#deferred-and-future-work), savings goals, advanced forecasting, personalised recommendations and custom report builders are future enhancements outside the current scope. See [Decision 05](budgets.md) for budget management. The [deferred Decision 03 product refinements](../REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their designated stages and approval requirements, including recurring projections across reporting periods.

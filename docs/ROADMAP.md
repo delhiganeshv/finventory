@@ -18,6 +18,8 @@ The [transaction requirements](requirements/transactions.md) cover transaction t
 
 [Decision 05](DECISIONS.md#phase-0-budget-management-decisions) is complete. The [approved budget requirements](requirements/budgets.md) cover monthly overall and expense category budgets, utilisation calculated from actual net expenses, Dashboard monitoring, contextual warnings and budget lifecycle. Screen design and technical design remain deferred to their respective stages.
 
+[Decision 07](DECISIONS.md#phase-0-data-management-decisions) is complete. The [approved data management requirements](requirements/data-management.md) cover export, permanent deletion, daily disaster recovery backups, a 30-day retention maximum and deletion safeguards during restoration.
+
 The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
 Limit current work to documentation. Implementation requires separate approval and approved mobile and desktop Google Stitch screen designs with tablet adaptation guidelines. Architectural changes require separate approval.
@@ -25,7 +27,7 @@ Limit current work to documentation. Implementation requires separate approval a
 ## Proposed follow-on work
 
 1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) and [deferred Decision 04 product refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) at their designated stages and obtain human approval before implementing the affected functionality.
-2. Review report downloads alongside data export, and review permanent deletion and backup retention under the approved privacy policy.
+2. Plan the deferred work for [data export](requirements/data-management.md#deferred-and-future-work), [data deletion](requirements/data-management.md#deferred-and-outside-mvp-scope-for-deletion), and [backup and retention](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention), including feasibility verification for the 24-hour recovery targets.
 3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements, including chart values, filter controls and report drill-down. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
 

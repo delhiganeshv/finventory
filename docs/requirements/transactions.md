@@ -287,6 +287,7 @@ Provide [Import History with navigation to associated transactions](statement-im
 - Use OR within a filter group and AND across groups. Selecting a parent includes its subcategories. Count a match once when both parent and subcategory are selected. Match refunds by their inherited category and exclude transfers and balance adjustments when category filters apply.
 - Match transfers involving a selected account and count each matching transfer once, including when both accounts are selected. Compare amount ranges to absolute amounts. Reject negative bounds and a minimum above the maximum.
 - Show active filters with individual removal controls. Clear All Filters preserves search and date range. Provide Apply and Reset on mobile and apply desktop inline filters immediately. Keep filter selections within the current session.
+- Provide a [filtered transaction CSV download](data-management.md#filtered-transaction-csv) of the full result set using the active search and filters.
 
 ### Sorting and pagination
 
@@ -355,7 +356,7 @@ Calculate summaries over the full matching dataset, including eligible transacti
 
 - Fuzzy matching, spelling correction, natural language search and saved searches.
 - Saved filters and custom presets.
-- Defer bulk modifications of saved transactions, general transaction recovery, undo deletion and revision history. Apply the specific flows for [import review](statement-imports.md#0387-import-review-validation-and-confirmation), [import rollback](statement-imports.md#cross-batch-rollback-and-dependency-resolution) and [manual recovery of recurring occurrences](recurring-transactions.md#record-deleted-and-manual-recovery).
+- Defer bulk modifications of saved transactions and general transaction recovery. Bulk transaction deletion, undo deletion and revision history are [outside the MVP scope](data-management.md#deferred-and-outside-mvp-scope-for-deletion). Apply the specific flows for [import review](statement-imports.md#0387-import-review-validation-and-confirmation), [import rollback](statement-imports.md#cross-batch-rollback-and-dependency-resolution) and [manual recovery of recurring occurrences](recurring-transactions.md#record-deleted-and-manual-recovery).
 
 ### Acceptance criteria
 

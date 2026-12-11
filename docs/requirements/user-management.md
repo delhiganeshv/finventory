@@ -134,8 +134,8 @@ Provide a central Settings page with Account, Security, Appearance, Financial Pr
 
 ### Data & Privacy
 
-- Provide access to financial data export, permanent user account deletion, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion.
-- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Defer the detailed requirements for export, deletion and backups to Decision 07. Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
+- Provide access to [complete financial data export](data-management.md#071-data-export), **Delete Account**, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion. Apply [Decision 07.2](data-management.md#permanent-user-account-deletion), including optional export, entry of `DELETE` and explicit confirmation for user account deletion.
+- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Disclose the approved [backup retention and expiry policy](data-management.md#permanent-deletion-and-backup-retention) in the account deletion confirmation. Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
 
 ### Settings persistence
 
@@ -160,5 +160,5 @@ Use synthetic users and financial data for verification.
 | Classification | Scope |
 | --- | --- |
 | Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
-| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. Detailed export, deletion and backup requirements in Decision 07. |
+| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. See [Decision 07.2](data-management.md#deferred-and-outside-mvp-scope-for-deletion) for deferred deletion work and [Decision 07.3](data-management.md#073-backup-and-retention) for the approved backup requirements. |
 | Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |
