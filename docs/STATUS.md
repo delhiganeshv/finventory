@@ -1,12 +1,14 @@
 # Status
 
-Phase 0 documentation is prepared for human review. The repository contains the project direction, mandatory policies, decision log and proposed follow-on work.
+Phase 0 is in progress and remains documentation-only. Application development begins in Phase 1 after explicit Phase 0 closure and development approval.
 
 | Area | Status |
 | --- | --- |
 | Finventory product name, Personal Finance Manager vision and Expense Tracker Phase 0 scope | Approved |
 | Indian market and privacy-first direction | Approved in the Phase 0 brief |
 | Mandatory privacy and development policies | Approved in the Phase 0 brief |
+| Development phase structure (Phases 0–4) | Explicitly approved by the project owner. See the [development roadmap](ROADMAP.md#approved-development-phases). |
+| Phase 0 closure and Phase 1 development approval | Pending |
 | Target users and detailed first-release scope | Pending |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
 | Design system and component styling (02.5) | Approved |
@@ -38,7 +40,7 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | Decision 07 Data Management closure | Complete. The project owner approved all three decisions [07.1–07.3](DECISIONS.md#phase-0-data-management-decisions). Deferred design and technical planning remain open. |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
-| Production accessibility compliance | Pending verification |
+| Production accessibility compliance | Pending Phase 2 verification |
 | Technology stack, architecture and data flows | Pending |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Technical sanitisation mechanisms | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |

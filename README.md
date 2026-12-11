@@ -12,7 +12,7 @@ Phase 0 is documentation-only. Financial account, UI/UX, transaction management,
 | [Architecture](docs/ARCHITECTURE.md) | Approved design constraints and pending architecture decisions |
 | [Privacy](docs/PRIVACY.md) | Mandatory data-handling policies |
 | [Decisions](docs/DECISIONS.md) | Record of approved, proposed and pending decisions |
-| [Roadmap](docs/ROADMAP.md) | Phase 0 scope and proposed follow-on work |
+| [Roadmap](docs/ROADMAP.md) | Approved development phases and Phase 0 follow-on work |
 | [Status](docs/STATUS.md) | Current phase and open decisions |
 
 Repository documentation is the single source of truth for approved decisions. See the decision record for approval status and the privacy policy before working with any financial data.

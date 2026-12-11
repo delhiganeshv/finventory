@@ -19,6 +19,12 @@ Repository documentation is the single source of truth for approved decisions. *
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
+## Development phase structure
+
+**Approved.** On 11 December 2026, the project owner explicitly approved the [Phase 0–4 development roadmap](ROADMAP.md#approved-development-phases). Phase 0 covers documentation-only requirements, design, technology selection, architecture and implementation planning. Phase 1 starts after explicit Phase 0 closure and development approval and includes continuous automated testing. Phase 2 covers comprehensive release-readiness validation. Phase 3 covers production deployment and MVP launch, and Phase 4 covers user feedback, product enhancements and monetisation.
+
+Existing approvals for product requirements, design, architecture and privacy apply. Routine implementation details within those approvals proceed under the Phase 1 development approval.
+
 ## Phase 0 financial account and UI/UX decisions
 
 Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision 02.6 records the user's approval on 8 December 2026, using the refined Google Stitch export for exact values. The linked requirements hold the approved details and identify any remaining questions.
