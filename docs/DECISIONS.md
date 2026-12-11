@@ -16,7 +16,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
 | Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
-| Pending | Remaining permitted fields, sanitisation rules, permanent deletion details and backup retention. | [Privacy](PRIVACY.md) |
+| Pending | Remaining permitted fields, sanitisation rules and backup retention. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
 ## Phase 0 financial account and UI/UX decisions
@@ -129,7 +129,7 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | Decision | Status | Requirements and acceptance criteria |
 | --- | --- | --- |
 | 07.1 — Data Export | Approved | [Data export requirements and essential acceptance criteria](requirements/data-management.md#071-data-export) and [export privacy policy](PRIVACY.md#data-export-privacy) |
-| 07.2 — Permanent Deletion | Pending | [Permanent deletion](requirements/data-management.md#072-permanent-deletion) |
+| 07.2 — Data Deletion | Approved | The project owner explicitly approved individual record deletion, permanent user account deletion, and the security and recovery requirements in the Decision 07.2 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). |
 | 07.3 — Backup and Retention | Pending | [Backup and retention](requirements/data-management.md#073-backup-and-retention) |
 
 ## Approved Git workflow

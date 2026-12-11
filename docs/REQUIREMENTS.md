@@ -24,7 +24,7 @@ Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3 |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
 | [User management](requirements/user-management.md) | 06.1–06.3 Approved |
-| [Data management](requirements/data-management.md) | 07.1 Approved. 07.2 and 07.3 Pending. |
+| [Data management](requirements/data-management.md) | 07.1 and 07.2 Approved. 07.3 Pending. |
 
 ## Cross-feature dependencies
 
@@ -40,12 +40,13 @@ Follow the links in each feature module for the applicable rules. Use these entr
 - **Financial feature access** depends on [authentication and session management](requirements/user-management.md#061-authentication-and-session-management) for verification, server-side authorisation and user-level data isolation across financial accounts, transactions, categories, recurring records, statement imports, Dashboard and Reports, and budgets. Apply the [PWA offline and caching requirements](requirements/ui-ux.md#023-platform-and-navigation) and the [session cleanup policies](PRIVACY.md#authentication-and-session-privacy) to financial screens, drafts and temporary state. Email changes, financial data export and account deletion require recent authentication.
 - **User onboarding** follows email verification and applies the approved [Cash account](requirements/accounts.md#default-cash-account-initialisation-and-correction), [category and subcategory defaults](requirements/categories.md#default-provisioning), [financial timezone](requirements/recurring-transactions.md#financial-timezone) and [appearance](requirements/ui-ux.md#024-appearance-and-theme). Transaction entry retains the [account selection priority](requirements/transactions.md#default-account-selection) with Income and Expense account preferences unset. After successful [workspace provisioning](requirements/user-management.md#provisioning-integrity), users can reach [Dashboard](requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) directly or use optional shortcuts to the approved account, transaction, statement import and budget workflows.
 - **User Settings** applies the [authentication and session rules](requirements/user-management.md#061-authentication-and-session-management), [appearance options](requirements/ui-ux.md#024-appearance-and-theme), [financial timezone rules](requirements/recurring-transactions.md#financial-timezone) and [default account selection priorities](requirements/transactions.md#default-account-selection). Use the fixed [financial conventions](requirements/user-management.md#financial-preferences) across financial features. Settings retains access to [import categorisation rules](requirements/statement-imports.md#rule-management). Keep [financial account deletion](requirements/accounts.md#014-account-lifecycle) separate from [user account deletion](requirements/user-management.md#data--privacy). Use [Decision 07.1](requirements/data-management.md#071-data-export) for complete export from Settings → Data & Privacy.
+- **Data deletion** uses the [approved individual record deletion and dependency rules](requirements/data-management.md#individual-record-deletion) and recalculates affected balances, reports and budgets. [Permanent user account deletion](requirements/data-management.md#permanent-user-account-deletion) applies to the entire workspace and authentication account. Apply the [data deletion privacy policy](PRIVACY.md#data-deletion-privacy).
 - **Filtered transaction export** uses [Transaction History search and filters](requirements/transactions.md#035-transaction-history-search-and-filtering) and [report drill-down scope](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down). Apply the same [export privacy policy](PRIVACY.md#data-export-privacy) to complete and filtered downloads.
 
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- [Decision 07.2 permanent deletion](requirements/data-management.md#072-permanent-deletion), [Decision 07.3 backup and retention](requirements/data-management.md#073-backup-and-retention), and other remaining Phase 0 feature requirements and acceptance criteria.
+- [Decision 07.3 backup and retention](requirements/data-management.md#073-backup-and-retention) and other remaining Phase 0 feature requirements and acceptance criteria.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements
@@ -71,6 +72,5 @@ See the technical design topics for [transaction history](requirements/transacti
 ### Workflow and privacy details
 
 - Which other Expense Tracker workflows are in scope?
-- What should deletion cover and how should completion be communicated?
 
 See the [Decision 04 deferred refinements and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope), the [product questions](PRODUCT.md#pending-decisions), the [privacy decisions](PRIVACY.md#pending-decisions) and the [roadmap](ROADMAP.md#proposed-follow-on-work). Record approvals in the [decision log](DECISIONS.md) and update the relevant feature module or the index for shared requirements.

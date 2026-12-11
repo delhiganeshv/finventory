@@ -356,7 +356,7 @@ Calculate summaries over the full matching dataset, including eligible transacti
 
 - Fuzzy matching, spelling correction, natural language search and saved searches.
 - Saved filters and custom presets.
-- Defer bulk modifications of saved transactions, general transaction recovery, undo deletion and revision history. Apply the specific flows for [import review](statement-imports.md#0387-import-review-validation-and-confirmation), [import rollback](statement-imports.md#cross-batch-rollback-and-dependency-resolution) and [manual recovery of recurring occurrences](recurring-transactions.md#record-deleted-and-manual-recovery).
+- Defer bulk modifications of saved transactions and general transaction recovery. Bulk transaction deletion, undo deletion and revision history are [outside the MVP scope](data-management.md#deferred-and-outside-mvp-scope-for-deletion). Apply the specific flows for [import review](statement-imports.md#0387-import-review-validation-and-confirmation), [import rollback](statement-imports.md#cross-batch-rollback-and-dependency-resolution) and [manual recovery of recurring occurrences](recurring-transactions.md#record-deleted-and-manual-recovery).
 
 ### Acceptance criteria
 

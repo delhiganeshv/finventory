@@ -49,9 +49,48 @@
 | Deferred | Screen design at the design stage. Exact CSV schemas, file naming, generation mechanisms, resource limits, and implementation of snapshot consistency and failure recovery at the technical design stage. |
 | Future | PDF, XLSX and JSON exports, dedicated formatted report downloads, export re-import, workspace restoration, scheduled exports and cloud storage integrations. |
 
-## 07.2 Permanent Deletion
+## 07.2 Data Deletion
 
-**Pending** project owner approval of the detailed requirements.
+**Approved** by the project owner. Phase 0 records the requirements and acceptance criteria. Apply the [data deletion privacy policy](../PRIVACY.md#data-deletion-privacy).
+
+### Individual record deletion
+
+- Preserve feature-specific deletion and dependency rules for [financial accounts](accounts.md#014-account-lifecycle), [categories and subcategories](categories.md#lifecycle-management), [transactions](transactions.md#transaction-actions), [linked refunds and transfers](reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases), [recurring rules and occurrences](recurring-transactions.md#0375-editing-pausing-and-deletion), [budgets and budget history](budgets.md#budget-lifecycle), and [import history and rollback](statement-imports.md#0388-import-history-failure-recovery-and-rollback).
+- Require explicit confirmation and explain any blocking dependency. After successful deletion, recalculate affected balances, reports and budgets using the existing financial rules.
+- Keep archiving distinct from permanent deletion. Apply existing archival rules to retained records and their references.
+- Keep no hidden copies of deleted financial records. Retain only previously permitted metadata, without preserving deleted transaction contents. When a transaction linked to a recurring occurrence is deleted, remove the transaction association and apply the existing [Record Deleted rules](recurring-transactions.md#record-deleted-and-manual-recovery). Apply [Decision 07.1](#071-data-export) to any export of retained data.
+
+### Permanent user account deletion
+
+- Provide **Settings → Data & Privacy → Delete Account**. Explain the scope and permanence of deletion and offer an optional [data export](#071-data-export) before deletion processing begins. Explain that previously downloaded exports remain outside Finventory's control.
+- Require recent authentication, entry of `DELETE` and explicit confirmation before deletion begins.
+- Once processing begins, prevent further financial access and writes, including from other sessions or in-flight operations. Stop recurring processing for the workspace.
+- Permanently remove the entire user workspace and authentication account from active systems, including all sessions, preferences, onboarding state, notifications and derived financial records. Internal financial dependencies must not block deletion of the entire workspace.
+- Invalidate all sessions and clear temporary application data. After successful deletion, redirect the initiating user to an unauthenticated completion screen. Subsequent registration with the same email provisions a completely new workspace under the approved [onboarding rules](user-management.md#062-user-onboarding).
+
+### Security and failure recovery
+
+- Enforce server-side authentication, authorisation and user-level isolation for deletion. Apply the [session and authorisation requirements](user-management.md#061-authentication-and-session-management).
+- Keep deletion consistent across duplicate and concurrent requests. Recover securely from interrupted or partially completed operations and prevent any access to partially deleted workspaces.
+- Report completion only after successful deletion from active systems. Communicate backup retention separately under [Decision 07.3](#073-backup-and-retention).
+
+### Essential acceptance criteria for deletion
+
+Use exclusively synthetic users and financial data.
+
+- Attempt to delete an expense with an associated refund and verify that the dependency is explained and the expense is preserved. Cancel a permitted deletion and verify that the records stay intact. Confirm a permitted transaction deletion and verify the expected updates to the affected account balance, reports and budgets under their approved calculation rules. Verify that archiving an eligible record preserves its approved historical references.
+- Delete a transaction linked to a recurring occurrence and verify that the occurrence has the approved **Record Deleted** status and that its former transaction association and deleted contents are absent from active data and subsequent exports. Verify that only previously permitted occurrence or import metadata remains. Check that deleting budget or import history preserves unrelated transactions under the approved feature rules.
+- Open Delete Account from Data & Privacy and verify the scope explanation, optional export, and notice about previously downloaded files. With two synthetic users, verify that an unauthenticated request, a session without recent authentication, an incorrect or missing `DELETE`, a missing explicit confirmation or a request for the other user's account cannot start deletion.
+- Confirm whole-account deletion for a workspace with linked transfers, refunds, recurring data and dependent budgets. Verify that these links do not block deletion, that no financial access or writes succeed after processing begins, and that recurring processing stops. Verify that the workspace, authentication account, sessions, preferences, onboarding state, notifications and derived financial records are removed from active systems and that the other synthetic user's workspace remains intact.
+- Exercise duplicate and concurrent requests and interrupt deletion partway through. Verify that the workspace remains inaccessible throughout recovery, that no concurrent write recreates data, and that no completion is shown until active-system removal succeeds. Verify that backup retention is communicated separately.
+- On completion, verify that all prior sessions are invalid, temporary application data is cleared, and the initiating user lands on an unauthenticated completion screen. Register again with the same synthetic email and verify that a new workspace is provisioned with no prior workspace data or preferences.
+
+### Deferred and outside MVP scope for deletion
+
+| Classification | Scope |
+| --- | --- |
+| Deferred | Exact retained recurring occurrence fields during technical design, subject to the approved metadata limits. Deletion screen design at the design stage. Technical deletion execution, concurrency control, retry and recovery mechanisms at the technical design stage. |
+| Outside MVP scope | Recycle bins, soft deletion, undo deletion, revision history, account recovery periods and bulk transaction deletion. |
 
 ## 07.3 Backup and Retention
 

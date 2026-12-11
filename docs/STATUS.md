@@ -33,7 +33,8 @@ Phase 0 documentation is prepared for human review. The repository contains the 
 | User Settings (06.3) | Approved by the project owner. See the [Settings requirements and essential acceptance criteria](requirements/user-management.md#063-user-settings) and [Settings privacy policy](PRIVACY.md#settings-privacy). |
 | Decision 06 Authentication, Onboarding and User Settings closure | Complete. The project owner approved all three decisions [06.1–06.3](DECISIONS.md#phase-0-user-management-decisions). Design and technical choices remain deferred. |
 | Data Export (07.1) | Approved by the project owner. See the [complete and filtered export requirements and essential acceptance criteria](requirements/data-management.md#071-data-export) and [export privacy policy](PRIVACY.md#data-export-privacy). Screen design and technical details are [deferred](requirements/data-management.md#deferred-and-future-work). |
-| Permanent Deletion (07.2) and Backup and Retention (07.3) | Pending in the [decision log](DECISIONS.md#phase-0-data-management-decisions). |
+| Data Deletion (07.2) | Approved by the project owner. See the [individual record and permanent user account deletion requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). Screen design, retained occurrence fields and technical mechanisms are [deferred](requirements/data-management.md#deferred-and-outside-mvp-scope-for-deletion). |
+| Backup and Retention (07.3) | Pending in the [decision log](DECISIONS.md#phase-0-data-management-decisions). |
 | Other remaining Phase 0 feature requirements and acceptance criteria | Pending |
 | Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
 | Production accessibility compliance | Pending verification |

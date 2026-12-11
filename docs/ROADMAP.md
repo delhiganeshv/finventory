@@ -25,7 +25,7 @@ Limit current work to documentation. Implementation requires separate approval a
 ## Proposed follow-on work
 
 1. Review target users and other Expense Tracker requirements. Review the [deferred Decision 03 product refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) and [deferred Decision 04 product refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) at their designated stages and obtain human approval before implementing the affected functionality.
-2. Review permanent deletion and backup retention under the approved privacy policy. Plan the deferred design and technical work for [Decision 07.1 Data Export](requirements/data-management.md#deferred-and-future-work) at the designated stages.
+2. Review [backup and retention](requirements/data-management.md#073-backup-and-retention) under the approved privacy policy. Plan the deferred design and technical work for [data export](requirements/data-management.md#deferred-and-future-work) and [data deletion](requirements/data-management.md#deferred-and-outside-mvp-scope-for-deletion) at the designated stages.
 3. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Review how the screens apply the approved component and accessibility requirements, including chart values, filter controls and report drill-down. Production accessibility verification remains pending.
 4. Evaluate technical options against the approved scope and privacy policies. Technical architecture and implementation specifications remain pending. See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
 

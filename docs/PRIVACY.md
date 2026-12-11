@@ -27,7 +27,7 @@
 
 - [Decision 06.3](requirements/user-management.md#063-user-settings) limits Settings persistence to approved preferences and essential authentication information. Synchronise saved preferences across authenticated devices and enforce server-side validation and authorisation. Exclude display names, profile pictures, mobile numbers and additional personal information. Apply the [financial timezone privacy policy](#financial-timezone-preference) to the stored timezone preference.
 - Require recent authentication for email changes and verify the new email address before replacing the current one. Preserve access through the current address when a change fails or remains incomplete. Notify the previous address after a successful change. Apply the [authentication and session privacy policy](#authentication-and-session-privacy) to password changes and session management.
-- Provide access to the Privacy Policy, Terms of Service, financial data export and permanent user account deletion. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion. Apply the approved privacy and data isolation policies. [Decision 07.1](requirements/data-management.md#071-data-export) governs data export.
+- Provide access to the Privacy Policy, Terms of Service, financial data export and permanent user account deletion. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion. Apply the approved privacy and data isolation policies. [Decision 07.1](requirements/data-management.md#071-data-export) governs data export and [Decision 07.2](requirements/data-management.md#072-data-deletion) governs data deletion.
 
 ## Data export privacy
 
@@ -35,6 +35,12 @@
 - Limit exports to the approved data. For import history and provenance, follow the [statement import privacy policy](#statement-import-privacy). Exclude authentication secrets, password hashes, session tokens, internal security records, original statements, prohibited identifiers and deleted records. Use non-sensitive identifiers to preserve permitted relationships.
 - Deliver downloads directly through the authenticated application. Prohibit email delivery, public download links and persistent application-managed export storage. Keep export data out of persistent application caches, application logs, analytics, AI agents and external AI services.
 - Prevent CSV formula injection. Inform users before downloading that the files contain private financial information and remain outside Finventory's control after download.
+
+## Data deletion privacy
+
+- Require explicit confirmation for permanent record deletion and enforce feature-specific dependencies. Keep no hidden copies of deleted financial records. Retain only previously permitted metadata without deleted transaction contents. Apply the [approved export exclusions](#data-export-privacy) to subsequent downloads.
+- Require recent authentication, entry of `DELETE` and explicit confirmation for permanent user account deletion. Enforce authentication, authorisation and user isolation on the server. Explain the deletion scope and offer optional export before processing begins. Previously downloaded exports remain outside Finventory's control.
+- Prevent further financial access and writes once deletion begins. Keep partially deleted workspaces inaccessible during processing and recovery. Remove the complete workspace and authentication account from active systems, invalidate all sessions and clear temporary application data. Report completion only after active-system deletion succeeds and communicate backup retention separately under [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
 
 ## Transaction privacy restrictions
 
@@ -127,5 +133,4 @@ Apply the approved financial data and privacy validation rules to recurring rule
 ## Pending decisions
 
 - Which remaining fields are permitted outside the approved scope, and which technical sanitisation and verification mechanisms should apply? See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
-- What data is included in permanent deletion? See [Decision 07.2](requirements/data-management.md#072-permanent-deletion).
 - Will backups exist? If so, what retention period applies, when do deleted records expire from backups, and how will restores respect earlier deletions? See [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
