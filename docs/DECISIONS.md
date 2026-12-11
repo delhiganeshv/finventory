@@ -151,6 +151,19 @@ On 11 December 2026, the project owner explicitly approved Decisions 08.1–08.6
 | 08.5 — Deferred and future functionality | Approved | Preserve existing deferrals and their resolution stages, expand statement layout support incrementally and apply the approval and privacy evaluation requirements in [deferred and future scope](PRODUCT.md#deferred-and-future-scope). |
 | 08.6 — MVP success criteria | Approved | Apply the [MVP success criteria](PRODUCT.md#mvp-success-criteria) and defer quantitative growth, retention and revenue targets to Phase 4. |
 
+## Decision 09 — Screen Inventory and Navigation Planning
+
+On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6 in the Decision 09 documentation brief. The existing feature requirements apply and exact visual layouts and component placement require separate screen design approval.
+
+| Decision | Status | Approved outcome |
+| --- | --- | --- |
+| 09.1 — Navigation structure | Approved | [Mobile, desktop and tablet navigation hierarchy](../DESIGN.md#navigation-hierarchy) |
+| 09.2 — Essential screen inventory | Approved | [Essential screens and views for each product area](../DESIGN.md#essential-screen-inventory) |
+| 09.3 — Contextual workflows | Approved | [Parent destinations, responsive forms and data management entry points](../DESIGN.md#contextual-workflows) |
+| 09.4 — Essential user journeys | Approved | [Navigation flows preserving approved feature entry points](../DESIGN.md#essential-user-journeys) |
+| 09.5 — Shared application states | Approved | [Consistent states, appearance and privacy constraints](../DESIGN.md#shared-application-states) |
+| 09.6 — Google Stitch design sequence | Approved | [Eight design batches and their coverage](../DESIGN.md#google-stitch-design-sequence) |
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

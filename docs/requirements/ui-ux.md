@@ -14,7 +14,7 @@ Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, 
 ## 02.3 Platform and navigation
 
 - Provide a mobile-first, online-first progressive web app (PWA). Give mobile and desktop equal priority, test both equally and maintain feature parity. Adapt layouts for mobile, tablet and desktop.
-- Use bottom navigation on mobile and a collapsible sidebar on desktop. Make quick transaction entry prominent.
+- Use bottom navigation on mobile and a collapsible sidebar on desktop. Make quick transaction entry prominent. See the [Decision 09 navigation hierarchy](../../DESIGN.md#navigation-hierarchy).
 - Offer PWA installation where supported and provide a clear offline state. Defer offline financial operations and synchronisation.
 - Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
 - Obtain approval for mobile and desktop Google Stitch screen designs with tablet adaptation guidelines before implementation.
@@ -51,3 +51,12 @@ Maintain feature parity and give mobile and desktop equal priority in design and
 - Support 200% browser text scaling and large financial amounts without clipping. Continue to target WCAG 2.2 AA in both appearances.
 
 See [DESIGN.md](../../DESIGN.md) for exact token values, component specifications and the [Stitch reference discrepancies](../../DESIGN.md#stitch-reference-discrepancies). Phase 0 remains documentation-only.
+
+## 09.1–09.6 Screen inventory and navigation planning
+
+The project owner approved [Decision 09](../DECISIONS.md#decision-09--screen-inventory-and-navigation-planning). Follow the [authoritative design plan](../../DESIGN.md#approved-screen-inventory-and-navigation-plan).
+
+- Provide the approved navigation and essential views with feature parity across form factors. Keep quick transaction entry prominent in both desktop sidebar states.
+- Preserve approved entry points and keep contextual workflows within their parent destinations using existing responsive patterns.
+- Cover the [essential journeys](../../DESIGN.md#essential-user-journeys) and [shared states](../../DESIGN.md#shared-application-states) under the approved functional, accessibility, offline and session privacy requirements.
+- Use the [approved Stitch sequence](../../DESIGN.md#google-stitch-design-sequence). Each batch covers mobile, desktop, tablet adaptation and relevant states with synthetic financial data. Obtain separate approval for exact screen layouts and component placement.
