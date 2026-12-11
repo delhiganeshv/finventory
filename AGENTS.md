@@ -1,7 +1,7 @@
 # Contributor and agent instructions
 
 - Mark decisions as **Approved**, **Proposed** or **Pending**. Record human approvals in the decision log and update the affected documents in the same change. Do not independently finalise requirements or architecture.
-- Keep Phase 0 documentation-only. Do not select a stack, initialise a framework, install application dependencies, implement features or provision external infrastructure.
+- Keep Phase 0 documentation-only. Document technology and architecture decisions with human approval. Do not independently select a stack. Framework initialisation, application dependency installation, feature implementation and infrastructure provisioning begin in Phase 1 after explicit Phase 0 closure and development approval. See the [approved development phases](docs/ROADMAP.md#approved-development-phases).
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
 - Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
