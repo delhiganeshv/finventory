@@ -4,6 +4,8 @@
 
 ## 04.1 Dashboard Content and Financial Overview
 
+Use the [approved Batch 1 Dashboard references](../../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) alongside these requirements. Verify that the income and net expense trend controls each open the corresponding transactions with the selected period and applicable filters across mobile, tablet and desktop. Apply the [Decision 04.3 drill-down rules](#043-reporting-periods-filters-and-transaction-drill-down).
+
 - Make Dashboard the default landing page after login. Include all tracked accounts by default. Show Total Income, Net Expenses and Net Savings for the current calendar month by default, alongside an expense breakdown by category and monthly financial trends. Provide navigation to Reports for detailed analysis.
 - Show current assets, liabilities and net financial position using current tracked account balances. Net financial position is assets less liabilities and is independent of the reporting period and activity filters. Reuse the [account overview](accounts.md#016-account-overview), [reconciliation](reconciliation.md#0365-balance-reconciliation-and-adjustments) and [credit card metrics](reconciliation.md#credit-card-metrics-and-presentation) rules. Count excess card credit once as a positive position and exclude available credit from assets.
 - Show the latest five logical transactions, or all available when fewer exist, using the [transaction history rules](transactions.md#history-and-responsive-presentation). Show each transfer once and link each entry to its transaction details. Link assets and liabilities to the account overview.

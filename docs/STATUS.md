@@ -39,7 +39,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Decision 07 Data Management closure | Complete. The project owner approved all three decisions [07.1–07.3](DECISIONS.md#phase-0-data-management-decisions). Deferred design and technical planning remain open. |
 | Decision 08 MVP Scope Consolidation | Complete. The project owner approved [Decisions 08.1–08.6](DECISIONS.md#decision-08--mvp-scope-consolidation). See the [consolidated MVP scope and success criteria](PRODUCT.md). |
 | Decision 09 Screen Inventory and Navigation Planning | Complete. The project owner approved [Decisions 09.1–09.6](DECISIONS.md#decision-09--screen-inventory-and-navigation-planning). See the [approved design plan](../DESIGN.md#approved-screen-inventory-and-navigation-plan). |
-| Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Next Phase 0 milestone. Follow the [approved design sequence](../DESIGN.md#google-stitch-design-sequence) and seek separate screen approval. |
+| Google Stitch Batch 1 — Application Shell, Navigation and Dashboard | Complete. The project owner approved [Decision 10.1](DECISIONS.md#decision-101--application-shell-navigation-and-dashboard). The [references and adaptation guide](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) are archived. Browser-rendered accessibility, responsiveness and interaction testing remain pending. |
+| Google Stitch Batch 2 — Authentication and Onboarding | Pending. Next in the [approved design sequence](../DESIGN.md#google-stitch-design-sequence). |
 | Production accessibility compliance | Pending Phase 2 verification |
 | Technology stack, architecture and data flows | Pending |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |

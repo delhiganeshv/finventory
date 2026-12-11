@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application States — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body p-xl">
+  <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+    <header class="pb-lg border-b border-light-divider">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Application States Reference</h1>
+      <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">
+        Loading, recoverable calculation error with retry, offline state, and session expiry. Financial records are never displayed in offline or expired-session states.
+      </p>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+
+      <!-- 1. Loading State -->
+      <section aria-label="Loading state" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">1. Loading State</h2>
+          <span class="text-label-sm px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted">Reduced-motion safe</span>
+        </div>
+        <div aria-busy="true" aria-label="Loading dashboard metrics" class="space-y-md">
+          <div class="grid grid-cols-3 gap-sm">
+            <div class="p-md rounded-md border border-light-divider space-y-xs">
+              <div class="h-3 w-16 rounded-sm bg-light-surface-subtle"></div>
+              <div class="h-6 w-24 rounded-sm bg-light-surface-subtle"></div>
+            </div>
+            <div class="p-md rounded-md border border-light-divider space-y-xs">
+              <div class="h-3 w-16 rounded-sm bg-light-surface-subtle"></div>
+              <div class="h-6 w-24 rounded-sm bg-light-surface-subtle"></div>
+            </div>
+            <div class="p-md rounded-md border border-light-divider space-y-xs">
+              <div class="h-3 w-16 rounded-sm bg-light-surface-subtle"></div>
+              <div class="h-6 w-24 rounded-sm bg-light-surface-subtle"></div>
+            </div>
+          </div>
+          <div class="p-md rounded-md border border-light-divider space-y-sm">
+            <div class="h-4 w-40 rounded-sm bg-light-surface-subtle"></div>
+            <div class="h-4 w-full rounded-sm bg-light-surface-subtle"></div>
+            <div class="h-4 w-3/4 rounded-sm bg-light-surface-subtle"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Recoverable Error with Retry -->
+      <section aria-label="Recoverable error state" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">2. Recoverable Error (With Retry)</h2>
+          <span class="text-label-sm px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container">Calculation failed</span>
+        </div>
+        <div role="alert" class="p-lg rounded-md bg-light-expense-container text-light-on-expense-container flex flex-col gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <p class="text-label-lg font-semibold">Unable to calculate monthly summary</p>
+              <p class="text-body-md">Your ledger could not be reached. Totals are hidden rather than shown as ₹0.00.</p>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="min-h-[44px] px-lg rounded bg-light-destructive text-light-on-destructive text-label-lg inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-expense-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              Retry Calculation
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Offline State (No financial records displayed) -->
+      <section aria-label="Offline state" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">3. Offline State</h2>
+          <span class="text-label-sm px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container">Records hidden</span>
+        </div>
+        <div role="status" class="p-xl rounded-md bg-light-warning-container text-light-on-warning-container text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">cloud_off</span>
+          <h3 class="text-title-md font-semibold">You are offline</h3>
+          <p class="text-body-md max-w-sm">
+            Financial records are not cached offline for privacy. Reconnect to view your dashboard or record transactions.
+          </p>
+          <button type="button" class="mt-sm min-h-[44px] px-lg rounded bg-light-surface border border-light-outline text-light-on-surface text-label-lg">
+            Check Connection
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Session Expiry (No financial records displayed) -->
+      <section aria-label="Session expiry state" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">4. Session Expiry</h2>
+          <span class="text-label-sm px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted">Records hidden</span>
+        </div>
+        <div role="alert" class="p-xl rounded-md bg-light-surface-subtle border border-light-divider text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface" aria-hidden="true">lock_clock</span>
+          <h3 class="text-title-md font-semibold text-light-on-surface">Session expired</h3>
+          <p class="text-body-md text-light-on-surface-muted max-w-sm">
+            For your privacy, your session has ended and financial records have been cleared from view.
+          </p>
+          <button type="button" class="mt-sm min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg">
+            Sign In Again
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

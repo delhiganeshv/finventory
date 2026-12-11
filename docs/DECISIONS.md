@@ -164,6 +164,12 @@ On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6
 | 09.5 — Shared application states | Approved | [Consistent states, appearance and privacy constraints](../DESIGN.md#shared-application-states) |
 | 09.6 — Google Stitch design sequence | Approved | [Eight design batches and their coverage](../DESIGN.md#google-stitch-design-sequence) |
 
+## Decision 10.1 — Application Shell, Navigation and Dashboard
+
+**Approved by the project owner on 11 December 2026.** The Decision 10.1 documentation brief approves Batch 1 using the regenerated Google Stitch export. The approval covers light and dark mobile and desktop Dashboards, tablet adaptation, the mobile More menu, both desktop sidebar states, the empty Dashboard, and representative loading, recoverable error, offline and session expiry states. See the [archived references](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) and [mandatory implementation considerations](../DESIGN.md#batch-1-implementation-considerations).
+
+Phase 0 remains documentation-only. Approved functional requirements, privacy policies and design specifications govern implementation. Browser-rendered accessibility, responsiveness and interaction testing remain pending.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.
@@ -180,3 +186,8 @@ On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6
 - Commit each approved Decision 03.x separately on that branch.
 - Opening the pull request targeting `main` and merging into `main` each required explicit user instruction. The Decision 03 documentation was merged in [PR #8](https://github.com/delhiganeshv/finventory/pull/8).
 - Follow all other [AGENTS.md](../AGENTS.md) instructions.
+
+### Decision 10 Git workflow
+
+- Use `docs/decision-10-screen-designs` for all eight Google Stitch design batches, based on `main` at `10ee162` (the merge commit for PR #16).
+- Open a pull request targeting `main` only after all eight batches are approved and the project owner explicitly authorises it. Merging requires explicit project owner approval.

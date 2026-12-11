@@ -60,3 +60,7 @@ The project owner approved [Decision 09](../DECISIONS.md#decision-09--screen-inv
 - Preserve approved entry points and keep contextual workflows within their parent destinations using existing responsive patterns.
 - Cover the [essential journeys](../../DESIGN.md#essential-user-journeys) and [shared states](../../DESIGN.md#shared-application-states) under the approved functional, accessibility, offline and session privacy requirements.
 - Use the [approved Stitch sequence](../../DESIGN.md#google-stitch-design-sequence). Each batch covers mobile, desktop, tablet adaptation and relevant states with synthetic financial data. Obtain separate approval for exact screen layouts and component placement.
+
+## 10.1 Application Shell, Navigation and Dashboard
+
+The project owner approved the [Batch 1 visual references](../../DESIGN.md#batch-1--application-shell-navigation-and-dashboard). Apply the [implementation considerations](../../DESIGN.md#batch-1-implementation-considerations) alongside the approved navigation and accessibility requirements. Browser acceptance checks include equivalent access to destinations and quick actions across form factors, 44 × 44 px minimum primary interactive targets, and visible 2 px focus indicators with 2 px offsets in both appearances.

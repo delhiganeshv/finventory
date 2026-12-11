@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. [Decision 09](docs/DECISIONS.md#decision-09--screen-inventory-and-navigation-planning) approves the screen inventory and navigation plan. Exact screen layouts, component placement and production accessibility verification remain pending. See the [requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. [Decision 09](docs/DECISIONS.md#decision-09--screen-inventory-and-navigation-planning) approves the screen inventory and navigation plan. [Decision 10.1](docs/DECISIONS.md#decision-101--application-shell-navigation-and-dashboard) approves the Batch 1 screen references. See the [UI and UX requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [pending verification](#pending-screen-designs-and-accessibility-verification).
 
 ## Approved specifications
 
@@ -79,7 +79,7 @@ Default card radius is 14 px and default button radius is 10 px. The approved ra
 
 Design for a mobile-first, online-first PWA with installation where supported. Give mobile and desktop equal design and testing priority and keep feature parity. Make quick transaction entry prominent. Adapt the layout for mobile, tablet and desktop.
 
-Apply the [Decision 03.4 transaction entry requirements](docs/requirements/transactions.md#034-transaction-entry-experience) to the responsive patterns below. Final Google Stitch screen designs still require approval.
+Apply the [Decision 03.4 transaction entry requirements](docs/requirements/transactions.md#034-transaction-entry-experience) to the responsive patterns below.
 
 Apply the [Decision 03.5 responsive history requirements](docs/requirements/transactions.md#035-transaction-history-search-and-filtering) to the history list and table, date groups, search, filters, details and summaries.
 
@@ -190,7 +190,7 @@ Apply the [offline and caching requirements](docs/requirements/ui-ux.md#023-plat
 
 Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adaptation and relevant application states in each batch. Apply the [approved design specifications](#approved-specifications) and use exclusively synthetic financial data.
 
-1. Application shell, navigation and Dashboard.
+1. [Application shell, navigation and Dashboard](#batch-1--application-shell-navigation-and-dashboard).
 2. Authentication and onboarding.
 3. Accounts and credit card management.
 4. Transactions and categories.
@@ -199,7 +199,34 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 7. Statement imports.
 8. Settings and data management.
 
-Exact visual layouts and component placement require separate [screen design approval](#pending-screen-designs-and-accessibility-verification).
+Exact visual layouts and component placement require separate approval for each batch. Use `docs/decision-10-screen-designs` for all eight batches. Open a pull request only after all eight batches are approved and the project owner explicitly authorises it. See the [Decision 10 Git workflow](docs/DECISIONS.md#decision-10-git-workflow).
+
+Archive each batch under `docs/design/screens/batch-NN-<topic>/` and link to its files from this specification using relative paths. Include the relevant generated HTML, supplied screenshots and Markdown guidance. Exclude the original ZIP, duplicate assets and unrelated generated files. Preserve the approved design system references.
+
+## Batch 1 — Application Shell, Navigation and Dashboard
+
+**Approved by the project owner on 11 December 2026.** The regenerated Stitch export is the design reference for [Decision 10.1](docs/DECISIONS.md#decision-101--application-shell-navigation-and-dashboard). The [adaptation guide](docs/design/screens/batch-01-application-shell-navigation-dashboard/batch_1_screen_adaptation_guide.md) links to the archived files and describes the layouts and states. The ZIP contained HTML and Markdown only.
+
+| Approved coverage | Archived references |
+| --- | --- |
+| Mobile Dashboard | [Light](docs/design/screens/batch-01-application-shell-navigation-dashboard/mobile_dashboard_light/code.html), [dark](docs/design/screens/batch-01-application-shell-navigation-dashboard/mobile_dashboard_dark/code.html) |
+| Desktop Dashboard with expanded sidebar | [Light](docs/design/screens/batch-01-application-shell-navigation-dashboard/desktop_dashboard_light/code.html), [dark](docs/design/screens/batch-01-application-shell-navigation-dashboard/desktop_dashboard_dark/code.html) |
+| Tablet adaptation | [Tablet Dashboard](docs/design/screens/batch-01-application-shell-navigation-dashboard/tablet_adaptation_dashboard/code.html) |
+| Navigation variants | [Mobile More menu](docs/design/screens/batch-01-application-shell-navigation-dashboard/mobile_more_menu/code.html), [collapsed desktop sidebar](docs/design/screens/batch-01-application-shell-navigation-dashboard/desktop_collapsed_sidebar/code.html) |
+| Empty Dashboard and representative application states | [Empty Dashboard](docs/design/screens/batch-01-application-shell-navigation-dashboard/dashboard_empty_state/code.html), [loading, recoverable error, offline and session expiry](docs/design/screens/batch-01-application-shell-navigation-dashboard/application_states_loading_error_offline_session_expiry/code.html) |
+
+### Batch 1 implementation considerations
+
+Phase 0 remains documentation-only. The archived HTML serves as design reference material. The [approved functional requirements](docs/REQUIREMENTS.md), [privacy policy](docs/PRIVACY.md) and [design specifications](#approved-specifications) take precedence over the export.
+
+| Export discrepancy | Required treatment |
+| --- | --- |
+| Both mobile Dashboard exports specify 36 px minimum heights for controls such as Change and Details. | Enforce a 44 × 44 px minimum hit area for primary interactive controls. |
+| Several links, including trend links, use a focus ring without the prescribed offset. | Apply a consistent 2 px focus indicator with a 2 px offset in both appearances. Follow the [approved focus rules](#accessibility-and-interaction-states). |
+| Trend examples group both metrics under one link per month. Desktop links carry only the period. Mobile and tablet links use placeholder fragments. | Provide separate, keyboard-operable drill-down for income and net expenses, carrying the selected metric, period and applicable filters. Preserve the approved contributing transactions and numerical equivalents. Follow the [Decision 04.3 drill-down rules](docs/requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down). |
+| Static mockups illustrate different layouts and navigation without demonstrating equivalent interactions. | Maintain access to the same features, filters, drill-downs and quick actions on mobile, tablet and desktop in both appearances. |
+| The supplied guide refers to workspace screen paths and a `components/` directory absent from the export. | The archived guide links to the extracted mockups and the approved component specifications. |
+| The HTML loads Tailwind CSS and Google-hosted fonts and icons. | Keep those dependencies and framework choices out of production architecture. Follow the [approved design system](docs/requirements/ui-ux.md#025-design-system-and-component-styling) and the separate technology approval process. |
 
 ## Stitch reference discrepancies
 
@@ -211,10 +238,10 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 | Filter chips and the card billing confirmation button in the component sheets have a 36 px minimum height. | The approved minimum for primary controls is 44 × 44 px. Review affected targets in the screen designs. |
 | Some input, transaction, dialog and sheet examples lack the specified offset focus treatment. Some selected chips and sheet icon controls omit the specified outline. | Verify focus and boundaries against the approved rules during screen review. |
 | Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
-| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/requirements/transactions.md#sorting-and-pagination) defines the approved history sort options. Final screen designs remain pending. [Decision 07.1](docs/requirements/data-management.md#071-data-export) defines the approved export formats. |
+| The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/requirements/transactions.md#sorting-and-pagination) defines the approved history sort options. [Decision 07.1](docs/requirements/data-management.md#071-data-export) defines the approved export formats. |
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for mobile and desktop Google Stitch screen designs with tablet adaptation guidelines before implementation.
-- Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion on the proposed screens. Production accessibility compliance remains pending verification against the implemented application.
+- Obtain separate approval for Batches 2–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
