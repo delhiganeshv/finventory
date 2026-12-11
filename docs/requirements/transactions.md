@@ -287,6 +287,7 @@ Provide [Import History with navigation to associated transactions](statement-im
 - Use OR within a filter group and AND across groups. Selecting a parent includes its subcategories. Count a match once when both parent and subcategory are selected. Match refunds by their inherited category and exclude transfers and balance adjustments when category filters apply.
 - Match transfers involving a selected account and count each matching transfer once, including when both accounts are selected. Compare amount ranges to absolute amounts. Reject negative bounds and a minimum above the maximum.
 - Show active filters with individual removal controls. Clear All Filters preserves search and date range. Provide Apply and Reset on mobile and apply desktop inline filters immediately. Keep filter selections within the current session.
+- Provide a [filtered transaction CSV download](data-management.md#filtered-transaction-csv) of the full result set using the active search and filters.
 
 ### Sorting and pagination
 

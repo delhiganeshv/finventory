@@ -16,7 +16,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
 | Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
-| Pending | Remaining permitted fields, sanitisation rules, export and deletion details, and backup retention. | [Privacy](PRIVACY.md) |
+| Pending | Remaining permitted fields, sanitisation rules, permanent deletion details and backup retention. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
 ## Phase 0 financial account and UI/UX decisions
@@ -96,7 +96,7 @@ The project owner approved the discussion scope and explicitly approved all thre
 | 04.1 — Dashboard Content and Financial Overview | Approved | [Dashboard Content and Financial Overview](requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) |
 | 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Approved | [Income and Expense Reporting](requirements/dashboard-reporting.md#042-income-and-expense-reporting) |
 | 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) |
-| Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements, report downloads and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
+| Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
 
 ## Phase 0 budget management decisions
 
@@ -120,7 +120,17 @@ On 10 December 2026, the project owner explicitly approved Decision 06.1 — Aut
 | 06.2 — User Onboarding | Approved | The project owner explicitly approved the onboarding flow, workspace defaults, dismissible welcome guidance, provisioning integrity and privacy in the Decision 06.2 documentation brief on 10 December 2026. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding) and [Cash account rules](requirements/accounts.md#default-cash-account-initialisation-and-correction). |
 | 06.3 — User Settings | Approved | The project owner explicitly approved Settings organisation, email and password management, appearance, financial preferences, data and privacy controls, and preference persistence and synchronisation in the Decision 06.3 documentation brief on 10 December 2026. See the [Settings requirements and essential acceptance criteria](requirements/user-management.md#063-user-settings) and [Settings privacy policy](PRIVACY.md#settings-privacy). |
 
-Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. Deferred screen design and technical choices remain open at their designated stages. Decision 07 covers detailed export, deletion and backup requirements.
+Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. Deferred screen design and technical choices remain open at their designated stages. See [Decision 07](#phase-0-data-management-decisions) for data management.
+
+## Phase 0 data management decisions
+
+On 11 December 2026, the project owner explicitly approved Decision 07.1 — Data Export in the Decision 07.1 documentation brief. The approval covers complete ZIP exports, filtered transaction CSVs, and the privacy, security, integrity and usability requirements for both.
+
+| Decision | Status | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 07.1 — Data Export | Approved | [Data export requirements and essential acceptance criteria](requirements/data-management.md#071-data-export) and [export privacy policy](PRIVACY.md#data-export-privacy) |
+| 07.2 — Permanent Deletion | Pending | [Permanent deletion](requirements/data-management.md#072-permanent-deletion) |
+| 07.3 — Backup and Retention | Pending | [Backup and retention](requirements/data-management.md#073-backup-and-retention) |
 
 ## Approved Git workflow
 

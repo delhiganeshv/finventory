@@ -134,8 +134,8 @@ Provide a central Settings page with Account, Security, Appearance, Financial Pr
 
 ### Data & Privacy
 
-- Provide access to financial data export, permanent user account deletion, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion.
-- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Defer the detailed requirements for export, deletion and backups to Decision 07. Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
+- Provide access to [complete financial data export](data-management.md#071-data-export), permanent user account deletion, the Privacy Policy and the Terms of Service. Require recent authentication for export and user account deletion, and explicit confirmation for user account deletion.
+- Keep permanent user account deletion distinct from [deletion of an individual financial account](accounts.md#014-account-lifecycle). Detailed user account deletion and backup requirements remain pending under [Decisions 07.2 and 07.3](../DECISIONS.md#phase-0-data-management-decisions). Follow the [approved privacy policy](../PRIVACY.md#settings-privacy).
 
 ### Settings persistence
 
@@ -160,5 +160,5 @@ Use synthetic users and financial data for verification.
 | Classification | Scope |
 | --- | --- |
 | Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
-| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. Detailed export, deletion and backup requirements in Decision 07. |
+| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. Detailed deletion and backup requirements in Decisions 07.2 and 07.3. |
 | Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |
