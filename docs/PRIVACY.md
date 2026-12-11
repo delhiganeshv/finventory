@@ -42,6 +42,13 @@
 - Require recent authentication, entry of `DELETE` and explicit confirmation for permanent user account deletion. Enforce authentication, authorisation and user isolation on the server. Explain the deletion scope and offer optional export before processing begins. Previously downloaded exports remain outside Finventory's control.
 - Prevent further financial access and writes once deletion begins. Keep partially deleted workspaces inaccessible during processing and recovery. Remove the complete workspace and authentication account from active systems, invalidate all sessions and clear temporary application data. Report completion only after active-system deletion succeeds and communicate backup retention separately under [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
 
+## Backup and retention privacy
+
+- Use automated daily disaster recovery backups with a maximum retention period of 30 days and automatic expiry. Encrypt backups in transit and at rest. Restrict and monitor access.
+- Remove deleted records and accounts from active systems under [Decision 07.2](requirements/data-management.md#072-data-deletion) and exclude them from subsequent backups. Existing encrypted backups may contain deleted data until they expire within the 30-day maximum. Disclose this retention in the Privacy Policy and account deletion confirmation.
+- Never use backups to recover intentionally deleted records or accounts. Keep only internal identifiers, record types and deletion timestamps in the deletion registry. Exclude financial contents, email addresses and copies of deleted records. Keep the registry available across restores and remove entries after all affected backups expire.
+- Reapply deletions and invalidate restored sessions before allowing access. Verify financial integrity and user isolation and keep restored data inaccessible when deletion safeguards cannot be verified. See [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
+
 ## Transaction privacy restrictions
 
 Decision 03.2 prohibits collecting or retaining the following through transaction entry and import.
@@ -133,4 +140,3 @@ Apply the approved financial data and privacy validation rules to recurring rule
 ## Pending decisions
 
 - Which remaining fields are permitted outside the approved scope, and which technical sanitisation and verification mechanisms should apply? See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
-- Will backups exist? If so, what retention period applies, when do deleted records expire from backups, and how will restores respect earlier deletions? See [Decision 07.3](requirements/data-management.md#073-backup-and-retention).

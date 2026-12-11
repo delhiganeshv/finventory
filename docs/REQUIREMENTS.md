@@ -24,7 +24,7 @@ Use the [decision log](DECISIONS.md) for approval records and [Status](STATUS.md
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3 |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
 | [User management](requirements/user-management.md) | 06.1–06.3 Approved |
-| [Data management](requirements/data-management.md) | 07.1 and 07.2 Approved. 07.3 Pending. |
+| [Data management](requirements/data-management.md) | 07.1–07.3 Approved |
 
 ## Cross-feature dependencies
 
@@ -42,11 +42,12 @@ Follow the links in each feature module for the applicable rules. Use these entr
 - **User Settings** applies the [authentication and session rules](requirements/user-management.md#061-authentication-and-session-management), [appearance options](requirements/ui-ux.md#024-appearance-and-theme), [financial timezone rules](requirements/recurring-transactions.md#financial-timezone) and [default account selection priorities](requirements/transactions.md#default-account-selection). Use the fixed [financial conventions](requirements/user-management.md#financial-preferences) across financial features. Settings retains access to [import categorisation rules](requirements/statement-imports.md#rule-management). Keep [financial account deletion](requirements/accounts.md#014-account-lifecycle) separate from [user account deletion](requirements/user-management.md#data--privacy). Use [Decision 07.1](requirements/data-management.md#071-data-export) for complete export from Settings → Data & Privacy.
 - **Data deletion** uses the [approved individual record deletion and dependency rules](requirements/data-management.md#individual-record-deletion) and recalculates affected balances, reports and budgets. [Permanent user account deletion](requirements/data-management.md#permanent-user-account-deletion) applies to the entire workspace and authentication account. Apply the [data deletion privacy policy](PRIVACY.md#data-deletion-privacy).
 - **Filtered transaction export** uses [Transaction History search and filters](requirements/transactions.md#035-transaction-history-search-and-filtering) and [report drill-down scope](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down). Apply the same [export privacy policy](PRIVACY.md#data-export-privacy) to complete and filtered downloads.
+- **Disaster recovery** follows the [approved backup retention and restoration safeguards](requirements/data-management.md#073-backup-and-retention). Reapply permanent deletions before reopening access and verify financial integrity and user isolation. Apply the [backup and retention privacy policy](PRIVACY.md#backup-and-retention-privacy).
 
 ## Pending requirements and designs
 
 - Approval of the mobile and desktop Google Stitch screen designs with tablet adaptation guidelines, and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
-- [Decision 07.3 backup and retention](requirements/data-management.md#073-backup-and-retention) and other remaining Phase 0 feature requirements and acceptance criteria.
+- Other remaining Phase 0 feature requirements and acceptance criteria.
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements

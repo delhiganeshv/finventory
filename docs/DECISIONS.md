@@ -16,7 +16,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Pending | Target users and detailed first-release scope. | [Product](PRODUCT.md) |
 | Pending | Remaining Phase 0 feature requirements and acceptance criteria. | [Requirements](REQUIREMENTS.md#pending-requirements-and-designs) |
 | Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
-| Pending | Remaining permitted fields, sanitisation rules and backup retention. | [Privacy](PRIVACY.md) |
+| Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
 ## Phase 0 financial account and UI/UX decisions
@@ -130,7 +130,9 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | --- | --- | --- |
 | 07.1 — Data Export | Approved | [Data export requirements and essential acceptance criteria](requirements/data-management.md#071-data-export) and [export privacy policy](PRIVACY.md#data-export-privacy) |
 | 07.2 — Data Deletion | Approved | The project owner explicitly approved individual record deletion, permanent user account deletion, and the security and recovery requirements in the Decision 07.2 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). |
-| 07.3 — Backup and Retention | Pending | [Backup and retention](requirements/data-management.md#073-backup-and-retention) |
+| 07.3 — Backup and Retention | Approved | The project owner explicitly approved daily disaster recovery backups, the 30-day retention maximum and deletion-aware restoration safeguards in the Decision 07.3 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention) and [backup privacy policy](PRIVACY.md#backup-and-retention-privacy). |
+
+Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Deferred screen design, technical mechanisms and recovery target feasibility remain open at their designated stages.
 
 ## Approved Git workflow
 

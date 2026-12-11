@@ -94,4 +94,40 @@ Use exclusively synthetic users and financial data.
 
 ## 07.3 Backup and Retention
 
-**Pending** project owner approval of the detailed requirements.
+**Approved** by the project owner. Apply the [backup and retention privacy policy](../PRIVACY.md#backup-and-retention-privacy).
+
+### Backup policy
+
+- Run automated daily backups of active systems for disaster recovery. Retain backups for at most 30 days and expire them automatically. Shorter retention is acceptable when recovery requirements are met.
+- Target a recovery point objective (RPO) of 24 hours for data loss and a recovery time objective (RTO) of 24 hours for service restoration, subject to feasibility verification during technical planning.
+- Encrypt backups in transit and at rest. Restrict backup access to authorised parties and monitor access, backup failures and retention compliance.
+- Verify recovery before production launch and periodically thereafter.
+
+### Permanent deletion and backup retention
+
+- Remove deleted records and user accounts from active systems under [Decision 07.2](#072-data-deletion). Allow any existing encrypted backup containing deleted data to expire within its original retention period, up to the 30-day maximum. Exclude deleted data from subsequent active-system backups.
+- Disclose backup retention in the Privacy Policy and in the account deletion confirmation. Explain that active-system deletion and backup expiry occur on separate timelines.
+- Use backups for disaster recovery. Never use them to recover intentionally deleted records or accounts.
+
+### Restoration safeguards
+
+- Maintain a minimal deletion registry containing only internal identifiers, record types and deletion timestamps. Exclude financial contents, email addresses and copies of deleted records. Ensure the registry survives restoration of an older backup. Retain each entry until all backups affected by that deletion have expired, then remove it.
+- Reapply permanent deletions before restored data becomes accessible. Remove affected records and their deleted associations, including deleted account workspaces. Validate the remaining financial relationships, recalculate affected balances under the approved financial rules and prevent duplicate recurring records. Invalidate restored authentication sessions.
+- Verify data integrity and user isolation before reopening access to restored systems. Fail closed when the deletion safeguards cannot be verified.
+
+### Essential acceptance criteria for backup and restoration
+
+Use exclusively synthetic users and financial data.
+
+- Verify automated daily backup creation, encryption in transit and at rest, restricted access and monitoring of backup access. Simulate a backup failure and a retention violation and verify that monitoring detects both. Verify automatic expiry and that no backup survives beyond 30 days. If a shorter period is configured, verify that it satisfies recovery requirements.
+- Back up two synthetic workspaces, permanently delete an individual record in one and delete the other workspace and its user account under Decision 07.2. Verify active-system removal, absence from subsequent backups, and the 30-day maximum disclosed in the Privacy Policy and account deletion confirmation. Inspect the registry to verify that it contains only the permitted fields. Verify that entries remain while any affected backup exists and are removed after the last affected backup expires.
+- Restore a backup taken before those deletions. Verify that the current deletion registry survives the restore, that deletions are reapplied before access reopens, and that the deleted record, account and workspace remain inaccessible. Verify that subsequent exports exclude the deleted record and its removed associations. Repeat with an unavailable or unverifiable registry and confirm that restored data stays inaccessible.
+- Restore synthetic linked transfers, refunds and recurring occurrences. Verify the remaining relationships and recalculated balances, and verify that recurring processing does not create a second record for an already fulfilled occurrence. In controlled recovery checks before reopening service, verify that restored sessions are invalid and that authorisation isolates each surviving workspace.
+- Verify recovery before production launch and repeat periodically. During technical planning, measure the recoverable data age and time to reopen service with all safeguards in place to assess feasibility of the 24-hour RPO and 24-hour RTO targets.
+
+### Deferred and future work for backup and retention
+
+| Classification | Scope |
+| --- | --- |
+| Deferred | Backup provider, storage location and architecture. Deletion registry implementation. Backup scheduling and monitoring mechanisms. Recovery procedures and testing frequency. RPO and RTO feasibility verification. Resolve these during technical planning. |
+| Future | Point-in-time recovery, multi-region disaster recovery and user-managed backup and restoration. |

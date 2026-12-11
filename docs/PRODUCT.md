@@ -10,6 +10,8 @@ The [requirements index](REQUIREMENTS.md) maps approved Phase 0 scope to the fea
 
 The [approved dashboard and financial reporting requirements](requirements/dashboard-reporting.md#approved-dashboard-and-financial-reporting-requirements) give users a financial overview after login and a Reports page to explore income, expenses and trends and reach the underlying transactions. [Approved budget management](requirements/budgets.md) adds optional monthly overall and expense category budgets, utilisation based on actual net expenses, and in-app monitoring and warnings.
 
+The [approved data management requirements](requirements/data-management.md) cover complete and filtered export, permanent record and account deletion, and encrypted daily disaster recovery backups. Backups expire within 30 days, and restoration honours permanent deletions before users regain access.
+
 ## Pending decisions
 
 - Which users and expense tracking needs should the first release serve?
