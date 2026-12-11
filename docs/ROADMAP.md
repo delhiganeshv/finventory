@@ -20,12 +20,13 @@ The project owner approved [Decision 08 — MVP Scope Consolidation](DECISIONS.m
 
 The initial design system specification is complete. Decisions 02.5 and 02.6 approve the design system, refined tokens, responsive component specifications and accessibility requirements recorded in [DESIGN.md](../DESIGN.md).
 
+Screen inventory and navigation planning are complete under [Decision 09](DECISIONS.md#decision-09--screen-inventory-and-navigation-planning).
+
 ## Remaining Phase 0 milestones
 
-1. **Next — Screen inventory and navigation planning.** Map the screens and navigation paths required by the approved workflows across mobile, desktop and tablet.
-2. Prepare mobile and desktop Google Stitch screen designs with tablet adaptation guidelines and seek separate screen approval. Apply the [approved component and accessibility requirements](../DESIGN.md#approved-specifications). Production accessibility verification remains in Phase 2.
-3. Evaluate technology options and document technical architecture and implementation plans for project owner approval, including [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
-4. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
+1. **Next — Google Stitch screen design.** Use the existing Finventory project and the [approved design sequence](../DESIGN.md#google-stitch-design-sequence). Prepare mobile and desktop designs with tablet adaptation and seek separate approval for exact layouts and component placement. Production accessibility verification remains in Phase 2.
+2. Evaluate technology options and document technical architecture and implementation plans for project owner approval, including [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
+3. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) and [Decision 04 refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope).
 

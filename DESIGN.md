@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. Screen approval and production accessibility verification remain pending. See the [requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. [Decision 09](docs/DECISIONS.md#decision-09--screen-inventory-and-navigation-planning) approves the screen inventory and navigation plan. Exact screen layouts, component placement and production accessibility verification remain pending. See the [requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [decision log](docs/DECISIONS.md#phase-0-financial-account-and-uiux-decisions).
 
 ## Approved specifications
 
@@ -94,6 +94,8 @@ Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports
 | Filters | Bottom sheet | Pattern pending tablet screen review | Inline controls |
 | Navigation | Bottom navigation with prominent quick transaction entry | Compact navigation rail or collapsible sidebar | Sidebar at 240 px expanded and 72 px collapsed with quick transaction entry in either state |
 
+See the [approved navigation hierarchy](#navigation-hierarchy) for the destinations and quick actions at each viewport.
+
 ### Component specifications
 
 | Component | Specification |
@@ -132,6 +134,72 @@ Use subtle, functional transitions for state changes and the entry and exit of s
 - Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Validate and sanitise manually entered and imported transaction descriptions, and keep prohibited identifiers and credentials out of retained descriptions. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
 - Preserve financial data export and permanent deletion rights, subject to documented backup retention policies. The [privacy policy](docs/PRIVACY.md) governs any future data handling.
+
+## Approved screen inventory and navigation plan
+
+The feature modules remain authoritative for functional requirements and acceptance criteria. Preserve their approved entry points across mobile, desktop and tablet. See the [requirements index](docs/REQUIREMENTS.md#feature-requirements).
+
+### Navigation hierarchy
+
+- **Mobile bottom navigation** — Home opens Dashboard, Accounts opens the account overview, Add (+) opens quick transaction entry, Activity opens Transaction History, and More provides Budgets, Reports, Recurring, Statement Imports and Settings.
+- **Desktop collapsible sidebar** — Dashboard, Accounts, Transactions, Budgets, Reports, Recurring and Statement Imports, with Settings in the lower sidebar. Keep quick transaction entry prominent with the sidebar expanded or collapsed.
+- **Tablet** — Apply the existing [responsive navigation patterns](#responsive-behaviour-and-navigation) with access to the same destinations and workflows.
+
+### Essential screen inventory
+
+| Area | Screens and views |
+| --- | --- |
+| [Authentication](docs/requirements/user-management.md#061-authentication-and-session-management) | Registration, login, email verification, password recovery and password reset |
+| [Onboarding](docs/requirements/user-management.md#062-user-onboarding) | Dismissible welcome guidance and optional setup shortcuts |
+| [Dashboard](docs/requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) | Financial overview, quick actions and Needs Attention |
+| [Accounts](docs/requirements/accounts.md#approved-financial-account-requirements) | Account overview, account details and credit card billing |
+| [Transactions](docs/requirements/transactions.md) | History, transaction details and entry |
+| [Budgets](docs/requirements/budgets.md#053-budget-monitoring-alerts-and-lifecycle) | Monthly overview and budget management |
+| [Reports](docs/requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) | Financial reports and transaction drill-down |
+| [Recurring](docs/requirements/recurring-transactions.md#037-recurring-transactions) | Rules, rule details and occurrence management |
+| [Statement Imports](docs/requirements/statement-imports.md#038-statement-imports-and-duplicate-detection) | Import setup, review, confirmation and history |
+| [Settings](docs/requirements/user-management.md#063-user-settings) | Account, Security, Appearance, Financial Preferences and Data & Privacy. Provide access to [category and subcategory management](docs/requirements/categories.md#033-categories-and-subcategories) and [import categorisation rule management](docs/requirements/statement-imports.md#rule-management). |
+
+### Contextual workflows
+
+- Keep account management and balance adjustments in Accounts. Offer transfers from global Add or account details, credit card repayments from card details or the Transfer flow, and refunds from the original expense details. Keep transaction entry, editing and inline category creation in their existing flows. See the [transaction entry points](docs/requirements/transactions.md#entry-points-and-interaction) and [reconciliation requirements](docs/requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases).
+- Keep budget and recurring rule management within Budgets and Recurring respectively. The desktop sidebar and mobile More menu link directly to the existing recurring section within transaction management. Retain the approved contextual links, including Dashboard Needs Attention.
+- Offer filtered transaction CSV export from Transaction History, including report drill-down results. Use Settings → Data & Privacy for complete export and permanent user account deletion. Keep individual record deletion in its parent workflow. See the [data management requirements](docs/requirements/data-management.md).
+- Reuse the [approved responsive form patterns](#responsive-behaviour-and-navigation) for contextual forms and confirmations. Avoid unnecessary standalone pages.
+
+### Essential user journeys
+
+| Journey | Navigation flow |
+| --- | --- |
+| Registration and onboarding | Register → verify email → provision workspace → Dashboard with dismissible welcome guidance. Optional shortcuts open account creation, transaction entry, statement import or budget creation. Users can continue to Dashboard directly. |
+| Daily transaction entry | Use mobile Add (+), the desktop quick action or Dashboard Add Transaction → enter income or expense → save → return to the originating screen. Use Activity or Transactions to view saved records. |
+| Financial account management | Accounts → overview → add an account or open account details for management, account-specific history, reconciliation or credit card billing. Dashboard assets and liabilities also open Accounts, and eligible card reminders link to the billing workflow. |
+| Reporting and drill-down | Dashboard or Reports navigation → Reports → select a supported metric, category or trend period → view contributing transactions with the applicable filters → return to the report with its state restored during the same session. |
+| Budget monitoring | Budgets navigation or the Dashboard overall budget summary when configured → monthly overview → select a budget and period → view contributing expenses and refunds. Manage budgets from Budgets. |
+| Statement import | Statement Imports, Dashboard Import Statement or the onboarding shortcut → select account and statement → process on-device → review and resolve candidates → explicitly confirm approved records → view completion and import history. Apply the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy). |
+| Recurring management | Recurring navigation or a Dashboard Needs Attention item → relevant rule or occurrence → manage the rule or review and resolve the occurrence under the approved lifecycle. Preserve the option to [create a rule from an existing transaction](docs/requirements/recurring-transactions.md#0372-supported-transaction-types-and-fields). |
+| Financial data export and deletion | Transaction History or a report drill-down → filtered CSV. Settings → Data & Privacy → complete export or Delete Account. Apply recent authentication to each path, offer optional export before account deletion, and show unauthenticated completion after successful deletion. Use the relevant record workflow for individual deletion. |
+
+### Shared application states
+
+Reuse loading, empty, success, error, offline, session expiry, validation, unsaved-change, destructive confirmation and dependency conflict patterns where applicable. Apply the [approved component patterns](#component-specifications) and [accessibility requirements](#accessibility-and-interaction-states) in light and dark appearances and preserve the System appearance option. Use feature-specific requirements for feedback, retry, confirmation and dependency resolution.
+
+Apply the [offline and caching requirements](docs/requirements/ui-ux.md#023-platform-and-navigation) and [session privacy policy](docs/PRIVACY.md#authentication-and-session-privacy). Show when a connection or renewed authentication is required. Keep financial records inaccessible offline and clear temporary financial state and unsaved drafts on logout or session expiry.
+
+### Google Stitch design sequence
+
+Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adaptation and relevant application states in each batch. Apply the [approved design specifications](#approved-specifications) and use exclusively synthetic financial data.
+
+1. Application shell, navigation and Dashboard.
+2. Authentication and onboarding.
+3. Accounts and credit card management.
+4. Transactions and categories.
+5. Budgets and Reports.
+6. Recurring transactions.
+7. Statement imports.
+8. Settings and data management.
+
+Exact visual layouts and component placement require separate [screen design approval](#pending-screen-designs-and-accessibility-verification).
 
 ## Stitch reference discrepancies
 

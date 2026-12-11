@@ -38,8 +38,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Backup and Retention (07.3) | Approved by the project owner. See the [daily backup, 30-day retention and restoration requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention). Recovery target feasibility and implementation details are [deferred](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention). |
 | Decision 07 Data Management closure | Complete. The project owner approved all three decisions [07.1–07.3](DECISIONS.md#phase-0-data-management-decisions). Deferred design and technical planning remain open. |
 | Decision 08 MVP Scope Consolidation | Complete. The project owner approved [Decisions 08.1–08.6](DECISIONS.md#decision-08--mvp-scope-consolidation). See the [consolidated MVP scope and success criteria](PRODUCT.md). |
-| Screen inventory and navigation planning | Next Phase 0 activity. See the [remaining milestones](ROADMAP.md#remaining-phase-0-milestones). |
-| Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Pending approval |
+| Decision 09 Screen Inventory and Navigation Planning | Complete. The project owner approved [Decisions 09.1–09.6](DECISIONS.md#decision-09--screen-inventory-and-navigation-planning). See the [approved design plan](../DESIGN.md#approved-screen-inventory-and-navigation-plan). |
+| Mobile and desktop Google Stitch screen designs and tablet adaptation guidelines | Next Phase 0 milestone. Follow the [approved design sequence](../DESIGN.md#google-stitch-design-sequence) and seek separate screen approval. |
 | Production accessibility compliance | Pending Phase 2 verification |
 | Technology stack, architecture and data flows | Pending |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
