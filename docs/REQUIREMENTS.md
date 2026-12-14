@@ -30,7 +30,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Categories](requirements/categories.md) | 03.3, [10.4 category designs](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management), [10.4 transfers and refunds](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Recurring transactions](requirements/recurring-transactions.md) | 03.7, [10.5.1 cross-period projections](requirements/recurring-transactions.md#cross-period-recurring-projections), [10.6 recurring designs](../DESIGN.md#batch-6--recurring-transactions) |
-| [Statement imports](requirements/statement-imports.md) | 03.8 |
+| [Statement imports](requirements/statement-imports.md) | 03.8, [10.7 import designs](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection), [10.7.1 workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements) |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard), [10.5 Reports](../DESIGN.md#batch-5--budgets-and-reports), [10.5.1 final refinements](DECISIONS.md#decision-1051--final-reporting-refinements) |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved, [10.5 Budgets](../DESIGN.md#batch-5--budgets-and-reports) |
 | [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design) |
@@ -56,7 +56,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 
 ## Pending requirements and designs
 
-- Screen design approval for Google Stitch Batches 7–8, browser-rendered verification for Batches 1–6 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
+- Screen design approval for Google Stitch Batch 8, browser-rendered verification for Batches 1–7 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements
@@ -66,6 +66,8 @@ Decision 03 primary requirements and closure review are complete. The project ow
 | Topic | Status | Resolution stage | Original questions |
 | --- | --- | --- | --- |
 | Recurring projections across reporting periods | Resolved — Approved under [Decision 10.5.1](DECISIONS.md#decision-1051--final-reporting-refinements) | [Reporting design](requirements/recurring-transactions.md#cross-period-recurring-projections) | Which amounts make up remaining expected totals at a period boundary when an occurrence belongs to one scheduled period and its actual transaction is recorded in another? How should unresolved occurrences from earlier periods be presented? |
+| Competing matches, unknown credits and transfer review | Resolved — Approved under [Decision 10.7.1](DECISIONS.md#decision-1071--final-import-workflow-refinements) | [Import workflow design](requirements/statement-imports.md#final-import-workflow-refinements) | How should review handle competing candidates, unidentified credits, untracked accounts and differing dates? |
+| Import counts and batch statuses | Resolved — Approved under [Decision 10.7.1](DECISIONS.md#decision-1071--final-import-workflow-refinements) | [Import workflow design](requirements/statement-imports.md#final-import-workflow-refinements) | How are candidate and record counts separated and removed matches reflected in history? |
 | Categorisation rule dependencies | Deferred — Pending Approval | Category implementation planning | What happens to rules when a referenced subcategory is archived, when a referenced category or account is deleted, or when a category type change makes the reference ineligible? |
 | Recurring associations and concurrent imports | Deferred — Pending Approval | Technical architecture | When may a statement row that matches a saved transaction also associate that transaction with a recurring occurrence? Which separately approved identical transactions may still be saved after another operation commits first? |
 

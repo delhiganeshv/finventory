@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Review Workspace — Desktop Light — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]) { min-height: 44px; min-width: 44px; }
+    label:has(input[type="checkbox"]), .selection-target { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+    .selection-target { justify-content: center; flex-shrink: 0; }
+    select { max-width: 100%; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span></button>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span><span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span></button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-light-divider">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Import Review Workspace</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Primary Savings Bank • 18 Extracted • <strong>6 unresolved candidates remaining</strong> (resolve or exclude all to proceed)</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Cancel Import</button>
+            <button type="button" disabled aria-disabled="true" title="Resolve or exclude all 6 remaining unresolved candidates" class="min-h-[44px] px-lg rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted text-label-lg shrink-0 cursor-not-allowed">Final Confirmation (Blocked: 6 left)</button>
+          </div>
+        </header>
+
+        <!-- Sanitisation Non-Guarantee Notice -->
+        <div class="p-md rounded-lg bg-light-surface-subtle border border-light-divider flex items-center gap-sm text-label-md text-light-on-surface-muted">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+          <span>Automated sanitisation assists review and does not guarantee detection of every sensitive identifier. Review descriptions before approval; prohibited or uncertain descriptions cannot be approved until corrected or safely removed.</span>
+        </div>
+
+        <!-- 6 Exact Candidate Status Tabs + Filters + All Approved Bulk Actions -->
+        <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-label="Candidate statuses and filters">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div role="tablist" aria-label="Import candidate statuses" class="flex flex-wrap p-xs rounded bg-light-surface-subtle border border-light-divider gap-xs">
+              <button role="tab" aria-selected="true" type="button" class="min-h-[44px] px-md rounded bg-light-surface border border-light-divider text-light-on-surface text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Needs Review (3)</button>
+              <button role="tab" aria-selected="false" type="button" class="min-h-[44px] px-md rounded text-light-on-surface-muted text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Ready (10)</button>
+              <button role="tab" aria-selected="false" type="button" class="min-h-[44px] px-md rounded text-light-on-surface-muted text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Possible Duplicate (2)</button>
+              <button role="tab" aria-selected="false" type="button" class="min-h-[44px] px-md rounded text-light-on-surface-muted text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Invalid (1)</button>
+              <button role="tab" aria-selected="false" type="button" class="min-h-[44px] px-md rounded text-light-on-surface-muted text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Excluded (1)</button>
+              <button role="tab" aria-selected="false" type="button" class="min-h-[44px] px-md rounded text-light-on-surface-muted text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Matched Existing (1)</button>
+            </div>
+            <select aria-label="Sort candidates" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><option>Sort: Review status</option><option>Date (Newest first)</option><option>Amount (High–Low)</option></select>
+          </div>
+
+          <div class="grid grid-cols-6 gap-sm">
+            <input type="search" aria-label="Search sanitised description" placeholder="Search sanitised description…" class="col-span-2 min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+            <select aria-label="Filter by date" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Date: All</option><option>04 Dec 2026</option><option>05 Dec 2026</option><option>07 Dec 2026</option><option>08 Dec 2026</option></select>
+            <select aria-label="Filter by direction" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Direction: All</option><option>Inflow</option><option>Outflow</option></select>
+            <select aria-label="Filter by category" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Category: All</option><option>Employment</option><option>Business &amp; Freelance</option><option>Interest &amp; Dividends</option><option>Rental Income</option><option>Gifts &amp; Rewards</option><option>Other Income</option><option>Uncategorized</option><option>Food &amp; Dining</option><option>Housing</option><option>Transport</option><option>Shopping</option><option>Utilities &amp; Bills</option><option>Healthcare</option><option>Education</option><option>Entertainment</option><option>Travel</option><option>Insurance</option><option>Personal Care</option><option>Family &amp; Dependents</option><option>Gifts &amp; Donations</option><option>Taxes &amp; Charges</option><option>Other Expenses</option></select>
+            <select aria-label="Filter by type" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Type: All</option><option>Expense</option><option>Income</option><option>Transfer</option><option>Refund</option></select>
+          </div>
+
+          <!-- Complete Bulk Operations Bar -->
+          <div class="p-sm rounded bg-light-surface-subtle border border-light-divider flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Select All Visible</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Select All Matching (3)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Category</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Subcategory</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Payment Method</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Exclude</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Restore</button>
+              <button type="button" class="min-h-[44px] px-sm rounded border border-light-outline bg-light-surface text-label-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Clear Descriptions</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Table + Contextual Detail Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+          <section class="lg:col-span-7 p-lg rounded-lg bg-light-surface border border-light-divider overflow-x-auto" aria-label="Candidate table">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-divider text-label-sm text-light-on-surface-muted">
+                  <th class="py-sm pr-sm"><label class="selection-target"><input type="checkbox" aria-label="Select all visible rows" class="rounded border-light-outline"></label></th>
+                  <th class="py-sm pr-sm">Date</th>
+                  <th class="py-sm pr-sm">Sanitised Description</th>
+                  <th class="py-sm pr-sm">Sanitisation</th>
+                  <th class="py-sm pr-sm">Status</th>
+                  <th class="py-sm text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-divider text-body-md">
+                <tr class="bg-light-primary-container">
+                  <td class="py-md pr-sm"><label class="selection-target"><input type="checkbox" checked aria-label="Select Corner Pharmacy" class="rounded border-light-outline"></label></td>
+                  <td class="py-md pr-sm tabular-nums whitespace-nowrap">05 Dec</td>
+                  <td class="py-md pr-sm"><p class="text-light-on-surface">Corner Pharmacy</p><span class="text-label-sm text-light-on-surface-muted">Derived: Expense (Healthcare → Medicines)</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Uncertain</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Needs Review</span></td>
+                  <td class="py-md text-right tabular-nums text-light-expense">-₹640.00</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-sm"><label class="selection-target"><input type="checkbox" checked aria-label="Select Fresh Mart Groceries" class="rounded border-light-outline"></label></td>
+                  <td class="py-md pr-sm tabular-nums whitespace-nowrap">04 Dec</td>
+                  <td class="py-md pr-sm"><p class="text-light-on-surface">Fresh Mart Groceries</p><span class="text-label-sm text-light-on-surface-muted">Derived: Expense (Food &amp; Dining → Groceries)</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-surface-subtle text-light-on-surface-muted text-label-sm">Sanitised</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Needs Review</span></td>
+                  <td class="py-md text-right tabular-nums text-light-expense">-₹1,250.00</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-sm"><label class="selection-target"><input type="checkbox" aria-label="Select Prohibited description row" class="rounded border-light-outline"></label></td>
+                  <td class="py-md pr-sm tabular-nums whitespace-nowrap">07 Dec</td>
+                  <td class="py-md pr-sm"><p class="text-light-destructive">Prohibited identifier blocked</p><span class="text-label-sm text-light-on-surface-muted">Must be corrected or removed before approval</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-expense-container text-light-on-expense-container text-label-sm">Prohibited</span></td>
+                  <td class="py-md pr-sm"><span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Needs Review</span></td>
+                  <td class="py-md text-right tabular-nums text-light-expense">-₹480.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Contextual Detail Panel -->
+          <aside class="lg:col-span-5 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="detail-panel-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="detail-panel-title" class="text-title-md text-light-on-surface">Candidate Details</h2>
+              <span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Uncertain — Blocked</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="san-desc" class="text-label-md text-light-on-surface">Sanitised Description (max 250 chars)</label>
+              <input id="san-desc" type="text" maxlength="250" aria-invalid="true" aria-describedby="privacy-warning" value="Corner Pharmacy" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+              <span class="text-label-sm text-light-destructive" id="privacy-warning">Correct or safely clear uncertain or prohibited descriptions and revalidate before approval. Acknowledgement alone cannot clear a privacy warning.</span>
+            </div>
+
+
+            <label class="flex flex-col gap-xs text-label-md">Category (derives Income or Expense)<select class="w-full min-h-[44px] rounded px-sm border border-light-outline bg-light-surface text-light-on-surface"><option>Income → Employment</option><option>Income → Business &amp; Freelance</option><option>Income → Interest &amp; Dividends</option><option>Income → Rental Income</option><option>Income → Gifts &amp; Rewards</option><option>Income → Other Income</option><option>Income → Uncategorized</option><option>Expense → Food &amp; Dining</option><option>Expense → Housing</option><option>Expense → Transport</option><option>Expense → Shopping</option><option>Expense → Utilities &amp; Bills</option><option selected>Expense → Healthcare</option><option>Expense → Education</option><option>Expense → Entertainment</option><option>Expense → Travel</option><option>Expense → Insurance</option><option>Expense → Personal Care</option><option>Expense → Family &amp; Dependents</option><option>Expense → Gifts &amp; Donations</option><option>Expense → Taxes &amp; Charges</option><option>Expense → Other Expenses</option><option>Expense → Uncategorized</option><option>+ Create Category…</option></select></label>
+            <label class="flex flex-col gap-xs text-label-md">Subcategory (optional)<select class="w-full min-h-[44px] rounded px-sm border border-light-outline bg-light-surface text-light-on-surface"><option>None</option><option>Consultation</option><option selected>Medicines</option><option>Diagnostics</option><option>Hospitalisation</option><option>+ Create Subcategory…</option></select></label>
+            <div class="flex flex-wrap gap-sm" role="group" aria-label="Individual relationship review"><button type="button" class="min-h-[44px] rounded px-sm border border-light-outline text-label-md text-light-on-surface">Review Duplicate</button> <button type="button" class="min-h-[44px] rounded px-sm border border-light-outline text-label-md text-light-on-surface">Review Transfer</button> <button type="button" class="min-h-[44px] rounded px-sm border border-light-outline text-label-md text-light-on-surface">Review Refund</button> <button type="button" class="min-h-[44px] rounded px-sm border border-light-outline text-label-md text-light-on-surface">Review Recurring Match</button></div>
+            <label class="inline-flex items-center gap-xs cursor-pointer min-h-[44px]">
+              <input type="checkbox" class="rounded border-light-outline text-light-primary">
+              <span class="text-label-md text-light-on-surface">Remember This Categorisation (off by default)</span>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-divider">
+              <div class="flex items-center gap-xs">
+                <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-label-md shrink-0">Exclude</button>
+                <button type="button" disabled aria-disabled="true" class="min-h-[44px] px-md rounded bg-light-surface-subtle text-light-on-surface-muted text-label-md shrink-0 cursor-not-allowed">Mark Ready</button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

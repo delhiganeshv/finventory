@@ -206,6 +206,18 @@ The Decision 03 refinement for [recurring projections across reporting periods](
 
 [Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to technical architecture. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
 
+## Decision 10.7 — Statement Imports and Duplicate Detection
+
+**Approved by the project owner on 14 December 2026.** Batch 7 covers setup and on-device processing, protected statements, column mapping and extraction, sanitisation, privacy validation, review, categorisation, bulk editing and duplicate resolution. Approval includes transfer, refund and recurring matching, financial impact and confirmation, completion and failure recovery, Import History, dependency-aware rollback, independent history deletion, categorisation rules and responsive and appearance guidance. See the [corrected archive](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection) and [implementation considerations](../DESIGN.md#batch-7-implementation-considerations).
+
+[Decision 03.8](requirements/statement-imports.md#038-statement-imports-and-duplicate-detection) and the [privacy policy](PRIVACY.md#statement-import-privacy) remain in force. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity and parser security testing remain pending.
+
+## Decision 10.7.1 — Final Import Workflow Refinements
+
+**Approved by the project owner on 14 December 2026.** The [workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements) require explicit one-to-one selection for competing matches, review of unknown credits before classification, explicit classification or exclusion for untracked transfer accounts and confirmation of one logical transfer date when dates differ.
+
+Count non-transaction rows separately during temporary extraction. Count skips as excluded candidates. Separate extracted candidates from new financial records, counting each logical transfer once and each linked charge separately. Failed batches commit zero new records and require no permanent history entry. Removing a matching association marks its batch Partially Modified. All [remaining Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their resolution stages.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

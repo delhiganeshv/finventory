@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Completion, History, Rollback &amp; Deletion — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]) { min-height: 44px; min-width: 44px; }
+    label:has(input[type="checkbox"]), .selection-target { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+    .selection-target { justify-content: center; flex-shrink: 0; }
+    select { max-width: 100%; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span></button>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span><span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span></button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="pb-lg border-b border-light-divider">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Import Completion, History, Rollback &amp; Deletion</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">All-or-nothing persistence • Synthetic example: Salary ₹20,000, Groceries ₹1,250, Matched Utility ₹1,450, Wallet Top-Up ₹2,000</p>
+        </header>
+
+        <!-- 1. Final Import Confirmation + Successful Completion Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+
+          <!-- Final Financial Impact Preview -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="final-conf-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="final-conf-title" class="text-title-md text-light-on-surface">1. Final Financial Impact Preview</h2>
+              <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm">0 Unresolved</span>
+            </div>
+            <div class="grid grid-cols-2 gap-sm text-body-md">
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">4 extracted candidates</span><span class="text-title-sm tabular-nums">3 new records • 1 matched</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Excluded / Refunds</span><span class="text-title-sm tabular-nums">0 Excluded • ₹0 Refunds</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Income / Gross Expenses</span><span class="text-title-sm tabular-nums">₹20,000 / ₹1,250</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">New Transfers</span><span class="text-title-sm tabular-nums">₹2,000.00</span></div>
+            </div>
+            <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs text-body-md">
+              <div class="flex justify-between"><span>Primary Savings Bank</span><span class="tabular-nums">₹45,000.00 → <strong class="text-light-income">₹61,750.00</strong> (+₹16,750)</span></div>
+              <div class="flex justify-between"><span>Digital UPI Wallet</span><span class="tabular-nums">₹3,500.00 → <strong class="text-light-income">₹5,500.00</strong> (+₹2,000)</span></div>
+              <span class="text-label-sm text-light-on-surface-muted">Matched existing Utility (₹1,450) does not affect balances again. Never initiates bank payments.</span>
+            </div>
+            <button type="button" class="self-end min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Approve &amp; Save Sanitised Records</button>
+          </section>
+
+          <!-- Successful Import Completion Screen -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="comp-title">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">check_circle</span>
+              <div>
+                <h2 id="comp-title" class="text-title-md text-light-on-surface">2. Import Completed (Batch IMP-20261214-04)</h2>
+                <p class="text-label-sm text-light-on-surface-muted">4 candidates extracted. All-or-nothing save succeeded. Temporary review data cleared.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-sm text-body-md">
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Imported</span><span class="text-title-sm tabular-nums text-light-primary">3</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Matched Existing</span><span class="text-title-sm tabular-nums">1</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Excluded / Skipped</span><span class="text-title-sm tabular-nums">0</span></div>
+              <div class="p-sm rounded bg-light-surface-subtle border border-light-divider"><span class="text-label-sm text-light-on-surface-muted block">Failed</span><span class="text-title-sm tabular-nums">0</span></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-light-divider">
+              <a href="#transactions" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-md inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">View Transactions</a>
+              <button type="button" class="min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2">Start Another Import</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3. Import History (with Account, Date, Format, Status Filters + Associated Transactions Link) -->
+        <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="hist-title">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 id="hist-title" class="text-title-md text-light-on-surface">3. Import History (Newest First)</h2>
+              <p class="text-label-sm text-light-on-surface-muted">Removing a matching association marks the associated batch Partially Modified. Permanent metadata only — no original filenames, statement periods, raw contents, or excluded details stored</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-sm">
+            <select aria-label="Filter history by account" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Account: All</option><option>Primary Savings Bank</option></select>
+            <select aria-label="Filter history by import date" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Import Date: All</option><option>Dec 2026</option></select>
+            <select aria-label="Filter history by file format" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Format: All</option><option>XLSX</option><option>CSV</option><option>PDF</option></select>
+            <select aria-label="Filter history by status" class="min-h-[44px] px-sm rounded bg-light-surface border border-light-outline text-body-md"><option>Status: All</option><option>Completed</option><option>Partially Modified</option><option>Rolled Back</option></select>
+          </div>
+          <div class="divide-y divide-light-divider text-body-md">
+            <div class="py-md flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <p class="text-light-on-surface">IMP-20261214-04 • Primary Savings Bank</p>
+                <span class="text-label-sm text-light-on-surface-muted">14 Dec 2026, 02:10 PM • XLSX • 4 extracted (3 imported, 1 matched, 0 excluded)</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm">Completed</span>
+                <a href="#batch-tx" class="min-h-[44px] px-md rounded border border-light-outline text-label-md inline-flex items-center shrink-0">View Transactions</a>
+              </div>
+            </div>
+            <div class="py-md flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <p class="text-light-on-surface">IMP-20261201-01 • Everyday Rewards Card</p>
+                <span class="text-label-sm text-light-on-surface-muted">01 Dec 2026, 09:45 AM • PDF • 12 extracted (11 imported, 0 matched, 1 excluded)</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Partially Modified</span>
+                <a href="#batch-tx-2" class="min-h-[44px] px-md rounded border border-light-outline text-label-md inline-flex items-center shrink-0">View Transactions</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Rollback Confirmation, Blocked Rollback & Separate Metadata Deletion -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-start">
+
+          <!-- Eligible Rollback Confirmation -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm" aria-labelledby="rb-ok-title">
+            <h2 id="rb-ok-title" class="text-title-md text-light-on-surface">4a. Rollback Confirmation</h2>
+            <ul class="text-body-md text-light-on-surface-muted list-disc pl-lg flex flex-col gap-xs">
+              <li>Remove <strong>3 newly imported</strong> records (Salary, Groceries, Wallet Top-Up)</li>
+              <li>Preserve <strong>1 matched existing</strong> record (Utility ₹1,450)</li>
+              <li>Balances: Bank ₹61,750 → ₹45,000; Wallet ₹5,500 → ₹3,500</li>
+              <li>Reverts linked Wallet Top-Up transfer; no refund/recurring blockers</li>
+            </ul>
+            <button type="button" class="self-start min-h-[44px] px-md mt-xs rounded bg-light-destructive text-light-on-destructive text-label-md shrink-0">Confirm All-or-Nothing Rollback</button>
+          </section>
+
+          <!-- Blocked Rollback Example -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-destructive flex flex-col gap-sm" aria-labelledby="rb-blk-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="rb-blk-title" class="text-title-md text-light-on-surface">4b. Rollback Blocked</h2>
+              <span class="px-sm py-xs rounded bg-light-expense-container text-light-on-expense-container text-label-sm">Dependency Blocker</span>
+            </div>
+            <p class="text-body-md text-light-on-surface-muted">Cannot roll back IMP-20261201-01 because a later Refund in Batch IMP-20261210-02 links to an imported expense. Finventory never cascades rollbacks.</p>
+            <div class="flex flex-wrap gap-xs pt-xs">
+              <a href="#dep-tx" class="min-h-[44px] px-sm rounded border border-light-outline text-label-sm inline-flex items-center shrink-0">View Affected Tx</a>
+              <a href="#dep-batch" class="min-h-[44px] px-sm rounded border border-light-outline text-label-sm inline-flex items-center shrink-0">Open Dependent Batch</a>
+            </div>
+          </section>
+
+          <!-- Visually Distinct Metadata Deletion Confirmation -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-outline flex flex-col gap-sm" aria-labelledby="del-hist-title">
+            <h2 id="del-hist-title" class="text-title-md text-light-on-surface">4c. Delete History Metadata</h2>
+            <p class="text-body-md text-light-on-surface-muted">Removes the selected history metadata, matching associations and provenance. <strong>All financial transactions and relationships remain intact</strong>, field-based duplicate detection stays active, but batch rollback capability is permanently lost.</p>
+            <button type="button" class="self-start min-h-[44px] px-md mt-xs rounded border border-light-outline text-light-on-surface text-label-md shrink-0">Confirm Delete Metadata</button>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

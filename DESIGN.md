@@ -196,7 +196,7 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 4. [Transactions and categories](#batch-4--transactions-and-categories).
 5. [Budgets and Reports](#batch-5--budgets-and-reports).
 6. [Recurring transactions](#batch-6--recurring-transactions).
-7. Statement imports.
+7. [Statement imports and duplicate detection](#batch-7--statement-imports-and-duplicate-detection).
 8. Settings and data management.
 
 Exact visual layouts and component placement require separate approval for each batch. Use `docs/decision-10-screen-designs` for all eight batches. Open a pull request only after all eight batches are approved and the project owner explicitly authorises it. See the [Decision 10 Git workflow](docs/DECISIONS.md#decision-10-git-workflow).
@@ -373,6 +373,34 @@ Apply the approved [budgets](docs/requirements/budgets.md), [reporting requireme
 | The guide mislabelled Activity, used incorrect breakpoints and named absent files. The states sheet combined connectivity and session failures. | Preserve [navigation](#navigation-hierarchy) and full feature parity in both appearances on mobile below 640 px, tablet at 640–1023 px and desktop from 1024 px. Distinguish loading from retryable failure. Hide financial data offline and reconnect with a valid session. Clear temporary data and require sign-in after expiry. |
 | Some actions lack explicit target sizes or focus offsets. The HTML imports Tailwind CSS and Google-hosted fonts and icons. | Apply [accessibility requirements](#accessibility-and-interaction-states), including keyboard operation of tabs, forms, menus and dialogs, minimum 44 × 44 px primary targets, visible 2 px focus rings with 2 px offsets, 3:1 control boundaries and non-colour status cues. Generated dependencies carry no production technology approval. |
 
+## Batch 7 — Statement Imports and Duplicate Detection
+
+**Approved by the project owner on 14 December 2026.** [Decision 10.7](docs/DECISIONS.md#decision-107--statement-imports-and-duplicate-detection) covers the corrected Batch 7 export. The archive contains nine static HTML references and the [responsive and appearance guide](docs/design/screens/batch-07-statement-imports-duplicate-detection/batch_7_statement_imports_duplicate_detection_guide.md). Use exclusively synthetic data. The 18-candidate workspace and four-candidate confirmation illustrate separate batches.
+
+| Flow | Archived HTML |
+| --- | --- |
+| Setup, passwords and local processing | [Mobile](docs/design/screens/batch-07-statement-imports-duplicate-detection/statement_import_setup_local_processing_mobile/code.html) · [Desktop](docs/design/screens/batch-07-statement-imports-duplicate-detection/statement_import_setup_password_local_processing_desktop/code.html) |
+| Column mapping, extraction and validation | [Reference](docs/design/screens/batch-07-statement-imports-duplicate-detection/column_mapping_extraction_validation/code.html) |
+| Review, sanitisation, categorisation and bulk edits | [Mobile](docs/design/screens/batch-07-statement-imports-duplicate-detection/import_review_workspace_mobile/code.html) · [Desktop light](docs/design/screens/batch-07-statement-imports-duplicate-detection/import_review_workspace_desktop_light/code.html) · [Desktop dark](docs/design/screens/batch-07-statement-imports-duplicate-detection/import_review_workspace_desktop_dark/code.html) |
+| Duplicates, transfers, refunds and recurring matches | [Reference](docs/design/screens/batch-07-statement-imports-duplicate-detection/duplicate_transfer_refund_recurring_matching/code.html) |
+| Impact, confirmation, completion, history, rollback and metadata deletion | [Reference](docs/design/screens/batch-07-statement-imports-duplicate-detection/import_confirmation_history_rollback_deletion/code.html) |
+| Categorisation rules, failures and recovery | [Reference](docs/design/screens/batch-07-statement-imports-duplicate-detection/categorisation_rules_import_application_states/code.html) |
+
+### Batch 7 implementation considerations
+
+Apply [Decision 03.8](docs/requirements/statement-imports.md#038-statement-imports-and-duplicate-detection), the [approved workflow refinements](docs/requirements/statement-imports.md#final-import-workflow-refinements) and the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy) throughout.
+
+| Reference discrepancy | Required behaviour |
+| --- | --- |
+| Setup shows several processing stages together. Generated HTML loads Tailwind CSS, Google Fonts and Material Symbols. | Keep file validation, unlocking, extraction, sanitisation, categorisation and matching entirely on the device. Never transmit or persist original files, filenames, passwords, raw text or prohibited identifiers. Clear passwords after unlocking or cancellation. Never use external AI, OCR or server-side statement processing. Submit only explicitly approved sanitised records and revalidate on the server. Generated dependencies carry no production approval. |
+| Mapping illustrated only one set of selectors. | Present the applicable controls for separate debit and credit columns, a signed amount with confirmed sign convention, or amount plus direction indicator. Confirm mapping and ambiguous dates. Distinguish asset balances from card liabilities. Count non-transaction rows separately during local extraction only. |
+| A light-mode prompt allowed acknowledgement of an uncertain description. | Block approval until uncertain or prohibited text is corrected or safely removed and revalidated. Acknowledgement cannot bypass privacy validation. Enforce the 250-character limit and let users clear optional descriptions. |
+| Dark controls were abbreviated and the mobile filter sheet was absent. | Preserve all six statuses, sanitised description search, status, date, direction, category and type filters, and date, amount and review-status sorting. Default to Needs Review when unresolved. Support individual, visible and matching selection, all [compatible bulk actions](docs/requirements/statement-imports.md#bulk-editing), exclusion and restoration. Resolve or explicitly exclude every unresolved candidate before approval. |
+| Some category names were nonstandard and rule actions incomplete. | Use eligible categories and optional subcategories with inline creation and category-derived Income or Expense. The corrected examples use Healthcare → Medicines, Utilities & Bills → Electricity and Transport. Keep Remember This Categorisation off by default. In Settings support keyword or category search, creation, editing, enabling, disabling and deletion. Apply rules to future suggestions only. Preserve automatic disabling on archival and manual reactivation after restoration. |
+| Relationship examples show individual cases. | Preserve duplicate comparison and explicit one-to-one selection, credit review and individual transfer, refund and recurring review in every appearance. Require one confirmed transfer date and explicit classification or exclusion for untracked accounts. Preserve refund limits, occurrence eligibility and original sources. |
+| Preview and history show a simple batch. | Distinguish candidates, matches and exclusions from financial records. Preview all affected balances. In the four-candidate example three new records change the bank by +₹16,750 and wallet by +₹2,000. The matched ₹1,450 expense has no second impact. Keep save and rollback atomic. Verify uncertain outcomes before retry. Show dependency blockers without cascading. Distinguish rollback from independent history deletion, which removes metadata and matching associations while preserving financial records and relationships. |
+| Guide paths were inaccurate. Static controls cannot demonstrate keyboard operation or layout parity. | Use the archived links above. Preserve the full workflow on mobile, tablet and desktop in light and dark appearances. Follow [accessibility requirements](#accessibility-and-interaction-states), including 44 × 44 px minimum primary targets, visible 2 px focus rings with 2 px offsets, accessible names, 3:1 essential boundaries, keyboard navigation, focus return and non-colour status cues. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -387,11 +415,12 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 7–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batch 8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 4 remain pending. Verify the [Batch 4 implementation considerations](#batch-4-implementation-considerations) against the existing feature acceptance criteria.
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 5 remain pending. Verify [budget and reporting behaviour](#batch-5-implementation-considerations) across appearances and viewports.
 - Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing for Batch 6 remain pending. Verify the [recurring acceptance criteria](docs/requirements/recurring-transactions.md#acceptance-criteria) across viewports and appearances.
+- Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity and parser security testing for Batch 7 remain pending. Verify the [import acceptance criteria](docs/requirements/statement-imports.md#acceptance-criteria) with synthetic statements only.
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).

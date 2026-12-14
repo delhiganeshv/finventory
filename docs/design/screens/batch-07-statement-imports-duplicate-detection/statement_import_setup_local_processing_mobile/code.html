@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statement Import Setup &amp; Local Processing — Mobile — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]) { min-height: 44px; min-width: 44px; }
+    label:has(input[type="checkbox"]), .selection-target { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+    .selection-target { justify-content: center; flex-shrink: 0; }
+    select { max-width: 100%; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-lg pt-lg pb-md bg-light-surface border-b border-light-divider flex items-center justify-between gap-sm">
+      <div>
+        <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">More / Statement Imports</p>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Statement Imports</h1>
+      </div>
+      <a href="#import-history" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-md inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+        <span>History</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-lg py-lg pb-[96px] flex flex-col gap-lg">
+
+      <!-- Local Processing Notice -->
+      <section class="p-md rounded-lg bg-light-primary-container text-light-on-primary-container flex items-start gap-sm" aria-label="Local processing guarantee">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-1" aria-hidden="true">shield_lock</span>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="text-label-lg">Processed locally on your device</span>
+          <span data-design-text-token="body-md" class="text-body-md">Your statement file is never uploaded to a server. Only approved, sanitised transaction records are saved after your review.</span>
+        </div>
+      </section>
+
+      <!-- Step 1: Account & File Selection -->
+      <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="setup-heading">
+        <h2 id="setup-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Select Account &amp; Statement</h2>
+
+        <div class="flex flex-col gap-xs">
+          <label for="mobile-import-account" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Active Finventory Account</label>
+          <select id="mobile-import-account" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface">
+            <option selected>Primary Savings Bank (Bank Account)</option>
+            <option>Everyday Rewards Card (Credit Card)</option>
+            <option>Digital UPI Wallet (Wallet)</option>
+            <option>Household Cash (Cash — CSV/XLSX only)</option>
+          </select>
+        </div>
+
+        <div class="p-lg rounded bg-light-surface-subtle border border-light-outline flex flex-col items-center text-center gap-sm">
+          <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">description</span>
+          <p data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Choose a local statement file</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Supports CSV, XLSX, and text-based PDF (including password-protected PDF). No scanned images or OCR.</p>
+          <button type="button" class="min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-subtle">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span>Choose Statement</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: Password Prompt (Only when required) -->
+      <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="pwd-heading">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="pwd-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Unlock Statement PDF</h2>
+          <span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Password Required</span>
+        </div>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Passwords are used only in memory on this device and are never stored or transmitted.</p>
+        <div class="flex flex-col gap-xs">
+          <label for="mobile-pdf-pwd" class="text-label-md text-light-on-surface">Statement Password</label>
+          <div class="flex gap-xs">
+            <input id="mobile-pdf-pwd" type="password" autocomplete="off" class="flex-1 min-h-[44px] px-md rounded bg-light-surface border border-light-destructive text-body-md">
+            <button type="button" aria-label="Toggle password visibility" class="w-11 h-11 rounded border border-light-outline text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span role="alert" class="text-label-sm text-light-destructive">Incorrect password. Check your statement unlock format and try again.</span>
+        </div>
+        <button type="button" class="w-full min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">Unlock &amp; Extract Locally</button>
+      </section>
+
+      <!-- Step 3: 6 Local Processing States -->
+      <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm" aria-labelledby="proc-heading">
+        <h2 id="proc-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Local Processing Pipeline</h2>
+        <ol class="flex flex-col gap-sm">
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Validating file</span><span class="text-label-sm text-light-primary">Done</span></li>
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Unlocking statement</span><span class="text-label-sm text-light-primary">Done</span></li>
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Extracting transactions</span><span class="text-label-sm text-light-primary">Done</span></li>
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Normalising fields</span><span class="text-label-sm text-light-primary">Done</span></li>
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-primary"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">sync</span>Sanitising descriptions</span><span class="text-label-sm text-light-primary">In progress</span></li>
+          <li class="flex items-center justify-between gap-sm text-body-md"><span class="flex items-center gap-sm text-light-on-surface-muted"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>Checking duplicates &amp; relationships</span><span class="text-label-sm text-light-on-surface-muted">Queued</span></li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" data-component-id="navigation-bottom-bar" data-component-type="navigation" data-component-variant="bottom-bar" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-divider px-sm py-sm flex items-center justify-around">
+      <a href="#home" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span><span data-design-text-token="label-sm" class="text-label-sm">Home</span></a>
+      <a href="#accounts" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-sm" class="text-label-sm">Accounts</span></a>
+      <button type="button" aria-label="Add transaction" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span></button>
+      <a href="#activity" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-sm" class="text-label-sm">Activity</span></a>
+      <a href="#more" aria-current="page" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_horiz</span><span data-design-text-token="label-sm" class="text-label-sm">More</span></a>
+    </nav>
+  </div>
+
+
+</body></html>
