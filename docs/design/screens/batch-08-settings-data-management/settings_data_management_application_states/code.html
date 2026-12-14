@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Data Management Application States — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(a, button, input, select):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]), label:has(input[type="checkbox"]) { min-height: 44px; min-width: 44px; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Independent state examples -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="pb-lg border-b border-light-divider">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Settings &amp; Data Management States</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Independent preference, security, export, confirmation and session examples</p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg" aria-label="12 Settings States">
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-primary">1. Preference Saved</span>
+            <h2 class="text-title-sm text-light-on-surface">Appearance updated to Dark</h2>
+            <p class="text-body-md text-light-on-surface-muted">Saved independently and synced across your authenticated devices.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-destructive">2. Save Failed</span>
+            <h2 class="text-title-sm text-light-on-surface">Previous value preserved</h2>
+            <p class="text-body-md text-light-on-surface-muted">Could not save Default Expense Account. Previous selection remains active.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-destructive">3. Incorrect Current Password</span>
+            <h2 class="text-title-sm text-light-on-surface">Password not changed</h2>
+            <p class="text-body-md text-light-on-surface-muted">The current password entered is incorrect. Re-enter and try again.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-destructive">4. Expired Email Verification</span>
+            <h2 class="text-title-sm text-light-on-surface">Link expired</h2>
+            <p class="text-body-md text-light-on-surface-muted">user@example.com remains active. Request a new verification link.</p>
+            <button type="button" class="min-h-[44px] px-md rounded border border-light-outline bg-light-surface text-light-on-surface text-label-md">Resend Verification Link</button>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-sm">
+            <div><span class="text-label-sm text-light-warning">5. Recent Auth Required</span><h2 class="text-title-sm text-light-on-surface">Re-verify password</h2><p class="text-body-md text-light-on-surface-muted">Enter your current password to continue with email change, export, or deletion.</p></div>
+            <button type="button" class="self-start min-h-[44px] px-md rounded bg-light-primary text-light-on-primary text-label-sm shrink-0">Verify Password</button>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-warning">6. Export failure</span>
+            <h2 class="text-title-sm text-light-on-surface">ZIP preparation failed</h2>
+            <p class="text-body-md text-light-on-surface-muted">No persistent export was stored. Retry directly from this page.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-sm">
+            <div><span class="text-label-sm text-light-on-surface-muted">7. Export Retry</span><h2 class="text-title-sm text-light-on-surface">Ready to retry</h2><p class="text-body-md text-light-on-surface-muted">Retry your ZIP or filtered CSV export after checking recent authentication.</p></div>
+            <button type="button" class="self-start min-h-[44px] px-md rounded border border-light-outline text-label-sm shrink-0">Retry Export</button>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-destructive">8. Incomplete Deletion Confirmation</span>
+            <h2 class="text-title-sm text-light-on-surface">Action disabled</h2>
+            <p class="text-body-md text-light-on-surface-muted">Type DELETE exactly, verify password, and check confirmation to enable deletion.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-warning">9. Export preparation</span>
+            <h2 class="text-title-sm text-light-on-surface">Preparing your export…</h2>
+            <p class="text-body-md text-light-on-surface-muted">Preparation is in progress. Your download has not completed yet.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span class="text-label-sm text-light-on-surface-muted">10. Successful download</span>
+            <h2 class="text-title-sm text-light-on-surface">Download complete</h2>
+            <p class="text-body-md text-light-on-surface-muted">Your download finished. Keep the file secure.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-sm">
+            <div><span class="text-label-sm text-light-on-surface-muted">11. Offline Reconnection</span><h2 class="text-title-sm text-light-on-surface">Connection lost</h2><p class="text-body-md text-light-on-surface-muted">Reconnect to save preference changes or prepare exports.</p></div>
+            <button type="button" class="self-start min-h-[44px] px-md rounded border border-light-outline text-label-sm shrink-0">Retry</button>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-destructive flex flex-col justify-between gap-sm">
+            <div><span class="text-label-sm text-light-destructive">12. Session Expired</span><h2 class="text-title-sm text-light-on-surface">Financial records hidden</h2><p class="text-body-md text-light-on-surface-muted">Sign in again to view account details, preferences, or export data.</p></div>
+            <button type="button" class="self-start min-h-[44px] px-md rounded bg-light-primary text-light-on-primary text-label-sm shrink-0">Sign In Again</button>
+          </article>
+
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

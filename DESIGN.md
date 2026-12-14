@@ -1,6 +1,6 @@
 # Finventory design specification
 
-This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. [Decision 09](docs/DECISIONS.md#decision-09--screen-inventory-and-navigation-planning) approves the screen inventory and navigation plan. [Decision 10.1](docs/DECISIONS.md#decision-101--application-shell-navigation-and-dashboard) approves the Batch 1 screen references. See the [UI and UX requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [pending verification](#pending-screen-designs-and-accessibility-verification).
+This is the authoritative design specification for Finventory, a privacy-first product for India. Phase 0 defines the **Expense Tracker** and remains documentation-only. The long-term vision is a **Personal Finance Manager**. Decisions 02.1–02.6 govern the design system, and Decisions 03.1 and 03.3 govern category presentation. [Decision 09](docs/DECISIONS.md#decision-09--screen-inventory-and-navigation-planning) approves the screen inventory and navigation plan. [Decision 10](docs/DECISIONS.md#decision-10--screen-designs) records project owner approval of all eight screen design batches. See the [UI and UX requirements](docs/requirements/ui-ux.md#approved-ui-and-ux-requirements) and [pending verification](#pending-verification).
 
 ## Approved specifications
 
@@ -91,7 +91,7 @@ Apply the existing responsive patterns to the [Decision 04 Dashboard and Reports
 | Forms | Full-screen or bottom sheet | Centred dialog | Centred dialog or side panel |
 | Account cards | Stacked | Adaptive two-column grid | Responsive grid |
 | Transactions | Compact list | List or table depending on column density | Structured data table |
-| Filters | Bottom sheet | Pattern pending tablet screen review | Inline controls |
+| Filters | Bottom sheet | Use the screen-specific tablet guidance in the [approved batches](#google-stitch-design-sequence) | Inline controls |
 | Navigation | Bottom navigation with prominent quick transaction entry | Compact navigation rail or collapsible sidebar | Sidebar at 240 px expanded and 72 px collapsed with quick transaction entry in either state |
 
 See the [approved navigation hierarchy](#navigation-hierarchy) for the destinations and quick actions at each viewport.
@@ -197,9 +197,9 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 5. [Budgets and Reports](#batch-5--budgets-and-reports).
 6. [Recurring transactions](#batch-6--recurring-transactions).
 7. [Statement imports and duplicate detection](#batch-7--statement-imports-and-duplicate-detection).
-8. Settings and data management.
+8. [Settings and data management](#batch-8--settings-and-data-management).
 
-Exact visual layouts and component placement require separate approval for each batch. Use `docs/decision-10-screen-designs` for all eight batches. Open a pull request only after all eight batches are approved and the project owner explicitly authorises it. See the [Decision 10 Git workflow](docs/DECISIONS.md#decision-10-git-workflow).
+The project owner approved each batch separately, including its layouts and component placement. Use `docs/decision-10-screen-designs` for all eight batches. Open a pull request only after all eight batches are approved and the project owner explicitly authorises it. See the [Decision 10 Git workflow](docs/DECISIONS.md#decision-10-git-workflow).
 
 Archive each batch under `docs/design/screens/batch-NN-<topic>/` and link to its files from this specification using relative paths. Include the relevant generated HTML, supplied screenshots and Markdown guidance. Exclude the original ZIP, duplicate assets and unrelated generated files. Preserve the approved design system references.
 
@@ -401,6 +401,32 @@ Apply [Decision 03.8](docs/requirements/statement-imports.md#038-statement-impor
 | Preview and history show a simple batch. | Distinguish candidates, matches and exclusions from financial records. Preview all affected balances. In the four-candidate example three new records change the bank by +₹16,750 and wallet by +₹2,000. The matched ₹1,450 expense has no second impact. Keep save and rollback atomic. Verify uncertain outcomes before retry. Show dependency blockers without cascading. Distinguish rollback from independent history deletion, which removes metadata and matching associations while preserving financial records and relationships. |
 | Guide paths were inaccurate. Static controls cannot demonstrate keyboard operation or layout parity. | Use the archived links above. Preserve the full workflow on mobile, tablet and desktop in light and dark appearances. Follow [accessibility requirements](#accessibility-and-interaction-states), including 44 × 44 px minimum primary targets, visible 2 px focus rings with 2 px offsets, accessible names, 3:1 essential boundaries, keyboard navigation, focus return and non-colour status cues. |
 
+## Batch 8 — Settings and Data Management
+
+**Approved by the project owner on 14 December 2026.** [Decision 10.8](docs/DECISIONS.md#decision-108--settings-and-data-management) covers the following static references and [responsive and appearance guide](docs/design/screens/batch-08-settings-data-management/batch_8_settings_data_management_guide.md). The archive separates the three deletion states from the combined export so that authenticated actions appear only before processing.
+
+| Flow | Archived HTML |
+| --- | --- |
+| Settings overview | [Mobile](docs/design/screens/batch-08-settings-data-management/settings_overview_mobile/code.html) · [Desktop light](docs/design/screens/batch-08-settings-data-management/settings_overview_desktop_light/code.html) · [Desktop dark](docs/design/screens/batch-08-settings-data-management/settings_overview_desktop_dark/code.html) |
+| Email verification, password changes and sessions | [Account and security](docs/design/screens/batch-08-settings-data-management/account_settings_email_change_security/code.html) |
+| Appearance, default accounts and timezone | [Preferences](docs/design/screens/batch-08-settings-data-management/appearance_financial_preferences/code.html) |
+| Data & Privacy and export | [Complete ZIP and filtered CSV](docs/design/screens/batch-08-settings-data-management/complete_zip_filtered_csv_data_export/code.html) |
+| Permanent user account deletion and backup disclosure | [Confirmation](docs/design/screens/batch-08-settings-data-management/permanent_account_deletion_processing_completion/confirmation.html) · [Processing and recovery](docs/design/screens/batch-08-settings-data-management/permanent_account_deletion_processing_completion/code.html) · [Signed-out completion](docs/design/screens/batch-08-settings-data-management/permanent_account_deletion_processing_completion/completion.html) |
+| Preference, security, export and session states | [Application states](docs/design/screens/batch-08-settings-data-management/settings_data_management_application_states/code.html) |
+
+### Batch 8 implementation considerations
+
+The [Settings requirements](docs/requirements/user-management.md#063-user-settings), [data management requirements](docs/requirements/data-management.md) and [privacy policy](docs/PRIVACY.md#settings-privacy) govern implementation.
+
+| Reference discrepancy | Required behaviour |
+| --- | --- |
+| Processing and completion appeared alongside authenticated navigation and financial actions. | Before processing, offer an optional complete export, disclose permanent deletion and require recent authentication, exact `DELETE` entry and explicit confirmation. Distinguish user deletion from closing a tracked financial account. Once processing starts, block reads and writes across sessions and in-flight operations, stop recurring processing and keep the workspace inaccessible during recovery. Invalidate all sessions and clear temporary data. Show signed-out completion only after the entire workspace and authentication account are removed from active systems. |
+| Active-system deletion and backup expiry are separate events. | Disclose that existing encrypted disaster recovery backups expire within a maximum of 30 days. They cannot restore intentionally deleted data. Preserve [restoration safeguards](docs/requirements/data-management.md#restoration-safeguards) and explain that downloaded exports remain outside Finventory’s control. |
+| The export prefilled password fields and abbreviated security actions. | Keep password inputs empty. Apply the [password policy](docs/requirements/user-management.md#password-policy), including common and compromised password rejection. Confirm the current password and invalidate other sessions after a successful change. Show distinct confirmation for all-device logout. Require recent authentication for email changes. Preserve the current address until verification succeeds, offer rate-limited resend after failure or expiry and notify the previous address on success. |
+| The ZIP example emphasised recent authentication while CSV and retry states omitted it. | Check recent authentication and authorisation for both downloads and applicable retries. Show a private-data notice and distinguish preparation, successful download and failure. Deliver the complete ZIP directly and export every matching row from Transaction History for filtered CSV. Preserve [export exclusions and spreadsheet safety](docs/requirements/data-management.md#security-privacy-and-delivery). |
+| The dark overview omits some preferences and the timezone input shows a sample value. | Preserve all five Settings sections, category and rule management, privacy links and recovery actions across light and dark appearances. Save preferences independently and preserve the previous value on failure. Support independent setting and clearing of eligible Income and Expense defaults. Search and validate standard IANA identifiers, confirm changes explicitly and preserve [financial timezone rules](docs/requirements/recurring-transactions.md#financial-timezone). |
+| The guide named missing files. Generated controls and dependencies are illustrative. | Use the archived links, [approved breakpoints](#responsive-behaviour-and-navigation) and [accessibility requirements](#accessibility-and-interaction-states). Verify WCAG 2.2 AA, 44 × 44 px minimum primary targets, visible 2 px focus rings with 2 px offsets, 3:1 essential boundaries, keyboard navigation, accessible names, error announcements and 200% text scaling. Tailwind CSS and Google-hosted fonts and icons carry no production technology approval. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -413,9 +439,8 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 | Pressed transforms and a loading spinner appear in the generated HTML without the exported reduced-motion rule. The typography sheet also omits the display tokens' `cv05` setting. | Verify reduced-motion behaviour and display typography against the specified tokens. |
 | The export lists `components/` implementation paths that the archive does not contain. The transaction sheet describes sortable headers but shows static headers. Example flows also mention particular export formats. | Use the archived sheets as visual references. [Decision 03.5](docs/requirements/transactions.md#sorting-and-pagination) defines the approved history sort options. [Decision 07.1](docs/requirements/data-management.md#071-data-export) defines the approved export formats. |
 
-## Pending screen designs and accessibility verification
+## Pending verification
 
-- Obtain separate approval for Batch 8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
@@ -423,4 +448,5 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 5 remain pending. Verify [budget and reporting behaviour](#batch-5-implementation-considerations) across appearances and viewports.
 - Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing for Batch 6 remain pending. Verify the [recurring acceptance criteria](docs/requirements/recurring-transactions.md#acceptance-criteria) across viewports and appearances.
 - Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity and parser security testing for Batch 7 remain pending. Verify the [import acceptance criteria](docs/requirements/statement-imports.md#acceptance-criteria) with synthetic statements only.
+- Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing for Batch 8 remain pending. Verify the [Settings and data management safeguards](#batch-8-implementation-considerations).
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).

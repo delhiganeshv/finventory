@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm permanent account deletion — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(a, button, input, select):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]), label:has(input[type="checkbox"]) { min-height: 44px; min-width: 44px; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <main class="mx-auto max-w-2xl px-lg py-xl">
+    <section class="p-xl rounded-lg bg-light-surface border border-light-destructive flex flex-col gap-md" aria-labelledby="del-conf-title">
+      <h1 id="del-conf-title" class="text-title-md text-light-destructive">Confirm Permanent User Account Deletion</h1>
+
+      <div class="p-md rounded bg-light-surface-subtle border border-light-divider text-label-sm text-light-on-surface-muted">
+        <p class="text-label-md text-light-on-surface mb-xs">This deletes your entire user account, not an individual financial account. Permanently removes:</p>
+        <ul class="list-disc pl-lg flex flex-col gap-xs">
+          <li>Your entire financial workspace, accounts, and transactions</li>
+          <li>Categories, budgets, recurring rules, import history, and retained associations</li>
+          <li>User preferences, notifications, authentication account, and active sessions</li>
+        </ul>
+      </div>
+
+      <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-wrap items-center justify-between gap-sm">
+        <span class="text-label-sm text-light-on-surface-muted">Optional: Export your data before deletion with recent authentication. Previously downloaded exports remain outside Finventory&#39;s control.</span>
+        <a href="#export" class="min-h-[44px] px-md rounded border border-light-outline text-label-md inline-flex items-center shrink-0">Export Data First</a>
+      </div>
+
+      <!-- Exact Mandatory Backup Retention Disclosure -->
+      <div role="note" class="p-md rounded bg-light-expense-container text-light-on-expense-container text-label-sm">
+        Your account and financial data will be permanently removed from active systems. Existing encrypted backups may contain deleted data until they expire, within a maximum of 30 days. These backups are used for disaster recovery and cannot be used to recover an intentionally deleted account.
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="del-auth" class="text-label-md text-light-on-surface">Recent Authentication (Password)</label>
+          <input id="del-auth" type="password" autocomplete="current-password" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="del-word" class="text-label-md text-light-on-surface">Type DELETE to confirm</label>
+          <input id="del-word" type="text" placeholder="DELETE" pattern="DELETE" required class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+        </div>
+      </div>
+
+      <label class="inline-flex items-center gap-xs cursor-pointer min-h-[44px]">
+        <input type="checkbox" class="rounded border-light-outline text-light-destructive">
+        <span class="text-label-md text-light-on-surface">I understand this action is permanent with no undo or recovery period.</span>
+      </label>
+
+      <div class="flex items-center justify-between gap-sm pt-sm border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded border border-light-outline text-label-md inline-flex items-center shrink-0">Cancel</a>
+        <button type="button" disabled aria-disabled="true" class="min-h-[44px] px-lg rounded bg-light-surface-subtle text-light-on-surface-muted text-label-md shrink-0 cursor-not-allowed">Permanently Delete Account</button>
+      </div>
+    </section>
+  </main>
+</body></html>

@@ -109,6 +109,8 @@ Use synthetic users and financial data for verification.
 
 ## 06.3 User Settings
 
+[Decision 10.8](../DECISIONS.md#decision-108--settings-and-data-management) approves the [Batch 8 designs](../../DESIGN.md#batch-8--settings-and-data-management) for Settings, account security, appearance and financial preferences. Apply the [implementation considerations](../../DESIGN.md#batch-8-implementation-considerations) alongside the existing requirements and acceptance criteria.
+
 ### Settings organisation
 
 Provide a central Settings page with Account, Security, Appearance, Financial Preferences, and Data & Privacy. Provide equivalent functionality on mobile and desktop under the approved [responsive and accessibility requirements](ui-ux.md). Keep [statement categorisation rule management](statement-imports.md#rule-management) accessible within Settings as approved in Decision 03.8.
@@ -162,7 +164,7 @@ Use synthetic users and financial data for verification.
 | Classification | Scope |
 | --- | --- |
 | Essential | Account and security management, appearance, financial preferences, cross-device preference synchronisation and privacy controls. |
-| Deferred | Settings screen design during design. Preference storage model and security implementation during technical design. See [Decision 07.2](data-management.md#deferred-and-outside-mvp-scope-for-deletion) for deferred deletion work and [Decision 07.3](data-management.md#073-backup-and-retention) for the approved backup requirements. |
+| Deferred | Preference storage model and security implementation during technical design. See [Decision 07.2](data-management.md#deferred-and-outside-mvp-scope-for-deletion) for deferred deletion work and [Decision 07.3](data-management.md#073-backup-and-retention) for the approved backup requirements. |
 | Future | Profile customisation, multiple currencies, multiple languages, custom financial years, notification preferences, device management and advanced appearance customisation. |
 
 ## 10.2 Authentication and Onboarding Screen Design

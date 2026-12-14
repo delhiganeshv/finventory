@@ -12,7 +12,7 @@ The project owner approved the following phase structure. The approved product r
 | Phase 3 — Production deployment and MVP launch | Deploy to production and launch the MVP. |
 | Phase 4 — Feedback, enhancements and monetisation | Gather early-user feedback to validate practical usefulness and improve the product. Plan monetisation and subscriptions, define quantitative growth, retention and revenue targets, and pursue monetisation. |
 
-Application development begins in Phase 1 only after the project owner explicitly closes Phase 0 and approves development. Phase 0 includes the existing [screen design approval work](../DESIGN.md#pending-screen-designs-and-accessibility-verification) and approval of technology and architecture decisions. Routine implementation details within approved requirements, architecture and policies proceed under the development approval. Changes to approved requirements, architecture or privacy policies follow the existing [human approval rules](../AGENTS.md#safeguards).
+Application development begins in Phase 1 only after the project owner explicitly closes Phase 0 and approves development. Phase 0 still requires approval of technology and architecture decisions. Routine implementation details within approved requirements, architecture and policies proceed under the development approval. Changes to approved requirements, architecture or privacy policies follow the existing [human approval rules](../AGENTS.md#safeguards).
 
 ## Approved Phase 0 scope
 
@@ -22,11 +22,12 @@ The initial design system specification is complete. Decisions 02.5 and 02.6 app
 
 Screen inventory and navigation planning are complete under [Decision 09](DECISIONS.md#decision-09--screen-inventory-and-navigation-planning).
 
+Screen design planning is complete under [Decision 10](DECISIONS.md#decision-10--screen-designs). All [eight design batches](../DESIGN.md#google-stitch-design-sequence) are approved. [Browser-rendered checks](../DESIGN.md#pending-verification) remain pending. Production accessibility verification remains in Phase 2.
+
 ## Remaining Phase 0 milestones
 
-1. **Next — Google Stitch screen design.** Use the existing Finventory project and the [approved design sequence](../DESIGN.md#google-stitch-design-sequence). Prepare mobile and desktop designs with tablet adaptation and seek separate approval for exact layouts and component placement. Production accessibility verification remains in Phase 2.
-2. Evaluate technology options and document technical architecture and implementation plans for project owner approval, including [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
-3. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
+1. **Next — Technical architecture planning.** Evaluate technology options and document technical architecture and implementation plans for project owner approval, including [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
+2. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.
 
