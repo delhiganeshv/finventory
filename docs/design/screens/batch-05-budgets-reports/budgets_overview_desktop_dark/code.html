@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgets Overview — Desktop Dark — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-dark-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Complete Approved Desktop Sidebar (Dark) -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default-dark" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-dark-surface border-r border-dark-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-dark-outline text-dark-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+        <button data-component-id="button-with-icon-dark" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-dark-primary text-dark-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span>
+        </button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" aria-current="page" class="min-h-[44px] px-md rounded bg-dark-primary-container text-dark-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-dark-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-dark-divider">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Budgets</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-muted">Dark appearance parity • Across all tracked accounts</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <!-- Month Navigation -->
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-label="Previous month" class="w-11 h-11 rounded border border-dark-outline bg-dark-surface text-dark-on-surface inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-canvas">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <select aria-label="Budget month" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface focus:border-dark-focus focus:ring-2 focus:ring-dark-focus">
+                <option selected>Dec 2026 (Current)</option>
+                <option>Nov 2026 (Historical)</option>
+                <option>Oct 2026 (Historical)</option>
+              </select>
+              <button type="button" disabled aria-label="Next month unavailable" class="w-11 h-11 rounded border border-dark-divider bg-dark-surface-subtle text-dark-on-surface-muted inline-flex items-center justify-center shrink-0 cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+            <button data-component-id="button-primary-dark" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[44px] px-lg py-sm rounded bg-dark-primary text-dark-on-primary inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-canvas">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Create Budget</span>
+            </button>
+          </div>
+        </header>
+
+        <article data-component-id="card-elevated-dark" data-component-type="card" data-component-variant="elevated" class="p-xl rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Overall Budget — Dec 2026</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-muted">Auto-renews monthly • Never blocks valid transactions</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-md py-xs rounded-full bg-dark-warning-container text-dark-on-warning-container text-label-md">Approaching limit</span>
+              <button data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-dark-on-surface text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Edit Limit</button>
+              <button type="button" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-dark-on-surface text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Stop Renewal</button>
+              <button type="button" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-dark-destructive text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Delete</button>
+              <a href="#drilldown-overall" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-dark-primary text-label-md inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Transactions</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-lg">
+            <div><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Limit</span><p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">₹40,000.00</p></div>
+            <div><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Utilised</span><p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-expense tabular-nums">₹32,450.00</p></div>
+            <div><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Remaining</span><p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-income tabular-nums">₹7,550.00</p></div>
+            <div><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Utilisation</span><p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-warning tabular-nums">81.13%</p></div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-dark-surface-subtle overflow-hidden" role="progressbar" aria-label="Overall budget utilisation" aria-valuenow="81.13" aria-valuemin="0" aria-valuemax="100" aria-valuetext="81.13 percent"><div class="h-full rounded-full bg-dark-warning" style="width: 81.13%;"></div></div>
+        </article>
+
+        <div class="grid grid-cols-3 gap-lg">
+          <article class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div><h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Food &amp; Dining</h3><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Limit: ₹10,000.00 • Remaining: ₹1,600.00</span></div>
+              <span class="px-sm py-xs rounded-full bg-dark-warning-container text-dark-on-warning-container text-label-sm shrink-0">Approaching limit</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-dark-surface-subtle overflow-hidden"><div class="h-full rounded-full bg-dark-warning" style="width: 84%;"></div></div>
+            <div class="flex items-center justify-between gap-sm"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface tabular-nums">₹8,400.00 used</span><span data-design-text-token="label-md" class="text-label-md text-dark-warning tabular-nums">84%</span></div>
+            <div class="pt-sm border-t border-dark-divider flex flex-wrap items-center justify-between gap-xs">
+              <div class="flex flex-wrap gap-xs">
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Edit Limit</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Stop Renewal</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-destructive shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Delete</button>
+              </div>
+              <a href="#drilldown-food" class="min-h-[44px] inline-flex items-center text-label-md text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Transactions</a>
+            </div>
+          </article>
+
+          <article class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div><h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Transport</h3><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Limit: ₹5,000.00 • Renewal stopped</span></div>
+              <span class="px-sm py-xs rounded-full bg-dark-income-container text-dark-on-income-container text-label-sm shrink-0">Within budget</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-dark-surface-subtle overflow-hidden"><div class="h-full rounded-full bg-dark-primary" style="width: 72%;"></div></div>
+            <div class="flex items-center justify-between gap-sm"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface tabular-nums">₹3,600.00 used</span><span data-design-text-token="label-md" class="text-label-md text-dark-income tabular-nums">72%</span></div>
+            <div class="pt-sm border-t border-dark-divider flex flex-wrap items-center justify-between gap-xs">
+              <div class="flex flex-wrap gap-xs">
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Edit Limit</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-primary shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Resume</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-destructive shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Delete</button>
+              </div>
+              <a href="#drilldown-transport" class="min-h-[44px] inline-flex items-center text-label-md text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Transactions</a>
+            </div>
+          </article>
+
+          <article class="p-lg rounded-lg bg-dark-surface border border-dark-expense flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div><h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Shopping</h3><span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Limit: ₹5,000.00 • Overspent: ₹1,250.00</span></div>
+              <span class="px-sm py-xs rounded-full bg-dark-expense-container text-dark-on-expense-container text-label-sm shrink-0">Exceeded</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-dark-surface-subtle overflow-hidden"><div class="h-full rounded-full bg-dark-expense" style="width: 100%;"></div></div>
+            <div class="flex items-center justify-between gap-sm"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface tabular-nums">₹6,250.00 used</span><span data-design-text-token="label-md" class="text-label-md text-dark-expense tabular-nums">125%</span></div>
+            <div class="pt-sm border-t border-dark-divider flex flex-wrap items-center justify-between gap-xs">
+              <div class="flex flex-wrap gap-xs">
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Edit Limit</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Stop Renewal</button>
+                <button type="button" class="min-h-[44px] px-sm rounded border border-dark-outline text-label-sm text-dark-destructive shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Delete</button>
+              </div>
+              <a href="#drilldown-shopping" class="min-h-[44px] inline-flex items-center text-label-md text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Transactions</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -28,6 +28,6 @@ Screen inventory and navigation planning are complete under [Decision 09](DECISI
 2. Evaluate technology options and document technical architecture and implementation plans for project owner approval, including [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
 3. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
-Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) and [Decision 04 refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope).
+Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.
 
 Phase dates and detailed implementation sequencing are pending. See [Decisions](DECISIONS.md) for approval status.

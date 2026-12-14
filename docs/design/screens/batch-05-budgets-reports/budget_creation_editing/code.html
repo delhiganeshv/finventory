@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Creation &amp; Editing — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] px-2xl py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto flex flex-col gap-xl" style="max-width: 1080px;">
+
+      <header class="pb-lg border-b border-light-divider flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <p data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Budgets / Create &amp; Edit</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create or Edit Monthly Budget</h1>
+        </div>
+        <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Monthly periods only • Up to 1 overall + 1 per parent expense category</span>
+      </header>
+
+      <div class="grid grid-cols-12 gap-xl">
+
+        <section class="col-span-7 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg" aria-label="Budget form">
+          <!-- Budget Type -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface font-medium">Budget Type</span>
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="p-md rounded bg-light-surface border border-light-outline flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="budget-type" class="text-light-primary focus:ring-light-focus">
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Overall Budget</span>
+              </label>
+              <label class="p-md rounded bg-light-primary-container border border-light-focus flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="budget-type" checked class="text-light-primary focus:ring-light-focus">
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-primary-container">Category Budget</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Eligible Active Parent Expense Category -->
+          <div class="flex flex-col gap-xs">
+            <label for="budget-category" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface font-medium">Parent Expense Category</label>
+            <select id="budget-category" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:ring-2 focus:ring-light-focus">
+              <option selected>Housing (Active Parent Expense)</option>
+              <option>Utilities &amp; Bills (Active Parent Expense)</option>
+              <option>Other Expenses (Active Parent Expense)</option>
+              <option>Food &amp; Dining (Active in Dec 2026 — Conflict if effective this month)</option>
+            </select>
+            <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Excludes Income categories, archived categories, and subcategories.</p>
+          </div>
+
+          <!-- Positive INR Limit -->
+          <div class="flex flex-col gap-xs">
+            <label for="budget-limit" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface font-medium">Monthly Limit (INR)</label>
+            <div class="flex items-center rounded bg-light-surface border border-light-outline px-md min-h-[48px]">
+              <span class="text-title-md text-light-on-surface-muted pr-sm">₹</span>
+              <input id="budget-limit" type="text" value="12,000.00" class="w-full bg-transparent border-0 p-0 text-headline-md text-light-on-surface tabular-nums focus:ring-0">
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Positive amount with up to two decimal places.</p>
+          </div>
+
+          <!-- Start / Effective Timing -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface font-medium">Start / Limit Change Timing</span>
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="p-md rounded bg-light-primary-container border border-light-focus flex flex-col gap-xs cursor-pointer">
+                <span class="flex items-center gap-sm">
+                  <input type="radio" name="effective-month" checked class="text-light-primary focus:ring-light-focus">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-light-on-primary-container">Effective this month</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-primary-container">Applies to Dec 2026</span>
+              </label>
+              <label class="p-md rounded bg-light-surface border border-light-outline flex flex-col gap-xs cursor-pointer">
+                <span class="flex items-center gap-sm">
+                  <input type="radio" name="effective-month" class="text-light-primary focus:ring-light-focus">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Effective next month</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Starts Jan 2027</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Uniqueness Validation for Selected Effective Month -->
+          <div class="p-md rounded bg-light-warning-container border border-light-divider flex flex-col gap-xs" role="status">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-warning-container">Effective-Month Uniqueness Check</span>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-warning-container">Uniqueness is validated against the selected effective month (Dec 2026 or Jan 2027). If a category already has a budget in Dec 2026, choose Effective next month or edit the existing Dec 2026 budget.</p>
+          </div>
+
+          <div class="pt-md border-t border-light-divider flex justify-end gap-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-lg py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+              <span data-design-text-token="label-lg" class="text-label-lg">Cancel</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[44px] px-xl py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+              <span data-design-text-token="label-lg" class="text-label-lg">Save Budget</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="col-span-5 flex flex-col gap-md" aria-label="Budget rules">
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Full Limit Without Proration</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">A current-month budget includes all previously recorded eligible expenses in Dec 2026 and uses the full monthly limit without daily proration.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Spending Targets Only</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Budget limits are spending targets across all tracked accounts, not allocated account funds. Combined category limits may differ from the overall limit.</p>
+          </article>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -29,10 +29,10 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Transactions](requirements/transactions.md) | 03.1, 03.2, 03.4, 03.5, [10.4 transaction entry and history](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Categories](requirements/categories.md) | 03.3, [10.4 category designs](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management), [10.4 transfers and refunds](../DESIGN.md#batch-4--transactions-and-categories) |
-| [Recurring transactions](requirements/recurring-transactions.md) | 03.7 |
+| [Recurring transactions](requirements/recurring-transactions.md) | 03.7, [10.5.1 cross-period projections](requirements/recurring-transactions.md#cross-period-recurring-projections) |
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
-| [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) |
-| [Budget management](requirements/budgets.md) | 05.1–05.3 Approved |
+| [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard), [10.5 Reports](../DESIGN.md#batch-5--budgets-and-reports), [10.5.1 final refinements](DECISIONS.md#decision-1051--final-reporting-refinements) |
+| [Budget management](requirements/budgets.md) | 05.1–05.3 Approved, [10.5 Budgets](../DESIGN.md#batch-5--budgets-and-reports) |
 | [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design) |
 | [Data management](requirements/data-management.md) | 07.1–07.3 Approved |
 
@@ -56,7 +56,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 
 ## Pending requirements and designs
 
-- Screen design approval for Google Stitch Batches 5–8, browser-rendered verification for Batches 1–4 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
+- Screen design approval for Google Stitch Batches 6–8, browser-rendered verification for Batches 1–5 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements
@@ -65,7 +65,7 @@ Decision 03 primary requirements and closure review are complete. The project ow
 
 | Topic | Status | Resolution stage | Original questions |
 | --- | --- | --- | --- |
-| Recurring projections across reporting periods | Deferred — Pending Approval | Reporting design | Which amounts make up remaining expected totals at a period boundary when an occurrence belongs to one scheduled period and its actual transaction is recorded in another? How should unresolved occurrences from earlier periods be presented? |
+| Recurring projections across reporting periods | Resolved — Approved under [Decision 10.5.1](DECISIONS.md#decision-1051--final-reporting-refinements) | [Reporting design](requirements/recurring-transactions.md#cross-period-recurring-projections) | Which amounts make up remaining expected totals at a period boundary when an occurrence belongs to one scheduled period and its actual transaction is recorded in another? How should unresolved occurrences from earlier periods be presented? |
 | Categorisation rule dependencies | Deferred — Pending Approval | Category implementation planning | What happens to rules when a referenced subcategory is archived, when a referenced category or account is deleted, or when a category type change makes the reference ineligible? |
 | Recurring associations and concurrent imports | Deferred — Pending Approval | Technical architecture | When may a statement row that matches a saved transaction also associate that transaction with a recurring occurrence? Which separately approved identical transactions may still be saved after another operation commits first? |
 
@@ -79,4 +79,4 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 
 See the technical design topics for [transaction history](requirements/transactions.md#deferred-decision-03-technical-design), [recurring transactions](requirements/recurring-transactions.md#deferred-decision-03-technical-design) and [statement imports](requirements/statement-imports.md#deferred-decision-03-technical-design).
 
-See also the [Decision 04 deferred refinements](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope), the [product's deferred and future scope](PRODUCT.md#deferred-and-future-scope), the [pending privacy decisions](PRIVACY.md#pending-decisions) and the [remaining Phase 0 milestones](ROADMAP.md#remaining-phase-0-milestones).
+See also the [Decision 04 future enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements), the [product's deferred and future scope](PRODUCT.md#deferred-and-future-scope), the [pending privacy decisions](PRIVACY.md#pending-decisions) and the [remaining Phase 0 milestones](ROADMAP.md#remaining-phase-0-milestones).

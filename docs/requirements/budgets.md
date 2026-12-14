@@ -2,6 +2,8 @@
 
 [Requirements index](../REQUIREMENTS.md) · [Decision log](../DECISIONS.md#phase-0-budget-management-decisions)
 
+[Decision 10.5](../DECISIONS.md#decision-105--budgets-and-reports) approves the [Batch 5 budget designs](../../DESIGN.md#batch-5--budgets-and-reports) for management, historical periods, lifecycle actions, utilisation and transaction drill-down. Apply the [implementation considerations](../../DESIGN.md#batch-5-implementation-considerations) alongside the acceptance criteria below.
+
 ## 05.1 Budget Types, Limits and Periods
 
 ### Budget types and scope
@@ -110,5 +112,5 @@ Automatically update status after financial changes and when an applicable limit
 | Classification | Scope |
 | --- | --- |
 | Essential | Overall budgets, category budgets, monthly periods, automatic renewal and limit validation. Actual net expense calculations, refund-date attribution, aggregation, automatic recalculation, historical accuracy and privacy. Budget monitoring, Dashboard integration, fixed thresholds, contextual warnings, transaction drill-down, historical budgets, lifecycle management and category dependencies. |
-| Deferred | Screen layouts, component styling and final visual specifications during design. Renewal mechanism, technical data model, calculation and caching strategies during technical architecture. |
+| Deferred | Renewal mechanism, technical data model, calculation and caching strategies during technical architecture. |
 | Future | Subcategory budgets, account-specific budgets, income budgets, weekly and yearly budgets, custom periods, rollover, predictive budgeting, automatic allocations and savings goals. Projected utilisation, predictive overspending and spending recommendations. External notifications, custom thresholds, budget comparison reports, predictive alerts and scheduled limit changes beyond the next month. |

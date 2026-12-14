@@ -87,7 +87,7 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.R.10 Cross-Batch Rollback Dependencies | Approved | The project owner explicitly approved this clarification. See [cross-batch rollback and dependency resolution](requirements/statement-imports.md#cross-batch-rollback-and-dependency-resolution). |
 | 03.R.11 Signed Credit Card Balance Reconciliation | Approved | The project owner explicitly approved signed reconciliation, completing the Decision 03 functional clarifications. See [signed credit card balance reconciliation](requirements/reconciliation.md#signed-credit-card-balance-reconciliation). |
 | Decision 03 final closure and deferral of remaining refinements | Approved | The project owner closed the primary requirements and closure review. The documentation was merged into `main` in [PR #8](https://github.com/delhiganeshv/finventory/pull/8). The [deferred refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) still require human approval before implementation. |
-| Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
+| Remaining Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
 | Decision 03 technical design | Pending | See [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
 | Revised requirements discussion workflow | Approved | The project owner approved the [requirements discussion principles](../AGENTS.md#requirements-discussions). |
 
@@ -100,7 +100,7 @@ The project owner approved the discussion scope and explicitly approved all thre
 | 04.1 — Dashboard Content and Financial Overview | Approved | [Dashboard Content and Financial Overview](requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) |
 | 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Approved | [Income and Expense Reporting](requirements/dashboard-reporting.md#042-income-and-expense-reporting) |
 | 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) |
-| Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
+| Decision 04 product refinements | Approved | [Future enhancements outside the MVP](requirements/dashboard-reporting.md#future-reporting-enhancements) under Decision 10.5.1 |
 
 ## Phase 0 budget management decisions
 
@@ -112,7 +112,7 @@ On 10 December 2026, the project owner explicitly approved Decision 05.1 — Bud
 | 05.2 — Budget Utilisation and Financial Calculation Rules | Approved | The project owner explicitly approved the actual net expense basis, refund-date attribution, utilisation metrics, aggregation, recalculation and privacy in the Decision 05.2 documentation brief on 10 December 2026. See the [requirements and synthetic acceptance criteria](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules). |
 | 05.3 — Budget Monitoring, Alerts and Lifecycle | Approved | The project owner explicitly approved budget monitoring, Dashboard integration, fixed status thresholds, contextual warnings, lifecycle management and category dependencies in the Decision 05.3 documentation brief on 10 December 2026. See the [requirements and essential acceptance criteria](requirements/budgets.md#053-budget-monitoring-alerts-and-lifecycle). |
 
-Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred design and technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
+Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
 
 ## Phase 0 user management decisions
 
@@ -187,6 +187,18 @@ The [approved account requirements](requirements/accounts.md#approved-financial-
 **Approved by the project owner on 14 December 2026.** Batch 4 covers unified Income and Expense entry, category selection and inline creation, history with search, filters, sorting and pagination, transaction details, editing and duplication, transfers with linked charges and reversals, refunds and linked expenses, category and subcategory management, colour and icon selection, validation, confirmations and dependency states. Approval includes responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-4--transactions-and-categories) and [mandatory implementation considerations](../DESIGN.md#batch-4-implementation-considerations).
 
 Existing [transaction](requirements/transactions.md), [category](requirements/categories.md), [reconciliation](requirements/reconciliation.md) and [privacy](PRIVACY.md) requirements govern implementation. All deferred product and technical decisions retain their designated resolution stages. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
+## Decision 10.5 — Budgets and Reports
+
+**Approved by the project owner on 14 December 2026.** Batch 5 covers overall and category budgets, creation, editing, historical periods, renewal, resumption, deletion, utilisation and calculation edge cases, contributing transactions, income and expense reports, expandable category breakdowns, trends, filters, report drill-down, application states and responsive and appearance guidance. See the [corrected references](../DESIGN.md#batch-5--budgets-and-reports) and [implementation considerations](../DESIGN.md#batch-5-implementation-considerations).
+
+Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
+## Decision 10.5.1 — Final Reporting Refinements
+
+**Approved by the project owner on 14 December 2026.** Dashboard customisation, advanced reporting filters, previous-period comparisons, merchant analytics, saved reports, configurable chart grouping and scheduled reports are [future enhancements outside the MVP](requirements/dashboard-reporting.md#future-reporting-enhancements). All approved MVP reporting features remain in scope.
+
+The Decision 03 refinement for [recurring projections across reporting periods](requirements/recurring-transactions.md#cross-period-recurring-projections) is resolved and approved. Actuals follow saved transaction dates. Expected amounts follow scheduled periods and use the recorded amount once fulfilled. Only eligible unresolved occurrences scheduled in the selected period contribute to remaining expected amounts. Earlier unresolved occurrences stay accessible through Needs Attention. Other deferred decisions retain their resolution stages.
 
 ## Approved Git workflow
 

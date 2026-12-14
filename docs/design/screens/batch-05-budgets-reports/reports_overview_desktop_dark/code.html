@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports Overview — Desktop Dark — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #9BCBAB !important;
+      outline-offset: 2px;
+    }
+    table a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; text-decoration: underline; }
+  </style>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-dark-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Complete Approved Desktop Sidebar (Dark) -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default-dark" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-dark-surface border-r border-dark-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-dark-outline text-dark-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span></button>
+        </div>
+        <button data-component-id="button-with-icon-dark" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-dark-primary text-dark-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span><span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span></button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" aria-current="page" class="min-h-[44px] px-md rounded bg-dark-primary-container text-dark-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-dark-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-dark-divider">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Reports</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-muted">Dark appearance parity • Dec 2026</p>
+          </div>
+          <button data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-md py-sm rounded bg-dark-surface border border-dark-outline text-dark-on-surface inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span><span data-design-text-token="label-lg" class="text-label-lg">Export CSV</span></button>
+        </header>
+
+        <!-- Complete Inline Reporting Filters (Dark) -->
+        <section class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md" aria-label="Reporting filters">
+          <div class="grid grid-cols-4 gap-md">
+            <select aria-label="Date range preset" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface">
+                <option>Today</option>
+                <option>Yesterday</option>
+                <option>This week</option>
+                <option selected>This month (Dec 2026)</option>
+                <option>Last month</option>
+                <option>Last 3 months</option>
+                <option>This financial year (1 Apr – 31 Mar)</option>
+                <option>Last financial year</option>
+                <option>All time</option>
+                <option>Custom date range…</option>
+              </select>
+            <select aria-label="Accounts filter" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface" multiple>
+                <option selected>Primary Savings</option>
+                <option selected>UPI Wallet</option>
+                <option selected>Rewards Credit Card</option>
+                <option selected>Cash</option>
+                <option selected>Old Wallet (Archived)</option>
+              </select>
+            <select aria-label="Categories filter" class="min-h-[44px] px-md rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface" multiple>
+                <option selected>Housing</option>
+                <option selected>Food &amp; Dining</option>
+                <option selected>Food &amp; Dining → Groceries</option>
+                <option selected>Food &amp; Dining → Dining Out</option>
+                <option selected>Shopping</option>
+                <option selected>Transport</option>
+                <option selected>Utilities &amp; Bills</option>
+                <option selected>Other Expenses</option>
+                <option selected>Employment</option>
+              </select>
+              <label class="flex items-center gap-xs min-h-[44px]"><input type="checkbox" checked> Include archived accounts</label>
+              <label class="flex items-center gap-xs min-h-[44px]"><input type="checkbox" checked> Include archived categories</label>
+            <button type="button" class="min-h-[44px] px-md rounded border border-dark-outline bg-dark-surface text-dark-on-surface text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">Reset Filters</button>
+          </div>
+        </section>
+
+        <!-- 3 KPI Cards with Drill-Down -->
+        <section class="grid grid-cols-3 gap-lg" aria-label="Activity summary">
+          <a href="#drilldown-income" class="p-lg rounded-lg bg-dark-surface border border-dark-divider hover:bg-dark-surface-subtle flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Total Income</span><p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-income tabular-nums">₹85,000.00</p><span data-design-text-token="label-sm" class="text-label-sm text-dark-primary">View transactions</span></a>
+          <a href="#drilldown-expenses" class="p-lg rounded-lg bg-dark-surface border border-dark-divider hover:bg-dark-surface-subtle flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Net Expenses</span><p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-expense tabular-nums">₹32,450.00</p><span data-design-text-token="label-sm" class="text-label-sm text-dark-primary">View transactions</span></a>
+          <article class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-xs"><span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Net Savings</span><p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-income tabular-nums">+₹52,550.00</p></article>
+        </section>
+
+        <div class="grid grid-cols-12 gap-xl">
+          <!-- Expense Breakdown with Expansion & Drill-Down -->
+          <section class="col-span-6 p-xl rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md" aria-label="Expense breakdown">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Expense Breakdown (₹32,450.00)</h2>
+            <div class="flex flex-col gap-sm">
+              <div><div class="flex justify-between text-body-md"><span>Housing</span><a href="#drill-housing" class="tabular-nums underline">₹10,000.00 (30.8%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #A9BDF5; width: 30.8%;"></div></div></div>
+              <div class="p-sm rounded bg-dark-surface-subtle border border-dark-divider flex flex-col gap-xs">
+                <div class="flex justify-between items-center text-body-md">
+                  <button type="button" aria-expanded="true" class="min-h-[44px] inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface"><span>Food &amp; Dining</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_less</span></button>
+                  <a href="#drill-food" class="tabular-nums underline">₹8,400.00 (25.9%)</a>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-dark-surface"><div class="h-full rounded-full" style="background-color: #EBAFA6; width: 25.9%;"></div></div>
+                <div class="pl-lg text-label-md text-dark-on-surface-muted flex justify-between"><span>Groceries</span><span class="tabular-nums">₹5,500.00</span></div>
+                <div class="pl-lg text-label-md text-dark-on-surface-muted flex justify-between"><span>Dining Out</span><span class="tabular-nums">₹2,900.00</span></div>
+              </div>
+              <div><div class="flex justify-between text-body-md"><span>Shopping</span><a href="#drill-shopping" class="tabular-nums underline">₹6,250.00 (19.3%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #DAA9EB; width: 19.3%;"></div></div></div>
+              <div><div class="flex justify-between text-body-md"><span>Transport</span><a href="#drill-transport" class="tabular-nums underline">₹3,600.00 (11.1%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #83D0D6; width: 11.1%;"></div></div></div>
+              <div><div class="flex justify-between text-body-md"><span>Utilities &amp; Bills</span><a href="#drill-utilities" class="tabular-nums underline">₹2,200.00 (6.8%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #F4CB76; width: 6.8%;"></div></div></div>
+              <div><div class="flex justify-between text-body-md"><span>Other Expenses</span><a href="#drill-other" class="tabular-nums underline">₹2,000.00 (6.2%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #BFCDDB; width: 6.2%;"></div></div></div>
+            </div>
+          </section>
+
+          <!-- Income + 6-Month Trend Chart (Dark) -->
+          <section class="col-span-6 p-xl rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md" aria-label="Income and trend">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Income &amp; 6-Month Financial Trend</h2>
+            <div><div class="flex justify-between text-body-md"><span>Employment</span><a href="#drill-employment" class="text-dark-on-surface tabular-nums underline">₹85,000.00 (100%)</a></div><div class="w-full h-2.5 rounded-full bg-dark-surface-subtle mt-xs"><div class="h-full rounded-full" style="background-color: #AABCFD; width: 100%;"></div></div></div>
+
+            <div class="pt-md border-t border-dark-divider flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Jul – Dec 2026 Grouped Trend</h3>
+                <span class="px-sm py-xs rounded-full bg-dark-warning-container text-dark-on-warning-container text-label-sm">Dec Incomplete</span>
+              </div>
+              <div class="grid grid-cols-6 gap-sm items-end h-[120px] pt-sm border-b border-dark-divider" role="group" aria-label="Dark 6-month trend bars">
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#jul-inc" aria-label="Jul Income ₹80,000" class="w-4 bg-dark-income rounded-t" style="height: 79.059px;"></a><a href="#jul-exp" aria-label="Jul Net Expenses ₹28,900" class="w-4 bg-dark-expense rounded-t" style="height: 28.56px;"></a></div><span class="text-label-sm text-dark-on-surface-muted">Jul</span></div>
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#aug-inc" aria-label="Aug Income ₹80,000" class="w-4 bg-dark-income rounded-t" style="height: 79.059px;"></a><a href="#aug-exp" aria-label="Aug Net Expenses ₹30,500" class="w-4 bg-dark-expense rounded-t" style="height: 30.141px;"></a></div><span class="text-label-sm text-dark-on-surface-muted">Aug</span></div>
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#sep-inc" aria-label="Sep Income ₹82,000" class="w-4 bg-dark-income rounded-t" style="height: 81.035px;"></a><a href="#sep-exp" aria-label="Sep Net Expenses ₹29,800" class="w-4 bg-dark-expense rounded-t" style="height: 29.449px;"></a></div><span class="text-label-sm text-dark-on-surface-muted">Sep</span></div>
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#oct-inc" aria-label="Oct Income ₹82,000" class="w-4 bg-dark-income rounded-t" style="height: 81.035px;"></a><a href="#oct-exp" aria-label="Oct Net Expenses ₹31,200" class="w-4 bg-dark-expense rounded-t" style="height: 30.833px;"></a></div><span class="text-label-sm text-dark-on-surface-muted">Oct</span></div>
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#nov-inc" aria-label="Nov Income ₹85,000" class="w-4 bg-dark-income rounded-t" style="height: 84.0px;"></a><a href="#nov-exp" aria-label="Nov Net Expenses ₹34,100" class="w-4 bg-dark-expense rounded-t" style="height: 33.699px;"></a></div><span class="text-label-sm text-dark-on-surface-muted">Nov</span></div>
+                <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="flex items-end gap-xs h-[84px]"><a href="#dec-inc" aria-label="Dec Incomplete Income ₹85,000" class="w-4 bg-dark-income rounded-t border border-dashed border-dark-on-surface" style="height: 84.0px;"></a><a href="#dec-exp" aria-label="Dec Incomplete Net Expenses ₹32,450" class="w-4 bg-dark-expense rounded-t border border-dashed border-dark-on-surface" style="height: 32.068px;"></a></div><span class="text-label-sm text-dark-warning">Dec*</span></div>
+              </div>
+              <table class="w-full text-left border-collapse text-label-md tabular-nums">
+                <thead><tr class="border-b border-dark-divider text-dark-on-surface-muted"><th class="py-xs">Month</th><th class="py-xs text-right">Income</th><th class="py-xs text-right">Net Expenses</th></tr></thead>
+                <tbody class="divide-y divide-dark-divider">
+                  <tr><td class="py-xs">Dec 2026 (Incomplete)</td><td class="py-xs text-right text-dark-income"><a href="#dec-inc" aria-label="Dec 2026 (Incomplete) Income ₹85,000">₹85,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#dec-exp" aria-label="Dec 2026 (Incomplete) Net Expenses ₹32,450">₹32,450</a></td></tr>
+                  <tr><td class="py-xs">Nov 2026</td><td class="py-xs text-right text-dark-income"><a href="#nov-inc" aria-label="Nov 2026 Income ₹85,000">₹85,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#nov-exp" aria-label="Nov 2026 Net Expenses ₹34,100">₹34,100</a></td></tr>
+                  <tr><td class="py-xs">Oct 2026</td><td class="py-xs text-right text-dark-income"><a href="#oct-inc" aria-label="Oct 2026 Income ₹82,000">₹82,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#oct-exp" aria-label="Oct 2026 Net Expenses ₹31,200">₹31,200</a></td></tr>
+                  <tr><td class="py-xs">Sep 2026</td><td class="py-xs text-right text-dark-income"><a href="#sep-inc" aria-label="Sep 2026 Income ₹82,000">₹82,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#sep-exp" aria-label="Sep 2026 Net Expenses ₹29,800">₹29,800</a></td></tr>
+                  <tr><td class="py-xs">Aug 2026</td><td class="py-xs text-right text-dark-income"><a href="#aug-inc" aria-label="Aug 2026 Income ₹80,000">₹80,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#aug-exp" aria-label="Aug 2026 Net Expenses ₹30,500">₹30,500</a></td></tr>
+                  <tr><td class="py-xs">Jul 2026</td><td class="py-xs text-right text-dark-income"><a href="#jul-inc" aria-label="Jul 2026 Income ₹80,000">₹80,000</a></td><td class="py-xs text-right text-dark-expense"><a href="#jul-exp" aria-label="Jul 2026 Net Expenses ₹28,900">₹28,900</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

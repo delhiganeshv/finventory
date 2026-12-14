@@ -194,7 +194,7 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 2. [Authentication and onboarding](#batch-2--authentication-and-onboarding).
 3. [Accounts and credit card management](#batch-3--accounts-and-credit-card-management).
 4. [Transactions and categories](#batch-4--transactions-and-categories).
-5. Budgets and Reports.
+5. [Budgets and Reports](#batch-5--budgets-and-reports).
 6. Recurring transactions.
 7. Statement imports.
 8. Settings and data management.
@@ -316,6 +316,35 @@ The [transaction](docs/requirements/transactions.md), [category](docs/requiremen
 | Some controls use 36 or 40 px targets, lack focus offsets or rely on drag handles. | Enforce 44 × 44 px minimum primary targets, 2 px focus rings with 2 px offsets and outline boundaries with at least 3:1 contrast. Provide keyboard-accessible category and subcategory reordering without dragging. |
 | Generated HTML loads Tailwind CSS, Google Fonts and Material Symbols. | Treat these as reference dependencies only. Production technology decisions remain separate. |
 
+## Batch 5 — Budgets and Reports
+
+**Approved by the project owner on 14 December 2026.** [Decision 10.5](docs/DECISIONS.md#decision-105--budgets-and-reports) covers the corrected Batch 5 export and its [responsive and appearance guide](docs/design/screens/batch-05-budgets-reports/batch_5_budgets_reports_guide.md). The archive contains eleven static HTML references and the guide. All financial examples are synthetic.
+
+| Screen | Archived HTML |
+| --- | --- |
+| Budget overview | [Mobile light](docs/design/screens/batch-05-budgets-reports/budgets_overview_mobile_light/code.html) · [Desktop light](docs/design/screens/batch-05-budgets-reports/budgets_overview_desktop_light/code.html) · [Desktop dark](docs/design/screens/batch-05-budgets-reports/budgets_overview_desktop_dark/code.html) |
+| Budget creation and editing | [Reference](docs/design/screens/batch-05-budgets-reports/budget_creation_editing/code.html) |
+| History, renewal, resumption, deletion and calculation edge cases | [Reference](docs/design/screens/batch-05-budgets-reports/historical_budgets_lifecycle_edge_cases/code.html) |
+| Budget transaction drill-down | [Reference](docs/design/screens/batch-05-budgets-reports/budget_transaction_drill_down/code.html) |
+| Reports, expandable category breakdowns and trends | [Mobile light](docs/design/screens/batch-05-budgets-reports/reports_overview_mobile_light/code.html) · [Desktop light](docs/design/screens/batch-05-budgets-reports/reports_overview_desktop_light/code.html) · [Desktop dark](docs/design/screens/batch-05-budgets-reports/reports_overview_desktop_dark/code.html) |
+| Trend grouping, negative bars, filters and report drill-down | [Reference](docs/design/screens/batch-05-budgets-reports/trend_grouping_negative_bars_report_filters/code.html) |
+| Budget and report application states | [Reference](docs/design/screens/batch-05-budgets-reports/budgets_reports_application_states/code.html) |
+
+### Batch 5 implementation considerations
+
+Apply the approved [budgets](docs/requirements/budgets.md), [reporting requirements](docs/requirements/dashboard-reporting.md), [final refinements](docs/DECISIONS.md#decision-1051--final-reporting-refinements) and [privacy policy](docs/PRIVACY.md) wherever the examples are incomplete.
+
+| Reference discrepancy | Required behaviour |
+| --- | --- |
+| Some category cards omit eligible actions. | Preserve creation, limit editing, automatic renewal, stopping renewal, manual resumption, deletion and transaction drill-down for eligible overall and category budgets. Check uniqueness in the effective month. Keep historical limits read-only and recalculate utilisation after changes. Confirm permanent deletion of the budget and its history while retaining transactions. |
+| Rounded indicators can obscure thresholds and overspending. | Evaluate status on unrounded utilisation. Bound only visual progress to 0–100%. Preserve signed utilisation, remaining and overspent amounts. Include completed refunds on their dates and exclude unresolved projections. The December Food & Dining drill-down totals ₹8,400 from ₹8,900 expenses less ₹500 refunded. |
+| The dark table combined months. Mobile signs conflicted with the Net Expenses metric. The daily chart skipped 11 December and drew the refund above zero. | Supply accessible numerical values for both series in every period, including incomplete periods. Use a shared monetary scale and visible zero baseline per chart. The archive uses the ₹2,900 Dining Out expense on 11 December and −₹500 net expenses on 14 December. Keep the initial six-month trend independent of the current-month summary. For explicit periods group daily through 31 days, monthly beyond 31 days through 12 months, then yearly. Include only selected dates. |
+| Category bars reused financial colours. | Use each category’s configured colour and icon independently of financial tokens. The archived swatches are illustrative. Preserve expandable breakdowns, signed descending order and negative bars. Suppress all expense contributions expressed as percentages when any category has negative net expenses. |
+| The exported filters show only a subset of [Decision 04.3](docs/requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down). | Provide every [date preset and custom range](docs/requirements/transactions.md#date-navigation-and-grouping), account, category and subcategory multi-selection, archived account and category inclusion by default, active indicators and reset. Apply OR within groups and AND across groups, deduplicate parent and child matches and keep current financial position independent. |
+| Chart links are static placeholders. | Make expansion, bars and equivalent numerical controls keyboard accessible. Open matching transactions from Total Income, Net Expenses, categories and each trend series. Carry the metric, period, category and filters into history and its filtered CSV export. Restore report state on return. Preserve scope and month for budget drill-down. |
+| Narrow bars, abbreviated states and fixed layouts cannot demonstrate accessibility or parity. | Preserve every action across mobile, tablet and desktop in both appearances. Apply [accessibility and interaction states](#accessibility-and-interaction-states), including WCAG 2.2 AA, 44 × 44 px minimum primary targets, visible 2 px focus rings with 2 px offsets, 3:1 essential boundaries, non-colour cues, 200% text scaling and reduced motion. Distinguish loading, failure, empty results and zero. Hide financial data offline and require sign-in after expiry. |
+| The guide named absent files. The HTML loads Tailwind CSS, Google Fonts and Material Symbols. | The archived guide links to the actual files. Generated dependencies carry no production technology approval. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -330,9 +359,10 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 5–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batches 6–8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 4 remain pending. Verify the [Batch 4 implementation considerations](#batch-4-implementation-considerations) against the existing feature acceptance criteria.
+- Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 5 remain pending. Verify [budget and reporting behaviour](#batch-5-implementation-considerations) across appearances and viewports.
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
