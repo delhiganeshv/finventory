@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create &amp; Edit Recurring Rule — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] px-2xl py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+      <header class="pb-lg border-b border-light-divider flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <p data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Recurring / Create &amp; Edit Rule</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create Recurring Rule</h1>
+        </div>
+        <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Defaults: Expense • Fixed • Monthly • Manual Confirmation • No end date</span>
+      </header>
+
+      <div class="grid grid-cols-12 gap-xl">
+
+        <!-- Left 7 Columns: Rule Form -->
+        <section class="col-span-7 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg" aria-label="Recurring rule form">
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rule-name" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Rule Name (max 50 chars)</label>
+              <input id="rule-name" type="text" maxlength="50" value="House Rent" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-type" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Transaction Type</label>
+              <select id="rule-type" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                <option selected>Expense (Category-derived)</option>
+                <option>Income (Category-derived)</option>
+                <option>Transfer (incl. Fixed Card Repayment)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="amount-type" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Amount Type</label>
+              <select id="amount-type" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                <option selected>Fixed (Manual or Automatic)</option>
+                <option>Variable (Manual Confirmation only)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-amount" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Amount or Optional Estimate (₹)</label>
+              <input id="rule-amount" type="text" value="10,000.00" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rule-account" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Account (or Source &amp; Destination for Transfer)</label>
+              <select id="rule-account" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md"><option selected>Primary Savings</option><option>UPI Wallet</option></select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-category" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Category &amp; Optional Subcategory</label>
+              <select id="rule-category" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md"><option selected>Housing → Rent</option><option>Utilities &amp; Bills</option></select>
+            </div>
+          </div>
+
+          <!-- Frequency, Interval, Start Date & Last Day of Month -->
+          <div class="grid grid-cols-3 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rule-freq" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Frequency</label>
+              <select id="rule-freq" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md"><option>Daily</option><option>Weekly</option><option selected>Monthly</option><option>Yearly</option></select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-interval" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Interval</label>
+              <input id="rule-interval" type="number" min="1" value="1" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-start" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Start Date (Asia/Kolkata)</label>
+              <input id="rule-start" type="date" value="2027-01-31" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+            </div>
+          </div>
+
+          <label class="flex items-center gap-sm text-body-md text-light-on-surface">
+            <input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-focus">
+            Use explicit Last Day of Month for monthly schedules
+          </label>
+
+          <!-- End Condition & Recording Mode -->
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rule-end" data-design-text-token="label-md" class="text-label-md text-light-on-surface">End Condition</label>
+              <select id="rule-end" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                <option selected>No end date</option>
+                <option>End on a selected date (inclusive)</option>
+                <option>End after N occurrences</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rule-mode" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Recording Mode</label>
+              <select id="rule-mode" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                <option selected>Manual Confirmation (Default)</option>
+                <option>Automatic Recording (Internal only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-md border-t border-light-divider flex justify-end gap-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-lg rounded bg-light-surface border border-light-outline text-light-on-surface shrink-0">Cancel</button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[44px] px-xl rounded bg-light-primary text-light-on-primary shrink-0">Save Rule</button>
+          </div>
+        </section>
+
+        <!-- Right 5 Columns: Schedule Preview & Rules -->
+        <aside class="col-span-5 flex flex-col gap-md" aria-label="Schedule preview and rules">
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Next 3 Scheduled Dates Preview</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Calendar anchors are preserved across shorter months and leap years (Asia/Kolkata, no execution-time guarantee):</p>
+            <ol class="flex flex-col gap-xs text-label-lg tabular-nums text-light-on-surface">
+              <li>1. 31 January 2027</li>
+              <li>2. 28 February 2027</li>
+              <li>3. 31 March 2027</li>
+            </ol>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Internal Ledger Only</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Automatic Recording creates financial records inside Finventory only. It never initiates bank payments or accesses external banking services.</p>
+          </article>
+
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Occurrence Limits &amp; Prefill</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Skipped, failed, and Record Deleted occurrences count toward occurrence limits; paused dates do not. Creating from an existing transaction suggests the next aligned date after today without duplicating it.</p>
+          </article>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

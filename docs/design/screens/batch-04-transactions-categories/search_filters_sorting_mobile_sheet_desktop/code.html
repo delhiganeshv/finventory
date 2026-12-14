@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Filters &amp; Date Presets — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] px-2xl py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+      <header class="pb-lg border-b border-light-divider flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <p data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Transactions / Filtering &amp; Date Range</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Search, Date Presets &amp; Filters</h1>
+        </div>
+        <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-md">Filtered Summary Active</span>
+      </header>
+
+      <!-- Active Filter Chips Bar -->
+      <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-label="Active filter chips">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex flex-wrap items-center gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted mr-xs">Active filters:</span>
+            <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center gap-xs text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span>Type: Expense, Refund</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+            <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center gap-xs text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span>Account: Primary Savings</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+            <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center gap-xs text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span>Amount: ₹100 – ₹10,000</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="min-h-[36px] px-md rounded text-light-on-surface-muted text-label-md font-medium shrink-0 hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            Clear All Filters
+          </button>
+        </div>
+        <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Clear All Filters resets active filter facets while preserving the current search query and selected date range.</p>
+      </section>
+
+      <div class="grid grid-cols-12 gap-xl">
+
+        <!-- Left 7 Columns: Desktop Inline Filter Panel -->
+        <section class="col-span-7 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg" aria-label="Desktop inline filter panel">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Desktop Inline Filters</h2>
+
+          <!-- Date Presets -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface font-medium">Date Presets</span>
+            <div class="flex flex-wrap gap-xs">
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Today</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Yesterday</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">This week</span>
+              <span class="px-sm py-xs rounded-full bg-light-primary text-light-on-primary text-label-md">This month</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Last month</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Last 3 months</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">This financial year (1 Apr – 31 Mar)</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Last financial year</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">All time</span>
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle border border-light-divider text-label-md text-light-on-surface">Custom date range</span>
+            </div>
+          </div>
+
+          <!-- Transaction Types & Entry Source -->
+          <div class="grid grid-cols-2 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-light-on-surface font-medium">Transaction Types</span>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Income</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Expense</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Transfer</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Refund</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Balance Adjustment</label>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-light-on-surface font-medium">Entry Source</span>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Manual</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Imported</label>
+              <label class="flex items-center gap-sm text-body-md text-light-on-surface"><input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-focus"> Recurring</label>
+            </div>
+          </div>
+
+          <!-- Amount Range & Payment Method -->
+          <div class="grid grid-cols-3 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="min-amt" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Min Amount (₹)</label>
+              <input id="min-amt" type="text" value="100" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="max-amt" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Max Amount (₹)</label>
+              <input id="max-amt" type="text" value="10,000" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="filter-pm" data-design-text-token="label-md" class="text-label-md text-light-on-surface">Payment Method</label>
+              <select id="filter-pm" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                <option>All (incl. Unspecified)</option>
+                <option>UPI</option>
+                <option>Unspecified</option>
+              </select>
+            </div>
+          </div>
+
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Archived accounts and archived categories remain included in filter options by default so historical records stay discoverable.</p>
+        </section>
+
+        <!-- Right 5 Columns: Mobile Filter Bottom Sheet Preview -->
+        <section class="col-span-5 p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-lg" aria-label="Mobile filter bottom sheet">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm pb-md border-b border-light-divider">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mobile Filter Bottom Sheet</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">close</span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-light-on-surface font-medium">Accounts (incl. Archived)</span>
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface">Primary Savings, Old Savings (Archived)</div>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-light-on-surface font-medium">Categories &amp; Subcategories</span>
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface">Food &amp; Dining → Groceries</div>
+            </div>
+          </div>
+
+          <div class="pt-md border-t border-light-divider grid grid-cols-2 gap-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="text-label-lg">Reset</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="text-label-lg">Apply</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

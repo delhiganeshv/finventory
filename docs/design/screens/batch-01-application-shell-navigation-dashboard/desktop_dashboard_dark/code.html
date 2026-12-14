@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop Dashboard — Dark — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-dark-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Collapsible Desktop Sidebar (240px expanded) -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default-dark" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-dark-surface border-r border-dark-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-dark-outline hover:bg-dark-surface-subtle text-dark-on-surface-muted inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-with-icon-dark" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-dark-primary text-dark-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span>
+        </button>
+
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" aria-current="page" class="min-h-[44px] px-md rounded bg-dark-primary-container text-dark-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span>
+          </a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Accounts</span>
+          </a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Transactions</span>
+          </a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Budgets</span>
+          </a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Reports</span>
+          </a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Recurring</span>
+          </a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-dark-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-dark-on-surface-muted hover:bg-dark-surface-subtle hover:text-dark-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-dark-divider">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Dashboard</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-muted">Overview of monthly activity and current financial position</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <select aria-label="Reporting period" class="min-h-[44px] px-md py-xs rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface focus:border-dark-focus focus:ring-2 focus:ring-dark-focus">
+              <option>Dec 2026 (Current)</option>
+              <option>Nov 2026</option>
+              <option>Oct 2026</option>
+            </select>
+            <select aria-label="Tracked accounts" class="min-h-[44px] px-md py-xs rounded bg-dark-surface border border-dark-outline text-body-md text-dark-on-surface focus:border-dark-focus focus:ring-2 focus:ring-dark-focus">
+              <option>All Accounts</option>
+              <option>Primary Savings</option>
+              <option>UPI Wallet</option>
+              <option>Rewards Credit Card</option>
+            </select>
+            <button data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-lg py-sm rounded bg-dark-surface border border-dark-outline text-dark-on-surface inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus focus-visible:ring-offset-2 focus-visible:ring-offset-dark-canvas">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Import Statement</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="grid grid-cols-12 gap-xl">
+
+          <!-- Activity Summary & Position -->
+          <section aria-labelledby="desktop-dark-activity" class="col-span-12 lg:col-span-7 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-activity" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Financial Activity (Dec 2026)</h2>
+              <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted">Filtered by period &amp; account</span>
+            </div>
+            <div class="grid grid-cols-3 gap-md items-stretch">
+              <a href="#transactions?type=income" class="h-full p-lg rounded-lg bg-dark-surface border border-dark-divider hover:bg-dark-surface-subtle flex flex-col justify-between gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Total Income</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-income" aria-hidden="true">arrow_downward</span>
+                </div>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-income tabular-nums break-words">₹85,000.00</p>
+              </a>
+
+              <a href="#transactions?type=expense" class="h-full p-lg rounded-lg bg-dark-surface border border-dark-divider hover:bg-dark-surface-subtle flex flex-col justify-between gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Net Expenses</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-expense" aria-hidden="true">arrow_upward</span>
+                </div>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-expense tabular-nums break-words">₹32,450.00</p>
+              </a>
+
+              <article class="h-full p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col justify-between gap-sm">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Net Savings</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-income" aria-hidden="true">savings</span>
+                </div>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-income tabular-nums break-words">+₹52,550.00</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="desktop-dark-position" class="col-span-12 lg:col-span-5 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-position" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Current Financial Position</h2>
+              <a href="#accounts" data-design-text-token="label-md" class="text-label-md text-dark-primary font-medium hover:underline">View Accounts</a>
+            </div>
+            <article class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-md">
+              <div class="flex items-baseline justify-between gap-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface-muted">Net Financial Position</span>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">₹2,27,300.00</p>
+              </div>
+              <div class="pt-md border-t border-dark-divider grid grid-cols-2 gap-md">
+                <a href="#accounts" class="rounded p-xs -m-xs hover:bg-dark-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Current Assets</span>
+                  <span data-design-text-token="title-md" class="text-title-md text-dark-on-surface tabular-nums">₹2,45,800.00</span>
+                </a>
+                <a href="#accounts" class="rounded p-xs -m-xs hover:bg-dark-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Current Liabilities</span>
+                  <span data-design-text-token="title-md" class="text-title-md text-dark-expense tabular-nums">₹18,500.00</span>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <!-- Needs Attention & Budget -->
+          <section aria-labelledby="desktop-dark-attention" class="col-span-12 lg:col-span-6 flex flex-col gap-sm">
+            <h2 id="desktop-dark-attention" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Needs Attention</h2>
+            <div class="rounded-lg bg-dark-surface border border-dark-divider divide-y divide-dark-divider">
+              <a href="#accounts-billing" class="p-md min-h-[56px] flex items-center justify-between gap-md hover:bg-dark-surface-subtle">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-full bg-dark-warning-container text-dark-on-warning-container inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+                  </span>
+                  <div>
+                    <p data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">Rewards Credit Card Billing</p>
+                    <p data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Due 22 Dec • ₹18,500.00 (Calculated)</p>
+                  </div>
+                </div>
+                <span class="text-label-md text-dark-primary font-medium">Review</span>
+              </a>
+              <a href="#recurring" class="p-md min-h-[56px] flex items-center justify-between gap-md hover:bg-dark-surface-subtle">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-full bg-dark-primary-container text-dark-on-primary-container inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_repeat</span>
+                  </span>
+                  <div>
+                    <p data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">Home Broadband Recurring</p>
+                    <p data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Due 12 Dec • ₹1,199.00 unresolved</p>
+                  </div>
+                </div>
+                <span class="text-label-md text-dark-primary font-medium">Record</span>
+              </a>
+            </div>
+          </section>
+
+          <section aria-labelledby="desktop-dark-budget" class="col-span-12 lg:col-span-6 flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-budget" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Monthly Overall Budget</h2>
+              <a href="#budgets" data-design-text-token="label-md" class="text-label-md text-dark-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Budgets</a>
+            </div>
+            <article class="flex-1 p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col justify-center gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted block">Utilised of ₹40,000.00 limit</span>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">₹32,450.00</p>
+                </div>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-warning-container text-dark-on-warning-container text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                  81.1% • Approaching limit
+                </span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-dark-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget utilisation 81.1%, Approaching limit">
+                <div class="h-full bg-dark-warning rounded-full" style="width: 81.1%;"></div>
+              </div>
+              <p data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-muted tabular-nums">Remaining: ₹7,550.00 for Dec 2026</p>
+            </article>
+          </section>
+
+          <!-- Breakdown & Trends -->
+          <section aria-labelledby="desktop-dark-breakdown" class="col-span-12 lg:col-span-6 flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-breakdown" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Expense Breakdown</h2>
+              <a href="#reports" data-design-text-token="label-md" class="text-label-md text-dark-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Detailed Reports</a>
+            </div>
+            <article class="p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col gap-sm">
+              <a href="#transactions?category=rent" class="block rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex justify-between text-body-md mb-xs"><span>Rent &amp; Housing</span><span class="font-medium tabular-nums">₹16,000.00 (49.3%)</span></div>
+                <div class="h-2 rounded-full bg-dark-surface-subtle"><div class="h-full rounded-full bg-dark-primary" style="width: 49.3%;"></div></div>
+              </a>
+              <a href="#transactions?category=groceries" class="block rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex justify-between text-body-md mb-xs"><span>Groceries &amp; Household</span><span class="font-medium tabular-nums">₹7,850.00 (24.2%)</span></div>
+                <div class="h-2 rounded-full bg-dark-surface-subtle"><div class="h-full rounded-full bg-dark-primary" style="width: 24.2%;"></div></div>
+              </a>
+              <a href="#transactions?category=utilities" class="block rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex justify-between text-body-md mb-xs"><span>Utilities &amp; Broadband</span><span class="font-medium tabular-nums">₹3,400.00 (10.5%)</span></div>
+                <div class="h-2 rounded-full bg-dark-surface-subtle"><div class="h-full rounded-full bg-dark-primary" style="width: 10.5%;"></div></div>
+              </a>
+              <a href="#transactions?category=transit" class="block rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex justify-between text-body-md mb-xs"><span>Transit &amp; Fuel</span><span class="font-medium tabular-nums">₹2,950.00 (9.1%)</span></div>
+                <div class="h-2 rounded-full bg-dark-surface-subtle"><div class="h-full rounded-full bg-dark-primary" style="width: 9.1%;"></div></div>
+              </a>
+              <a href="#transactions?category=dining" class="block rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus">
+                <div class="flex justify-between text-body-md mb-xs"><span>Dining &amp; Cafes</span><span class="font-medium tabular-nums">₹2,250.00 (6.9%)</span></div>
+                <div class="h-2 rounded-full bg-dark-surface-subtle"><div class="h-full rounded-full bg-dark-primary" style="width: 6.9%;"></div></div>
+              </a>
+            </article>
+          </section>
+
+          <section aria-labelledby="desktop-dark-trends" class="col-span-12 lg:col-span-6 flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-trends" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">6-Month Financial Trends</h2>
+              <a href="#reports" data-design-text-token="label-md" class="text-label-md text-dark-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Open Reports</a>
+            </div>
+            <article class="flex-1 p-lg rounded-lg bg-dark-surface border border-dark-divider flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-lg text-label-sm text-dark-on-surface-muted">
+                  <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-dark-income inline-block"></span> Total Income</span>
+                  <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-dark-expense inline-block"></span> Net Expenses</span>
+                </div>
+                <span class="text-label-sm text-dark-on-surface-muted">Jul – Dec 2026</span>
+              </div>
+
+              <div class="grid grid-cols-6 gap-md items-end pt-md" role="img" aria-label="Monthly income and expenses from July to December 2026. December is marked in progress.">
+                <a href="#transactions?period=2026-07" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Jul 2026: Income ₹82,000, Net Expenses ₹36,200"><div class="w-full h-28 flex items-end justify-center gap-xs"><div class="w-3 bg-dark-income rounded-sm" style="height: 96.5%;"></div><div class="w-3 bg-dark-expense rounded-sm" style="height: 42.6%;"></div></div><span class="text-label-sm text-dark-on-surface-muted">Jul</span></a>
+                <a href="#transactions?period=2026-08" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Aug 2026: Income ₹82,000, Net Expenses ₹34,800"><div class="w-full h-28 flex items-end justify-center gap-xs"><div class="w-3 bg-dark-income rounded-sm" style="height: 96.5%;"></div><div class="w-3 bg-dark-expense rounded-sm" style="height: 40.9%;"></div></div><span class="text-label-sm text-dark-on-surface-muted">Aug</span></a>
+                <a href="#transactions?period=2026-09" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Sep 2026: Income ₹85,000, Net Expenses ₹38,100"><div class="w-full h-28 flex items-end justify-center gap-xs"><div class="w-3 bg-dark-income rounded-sm" style="height: 100%;"></div><div class="w-3 bg-dark-expense rounded-sm" style="height: 44.8%;"></div></div><span class="text-label-sm text-dark-on-surface-muted">Sep</span></a>
+                <a href="#transactions?period=2026-10" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Oct 2026: Income ₹85,000, Net Expenses ₹41,500"><div class="w-full h-28 flex items-end justify-center gap-xs"><div class="w-3 bg-dark-income rounded-sm" style="height: 100%;"></div><div class="w-3 bg-dark-expense rounded-sm" style="height: 48.8%;"></div></div><span class="text-label-sm text-dark-on-surface-muted">Oct</span></a>
+                <a href="#transactions?period=2026-11" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Nov 2026: Income ₹85,000, Net Expenses ₹35,900"><div class="w-full h-28 flex items-end justify-center gap-xs"><div class="w-3 bg-dark-income rounded-sm" style="height: 100%;"></div><div class="w-3 bg-dark-expense rounded-sm" style="height: 42.2%;"></div></div><span class="text-label-sm text-dark-on-surface-muted">Nov</span></a>
+                <a href="#transactions?period=2026-12" class="flex flex-col items-center gap-xs rounded p-xs -m-xs hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus" aria-label="Dec 2026 (in progress): Income ₹85,000, Net Expenses ₹32,450"><div class="w-full h-28 flex items-end justify-center gap-xs border-b-2 border-dashed border-dark-outline pb-xs"><div class="w-3 bg-dark-income opacity-75 rounded-sm" style="height: 100%;"></div><div class="w-3 bg-dark-expense opacity-75 rounded-sm" style="height: 38.2%;"></div></div><span class="text-label-sm font-medium text-dark-on-surface">Dec*</span></a>
+              </div>
+              <div class="grid grid-cols-3 gap-xs text-label-sm text-dark-on-surface-muted tabular-nums pt-xs border-t border-dark-divider">
+                <span>Jul: ₹82k / ₹36.2k</span>
+                <span>Aug: ₹82k / ₹34.8k</span>
+                <span>Sep: ₹85k / ₹38.1k</span>
+                <span>Oct: ₹85k / ₹41.5k</span>
+                <span>Nov: ₹85k / ₹35.9k</span>
+                <span class="text-dark-on-surface font-medium">Dec*: ₹85k / ₹32.45k</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Recent Transactions Table -->
+          <section aria-labelledby="desktop-dark-recent" class="col-span-12 flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="desktop-dark-recent" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Recent Transactions</h2>
+              <a href="#transactions" data-design-text-token="label-md" class="text-label-md text-dark-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">All Transactions</a>
+            </div>
+
+            <div data-component-id="table-standard-dark" data-component-type="table" data-component-variant="standard" class="rounded-lg bg-dark-surface border border-dark-divider overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-dark-surface-subtle border-b border-dark-divider">
+                    <th scope="col" class="px-lg py-md text-label-md text-dark-on-surface-muted">Date</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-dark-on-surface-muted">Description</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-dark-on-surface-muted">Category / Type</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-dark-on-surface-muted">Account</th>
+                    <th scope="col" class="px-lg py-md text-label-md text-dark-on-surface-muted text-right">Amount (INR)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dark-divider">
+                  <tr class="hover:bg-dark-canvas">
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted tabular-nums">11 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-dark-on-surface"><a href="#tx-1" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">FreshMart Groceries</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-expense-container text-dark-on-expense-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span>Groceries</span></td>
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted">UPI Wallet</td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-dark-expense tabular-nums">−₹1,850.00</td>
+                  </tr>
+                  <tr class="hover:bg-dark-canvas">
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted tabular-nums">10 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-dark-on-surface"><a href="#tx-2" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Metro Smart Card Top-up</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-expense-container text-dark-on-expense-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span>Transit</span></td>
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted">UPI Wallet</td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-dark-expense tabular-nums">−₹1,000.00</td>
+                  </tr>
+                  <tr class="hover:bg-dark-canvas">
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted tabular-nums">08 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-dark-on-surface"><a href="#tx-3" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Savings to UPI Wallet</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-surface-subtle text-dark-on-surface-muted text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>Transfer</span></td>
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted">Primary Savings → UPI Wallet</td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-dark-on-surface-muted tabular-nums">₹5,000.00</td>
+                  </tr>
+                  <tr class="hover:bg-dark-canvas">
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted tabular-nums">05 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-dark-on-surface"><a href="#tx-4" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">City Power &amp; Water</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-expense-container text-dark-on-expense-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span>Utilities</span></td>
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted">Primary Savings</td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-dark-expense tabular-nums">−₹2,400.00</td>
+                  </tr>
+                  <tr class="hover:bg-dark-canvas">
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted tabular-nums">01 Dec 2026</td>
+                    <td class="px-lg py-md text-body-md font-medium text-dark-on-surface"><a href="#tx-5" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-focus rounded">Monthly Salary Credit</a></td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-income-container text-dark-on-income-container text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_downward</span>Income</span></td>
+                    <td class="px-lg py-md text-body-md text-dark-on-surface-muted">Primary Savings</td>
+                    <td class="px-lg py-md text-right text-body-md font-medium text-dark-income tabular-nums">+₹85,000.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration — Desktop (Light) — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-section flex flex-col items-center justify-between gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full flex items-center justify-between" style="max-width: 480px;">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Privacy-first onboarding</span>
+    </header>
+
+    <main class="w-full" style="max-width: 480px;">
+      <section aria-labelledby="reg-desktop-title" class="p-2xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs">
+          <h1 id="reg-desktop-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create your account</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Only an email address and a strong passphrase are needed. No names, phone numbers, or bank links are requested.</p>
+        </div>
+
+        <form action="#verify-email" method="post" class="flex flex-col gap-lg" novalidate>
+          <div class="flex flex-col gap-xs">
+            <label for="reg-desktop-email" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email address</label>
+            <input id="reg-desktop-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="user@example.com" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="reg-desktop-password" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="reg-desktop-password" name="password" type="password" autocomplete="new-password" minlength="15" maxlength="128" required aria-describedby="reg-desktop-pw-rules" placeholder="At least 15 characters" class="w-full min-h-[44px] pl-md pr-12 py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <button type="button" aria-label="Show password" aria-pressed="false" onclick="const inp=document.getElementById(&#39;reg-desktop-password&#39;);const show=inp.type===&#39;password&#39;;inp.type=show?&#39;text&#39;:&#39;password&#39;;this.setAttribute(&#39;aria-pressed&#39;,String(show));this.setAttribute(&#39;aria-label&#39;,show?&#39;Hide password&#39;:&#39;Show password&#39;);this.querySelector(&#39;span&#39;).textContent=show?&#39;visibility_off&#39;:&#39;visibility&#39;;" class="absolute right-0 w-11 h-11 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <ul id="reg-desktop-pw-rules" class="text-label-sm text-light-on-surface-muted flex flex-col gap-xs pt-xs">
+              <li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Minimum 15 characters; at least 64 characters supported without truncation.</span></li>
+              <li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">info</span><span data-design-text-token="label-sm" class="font-label text-label-sm">No mandatory uppercase, number, or symbol rules; common passwords rejected.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="reg-desktop-confirm" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Confirm password</label>
+            <div class="relative flex items-center">
+              <input id="reg-desktop-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="15" maxlength="128" required placeholder="Re-enter your password" class="w-full min-h-[44px] pl-md pr-12 py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <button type="button" aria-label="Show confirm password" aria-pressed="false" onclick="const inp=document.getElementById(&#39;reg-desktop-confirm&#39;);const show=inp.type===&#39;password&#39;;inp.type=show?&#39;text&#39;:&#39;password&#39;;this.setAttribute(&#39;aria-pressed&#39;,String(show));this.setAttribute(&#39;aria-label&#39;,show?&#39;Hide confirm password&#39;:&#39;Show confirm password&#39;);this.querySelector(&#39;span&#39;).textContent=show?&#39;visibility_off&#39;:&#39;visibility&#39;;" class="absolute right-0 w-11 h-11 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-xs">
+            <label class="min-h-[44px] flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" required class="w-5 h-5 rounded border border-light-outline text-light-primary focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">I accept the <a href="#terms" class="text-light-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Terms of Service</a> (required)</span>
+            </label>
+            <label class="min-h-[44px] flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" required class="w-5 h-5 rounded border border-light-outline text-light-primary focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">I accept the <a href="#privacy" class="text-light-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Privacy Policy</a> (required)</span>
+            </label>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create account</span>
+          </button>
+        </form>
+
+        <div class="pt-lg border-t border-light-divider flex items-center justify-between gap-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Already have an account?</span>
+          <a href="#login" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline min-h-[44px] inline-flex items-center px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Sign in</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-label-sm text-light-on-surface-muted text-center">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Email verification and policy acceptance are required before workspace access.</span>
+    </footer>
+  </div>
+
+
+</body></html>

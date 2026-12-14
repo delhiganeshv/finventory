@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Validation &amp; Application States — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] px-2xl py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+      <header class="pb-lg border-b border-light-divider">
+        <p data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Transactions &amp; Categories / State Reference</p>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Validation &amp; Application States (All 15)</h1>
+      </header>
+
+      <main class="grid grid-cols-3 gap-lg">
+
+        <!-- 1. Empty / Incomplete Form -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">1. Incomplete Form</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Save Remains Enabled</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Save stays enabled on incomplete forms and surfaces inline field validation when submitted.</p>
+          <button type="button" class="min-h-[40px] px-md rounded bg-light-primary text-light-on-primary text-label-md self-start shrink-0">Save</button>
+        </article>
+
+        <!-- 2. Invalid Amount or Date -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-destructive flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-destructive">2. Invalid Input</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Invalid Amount or Date</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-destructive">Enter an amount greater than ₹0.00 and a valid date in Asia/Kolkata.</p>
+        </article>
+
+        <!-- 3. Possible Duplicate Confirmation -->
+        <article class="p-lg rounded-lg bg-light-warning-container border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-warning-container">3. Duplicate Check</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-warning-container">Possible Duplicate Found</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-warning-container">A ₹3,000.00 Groceries expense already exists on 10 Dec 2026. Save anyway?</p>
+        </article>
+
+        <!-- 4. Non-blocking Insufficient Balance Warning -->
+        <article class="p-lg rounded-lg bg-light-warning-container border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-warning-container">4. Balance Warning (Non-blocking)</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-warning-container">Insufficient Balance</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-warning-container">This expense exceeds Cash balance (₹4,200.00). You can still save the entry.</p>
+        </article>
+
+        <!-- 5. Non-blocking Exceeded Credit Limit Warning -->
+        <article class="p-lg rounded-lg bg-light-warning-container border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-warning-container">5. Credit Warning (Non-blocking)</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-warning-container">Credit Limit Exceeded</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-warning-container">Rewards Credit Card will exceed its ₹50,000.00 limit. Saving remains allowed.</p>
+        </article>
+
+        <!-- 6. Incompatible Payment Method Cleared -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">6. Account Switch</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Payment Method Cleared</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">UPI is not supported for Cash accounts. Payment method was reset to Unspecified.</p>
+        </article>
+
+        <!-- 7. Save Loading & Failure -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">7. Save Loading &amp; Failure</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Saving… / Retry</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Save is disabled only while saving or offline. Failed saves preserve all entered fields.</p>
+          <button type="button" disabled class="min-h-[40px] px-md rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted text-label-md self-start cursor-not-allowed">Saving…</button>
+        </article>
+
+        <!-- 8. Unsaved Changes Dialog -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">8. Unsaved Changes</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Discard Unsaved Changes?</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Defaults focus to Keep Editing to prevent accidental loss.</p>
+          <div class="flex gap-xs">
+            <button type="button" class="min-h-[36px] px-sm rounded bg-light-primary text-light-on-primary text-label-md shrink-0">Keep Editing</button>
+            <button type="button" class="min-h-[36px] px-sm rounded border border-light-outline text-light-destructive text-label-md shrink-0">Discard</button>
+          </div>
+        </article>
+
+        <!-- 9. Deletion Confirmation -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-destructive">9. Deletion Confirmation</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Delete Transaction?</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Removes the entry and updates the account balance immediately.</p>
+          <button type="button" class="min-h-[36px] px-sm rounded bg-light-destructive text-light-on-destructive text-label-md self-start shrink-0">Delete</button>
+        </article>
+
+        <!-- 10. Linked Transaction Dependency Restrictions -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">10. Linked Dependencies</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Action Blocked by Linked Records</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Expenses with refunds cannot be deleted or converted to Income until linked refunds are removed.</p>
+        </article>
+
+        <!-- 11. Category Dependency Restrictions -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">11. Category Dependencies</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cannot Delete In-Use Category</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Categories with existing transactions or subcategories must be archived instead of deleted.</p>
+        </article>
+
+        <!-- 12. No Transactions Empty State -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">12. Empty Ledger</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Transactions Yet</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Record your first Income, Expense, or Transfer to see activity and summaries here.</p>
+        </article>
+
+        <!-- 13. No Search / Filter Matches -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">13. No Filter Matches</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Matching Transactions</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Clear active filters or adjust the date range to view matching records.</p>
+        </article>
+
+        <!-- 14. Loading & Retry State -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">14. Loading &amp; Retry</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Unable to Load Transactions</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Something interrupted loading your transaction list.</p>
+          <button type="button" class="min-h-[36px] px-sm rounded bg-light-surface border border-light-outline text-light-on-surface text-label-md self-start shrink-0">Retry</button>
+        </article>
+
+        <!-- 15. Offline & Session Expiry Hiding Financial Data -->
+        <article class="p-lg rounded-lg bg-light-surface-subtle border border-light-divider flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">15. Offline &amp; Session Expiry</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Financial Data Hidden</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">If offline, reconnect to resume with a valid session. If your session expired, sign in again.</p>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

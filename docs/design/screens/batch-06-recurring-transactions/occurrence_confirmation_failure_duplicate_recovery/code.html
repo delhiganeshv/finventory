@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Occurrence Confirmation, Failure &amp; Duplicate Recovery — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span></button>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span><span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span></button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-light-divider">
+          <div>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-label-md text-light-on-surface-muted mb-xs">
+              <a href="#recurring" class="hover:text-light-on-surface">Recurring</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface">Occurrence Confirmation &amp; Recovery</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Occurrence Confirmation, Failure &amp; Duplicate Recovery</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Individual occurrence actions only — edits apply strictly to the selected occurrence, never the rule</p>
+          </div>
+          <span class="px-md py-xs rounded-full bg-light-warning-container text-light-on-warning-container text-label-md">Independent examples</span>
+        </header>
+
+        <!-- Row 1: Occurrence Confirmation (with non-blocking warning) + Possible Duplicate Review -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+
+          <!-- 1. Confirm Overdue / Pending Occurrence -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg" aria-labelledby="confirm-title">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <div class="flex items-center gap-sm mb-xs">
+                  <span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Pending Confirmation</span>
+                  <span class="px-sm py-xs rounded bg-light-danger-container text-light-on-danger-container text-label-sm">Overdue by 2 days</span>
+                </div>
+                <h2 id="confirm-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Confirm Occurrence: BESCOM Electricity</h2>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Scheduled: 12 Dec 2026 • Variable Estimate: ₹1,850.00</p>
+              </div>
+            </div>
+
+            <!-- Non-blocking warning -->
+            <div role="status" class="p-md rounded bg-light-warning-container text-light-on-warning-container flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[20px] shrink-0 mt-1" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-xs">
+                <span class="text-label-lg">Non-blocking budget warning</span>
+                <span class="text-body-md">Recording ₹2,140.00 brings Housing &amp; Utilities to 94% of its monthly budget (Approaching limit). You can still confirm or adjust this occurrence.</span>
+              </div>
+            </div>
+
+            <form class="flex flex-col gap-md">
+              <div class="grid grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="occ-amount" class="text-label-md text-light-on-surface">Amount (₹)</label>
+                  <input id="occ-amount" type="text" inputmode="decimal" value="2,140.00" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md tabular-nums">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="occ-date" class="text-label-md text-light-on-surface">Actual Transaction Date</label>
+                  <input id="occ-date" type="date" value="2026-12-14" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="occ-account" class="text-label-md text-light-on-surface">Account</label>
+                  <select id="occ-account" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                    <option selected>Primary Savings</option>
+                    <option>Salary Account</option>
+                    <option>Everyday Wallet</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="occ-category" class="text-label-md text-light-on-surface">Category</label>
+                  <select id="occ-category" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                    <option selected>Utilities → Electricity</option>
+                    <option>Housing → Maintenance</option>
+                  </select>
+                </div>
+              </div>
+              <p class="text-label-sm text-light-on-surface-muted">Changes here apply only to the 12 Dec 2026 occurrence. Future occurrences continue using the rule configuration.</p>
+              <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-light-divider">
+                <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">Skip Occurrence</button>
+                <button type="button" class="min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">Confirm &amp; Record</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. Possible Duplicate Review (moved to Pending Confirmation) -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg" aria-labelledby="dup-title">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <div class="flex items-center gap-sm mb-xs">
+                  <span class="px-sm py-xs rounded bg-light-warning-container text-light-on-warning-container text-label-sm">Pending Confirmation</span>
+                  <span class="px-sm py-xs rounded bg-light-surface-subtle text-light-on-surface-muted text-label-sm">Possible Duplicate</span>
+                </div>
+                <h2 id="dup-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Duplicate Review: Apartment Rent</h2>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">This occurrence moved to Pending Confirmation for duplicate review.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-md">
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs">
+                <span class="text-label-sm text-light-on-surface-muted">Existing Transaction</span>
+                <span class="text-title-sm text-light-on-surface tabular-nums">₹28,000.00</span>
+                <span class="text-body-md text-light-on-surface">01 Dec 2026 • Primary Savings</span>
+                <span class="text-label-sm text-light-on-surface-muted">Housing → Rent (Manual entry)</span>
+              </div>
+              <div class="p-md rounded bg-light-surface-subtle border border-light-outline flex flex-col gap-xs">
+                <span class="text-label-sm text-light-primary">Scheduled Occurrence</span>
+                <span class="text-title-sm text-light-on-surface tabular-nums">₹28,000.00</span>
+                <span class="text-body-md text-light-on-surface">01 Dec 2026 • Primary Savings</span>
+                <span class="text-label-sm text-light-on-surface-muted">Housing → Rent (Auto rule)</span>
+              </div>
+            </div>
+
+            <p class="text-body-md text-light-on-surface-muted">A matching transaction with the same amount, account, and date already exists. Associate the eligible existing transaction without changing its source, confirm a separate legitimate transaction, or skip after confirmation.</p>
+
+            <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-light-divider">
+              <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">Associate Existing Transaction</button>
+              <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">Confirm Separate Transaction</button>
+              <button type="button" class="min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">Skip Occurrence</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Row 2: Recoverable Failure Modes + Record Deleted Recovery + Cancel Rule Confirmation -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-start">
+
+          <!-- 3. Recoverable Failure Reasons -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="fail-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="fail-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Failure Recovery</h2>
+              <span class="px-sm py-xs rounded bg-light-danger-container text-light-on-danger-container text-label-sm">Failed</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs">
+                <span class="text-label-md text-light-on-surface">Account unavailable</span>
+                <span class="text-body-md text-light-on-surface-muted">Household Savings was archived. The rule is paused. Resolve its dependency separately and resume manually.</span>
+                <button type="button" class="self-start min-h-[40px] px-md mt-xs rounded border border-light-outline text-light-primary text-label-md shrink-0">Correct Occurrence Account</button>
+              </div>
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs">
+                <span class="text-label-md text-light-on-surface">Category unavailable</span>
+                <span class="text-body-md text-light-on-surface-muted">Subcategory &#34;OTT Bundles&#34; was archived. Select a replacement category.</span>
+                <button type="button" class="self-start min-h-[40px] px-md mt-xs rounded border border-light-outline text-light-primary text-label-md shrink-0">Correct Occurrence Category</button>
+              </div>
+              <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs">
+                <span class="text-label-md text-light-on-surface">Invalid transaction configuration</span>
+                <span class="text-body-md text-light-on-surface-muted">Source and destination accounts match on Transfer rule.</span>
+                <button type="button" class="self-start min-h-[40px] px-md mt-xs rounded border border-light-outline text-light-primary text-label-md shrink-0">Correct Occurrence</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Record Deleted Recovery -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="deleted-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="deleted-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Record Deleted Recovery</h2>
+              <span class="px-sm py-xs rounded bg-light-surface-subtle text-light-on-surface-muted text-label-sm">Record Deleted</span>
+            </div>
+            <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex flex-col gap-xs">
+              <span class="text-label-md text-light-on-surface">Deleted transaction</span>
+              <span class="text-body-md text-light-on-surface-muted">The linked transaction was deleted from Transaction History. Finventory never auto-recreates deleted records or keeps hidden copies.</span>
+              <span class="text-label-sm text-light-on-surface-muted mt-xs">Record Again opens manual confirmation. Enter any required details and review possible duplicates.</span>
+            </div>
+            <p class="text-body-md text-light-on-surface-muted">Recording again reuses this occurrence without increasing the occurrence count.</p>
+            <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-light-divider">
+              <button type="button" class="min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">Record Again</button>
+            </div>
+          </section>
+
+          <!-- 5. Cancel Rule Confirmation (Retain vs Skip Unresolved) -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="cancel-title">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 id="cancel-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cancel Recurring Rule</h2>
+              <span class="px-sm py-xs rounded bg-light-danger-container text-light-on-danger-container text-label-sm">Irreversible</span>
+            </div>
+            <p class="text-body-md text-light-on-surface-muted">Cancelling &#34;Gym Membership&#34; stops all future scheduled occurrences. This rule has <strong>1 unresolved occurrence</strong> (10 Dec 2026 — ₹1,500.00). Choose how to handle it:</p>
+            <div class="flex flex-col gap-sm">
+              <label class="p-md rounded bg-light-surface-subtle border border-light-primary flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="cancel-unresolved" checked class="shrink-0">
+                <span class="flex flex-col">
+                  <span class="text-label-md text-light-on-surface">Cancel &amp; retain unresolved</span>
+                  <span class="text-label-sm text-light-on-surface-muted">Keep 10 Dec in Pending Confirmation so you can still confirm or skip it later.</span>
+                </span>
+              </label>
+              <label class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="cancel-unresolved" class="shrink-0">
+                <span class="flex flex-col">
+                  <span class="text-label-md text-light-on-surface">Cancel &amp; skip unresolved</span>
+                  <span class="text-label-sm text-light-on-surface-muted">Mark 10 Dec as Skipped only after confirming cancellation and skipping.</span>
+                </span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-light-divider">
+              <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-light-on-surface text-label-lg shrink-0">Keep Rule</button>
+              <button type="button" class="min-h-[44px] px-lg rounded bg-light-danger text-light-on-danger text-label-lg shrink-0">Confirm Cancel</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

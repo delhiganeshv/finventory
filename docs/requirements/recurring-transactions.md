@@ -4,6 +4,8 @@
 
 ## 03.7 Recurring Transactions
 
+[Decision 10.6](../DECISIONS.md#decision-106--recurring-transactions) approves the [Batch 6 designs](../../DESIGN.md#batch-6--recurring-transactions) for recurring rules, schedules, occurrence review and recovery, history, projections and in-app reminders. Apply the [implementation considerations](../../DESIGN.md#batch-6-implementation-considerations) alongside the existing [acceptance criteria](#acceptance-criteria) and [cross-period projection rules](#cross-period-recurring-projections).
+
 ### 03.7.1 Recurring Transaction Behaviour
 
 - Configure automatic recording or manual confirmation per rule, with manual confirmation as the default. Fixed amounts support either mode. Variable amounts require manual confirmation and may have an estimate.
@@ -123,6 +125,14 @@ Provide a dedicated section within transaction management and keep the existing 
 | Skipped | No | No |
 | Record Deleted | No | No |
 
+#### Cross-period recurring projections
+
+[Decision 10.5.1](../DECISIONS.md#decision-1051--final-reporting-refinements) resolves the Decision 03 reporting-period refinement. Apply the eligibility table above independently to income and expenses.
+
+- Count actual activity once on the saved transaction date. Attribute expected activity to the scheduled occurrence period. For a Recorded occurrence replace the scheduled amount or estimate with the recorded amount, even when saved in another period.
+- Calculate remaining expected amounts from eligible Upcoming, Pending Confirmation and recoverable Failed occurrences scheduled within the selected period. Use fixed amounts and available variable estimates. Flag missing estimates without inventing a value. A Recorded occurrence contributes nothing remaining regardless of its transaction date.
+- Keep earlier unresolved occurrences separately accessible through Needs Attention. Do not carry them into the selected period. Remaining expected amounts are part of expected totals. Never add projections to actuals or count an occurrence twice. Unresolved projections cannot affect actual balances, income, expenses, budgets or net savings.
+
 ### Acceptance criteria
 
 - **Rule setup and recording.** Fixed rules can use either mode and default to manual confirmation. Variable rules accept an optional estimate and require manual confirmation. A prefilled rule does not immediately duplicate its source. A future schedule is accepted, while a future-dated financial record is blocked. Recurring records identify their source and distinguish the recording modes. Automatic recording never sends a payment or accesses a banking service.
@@ -131,6 +141,15 @@ Provide a dedicated section within transaction management and keep the existing 
 - **Financial timezone.** A new preference defaults to `Asia/Kolkata`. Choosing a standard IANA timezone through search changes future execution and reminder eligibility, entry defaults, future-date checks and relative filters only after confirmation. At a date boundary, switching to a later financial date triggers recovery of newly due work. Switching back or crossing daylight saving does not generate duplicate records or reminders, rewrite occurrence dates or change historical transaction dates. Device timezone changes have no effect.
 - **Recovery and duplicate protection.** Eligible missed occurrences are processed chronologically after an interruption, including while the user is logged out. Automatic records retain their original scheduled dates, and overdue manual occurrences can be confirmed individually with changes limited to that occurrence. If a possible duplicate already exists, automatic recording follows [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) and moves the occurrence to Pending Confirmation. Repeated execution or concurrent confirmations create at most one record. A failed execution leaves no partial financial records, a retry can recover the same occurrence, and a deleted financial record is never automatically recreated.
 - **Editing and dependencies.** A schedule edit previews the revised dates and leaves prior transactions, counts and pending or failed values intact. Archiving a referenced account or category pauses the rule with a reason. Restoration requires manual resumption, and missed dates during the pause are excluded. Active and paused dependencies block deletion of their account or category. Used rules can be cancelled with a choice for unresolved occurrences and keep historical links.
+- **Cross-period recording.** A ₹1,000 recurring expense scheduled in December is recorded with a January transaction date for ₹950. Verify this occurrence’s contributions after recording.
+
+  | Period | Actual expense | Expected recurring expense | Remaining expected expense |
+  | --- | ---: | ---: | ---: |
+  | December | ₹0 | ₹950 | ₹0 |
+  | January | ₹950 | ₹0 | ₹0 |
+
+  Before recording, the pending ₹1,000 remains in December’s expected and remaining amounts and is accessible through Needs Attention in January. It contributes nothing to January’s projections.
+
 - **Actuals and projections.** A synthetic ₹1,000 fixed expense and a recoverable failed variable expense estimated at ₹500 contribute ₹1,500 to expected expenses in their scheduled period. The failed occurrence contributes nothing to actuals, shows a review indicator and can be opened from Needs Attention. When it records for ₹450 in a later period, the projection for its scheduled period uses ₹450 once and actuals show ₹450 on the transaction date. Show remaining expected amounts separately and mark missing estimates without estimating them. If skipped, the occurrence contributes nothing. Paused dates, cancelled future dates, deleted records and transfers contribute nothing to expected income and expenses. Retained unresolved occurrences remain projected.
 - **Deleted records.** Editing an associated manual, Imported or Recurring transaction leaves the occurrence Recorded. Deleting it clears the association and sets Record Deleted, preserving its occurrence count and history entry without adding it to Needs Attention by default or either total. On a cancelled or other historical rule, Record Again requires manual confirmation, uses only permitted occurrence data, revalidates and checks duplicates. On success it reuses the occurrence and updates affected balances and summaries. Import rollback follows the separate restoration rules.
 - **Overview and privacy.** The overview shows the approved sections, counts and default view. In-app notifications follow the event defaults, use the selected reminder lead time and avoid duplicates across retries. Financial details are visible only within the authenticated application, and rule search follows the existing query privacy restrictions.

@@ -2,6 +2,8 @@
 
 [Requirements index](../REQUIREMENTS.md)
 
+[Decision 10.4](../DECISIONS.md#decision-104--transactions-and-categories) approves the [Batch 4 designs](../../DESIGN.md#batch-4--transactions-and-categories) for unified entry, category selection and inline creation, history, search, filtering, sorting, pagination, details, editing and duplication. Apply the [implementation considerations](../../DESIGN.md#batch-4-implementation-considerations) alongside the requirements and acceptance criteria below.
+
 ## 03.1 Transaction Management and Transaction Types
 
 ### Transaction types and management

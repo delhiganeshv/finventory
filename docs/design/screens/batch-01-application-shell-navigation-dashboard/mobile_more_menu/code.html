@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile More Menu — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-lg pt-lg pb-md border-b border-light-divider bg-light-surface">
+      <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Finventory</p>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">More</h1>
+    </header>
+
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+      <nav aria-label="Secondary features" class="rounded-lg bg-light-surface border border-light-divider divide-y divide-light-divider">
+        <a href="#budgets" class="p-lg min-h-[60px] flex items-center justify-between gap-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Budgets</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Monthly limits and category targets</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#reports" class="p-lg min-h-[60px] flex items-center justify-between gap-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Reports</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Category breakdowns and cashflow trends</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#recurring" class="p-lg min-h-[60px] flex items-center justify-between gap-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Recurring</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Scheduled bills and income entries</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#statement-imports" class="p-lg min-h-[60px] flex items-center justify-between gap-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Statement Imports</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">On-device statement parsing</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <nav aria-label="Application settings" class="rounded-lg bg-light-surface border border-light-divider">
+        <a href="#settings" class="p-lg min-h-[60px] flex items-center justify-between gap-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Settings</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Appearance, privacy, data export &amp; deletion</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- Persistent Bottom Navigation (More active) -->
+    <nav aria-label="Primary mobile navigation" data-component-id="navigation-bottom-bar" data-component-type="navigation" data-component-variant="bottom-bar" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-divider px-sm py-sm flex items-center justify-around">
+      <a href="#home" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Home</span>
+      </a>
+      <a href="#accounts" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Accounts</span>
+      </a>
+      <button type="button" aria-label="Add transaction" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </button>
+      <a href="#activity" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Activity</span>
+      </a>
+      <a href="#more" aria-current="page" class="min-w-[52px] min-h-[44px] rounded flex flex-col items-center justify-center gap-xs text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_horiz</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-medium">More</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

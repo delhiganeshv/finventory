@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balance Reconciliation — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto pb-lg border-b border-light-divider" style="max-width: 1160px;">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Balance Reconciliation</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Adjustments affect account balances only—not income, expenses, net savings, budgets, transfers, or confirmed statement dues</p>
+    </header>
+
+    <main class="w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-start" style="max-width: 1160px;">
+
+      <!-- 1. Standard Account Reconciliation (Cash / Bank / Wallet) -->
+      <section aria-labelledby="rec-std-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Cash, Bank &amp; Wallet Reconciliation</span>
+          <h2 id="rec-std-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reconcile Primary Savings</h2>
+        </div>
+
+        <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-start gap-sm" role="status">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-pretty">Before recording a balance adjustment, check for missing or incorrect transactions.</p>
+        </div>
+
+        <form action="#account-details" method="post" class="flex flex-col gap-md" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rec-std-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reconciliation date</label>
+              <input id="rec-std-date" type="date" value="2026-12-11" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rec-std-calc" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Calculated balance</label>
+              <input id="rec-std-calc" type="text" value="₹2,20,000.00" readonly class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface-muted tabular-nums">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="rec-std-actual" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Actual balance (INR)</label>
+            <input id="rec-std-actual" type="text" inputmode="decimal" value="2,19,500.00" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+          </div>
+
+          <div class="p-md rounded bg-light-expense-container text-light-on-expense-container flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Calculated Difference (Decrease)</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">−₹500.00</span>
+          </div>
+
+          <button type="submit" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Balance Adjustment</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 2. Signed Credit Card Reconciliation -->
+      <section aria-labelledby="rec-cc-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Signed Credit Card Reconciliation</span>
+          <h2 id="rec-cc-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reconcile Rewards Credit Card</h2>
+        </div>
+
+        <form action="#credit-card-details" method="post" class="flex flex-col gap-md" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="rec-cc-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reconciliation date</label>
+              <input id="rec-cc-date" type="date" value="2026-12-11" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rec-cc-calc" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Calculated liability</label>
+              <input id="rec-cc-calc" type="text" value="₹18,500.00" readonly class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface-muted tabular-nums">
+            </div>
+          </div>
+
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-xs">Actual balance type (never use available credit)</legend>
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="min-h-[44px] px-md py-sm rounded border border-light-outline bg-light-primary-container text-light-on-primary-container flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="ccBalanceType" value="liability" checked class="text-light-primary focus:ring-light-focus">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Outstanding Liability</span>
+              </label>
+              <label class="min-h-[44px] px-md py-sm rounded border border-light-outline bg-light-surface text-light-on-surface flex items-center gap-sm cursor-pointer">
+                <input type="radio" name="ccBalanceType" value="excess" class="text-light-primary focus:ring-light-focus">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Excess Credit</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col gap-xs">
+            <label for="rec-cc-actual" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Non-negative actual amount (INR)</label>
+            <input id="rec-cc-actual" type="text" inputmode="decimal" value="18,500.00" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+          </div>
+
+          <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Difference: ₹0.00 (No adjustment created)</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Statements unchanged</span>
+          </div>
+
+          <button type="submit" disabled aria-disabled="true" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-surface-subtle border border-light-divider text-light-on-surface-muted cursor-not-allowed inline-flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">No Adjustment Needed (₹0.00 Difference)</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trend Grouping, Negative Bars &amp; Report Filters — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    table a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; text-decoration: underline; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] px-2xl py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+      <header class="pb-lg border-b border-light-divider flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <p data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Reports / Trends, Negative Bars &amp; Drill-Down</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Trend Grouping Variants &amp; Negative Expense Bars</h1>
+        </div>
+        <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">No custom chart grouping • No PDF reports</span>
+      </header>
+
+      <!-- Representative Daily, Monthly, and Yearly Grouped Bar Charts -->
+      <section class="grid grid-cols-3 gap-lg" aria-label="Financial trend grouping variants">
+        <!-- Daily (<= 31 days) -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface text-label-sm self-start">Up to 31 Days • Daily</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily Grouping (Dec 10–14)</h2>
+          <div class="grid grid-cols-5 gap-xs items-end h-[88px] border-b border-light-divider" role="group" aria-label="Daily grouped bars">
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs border-b border-light-on-surface mb-3"><a href="#d10-i" aria-label="10 Dec Income ₹0" class="w-2.5 bg-light-income rounded-t" style="height: 0.0px;"></a><a href="#d10-e" aria-label="10 Dec Net Expenses ₹3,000" class="w-2.5 bg-light-expense rounded-t" style="height: 52.0px;"></a></div><span class="text-label-sm">10</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs border-b border-light-on-surface mb-3"><a href="#d11-i" aria-label="11 Dec Income ₹0" class="w-2.5 bg-light-income rounded-t" style="height: 0.0px;"></a><a href="#d11-e" aria-label="11 Dec Net Expenses ₹2,900" class="w-2.5 bg-light-expense rounded-t" style="height: 50.267px;"></a></div><span class="text-label-sm">11</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs border-b border-light-on-surface mb-3"><a href="#d12-i" aria-label="12 Dec Income ₹0" class="w-2.5 bg-light-income rounded-t" style="height: 0.0px;"></a><a href="#d12-e" aria-label="12 Dec Net Expenses ₹20" class="w-2.5 bg-light-expense rounded-t" style="height: 0.347px;"></a></div><span class="text-label-sm">12</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs border-b border-light-on-surface mb-3"><a href="#d13-i" aria-label="13 Dec Income ₹0" class="w-2.5 bg-light-income rounded-t" style="height: 0.0px;"></a><a href="#d13-e" aria-label="13 Dec Net Expenses ₹1,200" class="w-2.5 bg-light-expense rounded-t" style="height: 20.8px;"></a></div><span class="text-label-sm">13</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs border-b border-light-on-surface mb-3"><a href="#d14-i" aria-label="14 Dec Incomplete Income ₹0" class="w-2.5 bg-light-income rounded-t" style="height: 0.0px;"></a><a href="#d14-e" aria-label="14 Dec Incomplete Net Expenses −₹500" class="w-2.5 bg-light-expense rounded-t" style="height: 8.667px; transform: translateY(100%);"></a></div><span class="text-label-sm text-light-warning">14*</span></div>
+          </div>
+          <table class="w-full text-label-sm tabular-nums text-right"><thead><tr><th>Period</th><th>Income</th><th>Net Expenses</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10 Dec</th><td><a href="#d10-i" aria-label="10 Dec Income ₹0">₹0</a></td><td><a href="#d10-e" aria-label="10 Dec Net Expenses ₹3,000">₹3,000</a></td></tr>
+              <tr><th scope="row">11 Dec</th><td><a href="#d11-i" aria-label="11 Dec Income ₹0">₹0</a></td><td><a href="#d11-e" aria-label="11 Dec Net Expenses ₹2,900">₹2,900</a></td></tr>
+              <tr><th scope="row">12 Dec</th><td><a href="#d12-i" aria-label="12 Dec Income ₹0">₹0</a></td><td><a href="#d12-e" aria-label="12 Dec Net Expenses ₹20">₹20</a></td></tr>
+              <tr><th scope="row">13 Dec</th><td><a href="#d13-i" aria-label="13 Dec Income ₹0">₹0</a></td><td><a href="#d13-e" aria-label="13 Dec Net Expenses ₹1,200">₹1,200</a></td></tr>
+              <tr><th scope="row">14 Dec Incomplete</th><td><a href="#d14-i" aria-label="14 Dec Incomplete Income ₹0">₹0</a></td><td><a href="#d14-e" aria-label="14 Dec Incomplete Net Expenses −₹500">−₹500</a></td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Monthly (>31 days to 12 months) -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface text-label-sm self-start">&gt;31 Days to 12 Months • Monthly</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monthly Grouping (Sep–Dec 2026)</h2>
+          <div class="grid grid-cols-4 gap-xs items-end h-[88px] border-b border-light-divider" role="group" aria-label="Monthly grouped bars">
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#m-sep-i" aria-label="Sep Income ₹82,000" class="w-2.5 bg-light-income rounded-t" style="height: 50.165px;"></a><a href="#m-sep-e" aria-label="Sep Net Expenses ₹29,800" class="w-2.5 bg-light-expense rounded-t" style="height: 18.231px;"></a></div><span class="text-label-sm">Sep</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#m-oct-i" aria-label="Oct Income ₹82,000" class="w-2.5 bg-light-income rounded-t" style="height: 50.165px;"></a><a href="#m-oct-e" aria-label="Oct Net Expenses ₹31,200" class="w-2.5 bg-light-expense rounded-t" style="height: 19.087px;"></a></div><span class="text-label-sm">Oct</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#m-nov-i" aria-label="Nov Income ₹85,000" class="w-2.5 bg-light-income rounded-t" style="height: 52.0px;"></a><a href="#m-nov-e" aria-label="Nov Net Expenses ₹34,100" class="w-2.5 bg-light-expense rounded-t" style="height: 20.861px;"></a></div><span class="text-label-sm">Nov</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#m-dec-i" aria-label="Dec Incomplete Income ₹85,000" class="w-2.5 bg-light-income rounded-t border border-dashed border-light-on-surface" style="height: 52.0px;"></a><a href="#m-dec-e" aria-label="Dec Incomplete Net Expenses ₹32,450" class="w-2.5 bg-light-expense rounded-t border border-dashed border-light-on-surface" style="height: 19.852px;"></a></div><span class="text-label-sm text-light-warning">Dec*</span></div>
+          </div>
+          <table class="w-full text-label-sm tabular-nums text-right"><thead><tr><th>Period</th><th>Income</th><th>Net Expenses</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sep</th><td><a href="#m-sep-i" aria-label="Sep Income ₹82,000">₹82,000</a></td><td><a href="#m-sep-e" aria-label="Sep Net Expenses ₹29,800">₹29,800</a></td></tr>
+              <tr><th scope="row">Oct</th><td><a href="#m-oct-i" aria-label="Oct Income ₹82,000">₹82,000</a></td><td><a href="#m-oct-e" aria-label="Oct Net Expenses ₹31,200">₹31,200</a></td></tr>
+              <tr><th scope="row">Nov</th><td><a href="#m-nov-i" aria-label="Nov Income ₹85,000">₹85,000</a></td><td><a href="#m-nov-e" aria-label="Nov Net Expenses ₹34,100">₹34,100</a></td></tr>
+              <tr><th scope="row">Dec Incomplete</th><td><a href="#m-dec-i" aria-label="Dec Incomplete Income ₹85,000">₹85,000</a></td><td><a href="#m-dec-e" aria-label="Dec Incomplete Net Expenses ₹32,450">₹32,450</a></td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Yearly (>12 months) -->
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface text-label-sm self-start">Beyond 12 Months • Yearly</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Yearly Grouping (2024–2026)</h2>
+          <div class="grid grid-cols-3 gap-xs items-end h-[88px] border-b border-light-divider" role="group" aria-label="Yearly grouped bars">
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#y24-i" aria-label="2024 Income ₹8,40,000" class="w-3 bg-light-income rounded-t" style="height: 42.824px;"></a><a href="#y24-e" aria-label="2024 Net Expenses ₹3,60,000" class="w-3 bg-light-expense rounded-t" style="height: 18.353px;"></a></div><span class="text-label-sm">2024</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#y25-i" aria-label="2025 Income ₹9,60,000" class="w-3 bg-light-income rounded-t" style="height: 48.941px;"></a><a href="#y25-e" aria-label="2025 Net Expenses ₹3,90,000" class="w-3 bg-light-expense rounded-t" style="height: 19.882px;"></a></div><span class="text-label-sm">2025</span></div>
+            <div class="flex flex-col items-center gap-xs"><div class="flex items-end gap-xs"><a href="#y26-i" aria-label="2026 Incomplete Income ₹10,20,000" class="w-3 bg-light-income rounded-t border border-dashed border-light-on-surface" style="height: 52.0px;"></a><a href="#y26-e" aria-label="2026 Incomplete Net Expenses ₹3,80,000" class="w-3 bg-light-expense rounded-t border border-dashed border-light-on-surface" style="height: 19.373px;"></a></div><span class="text-label-sm text-light-warning">2026*</span></div>
+          </div>
+          <table class="w-full text-label-sm tabular-nums text-right"><thead><tr><th>Period</th><th>Income</th><th>Net Expenses</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2024</th><td><a href="#y24-i" aria-label="2024 Income ₹8,40,000">₹8,40,000</a></td><td><a href="#y24-e" aria-label="2024 Net Expenses ₹3,60,000">₹3,60,000</a></td></tr>
+              <tr><th scope="row">2025</th><td><a href="#y25-i" aria-label="2025 Income ₹9,60,000">₹9,60,000</a></td><td><a href="#y25-e" aria-label="2025 Net Expenses ₹3,90,000">₹3,90,000</a></td></tr>
+              <tr><th scope="row">2026 Incomplete</th><td><a href="#y26-i" aria-label="2026 Incomplete Income ₹10,20,000">₹10,20,000</a></td><td><a href="#y26-e" aria-label="2026 Incomplete Net Expenses ₹3,80,000">₹3,80,000</a></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- Negative Expense Category Bar (Consistent Scale: Housing ₹10,000 = 100%, Shopping -₹150 = 1.5%) -->
+      <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="negative-bar-heading">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h2 id="negative-bar-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Negative Expense Category Example (Consistent Scale)</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">One consistent monetary scale around a visible ₹0 baseline: Shopping (−₹150.00) is exactly 1.5% of Housing (₹10,000.00). All expense percentage contributions are suppressed.</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container text-label-sm">Percentages Suppressed</span>
+        </div>
+
+        <!-- Scale Header -->
+        <div class="grid grid-cols-12 items-center gap-md text-label-sm text-light-on-surface-muted tabular-nums">
+          <span class="col-span-3">Category</span>
+          <div class="col-span-7 grid grid-cols-2">
+            <div class="flex justify-between pr-sm"><span>−₹10,000</span><span>₹0</span></div>
+            <div class="flex justify-between pl-sm"><span>₹0</span><span>+₹10,000</span></div>
+          </div>
+          <span class="col-span-2 text-right">Signed Amount</span>
+        </div>
+
+        <!-- Housing: ₹10,000 (100% of positive track) -->
+        <div class="grid grid-cols-12 items-center gap-md">
+          <span data-design-text-token="body-md" class="col-span-3 text-body-md text-light-on-surface">Housing</span>
+          <div class="col-span-7 grid grid-cols-2 items-center">
+            <div class="h-4 border-r-2 border-light-on-surface"></div>
+            <div class="h-4 bg-light-surface-subtle rounded-r overflow-hidden"><div class="h-full" style="background-color: #526595; width: 100%;"></div></div>
+          </div>
+          <span data-design-text-token="body-md" class="col-span-2 text-body-md text-light-on-surface text-right tabular-nums">₹10,000.00</span>
+        </div>
+
+        <!-- Shopping: -₹150 (1.5% of negative track) -->
+        <div class="grid grid-cols-12 items-center gap-md">
+          <span data-design-text-token="body-md" class="col-span-3 text-body-md text-light-on-surface">Shopping (Net Refund)</span>
+          <div class="col-span-7 grid grid-cols-2 items-center">
+            <div class="h-4 bg-light-surface-subtle rounded-l overflow-hidden flex justify-end border-r-2 border-light-on-surface"><div class="h-full" style="background-color: #855392; width: 1.5%;"></div></div>
+            <div class="h-4"></div>
+          </div>
+          <span data-design-text-token="body-md" class="col-span-2 text-body-md text-light-on-surface text-right tabular-nums">−₹150.00</span>
+        </div>
+      </section>
+
+      <!-- Filter Logic & Drill-Down Context -->
+      <section class="grid grid-cols-2 gap-lg" aria-label="Filter logic and drill-down">
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Filter Logic &amp; Archived Defaults</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Applies OR within filter groups and AND across groups. Archived accounts and categories are included by default. Current financial position stays independent of activity filters.</p>
+        </article>
+        <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Report-to-History Drill-Down</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Drilling down from Total Income, Net Expenses, a category bar, or any trend bar carries all active filters into Transaction History and restores them on return. Supports filtered CSV export with recent authentication.</p>
+        </article>
+      </section>
+
+    </div>
+  </div>
+
+
+</body></html>

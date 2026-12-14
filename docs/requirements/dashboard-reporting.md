@@ -4,6 +4,8 @@
 
 ## 04.1 Dashboard Content and Financial Overview
 
+Use the [approved Batch 1 Dashboard references](../../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) alongside these requirements. Verify that the income and net expense trend controls each open the corresponding transactions with the selected period and applicable filters across mobile, tablet and desktop. Apply the [Decision 04.3 drill-down rules](#043-reporting-periods-filters-and-transaction-drill-down).
+
 - Make Dashboard the default landing page after login. Include all tracked accounts by default. Show Total Income, Net Expenses and Net Savings for the current calendar month by default, alongside an expense breakdown by category and monthly financial trends. Provide navigation to Reports for detailed analysis.
 - Show current assets, liabilities and net financial position using current tracked account balances. Net financial position is assets less liabilities and is independent of the reporting period and activity filters. Reuse the [account overview](accounts.md#016-account-overview), [reconciliation](reconciliation.md#0365-balance-reconciliation-and-adjustments) and [credit card metrics](reconciliation.md#credit-card-metrics-and-presentation) rules. Count excess card credit once as a positive position and exclude available credit from assets.
 - Show the latest five logical transactions, or all available when fewer exist, using the [transaction history rules](transactions.md#history-and-responsive-presentation). Show each transfer once and link each entry to its transaction details. Link assets and liabilities to the account overview.
@@ -17,6 +19,8 @@
 - With more than five logical transactions, the five newest are shown, with each transfer counted once. Entries open details. Eligible billing reminders and unresolved recurring items link to the relevant workflows. A dashboard without financial activity offers meaningful guidance and available quick actions.
 
 ## 04.2 Income and Expense Reporting
+
+[Decision 10.5](../DECISIONS.md#decision-105--budgets-and-reports) approves the [Batch 5 Reports designs](../../DESIGN.md#batch-5--budgets-and-reports) for summaries, breakdowns, trends, filters, drill-down and application states. Verify the [implementation considerations](../../DESIGN.md#batch-5-implementation-considerations) in both appearances across mobile, tablet and desktop.
 
 - Provide a dedicated Reports page with Total Income, Net Expenses and Net Savings summaries, separate income and expense category breakdowns, and financial trends. Calculate activity across the full matching dataset using the [approved summary calculations](transactions.md#summary-calculations), [financial calculation rules](transactions.md#financial-calculation-rules) and [refund timing rules](reconciliation.md#0361-refund-handling-and-reporting). Keep actual amounts separate from [recurring projections](recurring-transactions.md#actual-and-expected-totals).
 - Show horizontal category bars in descending signed amount order, with amounts, approved [category colours and icons](categories.md#colours-and-icons), and expandable subcategories. Apply the [historical category and aggregation rules](categories.md#financial-reporting). Each parent includes directly assigned transactions and subcategory transactions once. Expansion shows the breakdown of the parent total.
@@ -53,13 +57,18 @@ Under [Decision 05.3](budgets.md#053-budget-monitoring-alerts-and-lifecycle), sh
 
 - With a current-month overall budget, Dashboard shows the compact summary and its link opens Budgets. Figures and status agree with the overall budget for that month on Budgets after financial changes. A category-only setup has no overall budget summary.
 
-## Deferred Decision 04 product refinements and future scope
+## Future reporting enhancements
 
-These refinements are **Deferred — Pending Approval**. Obtain human approval before implementing the affected functionality.
+[Decision 10.5.1](../DECISIONS.md#decision-1051--final-reporting-refinements) classifies the following Decision 04 refinements as **Future** enhancements outside the MVP.
 
-| Topic | Resolution stage |
-| --- | --- |
-| Dashboard customisation | Dashboard design planning |
-| Advanced filters, previous-period comparisons, merchant analytics, saved reports, configurable chart grouping and scheduled reports | Reporting design or later release planning |
+- Dashboard customisation
+- Advanced reporting filters
+- Previous-period comparisons
+- Merchant analytics
+- Saved reports
+- Configurable chart grouping
+- Scheduled reports
 
-[Dedicated formatted report downloads](data-management.md#deferred-and-future-work), savings goals, advanced forecasting, personalised recommendations and custom report builders are future enhancements outside the current scope. See [Decision 05](budgets.md) for budget management. The [deferred Decision 03 product refinements](../REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their designated stages and approval requirements, including recurring projections across reporting periods.
+All approved Dashboard and Reports capabilities remain in scope, including standard filters, automatic trend grouping, transaction drill-down and filtered transaction CSV downloads. Apply the [approved cross-period projection rules](recurring-transactions.md#cross-period-recurring-projections) separately from actual activity.
+
+[Dedicated formatted report downloads](data-management.md#deferred-and-future-work), savings goals, advanced forecasting, personalised recommendations and custom report builders remain future enhancements. See [Decision 05](budgets.md) for budget management.

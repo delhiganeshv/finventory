@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings, Email Change &amp; Security — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :is(a, button, input, select):focus-visible {
+      outline: 2px solid #2C654D !important;
+      outline-offset: 2px;
+    }
+    button, select, input:not([type="checkbox"]), label:has(input[type="checkbox"]) { min-height: 44px; min-width: 44px; }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span></button>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span><span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span></button>
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span></a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span data-design-text-token="label-lg" class="text-label-lg">Accounts</span></a>
+          <a href="#transactions" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span data-design-text-token="label-lg" class="text-label-lg">Transactions</span></a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Budgets</span></a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="text-label-lg">Reports</span></a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span><span data-design-text-token="label-lg" class="text-label-lg">Recurring</span></a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span></a>
+        </nav>
+      </div>
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="text-label-lg">Settings</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <header class="pb-lg border-b border-light-divider">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-label-md text-light-on-surface-muted mb-xs">
+            <a href="#settings" class="hover:text-light-on-surface">Settings</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-surface">Account &amp; Security</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Account Settings &amp; Security</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Email verification workflow, password policy (15+ chars), and session logout controls</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+
+          <!-- Left: Email Change Workflow -->
+          <section class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-labelledby="email-wf-title">
+            <h2 id="email-wf-title" class="text-title-md text-light-on-surface">1. Email Change Workflow</h2>
+            <div class="p-md rounded bg-light-surface-subtle border border-light-divider flex items-center justify-between gap-sm">
+              <div><span class="text-label-sm text-light-on-surface-muted block">Current Registered Email</span><span class="text-body-md text-light-on-surface">user@example.com</span></div>
+              <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm">Preserved until verified</span>
+            </div>
+
+            <form class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="recent-auth-pwd" class="text-label-md text-light-on-surface">Step 1: Recent Authentication (Current Password)</label>
+                <input id="recent-auth-pwd" type="password" autocomplete="current-password" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="new-email" class="text-label-md text-light-on-surface">Step 2: New Email Address</label>
+                <input id="new-email" type="email" autocomplete="email" value="new.user@example.com" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+              </div>
+              <label class="inline-flex items-center gap-xs cursor-pointer min-h-[44px]">
+                <input type="checkbox" class="rounded border-light-outline text-light-primary">
+                <span class="text-label-md text-light-on-surface">Confirm sending verification link to new.user@example.com</span>
+              </label>
+              <button type="button" class="self-end min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-md shrink-0">Send Verification Link</button>
+            </form>
+
+            <!-- Pending, Success, Failure States -->
+            <div class="flex flex-col gap-xs pt-sm border-t border-light-divider text-label-sm">
+              <div class="p-sm rounded bg-light-warning-container text-light-on-warning-container">Verification Pending: Check new.user@example.com. Your current email (user@example.com) remains active until verified.</div>
+              <div class="p-sm rounded bg-light-primary-container text-light-on-primary-container">Verification Success: Email updated. A security notice was sent to user@example.com.</div>
+              <div class="p-sm rounded bg-light-expense-container text-light-on-expense-container">Verification Failed / Expired: Link expired. Your current email remains active.</div>
+              <button type="button" class="min-h-[44px] px-md rounded border border-light-outline bg-light-surface text-light-on-surface text-label-md">Resend Verification Link</button>
+            </div>
+          </section>
+
+          <!-- Right: Change Password & Device Logout -->
+          <section class="flex flex-col gap-lg">
+            <div class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md">
+              <h2 class="text-title-md text-light-on-surface">2. Change Password</h2>
+              <p class="text-label-sm text-light-on-surface-muted">Minimum 15 characters; supports 64+ characters without truncation; no mandatory character composition rules; autofill compatible. Common or compromised passwords are rejected.</p>
+              <form class="flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <label for="cur-pwd" class="text-label-md text-light-on-surface">Current Password</label>
+                  <div class="flex gap-xs">
+                    <input id="cur-pwd" type="password" autocomplete="current-password" class="flex-1 min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                    <button type="button" aria-label="Toggle current password visibility" class="w-11 h-11 rounded border border-light-outline inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span></button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="new-pwd" class="text-label-md text-light-on-surface">New Password (15+ characters)</label>
+                  <div class="flex gap-xs">
+                    <input id="new-pwd" type="password" autocomplete="new-password" class="flex-1 min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                    <button type="button" aria-label="Toggle new password visibility" class="w-11 h-11 rounded border border-light-outline inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span></button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="conf-pwd" class="text-label-md text-light-on-surface">Confirm New Password</label>
+                  <input id="conf-pwd" type="password" autocomplete="new-password" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md">
+                </div>
+                <p class="text-label-sm text-light-on-surface-muted">Changing your password invalidates all other authenticated sessions while keeping this session active.</p>
+                <button type="button" class="self-end min-h-[44px] px-lg rounded bg-light-primary text-light-on-primary text-label-md shrink-0">Update Password</button>
+              </form>
+            </div>
+
+            <div class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-sm">
+              <h2 class="text-title-md text-light-on-surface">3. Session Logout</h2>
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <button type="button" class="min-h-[44px] px-md rounded border border-light-outline text-label-md shrink-0">Log Out of This Device</button>
+                <button type="button" class="min-h-[44px] px-md rounded bg-light-destructive text-light-on-destructive text-label-md shrink-0">Log Out of All Devices</button>
+              </div>
+              <section aria-labelledby="logout-confirm" class="p-md rounded bg-light-surface-subtle flex flex-col gap-sm">
+                <h3 id="logout-confirm" class="text-title-md">Log out of all devices?</h3>
+                <p>This ends every session, including this one, and clears unsaved financial information.</p>
+                <div class="flex flex-wrap gap-sm">
+                  <button type="button" class="min-h-[44px] px-md rounded border border-light-outline bg-light-surface text-light-on-surface text-label-md">Cancel</button>
+                  <button type="button" class="min-h-[44px] px-md rounded bg-light-destructive text-light-on-destructive">Confirm Logout on All Devices</button>
+                </div>
+              </section>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

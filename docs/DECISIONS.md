@@ -41,7 +41,7 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 02.4 | Approved | [Appearance and theme](requirements/ui-ux.md#024-appearance-and-theme) |
 | 02.5 | Approved | [Design system and component styling](requirements/ui-ux.md#025-design-system-and-component-styling) |
 | 02.6 | Approved | [Refined design tokens and component specifications](requirements/ui-ux.md#026-refined-design-tokens-and-component-specifications). See the [authoritative specification](../DESIGN.md#approved-specifications) and [Stitch reference discrepancies](../DESIGN.md#stitch-reference-discrepancies). |
-| Design deliverables | Pending | [Mobile and desktop Google Stitch screen approval, tablet adaptation guidelines and production accessibility verification](../DESIGN.md#pending-screen-designs-and-accessibility-verification) |
+| Screen designs and tablet adaptation | Approved | [Decision 10](#decision-10--screen-designs). [Browser and production accessibility verification](../DESIGN.md#pending-verification) remain pending. |
 
 ## Phase 0 transaction decisions
 
@@ -50,8 +50,8 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.1 Transaction Management and Transaction Types | Approved | The user explicitly approved the transaction types, management, financial calculation and category requirements on 9 December 2026. See [requirements and acceptance criteria](requirements/transactions.md#031-transaction-management-and-transaction-types). |
 | 03.2 Transaction Fields and Validation | Approved | The user approved Decision 03.2 on 9 December 2026, including the previously approved category-derived transaction type requirements. See [requirements and acceptance criteria](requirements/transactions.md#032-transaction-fields-and-validation) and [transaction privacy restrictions](PRIVACY.md#transaction-privacy-restrictions). |
 | 03.3 Categories and Subcategories | Approved | The user approved this decision on 9 December 2026. See [requirements, default categories and acceptance criteria](requirements/categories.md#033-categories-and-subcategories). |
-| 03.4 Transaction Entry Experience | Approved | The user approved the functional interaction requirements on 9 December 2026. See [requirements and acceptance criteria](requirements/transactions.md#034-transaction-entry-experience). Final Google Stitch screen designs and technical architecture remain pending. |
-| 03.5 Transaction History, Search and Filtering | Approved | The user approved the functional requirements on 9 December 2026. See [requirements and acceptance criteria](requirements/transactions.md#035-transaction-history-search-and-filtering). Final Google Stitch screen designs and technical implementation remain pending. |
+| 03.4 Transaction Entry Experience | Approved | The user approved the functional interaction requirements on 9 December 2026. See [requirements and acceptance criteria](requirements/transactions.md#034-transaction-entry-experience). Decision 10.4 approves the screen designs. Technical architecture remains pending. |
+| 03.5 Transaction History, Search and Filtering | Approved | The user approved the functional requirements on 9 December 2026. See [requirements and acceptance criteria](requirements/transactions.md#035-transaction-history-search-and-filtering). Decision 10.4 approves the screen designs. Technical implementation remains pending. |
 | 03.6 Refund, Transfer and Reconciliation Edge Cases | Approved | The project owner explicitly approved all six subdecisions on 9 December 2026. See [requirements and acceptance criteria](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases). |
 | 03.6.1 Refund Handling and Reporting | Approved | Project owner approval on 9 December 2026. See [refund handling and reporting](requirements/reconciliation.md#0361-refund-handling-and-reporting). |
 | 03.6.2 Refund Editing and Deletion | Approved | Project owner approval on 9 December 2026. See [refund editing and deletion](requirements/reconciliation.md#0362-refund-editing-and-deletion). |
@@ -87,7 +87,7 @@ Decisions 01.1–01.6 and 02.1–02.5 were recorded on 7 December 2026. Decision
 | 03.R.10 Cross-Batch Rollback Dependencies | Approved | The project owner explicitly approved this clarification. See [cross-batch rollback and dependency resolution](requirements/statement-imports.md#cross-batch-rollback-and-dependency-resolution). |
 | 03.R.11 Signed Credit Card Balance Reconciliation | Approved | The project owner explicitly approved signed reconciliation, completing the Decision 03 functional clarifications. See [signed credit card balance reconciliation](requirements/reconciliation.md#signed-credit-card-balance-reconciliation). |
 | Decision 03 final closure and deferral of remaining refinements | Approved | The project owner closed the primary requirements and closure review. The documentation was merged into `main` in [PR #8](https://github.com/delhiganeshv/finventory/pull/8). The [deferred refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) still require human approval before implementation. |
-| Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
+| Remaining Decision 03 product refinements | Deferred — Pending Approval | See [original questions and resolution stages](REQUIREMENTS.md#deferred-decision-03-product-refinements). |
 | Decision 03 technical design | Pending | See [deferred technical design](REQUIREMENTS.md#deferred-decision-03-technical-design). |
 | Revised requirements discussion workflow | Approved | The project owner approved the [requirements discussion principles](../AGENTS.md#requirements-discussions). |
 
@@ -100,7 +100,7 @@ The project owner approved the discussion scope and explicitly approved all thre
 | 04.1 — Dashboard Content and Financial Overview | Approved | [Dashboard Content and Financial Overview](requirements/dashboard-reporting.md#041-dashboard-content-and-financial-overview) |
 | 04.2 — Income and Expense Reporting, Category Breakdowns and Trends | Approved | [Income and Expense Reporting](requirements/dashboard-reporting.md#042-income-and-expense-reporting) |
 | 04.3 — Reporting Periods, Filters and Transaction Drill-down | Approved | [Reporting Periods, Filters and Transaction Drill-down](requirements/dashboard-reporting.md#043-reporting-periods-filters-and-transaction-drill-down) |
-| Decision 04 product refinements | Deferred — Pending Approval | [Deferred refinements and future scope](requirements/dashboard-reporting.md#deferred-decision-04-product-refinements-and-future-scope) |
+| Decision 04 product refinements | Approved | [Future enhancements outside the MVP](requirements/dashboard-reporting.md#future-reporting-enhancements) under Decision 10.5.1 |
 
 ## Phase 0 budget management decisions
 
@@ -112,7 +112,7 @@ On 10 December 2026, the project owner explicitly approved Decision 05.1 — Bud
 | 05.2 — Budget Utilisation and Financial Calculation Rules | Approved | The project owner explicitly approved the actual net expense basis, refund-date attribution, utilisation metrics, aggregation, recalculation and privacy in the Decision 05.2 documentation brief on 10 December 2026. See the [requirements and synthetic acceptance criteria](requirements/budgets.md#052-budget-utilisation-and-financial-calculation-rules). |
 | 05.3 — Budget Monitoring, Alerts and Lifecycle | Approved | The project owner explicitly approved budget monitoring, Dashboard integration, fixed status thresholds, contextual warnings, lifecycle management and category dependencies in the Decision 05.3 documentation brief on 10 December 2026. See the [requirements and essential acceptance criteria](requirements/budgets.md#053-budget-monitoring-alerts-and-lifecycle). |
 
-Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred design and technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
+Decision 05 — Budget Management is closed. All three functional decisions (05.1–05.3) have explicit project owner approval. The targeted closure review identified no material contradictions in financial integrity, security, privacy or core usability. The [deferred technical work](requirements/budgets.md#scope-and-deferred-work) remains open for its designated stages.
 
 ## Phase 0 user management decisions
 
@@ -124,7 +124,7 @@ On 10 December 2026, the project owner explicitly approved Decision 06.1 — Aut
 | 06.2 — User Onboarding | Approved | The project owner explicitly approved the onboarding flow, workspace defaults, dismissible welcome guidance, provisioning integrity and privacy in the Decision 06.2 documentation brief on 10 December 2026. See the [onboarding requirements and essential acceptance criteria](requirements/user-management.md#062-user-onboarding) and [Cash account rules](requirements/accounts.md#default-cash-account-initialisation-and-correction). |
 | 06.3 — User Settings | Approved | The project owner explicitly approved Settings organisation, email and password management, appearance, financial preferences, data and privacy controls, and preference persistence and synchronisation in the Decision 06.3 documentation brief on 10 December 2026. See the [Settings requirements and essential acceptance criteria](requirements/user-management.md#063-user-settings) and [Settings privacy policy](PRIVACY.md#settings-privacy). |
 
-Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. Deferred screen design and technical choices remain open at their designated stages. See [Decision 07](#phase-0-data-management-decisions) for data management.
+Decision 06 — Authentication, Onboarding and User Settings is closed. All three decisions (06.1–06.3) have explicit project owner approval and documented essential acceptance criteria. The targeted review found no material contradictions requiring human approval in authentication and session handling, provisioning and privacy, financial conventions and date rules, or core usability. [Decision 10.2](#decision-102--authentication-and-onboarding) records the authentication and onboarding screen approval. Decision 10.8 approves the Settings designs. Technical choices remain open. See [Decision 07](#phase-0-data-management-decisions) for data management.
 
 ## Phase 0 data management decisions
 
@@ -136,7 +136,7 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | 07.2 — Data Deletion | Approved | The project owner explicitly approved individual record deletion, permanent user account deletion, and the security and recovery requirements in the Decision 07.2 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). |
 | 07.3 — Backup and Retention | Approved | The project owner explicitly approved daily disaster recovery backups, the 30-day retention maximum and deletion-aware restoration safeguards in the Decision 07.3 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention) and [backup privacy policy](PRIVACY.md#backup-and-retention-privacy). |
 
-Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Deferred screen design, technical mechanisms and recovery target feasibility remain open at their designated stages.
+Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Decision 10.8 approves the data management designs. Technical mechanisms and recovery target feasibility remain open at their designated stages.
 
 ## Decision 08 — MVP Scope Consolidation
 
@@ -153,7 +153,7 @@ On 11 December 2026, the project owner explicitly approved Decisions 08.1–08.6
 
 ## Decision 09 — Screen Inventory and Navigation Planning
 
-On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6 in the Decision 09 documentation brief. The existing feature requirements apply and exact visual layouts and component placement require separate screen design approval.
+On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6 in the Decision 09 documentation brief. The existing feature requirements apply and Decision 10 records the separate screen approvals.
 
 | Decision | Status | Approved outcome |
 | --- | --- | --- |
@@ -163,6 +163,70 @@ On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6
 | 09.4 — Essential user journeys | Approved | [Navigation flows preserving approved feature entry points](../DESIGN.md#essential-user-journeys) |
 | 09.5 — Shared application states | Approved | [Consistent states, appearance and privacy constraints](../DESIGN.md#shared-application-states) |
 | 09.6 — Google Stitch design sequence | Approved | [Eight design batches and their coverage](../DESIGN.md#google-stitch-design-sequence) |
+
+## Decision 10 — Screen Designs
+
+**Approved by the project owner on 14 December 2026.** Screen design planning is complete. The [eight approved batches](../DESIGN.md#google-stitch-design-sequence) include tablet and appearance adaptations. The [reporting refinements](#decision-1051--final-reporting-refinements) and [import refinements](#decision-1071--final-import-workflow-refinements) remain in force. [Verification](../DESIGN.md#pending-verification) and deferred decisions remain open. Technical architecture planning is next. Phase 0 remains documentation-only.
+
+## Decision 10.1 — Application Shell, Navigation and Dashboard
+
+**Approved by the project owner on 11 December 2026.** The Decision 10.1 documentation brief approves Batch 1 using the regenerated Google Stitch export. The approval covers light and dark mobile and desktop Dashboards, tablet adaptation, the mobile More menu, both desktop sidebar states, the empty Dashboard, and representative loading, recoverable error, offline and session expiry states. See the [archived references](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) and [mandatory implementation considerations](../DESIGN.md#batch-1-implementation-considerations).
+
+Phase 0 remains documentation-only. Approved functional requirements, privacy policies and design specifications govern implementation. Browser-rendered accessibility, responsiveness and interaction testing remain pending.
+
+## Decision 10.2 — Authentication and Onboarding
+
+**Approved by the project owner on 11 December 2026.** The approval covers the Batch 2 Google Stitch screen references for login, registration, email verification, password recovery and reset, automatic workspace provisioning and failure recovery, optional dismissible welcome guidance, and authentication, validation and security states. It includes mobile and desktop layouts, tablet adaptation, and light and dark appearance guidance. See the [archived references](../DESIGN.md#batch-2--authentication-and-onboarding) and [mandatory implementation considerations](../DESIGN.md#batch-2-implementation-considerations).
+
+[Decisions 06.1 and 06.2 and the applicable privacy policies](requirements/user-management.md#102-authentication-and-onboarding-screen-design) continue to govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and authentication security testing remain pending.
+
+## Decision 10.3 — Accounts and Credit Card Management
+
+**Approved by the project owner on 11 December 2026.** The approval covers Batch 3 account overview, details, creation, editing, archival, restoration and lifecycle states, plus credit card metrics, billing, statement history, confirmation, discrepancies, repayment, reconciliation and edge cases. It includes responsive and appearance adaptation guidance. See the [archived references](../DESIGN.md#batch-3--accounts-and-credit-card-management) and [mandatory implementation considerations](../DESIGN.md#batch-3-implementation-considerations).
+
+The [approved account requirements](requirements/accounts.md#approved-financial-account-requirements), [reconciliation and allocation rules](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [privacy policy](PRIVACY.md) govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
+## Decision 10.4 — Transactions and Categories
+
+**Approved by the project owner on 14 December 2026.** Batch 4 covers unified Income and Expense entry, category selection and inline creation, history with search, filters, sorting and pagination, transaction details, editing and duplication, transfers with linked charges and reversals, refunds and linked expenses, category and subcategory management, colour and icon selection, validation, confirmations and dependency states. Approval includes responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-4--transactions-and-categories) and [mandatory implementation considerations](../DESIGN.md#batch-4-implementation-considerations).
+
+Existing [transaction](requirements/transactions.md), [category](requirements/categories.md), [reconciliation](requirements/reconciliation.md) and [privacy](PRIVACY.md) requirements govern implementation. All deferred product and technical decisions retain their designated resolution stages. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
+## Decision 10.5 — Budgets and Reports
+
+**Approved by the project owner on 14 December 2026.** Batch 5 covers overall and category budgets, creation, editing, historical periods, renewal, resumption, deletion, utilisation and calculation edge cases, contributing transactions, income and expense reports, expandable category breakdowns, trends, filters, report drill-down, application states and responsive and appearance guidance. See the [corrected references](../DESIGN.md#batch-5--budgets-and-reports) and [implementation considerations](../DESIGN.md#batch-5-implementation-considerations).
+
+Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
+## Decision 10.5.1 — Final Reporting Refinements
+
+**Approved by the project owner on 14 December 2026.** Dashboard customisation, advanced reporting filters, previous-period comparisons, merchant analytics, saved reports, configurable chart grouping and scheduled reports are [future enhancements outside the MVP](requirements/dashboard-reporting.md#future-reporting-enhancements). All approved MVP reporting features remain in scope.
+
+The Decision 03 refinement for [recurring projections across reporting periods](requirements/recurring-transactions.md#cross-period-recurring-projections) is resolved and approved. Actuals follow saved transaction dates. Expected amounts follow scheduled periods and use the recorded amount once fulfilled. Only eligible unresolved occurrences scheduled in the selected period contribute to remaining expected amounts. Earlier unresolved occurrences stay accessible through Needs Attention. Other deferred decisions retain their resolution stages.
+
+## Decision 10.6 — Recurring Transactions
+
+**Approved by the project owner on 14 December 2026.** Batch 6 covers the recurring overview, Needs Attention, upcoming occurrences, rule management, creation, editing, schedule previews, details and lifecycle actions. Approval includes confirmation, failure recovery, duplicate resolution, Occurrence History, Record Again, expected and remaining expected projections, in-app reminder preferences, application states and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-6--recurring-transactions) and [implementation considerations](../DESIGN.md#batch-6-implementation-considerations).
+
+[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to technical architecture. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
+
+## Decision 10.7 — Statement Imports and Duplicate Detection
+
+**Approved by the project owner on 14 December 2026.** Batch 7 covers setup and on-device processing, protected statements, column mapping and extraction, sanitisation, privacy validation, review, categorisation, bulk editing and duplicate resolution. Approval includes transfer, refund and recurring matching, financial impact and confirmation, completion and failure recovery, Import History, dependency-aware rollback, independent history deletion, categorisation rules and responsive and appearance guidance. See the [corrected archive](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection) and [implementation considerations](../DESIGN.md#batch-7-implementation-considerations).
+
+[Decision 03.8](requirements/statement-imports.md#038-statement-imports-and-duplicate-detection) and the [privacy policy](PRIVACY.md#statement-import-privacy) remain in force. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity and parser security testing remain pending.
+
+## Decision 10.7.1 — Final Import Workflow Refinements
+
+**Approved by the project owner on 14 December 2026.** The [workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements) require explicit one-to-one selection for competing matches, review of unknown credits before classification, explicit classification or exclusion for untracked transfer accounts and confirmation of one logical transfer date when dates differ.
+
+Count non-transaction rows separately during temporary extraction. Count skips as excluded candidates. Separate extracted candidates from new financial records, counting each logical transfer once and each linked charge separately. Failed batches commit zero new records and require no permanent history entry. Removing a matching association marks its batch Partially Modified. All [remaining Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) retain their resolution stages.
+
+## Decision 10.8 — Settings and Data Management
+
+**Approved by the project owner on 14 December 2026.** Batch 8 covers the Settings overview, account and email verification, passwords and sessions, appearance and financial preferences, timezone selection, Data & Privacy, complete ZIP and filtered CSV exports, permanent user account deletion, processing, recovery, completion, backup retention disclosure and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-8--settings-and-data-management) and [implementation considerations](../DESIGN.md#batch-8-implementation-considerations).
+
+[Decision 06.3](requirements/user-management.md#063-user-settings), [Decisions 07.1–07.3](requirements/data-management.md) and the [privacy policy](PRIVACY.md) remain in force. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing remain pending.
 
 ## Approved Git workflow
 
@@ -180,3 +244,8 @@ On 11 December 2026, the project owner explicitly approved Decisions 09.1–09.6
 - Commit each approved Decision 03.x separately on that branch.
 - Opening the pull request targeting `main` and merging into `main` each required explicit user instruction. The Decision 03 documentation was merged in [PR #8](https://github.com/delhiganeshv/finventory/pull/8).
 - Follow all other [AGENTS.md](../AGENTS.md) instructions.
+
+### Decision 10 Git workflow
+
+- Use `docs/decision-10-screen-designs` for all eight Google Stitch design batches, based on `main` at `10ee162` (the merge commit for PR #16).
+- Open a pull request targeting `main` only after all eight batches are approved and the project owner explicitly authorises it. Merging requires explicit project owner approval.

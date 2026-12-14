@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History — Desktop Light — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Collapsible Desktop Sidebar -->
+    <!-- COMPONENT: navigation-default -->
+    <aside aria-label="Primary desktop navigation" data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-divider p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finventory</span>
+          <button type="button" aria-label="Collapse sidebar" class="w-11 h-11 rounded border border-light-outline hover:bg-light-surface-subtle text-light-on-surface-muted inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Add Transaction</span>
+        </button>
+
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Dashboard</span>
+          </a>
+          <a href="#accounts" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Accounts</span>
+          </a>
+          <a href="#transactions" aria-current="page" class="min-h-[44px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Transactions</span>
+          </a>
+          <a href="#budgets" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Budgets</span>
+          </a>
+          <a href="#reports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Reports</span>
+          </a>
+          <a href="#recurring" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Recurring</span>
+          </a>
+          <a href="#imports" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Statement Imports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-light-divider">
+        <a href="#settings" class="min-h-[44px] px-md rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 px-2xl py-xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1200px;">
+
+        <!-- Header -->
+        <header class="flex flex-wrap items-center justify-between gap-lg pb-lg border-b border-light-divider">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Transactions</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-muted">Unified ledger across Income, Expense, Transfer, Refund, and Balance Adjustments</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transfer</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center gap-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Export CSV</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Search, Date Navigation & Inline Filters -->
+        <section class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md" aria-label="Search and date controls">
+          <div class="flex flex-wrap items-center gap-md">
+            <div class="flex-1 min-w-[260px] flex items-center gap-sm px-md min-h-[44px] rounded bg-light-surface border border-light-outline focus-within:border-light-focus focus-within:ring-2 focus-within:ring-light-focus">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search transactions" placeholder="Search description, category, or account" class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:ring-0">
+            </div>
+
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-label="Previous month" class="w-11 h-11 rounded border border-light-outline bg-light-surface text-light-on-surface inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <select aria-label="Date range preset" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:ring-2 focus:ring-light-focus">
+                <option selected>This month (Dec 2026)</option>
+                <option>Today</option>
+                <option>Yesterday</option>
+                <option>This week</option>
+                <option>Last month</option>
+                <option>Last 3 months</option>
+                <option>This financial year (Apr 2026 – Mar 2027)</option>
+                <option>Last financial year</option>
+                <option>All time</option>
+                <option>Custom date range…</option>
+              </select>
+              <button type="button" disabled aria-label="Next month unavailable" class="w-11 h-11 rounded border border-light-divider bg-light-surface-subtle text-light-on-surface-muted inline-flex items-center justify-center shrink-0 cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <select aria-label="Sort order" class="min-h-[44px] px-md rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:ring-2 focus:ring-light-focus">
+              <option selected>Newest first</option>
+              <option>Oldest first</option>
+              <option>Highest absolute amount first</option>
+              <option>Lowest absolute amount first</option>
+              <option>Category A–Z</option>
+              <option>Account A–Z</option>
+            </select>
+          </div>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">CSV export respects active search and filters and requires recent authentication.</p>
+        </section>
+
+        <!-- 4-Metric Summary Strip -->
+        <section class="grid grid-cols-4 gap-lg" aria-label="Matching dataset summary">
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Total Income</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-income tabular-nums">₹85,000.00</p>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Excludes transfers &amp; refunds</span>
+          </article>
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Net Expenses</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-expense tabular-nums">₹2,520.00</p>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">₹3,020.00 − ₹500.00 refund</span>
+          </article>
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Net Savings</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-income tabular-nums">+₹82,480.00</p>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Full matching dataset</span>
+          </article>
+          <article class="p-lg rounded-lg bg-light-surface border border-light-divider flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Transaction Count</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">6</p>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">All 5 system types represented</span>
+          </article>
+        </section>
+
+        <!-- Structured Transaction Table -->
+        <!-- COMPONENT: table-default -->
+        <section data-component-id="table-default" data-component-type="table" data-component-variant="default" class="rounded-lg bg-light-surface border border-light-divider overflow-hidden" aria-label="Transaction history table">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-subtle border-b border-light-divider">
+              <tr>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted">Date</th>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted">Category / Details</th>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted">Account</th>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted">Type</th>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted">Payment Method</th>
+                <th scope="col" class="px-lg py-md text-label-md font-medium text-light-on-surface-muted text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-divider">
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">14 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Cash Increase Adjustment</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Reconciliation count</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Cash</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface text-label-sm">Balance Adjustment</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface-muted">Unspecified</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-on-surface tabular-nums text-right">+₹100.00</td>
+              </tr>
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">14 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Groceries</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Food &amp; Dining • Linked to 10 Dec expense</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Primary Savings</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Refund</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">UPI</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-primary tabular-nums text-right">+₹500.00</td>
+              </tr>
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">12 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Bank-to-Wallet Transfer</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Primary Savings → UPI Wallet</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Primary Savings → UPI Wallet</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface text-label-sm">Transfer</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Bank Transfer</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-on-surface tabular-nums text-right">₹5,000.00</td>
+              </tr>
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">12 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Transfer Charge</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Bank Fees • Linked to transfer</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Primary Savings</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container text-label-sm">Expense</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Bank Transfer</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-expense tabular-nums text-right">-₹20.00</td>
+              </tr>
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">10 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Groceries</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Food &amp; Dining • Partially Refunded (₹500.00)</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Primary Savings</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container text-label-sm">Expense</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">UPI</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-expense tabular-nums text-right">-₹3,000.00</td>
+              </tr>
+              <tr class="hover:bg-light-surface-subtle">
+                <td class="px-lg py-md text-body-md text-light-on-surface tabular-nums">01 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <p data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">Salary</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-muted">Employment</p>
+                </td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Primary Savings</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-income-container text-light-on-income-container text-label-sm">Income</span></td>
+                <td class="px-lg py-md text-body-md text-light-on-surface">Bank Transfer</td>
+                <td class="px-lg py-md text-body-md font-medium text-light-income tabular-nums text-right">+₹85,000.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Pagination Footer -->
+          <div class="px-lg py-md bg-light-surface border-t border-light-divider flex flex-wrap items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Showing 1–6 of 6 matching transactions</span>
+            <div class="flex items-center gap-md">
+              <label class="inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-muted">Rows:</span>
+                <select class="min-h-[36px] px-sm rounded bg-light-surface border border-light-outline text-label-md text-light-on-surface">
+                  <option selected>25</option>
+                  <option>50</option>
+                  <option>100</option>
+                </select>
+              </label>
+              <div class="inline-flex items-center gap-xs">
+                <button type="button" disabled class="min-h-[36px] px-sm rounded border border-light-divider bg-light-surface-subtle text-light-on-surface-muted text-label-md cursor-not-allowed">Previous</button>
+                <span data-design-text-token="label-md" class="px-sm text-label-md text-light-on-surface tabular-nums">Page 1 of 1</span>
+                <button type="button" disabled class="min-h-[36px] px-sm rounded border border-light-divider bg-light-surface-subtle text-light-on-surface-muted text-label-md cursor-not-allowed">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

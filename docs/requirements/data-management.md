@@ -2,6 +2,8 @@
 
 [Requirements index](../REQUIREMENTS.md) · [Decision log](../DECISIONS.md#phase-0-data-management-decisions) · [Export privacy policy](../PRIVACY.md#data-export-privacy)
 
+[Decision 10.8](../DECISIONS.md#decision-108--settings-and-data-management) approves the [Batch 8 designs](../../DESIGN.md#batch-8--settings-and-data-management) for complete ZIP and filtered CSV exports, permanent account deletion, recovery and backup retention disclosure. Apply the [implementation considerations](../../DESIGN.md#batch-8-implementation-considerations) alongside the existing requirements and acceptance criteria.
+
 ## 07.1 Data Export
 
 **Approved** by the project owner. Phase 0 records the requirements and acceptance criteria.
@@ -46,7 +48,7 @@
 
 | Classification | Scope |
 | --- | --- |
-| Deferred | Screen design at the design stage. Exact CSV schemas, file naming, generation mechanisms, resource limits, and implementation of snapshot consistency and failure recovery at the technical design stage. |
+| Deferred | Exact CSV schemas, file naming, generation mechanisms, resource limits, and implementation of snapshot consistency and failure recovery at the technical design stage. |
 | Future | PDF, XLSX and JSON exports, dedicated formatted report downloads, export re-import, workspace restoration, scheduled exports and cloud storage integrations. |
 
 ## 07.2 Data Deletion
@@ -89,7 +91,7 @@ Use exclusively synthetic users and financial data.
 
 | Classification | Scope |
 | --- | --- |
-| Deferred | Exact retained recurring occurrence fields during technical design, subject to the approved metadata limits. Deletion screen design at the design stage. Technical deletion execution, concurrency control, retry and recovery mechanisms at the technical design stage. |
+| Deferred | Exact retained recurring occurrence fields during technical design, subject to the approved metadata limits. Technical deletion execution, concurrency control, retry and recovery mechanisms at the technical design stage. |
 | Outside MVP scope | Recycle bins, soft deletion, undo deletion, revision history, account recovery periods and bulk transaction deletion. |
 
 ## 07.3 Backup and Retention

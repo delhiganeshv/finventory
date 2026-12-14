@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Billing &amp; Statement History — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-divider" style="max-width: 1160px;">
+      <div class="flex items-center gap-md">
+        <a href="#credit-card-details" aria-label="Back to card details" class="w-11 h-11 rounded border border-light-outline hover:bg-light-surface-subtle inline-flex items-center justify-center text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Credit Card Billing &amp; Statements</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Rewards Credit Card • Statement-cycle billing (calculated from Finventory entries, not retrieved from issuer)</p>
+        </div>
+      </div>
+
+      <a href="#repay" class="min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Record Repayment</span>
+      </a>
+    </header>
+
+    <main class="w-full mx-auto flex flex-col gap-xl" style="max-width: 1160px;">
+
+      <!-- In-App Payment Reminder -->
+      <div class="p-lg rounded-lg bg-light-warning-container text-light-on-warning-container flex flex-wrap items-center justify-between gap-md" role="status">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">notifications_active</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md tabular-nums">In-app reminder: ₹12,000.00 remaining statement due by 22 Dec 2026.</p>
+        </div>
+        <a href="#repay" class="min-h-[44px] px-md py-xs rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Record Payment</span>
+        </a>
+      </div>
+
+      <!-- Current Statement Summary -->
+      <section aria-labelledby="curr-stmt-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Current Statement Cycle</span>
+            <h2 id="curr-stmt-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">03 Nov – 02 Dec 2026</h2>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container text-label-sm">Partially Paid</span>
+            <a href="#confirm-statement" class="min-h-[44px] px-md py-xs rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Confirm / Correct Statement</span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md pt-md border-t border-light-divider">
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Calculated Amount</dt>
+            <dd class="text-title-md font-medium tabular-nums">₹15,000.00</dd>
+          </div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">User-Confirmed</dt>
+            <dd class="text-title-md font-medium tabular-nums">₹15,000.00</dd>
+          </div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Payment Due Date</dt>
+            <dd class="text-title-md font-medium tabular-nums">22 Dec 2026</dd>
+          </div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Allocated Payments</dt>
+            <dd class="text-title-md font-medium text-light-income tabular-nums">₹3,000.00</dd>
+          </div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Remaining Due</dt>
+            <dd class="text-title-md font-medium text-light-expense tabular-nums">₹12,000.00</dd>
+          </div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Unbilled Amount</dt>
+            <dd class="text-title-md font-medium tabular-nums">₹6,500.00</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Primary card statement history -->
+      <section aria-labelledby="stmt-hist-heading" class="flex flex-col gap-sm">
+        <h2 id="stmt-hist-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Statement History</h2>
+        <p class="text-body-md text-light-on-surface-muted">Rewards Credit Card has ₹12,000.00 remaining statement due and ₹6,500.00 unbilled, for ₹18,500.00 in outstanding liability.</p>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="rounded-lg bg-light-surface border border-light-divider overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-subtle border-b border-light-divider">
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Billing Period</th>
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Due Date</th>
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted text-right">Statement</th>
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted text-right">Allocated</th>
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted text-right">Remaining</th>
+                <th scope="col" class="px-lg py-md text-label-md text-light-on-surface-muted">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-divider">
+              <tr>
+                <td class="px-lg py-md text-body-md font-medium">03 Nov – 02 Dec 2026</td>
+                <td class="px-lg py-md text-body-md text-light-on-surface-muted tabular-nums">22 Dec 2026</td>
+                <td class="px-lg py-md text-right text-body-md tabular-nums">₹15,000.00</td>
+                <td class="px-lg py-md text-right text-body-md text-light-income tabular-nums">₹3,000.00</td>
+                <td class="px-lg py-md text-right text-body-md font-medium text-light-expense tabular-nums">₹12,000.00</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container text-label-sm">Partially Paid</span></td>
+              </tr>
+              <tr>
+                <td class="px-lg py-md text-body-md font-medium">03 Oct – 02 Nov 2026</td>
+                <td class="px-lg py-md text-body-md text-light-on-surface-muted tabular-nums">22 Nov 2026</td>
+                <td class="px-lg py-md text-right text-body-md tabular-nums">₹9,400.00</td>
+                <td class="px-lg py-md text-right text-body-md text-light-income tabular-nums">₹9,400.00</td>
+                <td class="px-lg py-md text-right text-body-md tabular-nums">₹0.00</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-income-container text-light-on-income-container text-label-sm">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Independent overdue example -->
+      <section aria-labelledby="overdue-example-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-md">
+        <h2 id="overdue-example-heading" class="font-headline text-headline-md">Separate example — overdue statement on another card</h2>
+        <p class="text-body-md text-light-on-surface-muted">This illustrative card is independent of the Rewards Credit Card above. Its dues do not contribute to the primary card’s statement history, totals or repayment allocation.</p>
+        <dl class="grid grid-cols-2 md:grid-cols-3 gap-md text-body-md tabular-nums">
+          <div><dt class="text-label-sm text-light-on-surface-muted">Billing Period</dt><dd>03 Sep – 02 Oct 2026</dd></div>
+          <div><dt class="text-label-sm text-light-on-surface-muted">Due Date</dt><dd>22 Oct 2026</dd></div>
+          <div><dt class="text-label-sm text-light-on-surface-muted">Statement Amount</dt><dd>₹4,200.00</dd></div>
+          <div><dt class="text-label-sm text-light-on-surface-muted">Allocated Payments</dt><dd>₹0.00</dd></div>
+          <div><dt class="text-label-sm text-light-on-surface-muted">Remaining Due</dt><dd class="font-medium text-light-expense">₹4,200.00</dd></div>
+          <div>
+            <dt class="text-label-sm text-light-on-surface-muted">Status</dt>
+            <dd class="flex flex-wrap gap-xs">
+              <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted text-label-sm">Unpaid</span>
+              <span class="px-sm py-xs rounded-full bg-light-expense-container text-light-on-expense-container text-label-sm">Overdue</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

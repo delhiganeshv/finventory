@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Reset &amp; States — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-divider" style="max-width: 1120px;">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Finventory</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Password Reset &amp; Link Recovery States</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Successful reset signs out all active sessions</span>
+    </header>
+
+    <main class="w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-xl items-start" style="max-width: 1120px;">
+
+      <!-- 1. Set New Password Form -->
+      <section aria-labelledby="reset-form-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">State 1 • Set New Password</span>
+          <h1 id="reset-form-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Choose a new password</h1>
+        </div>
+
+        <form action="#reset-success" method="post" class="flex flex-col gap-md" novalidate>
+          <div class="flex flex-col gap-xs">
+            <label for="reset-new-pw" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">New password</label>
+            <div class="relative flex items-center">
+              <input id="reset-new-pw" name="newPassword" type="password" autocomplete="new-password" minlength="15" maxlength="128" required aria-describedby="reset-pw-rules" placeholder="At least 15 characters" class="w-full min-h-[44px] pl-md pr-12 py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <button type="button" aria-label="Show new password" aria-pressed="false" onclick="const inp=document.getElementById(&#39;reset-new-pw&#39;);const show=inp.type===&#39;password&#39;;inp.type=show?&#39;text&#39;:&#39;password&#39;;this.setAttribute(&#39;aria-pressed&#39;,String(show));this.setAttribute(&#39;aria-label&#39;,show?&#39;Hide new password&#39;:&#39;Show new password&#39;);this.querySelector(&#39;span&#39;).textContent=show?&#39;visibility_off&#39;:&#39;visibility&#39;;" class="absolute right-0 w-11 h-11 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <ul id="reset-pw-rules" class="text-label-sm text-light-on-surface-muted flex flex-col gap-xs pt-xs">
+              <li class="flex items-start gap-xs"><span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Minimum 15 characters (64+ supported).</span></li>
+              <li class="flex items-start gap-xs"><span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" aria-hidden="true">info</span><span data-design-text-token="label-sm" class="font-label text-label-sm">No composition rules; common passwords rejected.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="reset-confirm-pw" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Confirm new password</label>
+            <div class="relative flex items-center">
+              <input id="reset-confirm-pw" name="confirmNewPassword" type="password" autocomplete="new-password" minlength="15" maxlength="128" required placeholder="Re-enter new password" class="w-full min-h-[44px] pl-md pr-12 py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus focus:ring-offset-2 focus:ring-offset-light-surface">
+              <button type="button" aria-label="Show confirm new password" aria-pressed="false" onclick="const inp=document.getElementById(&#39;reset-confirm-pw&#39;);const show=inp.type===&#39;password&#39;;inp.type=show?&#39;text&#39;:&#39;password&#39;;this.setAttribute(&#39;aria-pressed&#39;,String(show));this.setAttribute(&#39;aria-label&#39;,show?&#39;Hide confirm new password&#39;:&#39;Show confirm new password&#39;);this.querySelector(&#39;span&#39;).textContent=show?&#39;visibility_off&#39;:&#39;visibility&#39;;" class="absolute right-0 w-11 h-11 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-sm rounded bg-light-surface-subtle border border-light-divider flex items-start gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">logout</span>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Resetting your password will sign you out of all existing sessions.</p>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset password</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 2. Successful Reset Confirmation -->
+      <section aria-labelledby="reset-success-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-10 h-10 rounded-full bg-light-income-container text-light-on-income-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted block">State 2 • Reset Complete</span>
+              <h2 id="reset-success-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Password updated</h2>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Your password has been reset. All existing sessions have been signed out for your security. Sign in with your new password to continue.
+          </p>
+        </div>
+
+        <div class="pt-md border-t border-light-divider">
+          <a href="#login" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to sign in</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Invalid, Expired, or Used Reset Link -->
+      <section aria-labelledby="reset-invalid-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-10 h-10 rounded-full bg-light-expense-container text-light-on-expense-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link_off</span>
+            </span>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted block">State 3 • Invalid / Expired / Used</span>
+              <h2 id="reset-invalid-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reset link unavailable</h2>
+            </div>
+          </div>
+
+          <div class="p-md rounded bg-light-expense-container text-light-on-expense-container flex items-start gap-sm" role="alert">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              This password reset link is invalid, expired, or has already been used. Request a new link to reset your password.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm pt-md border-t border-light-divider">
+          <a href="#recover" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request new reset link</span>
+          </a>
+          <a href="#login" data-design-text-token="label-md" class="min-h-[44px] inline-flex items-center justify-center text-label-md text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus rounded">Return to sign in</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

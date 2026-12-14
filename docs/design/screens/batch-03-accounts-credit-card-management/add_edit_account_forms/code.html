@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add &amp; Edit Account Forms — Finventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-canvas': '#F7F8F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#EEF1EE',
+        'light-on-surface': '#1D241F',
+        'light-on-surface-muted': '#4B584F',
+        'light-divider': '#E0E5E1',
+        'light-outline': '#747E76',
+        'light-primary': '#355E49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EFE8',
+        'light-on-primary-container': '#1D3B2B',
+        'light-income': '#2F6046',
+        'light-income-container': '#E5F0E9',
+        'light-on-income-container': '#214733',
+        'light-expense': '#89504C',
+        'light-expense-container': '#F7EAE9',
+        'light-on-expense-container': '#6B3B38',
+        'light-destructive': '#9E3B36',
+        'light-on-destructive': '#FFFFFF',
+        'light-warning': '#7A571D',
+        'light-warning-container': '#F7F0E2',
+        'light-on-warning-container': '#5C4012',
+        'light-focus': '#2C654D',
+        'dark-canvas': '#141614',
+        'dark-surface': '#1D201E',
+        'dark-surface-subtle': '#262A27',
+        'dark-on-surface': '#EDF1EE',
+        'dark-on-surface-muted': '#B4C0B7',
+        'dark-divider': '#353D37',
+        'dark-outline': '#79877D',
+        'dark-primary': '#A6C7B0',
+        'dark-on-primary': '#17241C',
+        'dark-primary-container': '#25382C',
+        'dark-on-primary-container': '#C8E2D0',
+        'dark-income': '#A6C7B0',
+        'dark-income-container': '#22362A',
+        'dark-on-income-container': '#B8D6C1',
+        'dark-expense': '#E2A7A0',
+        'dark-expense-container': '#3B2624',
+        'dark-on-expense-container': '#F0C2BD',
+        'dark-destructive': '#E2928B',
+        'dark-on-destructive': '#2D1210',
+        'dark-warning': '#DEC088',
+        'dark-warning-container': '#362D1D',
+        'dark-on-warning-container': '#EDD6AA',
+        'dark-focus': '#9BCBAB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-canvas px-xl py-2xl flex flex-col gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full mx-auto flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-divider" style="max-width: 1160px;">
+      <div class="flex items-center gap-md">
+        <a href="#accounts" aria-label="Back to accounts" class="w-11 h-11 rounded border border-light-outline hover:bg-light-surface-subtle inline-flex items-center justify-center text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Add &amp; Edit Account</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Currency fixed to INR (₹) • No account numbers, card numbers, or credentials collected</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-start" style="max-width: 1160px;">
+
+      <!-- 1. Add / Edit Standard Account (with Default Cash Correction Note) -->
+      <section aria-labelledby="form-std-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted block">Form 1 • Standard Account / Edit</span>
+          <h2 id="form-std-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Account Details</h2>
+        </div>
+
+        <form action="#accounts" method="post" class="flex flex-col gap-md" novalidate>
+          <div class="flex flex-col gap-xs">
+            <label for="std-acct-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Account name</label>
+            <input id="std-acct-name" type="text" value="Primary Savings" required class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="std-acct-type" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Account type</label>
+              <select id="std-acct-type" disabled aria-describedby="std-type-lock" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface-muted cursor-not-allowed">
+                <option selected>Bank Account</option>
+                <option>Cash</option>
+                <option>Digital Wallet</option>
+                <option>Credit Card</option>
+              </select>
+              <span id="std-type-lock" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Locked once associated transactions exist.</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="std-acct-currency" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Currency</label>
+              <input id="std-acct-currency" type="text" value="INR (₹)" readonly class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface-subtle border border-light-divider text-body-md text-light-on-surface-muted">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="std-open-bal" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Opening balance (INR)</label>
+              <input id="std-open-bal" type="text" inputmode="decimal" value="1,50,000.00" aria-describedby="std-open-hint" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+              <span id="std-open-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Negative bank balances supported. Default Cash editable before transactions.</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="std-open-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Opening balance date</label>
+              <input id="std-open-date" type="date" value="2026-04-01" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="std-icon" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Icon (optional)</label>
+              <select id="std-icon" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option selected>Bank</option>
+                <option>Cash</option>
+                <option>Wallet</option>
+                <option>Savings</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="std-colour" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Accent colour (optional)</label>
+              <select id="std-colour" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option selected>Forest Green (Default)</option>
+                <option>Slate Neutral</option>
+                <option>Warm Amber</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-sm pt-md border-t border-light-divider">
+            <a href="#accounts" class="min-h-[44px] px-lg py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Account</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Add / Edit Credit Card -->
+      <section aria-labelledby="form-cc-heading" class="p-xl rounded-lg bg-light-surface border border-light-divider flex flex-col gap-lg">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted block">Form 2 • Credit Card Configuration</span>
+          <h2 id="form-cc-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Credit Card</h2>
+        </div>
+
+        <form action="#accounts" method="post" class="flex flex-col gap-md" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="cc-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Account name</label>
+              <input id="cc-name" type="text" value="Rewards Credit Card" required class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="cc-open-bal" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Opening balance (INR)</label>
+              <input id="cc-open-bal" type="text" inputmode="decimal" value="0.00" aria-describedby="cc-open-hint" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+              <span id="cc-open-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Supports overpayment (negative signed balance).</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="cc-open-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Opening balance date</label>
+              <input id="cc-open-date" type="date" required value="2026-04-01" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="cc-icon" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Icon (optional)</label>
+              <select id="cc-icon" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option selected>No custom icon</option>
+                <option>Credit Card</option>
+                <option>Cash</option>
+                <option>Wallet</option>
+                <option>Savings</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="cc-colour" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Accent colour (optional)</label>
+              <select id="cc-colour" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option selected>No custom colour</option>
+                <option>Forest Green</option>
+                <option>Slate Neutral</option>
+                <option>Warm Amber</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="cc-limit" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Credit limit (optional, INR)</label>
+            <input id="cc-limit" type="text" inputmode="decimal" value="1,00,000.00" aria-describedby="cc-limit-hint" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+            <span id="cc-limit-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Must be greater than ₹0.00 if configured. Leave blank for no limit.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="cc-cycle" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Billing cycle day (optional)</label>
+              <select id="cc-cycle" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option value="">Unconfigured</option>
+                <option selected>2nd of every month</option>
+                <option>1st of every month</option>
+                <option>15th of every month</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="cc-due" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Payment due day (optional)</label>
+              <select id="cc-due" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface border border-light-outline text-body-md text-light-on-surface focus:border-light-focus focus:outline-none focus:ring-2 focus:ring-light-focus">
+                <option value="">Unconfigured</option>
+                <option selected>22nd of every month</option>
+                <option>20th of every month</option>
+                <option>25th of every month</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Validation Example for Invalid Limit -->
+          <div class="p-md rounded bg-light-expense-container text-light-on-expense-container flex items-start gap-sm" role="alert">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-pretty">Validation rule: Credit limit cannot be ₹0.00 or negative. Clear the field to leave limit unconfigured.</p>
+          </div>
+
+          <div class="flex items-center justify-end gap-sm pt-md border-t border-light-divider">
+            <a href="#accounts" class="min-h-[44px] px-lg py-sm rounded bg-light-surface border border-light-outline text-light-on-surface inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Credit Card</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>
