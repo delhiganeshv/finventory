@@ -200,6 +200,12 @@ Phase 0 remains documentation-only. Browser-rendered accessibility, responsivene
 
 The Decision 03 refinement for [recurring projections across reporting periods](requirements/recurring-transactions.md#cross-period-recurring-projections) is resolved and approved. Actuals follow saved transaction dates. Expected amounts follow scheduled periods and use the recorded amount once fulfilled. Only eligible unresolved occurrences scheduled in the selected period contribute to remaining expected amounts. Earlier unresolved occurrences stay accessible through Needs Attention. Other deferred decisions retain their resolution stages.
 
+## Decision 10.6 — Recurring Transactions
+
+**Approved by the project owner on 14 December 2026.** Batch 6 covers the recurring overview, Needs Attention, upcoming occurrences, rule management, creation, editing, schedule previews, details and lifecycle actions. Approval includes confirmation, failure recovery, duplicate resolution, Occurrence History, Record Again, expected and remaining expected projections, in-app reminder preferences, application states and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-6--recurring-transactions) and [implementation considerations](../DESIGN.md#batch-6-implementation-considerations).
+
+[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to technical architecture. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

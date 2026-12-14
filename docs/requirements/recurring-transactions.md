@@ -4,6 +4,8 @@
 
 ## 03.7 Recurring Transactions
 
+[Decision 10.6](../DECISIONS.md#decision-106--recurring-transactions) approves the [Batch 6 designs](../../DESIGN.md#batch-6--recurring-transactions) for recurring rules, schedules, occurrence review and recovery, history, projections and in-app reminders. Apply the [implementation considerations](../../DESIGN.md#batch-6-implementation-considerations) alongside the existing [acceptance criteria](#acceptance-criteria) and [cross-period projection rules](#cross-period-recurring-projections).
+
 ### 03.7.1 Recurring Transaction Behaviour
 
 - Configure automatic recording or manual confirmation per rule, with manual confirmation as the default. Fixed amounts support either mode. Variable amounts require manual confirmation and may have an estimate.

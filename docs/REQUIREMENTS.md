@@ -29,7 +29,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Transactions](requirements/transactions.md) | 03.1, 03.2, 03.4, 03.5, [10.4 transaction entry and history](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Categories](requirements/categories.md) | 03.3, [10.4 category designs](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management), [10.4 transfers and refunds](../DESIGN.md#batch-4--transactions-and-categories) |
-| [Recurring transactions](requirements/recurring-transactions.md) | 03.7, [10.5.1 cross-period projections](requirements/recurring-transactions.md#cross-period-recurring-projections) |
+| [Recurring transactions](requirements/recurring-transactions.md) | 03.7, [10.5.1 cross-period projections](requirements/recurring-transactions.md#cross-period-recurring-projections), [10.6 recurring designs](../DESIGN.md#batch-6--recurring-transactions) |
 | [Statement imports](requirements/statement-imports.md) | 03.8 |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard), [10.5 Reports](../DESIGN.md#batch-5--budgets-and-reports), [10.5.1 final refinements](DECISIONS.md#decision-1051--final-reporting-refinements) |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved, [10.5 Budgets](../DESIGN.md#batch-5--budgets-and-reports) |
@@ -56,7 +56,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 
 ## Pending requirements and designs
 
-- Screen design approval for Google Stitch Batches 6–8, browser-rendered verification for Batches 1–5 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
+- Screen design approval for Google Stitch Batches 7–8, browser-rendered verification for Batches 1–6 and production accessibility verification. See the [pending design and accessibility work](../DESIGN.md#pending-screen-designs-and-accessibility-verification).
 - Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
 
 ### Deferred Decision 03 product refinements

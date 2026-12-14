@@ -195,7 +195,7 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 3. [Accounts and credit card management](#batch-3--accounts-and-credit-card-management).
 4. [Transactions and categories](#batch-4--transactions-and-categories).
 5. [Budgets and Reports](#batch-5--budgets-and-reports).
-6. Recurring transactions.
+6. [Recurring transactions](#batch-6--recurring-transactions).
 7. Statement imports.
 8. Settings and data management.
 
@@ -345,6 +345,34 @@ Apply the approved [budgets](docs/requirements/budgets.md), [reporting requireme
 | Narrow bars, abbreviated states and fixed layouts cannot demonstrate accessibility or parity. | Preserve every action across mobile, tablet and desktop in both appearances. Apply [accessibility and interaction states](#accessibility-and-interaction-states), including WCAG 2.2 AA, 44 × 44 px minimum primary targets, visible 2 px focus rings with 2 px offsets, 3:1 essential boundaries, non-colour cues, 200% text scaling and reduced motion. Distinguish loading, failure, empty results and zero. Hide financial data offline and require sign-in after expiry. |
 | The guide named absent files. The HTML loads Tailwind CSS, Google Fonts and Material Symbols. | The archived guide links to the actual files. Generated dependencies carry no production technology approval. |
 
+## Batch 6 — Recurring Transactions
+
+**Approved by the project owner on 14 December 2026.** [Decision 10.6](docs/DECISIONS.md#decision-106--recurring-transactions) covers eight static HTML references and the [responsive and appearance guide](docs/design/screens/batch-06-recurring-transactions/batch_6_recurring_transactions_guide.md). The examples use synthetic data. The [recurring requirements](docs/requirements/recurring-transactions.md) and [privacy rules](docs/PRIVACY.md#recurring-transactions-and-notifications) govern implementation.
+
+| Screen | Archived HTML |
+| --- | --- |
+| Overview, Needs Attention, Upcoming and rule management | [Mobile light](docs/design/screens/batch-06-recurring-transactions/recurring_overview_mobile_light/code.html) · [Desktop light](docs/design/screens/batch-06-recurring-transactions/recurring_overview_desktop_light/code.html) · [Desktop dark](docs/design/screens/batch-06-recurring-transactions/recurring_overview_desktop_dark/code.html) |
+| Creation, editing and schedule preview | [Reference](docs/design/screens/batch-06-recurring-transactions/create_edit_recurring_rule/code.html) |
+| Rule details, lifecycle and Occurrence History | [Reference](docs/design/screens/batch-06-recurring-transactions/rule_details_lifecycle_occurrence_history/code.html) |
+| Confirmation, failure recovery, duplicate resolution and Record Again | [Reference](docs/design/screens/batch-06-recurring-transactions/occurrence_confirmation_failure_duplicate_recovery/code.html) |
+| Expected and remaining expected amounts and in-app reminders | [Reference](docs/design/screens/batch-06-recurring-transactions/expected_projections_in_app_reminders/code.html) |
+| Application and dependency states | [Reference](docs/design/screens/batch-06-recurring-transactions/recurring_application_dependency_states/code.html) |
+
+### Batch 6 implementation considerations
+
+| Reference discrepancy | Required behaviour |
+| --- | --- |
+| Recovery screens contained masked account suffixes, presumed deleted transaction details and an investment example. | The archive uses synthetic account names and ordinary recurring expenses. Record Deleted stays in history and outside Needs Attention by default. Record Again requires manual confirmation, validation and duplicate checks. Reuse the occurrence without incrementing its count. Never store a hidden transaction copy or regenerate it automatically. [Retained occurrence fields](docs/requirements/recurring-transactions.md#deferred-decision-03-product-refinements) remain deferred to privacy and data design. |
+| The editor shows only a subset of conditional fields. | Derive Income or Expense from the category and support an optional subcategory. For Transfer replace the single account and category with distinct active source and destination accounts. Support applicable optional descriptions and payment methods. Default to Manual Confirmation and require it for variable amounts. Automatic recording creates Finventory records only and must never access banking services or initiate payments. |
+| The end-condition selector omits its dependent fields. | Default to no end. Show an inclusive end date on or after the start date or a positive integer occurrence count as selected. Apply [calendar anchors and intervals](docs/requirements/recurring-transactions.md#0373-frequency-and-scheduling-rules) in the configured financial timezone. Preview the next three dates or fewer when the rule ends earlier. Lock the start date once the first occurrence is due. |
+| The overview omits some search, filter and management controls, particularly on mobile and in dark mode. | Default to Needs Attention for unresolved items and otherwise Upcoming (next 30 days). Preserve All Rules and Occurrence History. Search names and descriptions. Filter by status, transaction type, account, category, frequency and recording mode. Sort by next date ascending with undated rules last, name, amount or creation date. History defaults to newest scheduled date first. |
+| Lifecycle and recovery examples show selected actions. | Preserve [rule management](docs/requirements/recurring-transactions.md#0375-editing-pausing-and-deletion), including creation from eligible transactions, editing, pausing, manual resumption, duplication, cancellation and confirmed deletion of unused rules only. Offer retention or explicit skipping of unresolved occurrences on cancellation. Correct pending or failed occurrences individually. Rule edits affect future occurrences only. Require explicit confirmation before skipping. |
+| Duplicate review omitted association. | Move an automatic match to Pending Confirmation. Offer association with an eligible existing transaction while preserving its source, confirmation of a separate legitimate transaction, or confirmed skipping. A transaction can fulfil only one occurrence. Apply the [approved matching rules](docs/requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching). |
+| Missing estimates appeared as zero or complete totals. | Mark missing variable estimates unavailable and affected projections incomplete. Under [Decision 10.5.1](docs/requirements/recurring-transactions.md#cross-period-recurring-projections), actuals follow saved dates and expected amounts follow scheduled periods. Count only eligible unresolved occurrences in that period as remaining. Keep earlier unresolved items accessible through Needs Attention. Never double-count or include unresolved projections in actual balances, income, expenses, budgets or net savings. |
+| Reminder controls show only optional preferences. | Notify in-app for required confirmation, automatic execution failure, automatic pause, rule completion, insufficient balance and exceeded credit limit. Upcoming reminders (1, 3 or 7 days ahead) and automatic recording success notices default off. Preserve authenticated access and prevent duplicate notices. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to [technical architecture](docs/requirements/recurring-transactions.md#deferred-decision-03-technical-design). |
+| The guide mislabelled Activity, used incorrect breakpoints and named absent files. The states sheet combined connectivity and session failures. | Preserve [navigation](#navigation-hierarchy) and full feature parity in both appearances on mobile below 640 px, tablet at 640–1023 px and desktop from 1024 px. Distinguish loading from retryable failure. Hide financial data offline and reconnect with a valid session. Clear temporary data and require sign-in after expiry. |
+| Some actions lack explicit target sizes or focus offsets. The HTML imports Tailwind CSS and Google-hosted fonts and icons. | Apply [accessibility requirements](#accessibility-and-interaction-states), including keyboard operation of tabs, forms, menus and dialogs, minimum 44 × 44 px primary targets, visible 2 px focus rings with 2 px offsets, 3:1 control boundaries and non-colour status cues. Generated dependencies carry no production technology approval. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -359,10 +387,11 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 6–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batches 7–8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 4 remain pending. Verify the [Batch 4 implementation considerations](#batch-4-implementation-considerations) against the existing feature acceptance criteria.
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 5 remain pending. Verify [budget and reporting behaviour](#batch-5-implementation-considerations) across appearances and viewports.
+- Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing for Batch 6 remain pending. Verify the [recurring acceptance criteria](docs/requirements/recurring-transactions.md#acceptance-criteria) across viewports and appearances.
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).
