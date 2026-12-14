@@ -2,6 +2,8 @@
 
 [Requirements index](../REQUIREMENTS.md)
 
+[Decision 10.4](../DECISIONS.md#decision-104--transactions-and-categories) approves the [Batch 4 designs](../../DESIGN.md#batch-4--transactions-and-categories) for category and subcategory selection, inline creation, management, colour and icon selection and dependency states. Apply the [implementation considerations](../../DESIGN.md#batch-4-implementation-considerations) alongside the requirements and acceptance criteria below.
+
 ## 03.3 Categories and Subcategories
 
 ### Hierarchy and attributes

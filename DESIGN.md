@@ -193,7 +193,7 @@ Use the existing Finventory Stitch project. Cover mobile, desktop, tablet adapta
 1. [Application shell, navigation and Dashboard](#batch-1--application-shell-navigation-and-dashboard).
 2. [Authentication and onboarding](#batch-2--authentication-and-onboarding).
 3. [Accounts and credit card management](#batch-3--accounts-and-credit-card-management).
-4. Transactions and categories.
+4. [Transactions and categories](#batch-4--transactions-and-categories).
 5. Budgets and Reports.
 6. Recurring transactions.
 7. Statement imports.
@@ -283,6 +283,39 @@ The primary Rewards Credit Card example has ₹12,000 remaining statement due an
 | The export includes a 36 px reconciliation action, missing focus offsets and divider borders on interactive account cards. The card details report 19% to assistive technology while showing 18.5%. | The archived example increases that action to 44 px, uses outlines on clickable account cards and reports 18.5% consistently. Enforce 44 × 44 px minimum primary targets, 2 px focus indicators with 2 px offsets and approved interactive control boundaries across screens and appearances. |
 | The guide lists workspace paths absent from the export. The HTML loads Tailwind CSS and Google-hosted fonts and icons. | The archived guide links to the extracted mockups. Keep generated dependencies and framework choices out of production technology decisions. |
 
+## Batch 4 — Transactions and Categories
+
+**Approved by the project owner on 14 December 2026.** [Decision 10.4](docs/DECISIONS.md#decision-104--transactions-and-categories) covers these synthetic screen references and the [responsive and appearance guide](docs/design/screens/batch-04-transactions-categories/batch_4_transactions_categories_guide.md). The export contained HTML and Markdown only.
+
+| Flow | Archived screens |
+| --- | --- |
+| Unified entry | [mobile](docs/design/screens/batch-04-transactions-categories/transaction_entry_mobile/code.html) · [desktop](docs/design/screens/batch-04-transactions-categories/transaction_entry_desktop/code.html) |
+| Category selection and inline creation | [reference](docs/design/screens/batch-04-transactions-categories/category_selector_inline_creation/code.html) |
+| History | [mobile, light](docs/design/screens/batch-04-transactions-categories/transaction_history_mobile_light/code.html) · [desktop, light](docs/design/screens/batch-04-transactions-categories/transaction_history_desktop_light/code.html) · [desktop, dark](docs/design/screens/batch-04-transactions-categories/transaction_history_desktop_dark/code.html) |
+| Search, filters and sorting | [reference](docs/design/screens/batch-04-transactions-categories/search_filters_sorting_mobile_sheet_desktop/code.html) |
+| Details, editing and duplication | [reference](docs/design/screens/batch-04-transactions-categories/transaction_details_edit_duplicate/code.html) |
+| Transfers, charges and reversals | [reference](docs/design/screens/batch-04-transactions-categories/transfer_linked_charge_reversal_flows/code.html) |
+| Refunds and linked expenses | [reference](docs/design/screens/batch-04-transactions-categories/refund_entry_linked_expense_details/code.html) |
+| Category management | [mobile](docs/design/screens/batch-04-transactions-categories/category_management_mobile/code.html) · [desktop](docs/design/screens/batch-04-transactions-categories/category_management_desktop/code.html) |
+| Colour and icon selection | [reference](docs/design/screens/batch-04-transactions-categories/category_editor_colour_icon_selection/code.html) |
+| Validation, confirmation and dependencies | [reference](docs/design/screens/batch-04-transactions-categories/transaction_category_validation_dependency_states/code.html) |
+
+### Batch 4 implementation considerations
+
+The [transaction](docs/requirements/transactions.md), [category](docs/requirements/categories.md), [reconciliation](docs/requirements/reconciliation.md) and [privacy](docs/PRIVACY.md) requirements take precedence over Stitch examples.
+
+| Reference discrepancy | Required behaviour |
+| --- | --- |
+| Mobile daily amounts mixed balance changes with expenses. Desktop tables repeat dates without daily summaries. | Group only chronological sorts by transaction date in the financial timezone. Show Daily Net Expenses for matching expenses including charges, less refunds on their own dates. Exclude income, transfer principal and balance adjustments. The corrected 14, 12, 10 and 1 December amounts are −₹500, ₹20, ₹3,000 and ₹0. Across six records, ₹85,000 income less ₹2,520 net expenses leaves ₹82,480 net savings. |
+| Dark history omits controls and payment methods. Filter and pagination examples show only part of the workflow. | Preserve all [Decision 03.5 capabilities](docs/requirements/transactions.md#035-transaction-history-search-and-filtering) in both appearances. Support date presets, month navigation, custom ranges, multi-keyword Unicode search, exact amounts and all filters for type, accounts, categories, subcategories, payment methods, amount range, entry source and archived records. Offer both date orders, both absolute amount orders, Category A–Z and Account A–Z. Use mobile Load More in groups of 25 and desktop pages of 25, 50 or 100. Apply sorting and summaries across all matches. Preserve return position and reset pagination on query changes. Require recent authentication for [CSV export of all matching records](docs/requirements/data-management.md#filtered-transaction-csv). |
+| History rows lack contextual menus. The deletion example gives a generic warning. | Provide labelled, keyboard-accessible mobile context menus and desktop row menus for eligible [transaction actions](docs/requirements/transactions.md#transaction-actions). Before destructive operations show affected records, amounts, accounts, category or operation and financial impact. Explain blocking dependencies and require explicit confirmation for permitted actions. Preserve linked refund navigation, inherited categories and cumulative refund limits. |
+| Transfer entry omits the charge category. Record Reversal stops at a button. | Require an Expense category for the separate linked charge on the transfer date. Provide full reversal entry and confirmation showing the original transfer, reversed account direction, date, amount, remaining reversible amount and balance effects. Validate partial and multiple reversals against the original total, block archived accounts until explicit restoration and save a new linked transfer. Respect reversal locks and charge retention, deletion and refund dependencies under [Decision 03.6](docs/requirements/reconciliation.md#0363-transfer-edge-cases-and-charges). |
+| The export allowed moving Groceries, deleting Transport and editing inherited types. The colour example shows only one reset. | The archive locks Groceries to Food & Dining because of its history, blocks Transport deletion while Fuel exists and shows inherited subcategory types. Apply all lifecycle checks. Reset parent colours to defaults and subcategory colours to inheritance. |
+| Some sidebars omit destinations. The guide used incorrect tablet limits. | Follow the full [navigation hierarchy](#navigation-hierarchy), including Recurring and Statement Imports. Use mobile below 640 px, tablet at 640–1023 px and desktop from 1024 px. |
+| The export conflated offline access with expired sessions. | Hide financial information offline and reconnect with a valid session. Preserve recoverable drafts only in temporary memory. Clear temporary financial data on logout or expiry and require reauthentication after expiry. |
+| Some controls use 36 or 40 px targets, lack focus offsets or rely on drag handles. | Enforce 44 × 44 px minimum primary targets, 2 px focus rings with 2 px offsets and outline boundaries with at least 3:1 contrast. Provide keyboard-accessible category and subcategory reordering without dragging. |
+| Generated HTML loads Tailwind CSS, Google Fonts and Material Symbols. | Treat these as reference dependencies only. Production technology decisions remain separate. |
+
 ## Stitch reference discrepancies
 
 The refined `finventory_design_system.md` token tables and eight `component_sheet_*/code.html` references are from `stitch_finventory_design_system_reference.zip`. The generated HTML is a non-production design reference. Its dependencies and example workflows carry no approval. Use the [requirements](docs/REQUIREMENTS.md) for feature scope and the [privacy policy](docs/PRIVACY.md) for data handling.
@@ -297,8 +330,9 @@ The refined `finventory_design_system.md` token tables and eight `component_shee
 
 ## Pending screen designs and accessibility verification
 
-- Obtain separate approval for Batches 4–8, covering mobile and desktop designs with tablet adaptation before implementation.
+- Obtain separate approval for Batches 5–8, covering mobile and desktop designs with tablet adaptation before implementation.
 - Browser-rendered accessibility, responsiveness and interaction testing for Batch 1 remain pending. Check contrast, keyboard focus, non-colour cues, touch targets, 200% text scaling, large INR amounts and reduced motion. Verify navigation, feature parity and metric-specific drill-down across viewports. Production accessibility compliance remains pending verification against the implemented application in Phase 2.
 - Browser-rendered accessibility, responsiveness, interaction and authentication security testing for Batch 2 remain pending. Follow the [Decision 06.1 and 06.2 acceptance criteria](docs/requirements/user-management.md#102-authentication-and-onboarding-screen-design).
 - Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 3 remain pending. Follow the [account requirements](docs/requirements/accounts.md) and [reconciliation acceptance criteria](docs/requirements/reconciliation.md#acceptance-criteria).
+- Browser-rendered accessibility, responsiveness, interaction and financial integrity testing for Batch 4 remain pending. Verify the [Batch 4 implementation considerations](#batch-4-implementation-considerations) against the existing feature acceptance criteria.
 - Feature requirements and technical decisions continue through the [decision log](docs/DECISIONS.md).

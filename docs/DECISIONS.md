@@ -182,6 +182,12 @@ Phase 0 remains documentation-only. Approved functional requirements, privacy po
 
 The [approved account requirements](requirements/accounts.md#approved-financial-account-requirements), [reconciliation and allocation rules](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases) and [privacy policy](PRIVACY.md) govern implementation. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
 
+## Decision 10.4 — Transactions and Categories
+
+**Approved by the project owner on 14 December 2026.** Batch 4 covers unified Income and Expense entry, category selection and inline creation, history with search, filters, sorting and pagination, transaction details, editing and duplication, transfers with linked charges and reversals, refunds and linked expenses, category and subcategory management, colour and icon selection, validation, confirmations and dependency states. Approval includes responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-4--transactions-and-categories) and [mandatory implementation considerations](../DESIGN.md#batch-4-implementation-considerations).
+
+Existing [transaction](requirements/transactions.md), [category](requirements/categories.md), [reconciliation](requirements/reconciliation.md) and [privacy](PRIVACY.md) requirements govern implementation. All deferred product and technical decisions retain their designated resolution stages. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction and financial integrity testing remain pending.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.
