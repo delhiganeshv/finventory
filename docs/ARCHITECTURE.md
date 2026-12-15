@@ -10,8 +10,8 @@ Finventory’s long-term vision is a **Personal Finance Manager**. The **Expense
 
 ### Application structure and quality
 
-- Build a client-rendered single-page application organised by feature. Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
-- Use Vue Router for navigation and Vue reactivity and composables for state management. Bundle dependencies locally and avoid external CDNs.
+- Build a client-rendered single-page application organised by [technical layer](IMPLEMENTATION.md#client-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
+- Use Vue Router for navigation and Vue reactivity and composables for state management. Centralise HTTP communication, session handling and reusable logic. Bundle dependencies locally and avoid external CDNs.
 - Use ESLint for code quality and JSDoc for critical function contracts. Validate financial inputs and relationships at runtime. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
 
 ### Design and interaction
@@ -44,15 +44,17 @@ Select compatible stable dependency versions during Phase 1, after explicit Phas
 
 ## Backend architecture
 
-[Decision 11.2](DECISIONS.md#decision-112--backend-architecture) is **Approved**. Build a single deployable Spring Boot application with Java 25 LTS. Organise this modular monolith into packages by feature. Use Maven with the Maven Wrapper for builds and Docker for deployment packaging. Avoid unnecessary abstraction layers and premature optimisation.
+[Decision 11.2](DECISIONS.md#decision-112--backend-architecture) is **Approved**. Build a single deployable Spring Boot application with Java 25 LTS. Organise the monolith as a [single Maven module with packages by layer](IMPLEMENTATION.md#server-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Maven with the Maven Wrapper for builds and Docker for deployment packaging. Avoid unnecessary abstraction layers and premature optimisation.
 
 ### API and database boundaries
 
 Route all financial operations from the Vue frontend through the Spring Boot REST API over HTTPS. The frontend must never access PostgreSQL directly. Keep database credentials exclusively on the server. Maintain independence from database and hosting providers where practical.
 
-- **Controllers** handle HTTP requests and responses with Spring MVC. Document the REST API with OpenAPI.
-- **Services** enforce business rules and coordinate database transactions. Use Java `BigDecimal` for monetary calculations and preserve the [approved INR input rules](requirements/transactions.md#032-transaction-fields-and-validation).
+- **Controllers** handle HTTP requests and responses with Spring MVC. Delegate business operations to services. Controllers must never access repositories directly. Document the REST API with OpenAPI.
+- **Services** own business logic, authorisation, financial integrity and transaction boundaries. Reuse services across workflows to keep one authoritative implementation of each business rule. Use Java `BigDecimal` for monetary calculations and preserve the [approved INR input rules](requirements/transactions.md#032-transaction-fields-and-validation).
 - **Repositories** handle persistence in PostgreSQL. Use database constraints alongside transactions to protect financial records and their relationships.
+
+Keep request and response DTOs separate from persistence entities. Start with manual DTO mapping. Avoid circular dependencies, unnecessary interfaces, generic abstractions and speculative packages.
 
 ### Security and financial integrity
 
@@ -109,19 +111,20 @@ Defer JWT-based authentication, external identity providers, Keycloak, OAuth soc
 
 ## Hosting and deployment
 
-[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Avoid Kubernetes, paid container registries, dedicated staging infrastructure and unnecessary cloud services.
+[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Require demonstrated need and explicit human approval for separate frontend hosting, Kubernetes, paid container registries, Terraform or Ansible.
 
 ### Application deployment
 
 - Keep Vue and Spring Boot sources independently organised. Use a multi-stage Docker build with ARM64-compatible images. Package the compiled Vue SPA with Spring Boot so it serves both the SPA and REST API under one HTTPS origin. Keep the deployment portable between OCI and Render.
 - Prefer Oracle Cloud Infrastructure (OCI) Always Free. Target an ARM64-compatible Ubuntu LTS VM with 1 OCPU and 4 GB RAM, subject to regional free-tier capacity. Use Docker Compose to manage containers and Caddy as the reverse proxy and HTTPS endpoint on the VM.
-- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
+- Reuse the intended production infrastructure for [synthetic pre-release validation](IMPLEMENTATION.md#environment-strategy) without permanent staging initially. Require [cleanup](OPERATIONS.md#pre-launch-cleanup) and Phase 3 launch authorisation before accepting real-user data.
+- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Production deployments require [manual project owner authorisation](IMPLEMENTATION.md#production-deployment-workflow). Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
 
 ### Availability and recovery
 
 OCI may reclaim idle instances and regional capacity may limit replacements. Plan for interruptions. After restarts or outages, [recover eligible missed occurrences](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) chronologically, including while users are logged out. Preserve original scheduled dates for automatic records and prevent duplicate or partial writes.
 
-Render Free is the fallback. Resolve its recurring execution, resource and privacy limitations before treating it as equivalent to OCI.
+Render Free is a conditional fallback. Verify recurring execution, backups, resource limits and privacy compatibility before treating it as equivalent to OCI.
 
 ### Operations and transactional email
 
@@ -341,12 +344,12 @@ Run Chromium desktop and mobile viewport checks on application pull requests. In
 Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by changed paths within workflows that report all required branch-protection checks. Ensure each required check reaches a conclusion even when its associated work does not apply.
 
 - Validate documentation and relevant links.
-- Compile the backend and run unit and integration tests.
+- Compile the backend and run unit and integration tests. Validate [Flyway migrations](IMPLEMENTATION.md#database-migration-sequencing) on fresh databases and relevant schema upgrades.
 - Run frontend ESLint, unit tests and production builds.
 - Run critical Playwright journeys and applicable browser and accessibility checks.
 - Apply the [Decision 11.10 security scans and workflow safeguards](#infrastructure-and-repository-safeguards). Build Docker images and scan them with Trivy.
 
-Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
+Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Require [project owner approval](IMPLEMENTATION.md#quality-gates) for production deployment. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
 
 Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
 
@@ -364,7 +367,7 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 
 - OCI home region, corresponding Neon database region and actual Always Free capacity.
 - Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
-- Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
+- Exact Ubuntu LTS and compatible container image versions, detailed deployment automation and infrastructure configuration.
 - Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
 - Detailed rate-limit implementation.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.

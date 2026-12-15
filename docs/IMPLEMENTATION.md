@@ -1,0 +1,506 @@
+# Phase 1 implementation plan
+
+This is the authoritative plan for the sequence, dependencies and milestone completion rules approved in [Decision 12.1](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure).
+
+## Development authorisation
+
+Under [Decision 12.6](DECISIONS.md#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval), Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. The merge closes Phase 0 and immediately authorises Phase 1 development, starting with M01. No implementation is authorised before the merge.
+
+After the merge, Codex may initialise approved frameworks, install approved dependencies, design physical schemas, create Flyway migrations, implement features, run automated tests, correct defects and perform routine refactoring within approved boundaries without repeated approval. Follow the [AI-agent access restrictions](../AGENTS.md#ai-agent-access) and use exclusively synthetic financial data for development and testing.
+
+Explicit human approval remains mandatory for unresolved or deferred product behaviour, changes to approved requirements or architecture, changes to privacy or security policies, paid infrastructure and scaling. The project owner must explicitly approve each pull request merge and production deployment.
+
+## Delivery approach
+
+Follow dependencies and measure progress by completed milestones without fixed calendar deadlines. Split each milestone into small, focused tasks and pull requests. Deliver each increment end to end across the database, backend, frontend and automated tests as applicable. Introduce version-controlled [Flyway migrations](ARCHITECTURE.md#database-and-data-access) alongside the features that need them.
+
+- From M01, run [automated tests and CI checks](ARCHITECTURE.md#testing-and-development-workflows) continuously and collect [competition evidence](../AGENTS.md#competition-evidence) outside the public repository. Use exclusively synthetic financial data throughout development, testing and evidence collection.
+- Apply [security controls](ARCHITECTURE.md#security-and-privacy-enforcement) and [privacy policies](PRIVACY.md) from the first increment. Enforce ownership, workspace isolation and [deletion rules](requirements/data-management.md#individual-record-deletion) as each feature is introduced, including the [durable deletion workflow](ARCHITECTURE.md#durable-deletion-workflow) where applicable.
+- Validate [infrastructure feasibility](OPERATIONS.md#free-tier-planning-reference) early in Phase 1. Check capacity, costs and recovery assumptions. Provision services when a dependency requires them, even before M11. Obtain explicit human approval for paid services or scaling.
+
+## Milestones
+
+The [roadmap](ROADMAP.md#phase-1-delivery-groups) groups the milestones by outcome. The [feature modules](REQUIREMENTS.md#feature-requirements) define detailed behaviour and acceptance criteria.
+
+| ID | Milestone | Dependencies and integration |
+| --- | --- | --- |
+| M01 | Repository initialisation, development environment and CI | Establish the [development environment](ARCHITECTURE.md#development-environment) and CI so each subsequent increment can be built and tested. |
+| M02 | Design system, application shell, navigation and PWA foundations | Implement the [approved navigation](../DESIGN.md#approved-screen-inventory-and-navigation-plan) and Dashboard shell. Apply [PWA caching restrictions](ARCHITECTURE.md#installation-caching-and-session-privacy) from the outset. |
+| M03 | Authentication, onboarding, user preferences and workspace isolation | Introduce the minimum account, category and subcategory schemas needed to provision the default Cash account, categories and preferences atomically after verification. Test [safe retries and workspace isolation](requirements/user-management.md#provisioning-integrity). |
+| M04 | Financial accounts, categories and subcategories | Extend the M03 defaults with [account](requirements/accounts.md) and [category](requirements/categories.md) management and lifecycle rules. |
+| M05 | Core transactions, history, search and financial calculations | Use M04 accounts and categories for [manual entry and history](requirements/transactions.md). Start integrating [authoritative financial results](ARCHITECTURE.md#financial-calculation-architecture) into the Dashboard. |
+| M06 | Transfers, refunds, reconciliation and credit card billing | Extend M05 calculations and Dashboard totals with [linked transaction and billing rules](requirements/reconciliation.md). Verify recalculation after edits and deletions. |
+| M07 | Recurring transactions and scheduled processing | Reuse transaction validation and calculations for [scheduled execution and recovery](ARCHITECTURE.md#recurring-transaction-execution). Check duplicate prevention and distinguish actual from expected amounts. |
+| M08 | Budgets, dashboard and financial reports | Complete the Dashboard and integrate [budget utilisation](requirements/budgets.md) and [reports](requirements/dashboard-reporting.md) with the preceding calculations and transaction drill-downs. |
+| M09 | Statement imports, duplicate detection and rollback | Match against established manual, linked and recurring records on device. Submit only explicitly approved, sanitised records for server revalidation. Verify [rollback](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback) and recalculation across features. |
+| M10 | Settings, complete data export and permanent deletion | Complete [Settings](requirements/user-management.md#063-user-settings) and integrate [exports and permanent user account deletion](requirements/data-management.md) across the workspace, including import history. |
+| M11 | Infrastructure, encrypted backups, recovery and monitoring | Complete the [operational setup](OPERATIONS.md). Exercise encrypted backup, restoration, deletion replay, isolation checks and monitoring with synthetic data. |
+| M12 | Application integration and Phase 1 completion | Check integrated journeys and financial integrity across features against the [Phase 1 completion criteria](#phase-1-completion-criteria). [Phase 2 release validation](ROADMAP.md#development-and-release-verification) remains separate. |
+
+## Repository structure
+
+[Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) defines the intended Phase 1 layout. Create directories and configuration files only when needed. Keep the root npm configuration limited to cross-application testing and convenience scripts.
+
+```text
+finventory/
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml
+│   │   ├── client.yml
+│   │   ├── server.yml
+│   │   ├── e2e.yml
+│   │   └── release.yml
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── CODEOWNERS
+│   └── dependabot.yml
+├── client/
+├── server/
+├── infra/
+│   ├── caddy/Caddyfile
+│   ├── compose.prod.yml
+│   └── env/.env.example
+├── scripts/
+├── tests/
+│   ├── e2e/
+│   │   ├── specs/
+│   │   ├── pages/
+│   │   ├── support/
+│   │   └── playwright.config.js
+│   └── fixtures/
+│       ├── data/
+│       └── files/
+├── docs/
+├── compose.yml
+├── package.json
+├── package-lock.json
+├── .env.example
+├── .gitignore
+├── .editorconfig
+├── AGENTS.md
+├── DESIGN.md
+└── README.md
+```
+
+### Client organisation
+
+Group Vue files by technical responsibility. Add functional subdirectories only within layers as needed. Centralise HTTP communication, session handling and reusable logic. Follow the [frontend architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) for JavaScript, Vue reactivity and composables without Pinia, Bootstrap SCSS and approved design tokens. Process statements on device. The server remains authoritative for financial calculations and business validation.
+
+```text
+client/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── composables/
+│   ├── views/
+│   ├── layouts/
+│   ├── router/
+│   ├── services/
+│   ├── styles/
+│   ├── constants/
+│   ├── utils/
+│   ├── workers/
+│   ├── App.vue
+│   └── main.js
+├── tests/
+│   ├── unit/
+│   └── setup.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── vitest.config.js
+├── eslint.config.js
+└── Dockerfile
+```
+
+### Server organisation
+
+Use a layered Spring Boot monolith in one Maven module. Follow the [controller, service and repository boundaries](ARCHITECTURE.md#api-and-database-boundaries). Mirror the applicable packages in tests. The tree uses `<base-package>` as a placeholder.
+
+```text
+server/
+├── src/
+│   ├── main/
+│   │   ├── java/<base-package>/
+│   │   │   ├── FinventoryApplication.java
+│   │   │   ├── config/
+│   │   │   ├── controller/
+│   │   │   ├── service/
+│   │   │   ├── repository/
+│   │   │   ├── model/
+│   │   │   │   ├── entity/
+│   │   │   │   └── enums/
+│   │   │   ├── dto/
+│   │   │   │   ├── request/
+│   │   │   │   └── response/
+│   │   │   ├── mapper/
+│   │   │   ├── security/
+│   │   │   ├── validation/
+│   │   │   ├── scheduler/
+│   │   │   ├── exception/
+│   │   │   └── util/
+│   │   └── resources/
+│   │       ├── application.yml
+│   │       ├── application-dev.yml
+│   │       ├── application-prod.yml
+│   │       └── db/migration/
+│   └── test/
+│       ├── java/<base-package>/
+│       └── resources/application-test.yml
+├── .mvn/
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── Dockerfile
+```
+
+## M01 application initialisation
+
+After development approval, establish the [development environment](ARCHITECTURE.md#development-environment) in M01.
+
+1. Initialise Vue 3 with Vite, JavaScript, Vue Router, Bootstrap and SCSS. Initialise Spring Boot with Java 25 LTS and the Maven Wrapper.
+2. Configure local PostgreSQL with Docker Compose, Flyway and Hibernate schema validation.
+3. Set up ESLint, JUnit, Testcontainers, Vitest, Playwright and GitHub Actions for continuous checks.
+
+Verify dependency compatibility and security patches, pin supported runtime versions and commit dependency lockfiles. Install feature-specific dependencies only when needed.
+
+### Development and deployment
+
+- **Local development.** Run Vite and Spring Boot natively with PostgreSQL in Docker.
+- **Containerised development.** Run the full application stack through Docker Compose.
+- **Production.** Follow the [approved deployment](ARCHITECTURE.md#application-deployment). Caddy proxies HTTPS requests to Spring Boot, which serves the compiled Vue application and API and connects to Neon PostgreSQL. Defer dedicated staging infrastructure.
+
+Keep real credentials outside Git and inaccessible to AI agents. Use exclusively synthetic financial data in development and testing.
+
+### GitHub Actions
+
+Use `ci.yml` for central orchestration, `client.yml` and `server.yml` for their respective checks, `e2e.yml` for end-to-end checks and `release.yml` for release automation. Reuse workflows where practical. Filter work by path within workflows so every [required branch-protection check](ARCHITECTURE.md#mandatory-ci-checks) reaches a conclusion.
+
+## Database migration sequencing
+
+| Milestone | Migration scope |
+|---|---|
+| M01 | Flyway configuration and validation |
+| M02 | No financial schema changes |
+| M03 | Users, preferences, sessions, authentication tokens, rate limits and minimum onboarding account/category structures |
+| M04 | Complete accounts, categories and subcategories |
+| M05 | Core transactions and constraints |
+| M06 | Linked transaction relationships, credit card statements and allocations |
+| M07 | Recurring rules, occurrences and notifications |
+| M08 | Budgets and budget periods |
+| M09 | Import batches, transaction links and categorisation rules |
+| M10 | Remaining data management and deletion registry requirements |
+| M11–M12 | Necessary operational and integration corrections |
+
+Introduce deletion registry structures and financial integrity safeguards earlier whenever a dependency requires them. Define physical schemas, columns, indexes and exact migration versions during Phase 1.
+
+- Use sequential, descriptively named Flyway migrations in `server/src/main/resources/db/migration/`. Never edit a merged migration. Apply corrections in subsequent migrations.
+- Keep separate restricted migration and runtime database roles. Enable Hibernate schema validation and disable automatic schema creation and modification under the [database controls](ARCHITECTURE.md#schema-and-connection-management).
+- Test fresh database creation and relevant schema upgrades. Keep synthetic fixtures separate from production migrations.
+
+## Shared application foundations
+
+[Decision 12.3](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) introduces shared functionality progressively within the [layered client and server structure](#repository-structure). Define API contracts alongside each feature. Reuse existing components, services and utilities. Avoid speculative abstractions, unnecessary dependencies and internal frameworks.
+
+### Client foundations
+
+| Foundation | Milestone |
+|---|---|
+| Bootstrap and SCSS customisation | M01–M02 |
+| Design tokens, typography and themes | M02 |
+| Responsive layouts and navigation | M02 |
+| Reusable UI components | M02 onwards |
+| Loading, empty, error and offline states | M02 |
+| PWA manifest and safe asset caching | M02 |
+| Centralised API communication | M03 |
+| Authentication state and route guards | M03 |
+| Currency, date and financial formatting | M03–M05 |
+| Reusable financial input components | M04–M05 |
+| Charts and reporting components | M08 |
+| Web Workers and statement processing | M09 |
+
+### Server foundations
+
+| Foundation | Milestone |
+|---|---|
+| Environment configuration and database connectivity | M01 |
+| Flyway migration management | M01 |
+| Consistent API error responses | M03 |
+| Authentication and session management | M03 |
+| User ownership and authorisation | M03 |
+| Input validation and sanitisation | M03 onwards |
+| Financial precision and date utilities | M04–M05 |
+| Workspace locking and atomic mutations | M04–M05 |
+| Shared financial calculation logic | M05–M06 |
+| Scheduling infrastructure | M07 |
+| Export and durable deletion mechanisms | As required, complete by M10 |
+
+### M03 authentication and workspace provisioning
+
+Use this general implementation order and add tests throughout.
+
+1. User schema and authentication configuration.
+2. Registration and email verification.
+3. Login, logout and session management.
+4. Password recovery and reset.
+5. Terms and Privacy Policy acceptance.
+6. Atomic workspace provisioning.
+7. Onboarding and welcome guidance.
+8. Authentication guards and workspace isolation.
+9. Security and integration verification.
+
+Enforce [authentication, authorisation and activation rules](requirements/user-management.md#061-authentication-and-session-management) from the first relevant endpoint. Require both policy acceptances before activation. Only after activation and email verification may automatic provisioning begin. Create the [approved workspace defaults](requirements/user-management.md#default-workspace) once, atomically. Keep partial workspaces inaccessible and [retries safe](requirements/user-management.md#provisioning-integrity), including during concurrent logins. Apply [session security and privacy](PRIVACY.md#authentication-and-session-privacy) throughout.
+
+Mock email delivery for routine development and tests. Validate Brevo integration separately with controlled test accounts.
+
+### Shared financial responsibilities
+
+Maintain one authoritative implementation of each financial rule across [dependent workflows](REQUIREMENTS.md#cross-feature-dependencies). Share transaction validation and persistence, account balance calculations, category eligibility, income and net expense calculations, transaction filtering, financial period calculations, credit card allocation, financial text sanitisation and dependency-aware deletion. These responsibilities can share service classes.
+
+- Keep [authoritative calculations](ARCHITECTURE.md#financial-calculation-architecture) in Java and PostgreSQL with exact monetary precision. Use approved temporary on-device previews for financial results.
+- Use the [per-user workspace write lock and atomic mutations](ARCHITECTURE.md#integrity-and-concurrent-writes). Refetch affected client data after successful financial mutations. Avoid redundant financial summary tables and duplicated client state.
+- Verify independent JavaScript and Java [financial text sanitisation](PRIVACY.md#financial-text-validation) against shared synthetic fixtures. Keep [statement processing on device](PRIVACY.md#statement-import-privacy).
+
+## Google Stitch integration
+
+| Approved design batch | Implementation milestone |
+|---|---|
+| [Batch 1 — Shell, Navigation and Dashboard](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) | M02, M05–M08 |
+| [Batch 2 — Authentication and Onboarding](../DESIGN.md#batch-2--authentication-and-onboarding) | M03 |
+| [Batch 3 — Accounts and Credit Cards](../DESIGN.md#batch-3--accounts-and-credit-card-management) | M04, M06 |
+| [Batch 4 — Transactions and Categories](../DESIGN.md#batch-4--transactions-and-categories) | M04–M06 |
+| [Batch 5 — Budgets and Reports](../DESIGN.md#batch-5--budgets-and-reports) | M08 |
+| [Batch 6 — Recurring Transactions](../DESIGN.md#batch-6--recurring-transactions) | M07 |
+| [Batch 7 — Statement Imports](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection) | M09 |
+| [Batch 8 — Settings and Data Management](../DESIGN.md#batch-8--settings-and-data-management) | M03 onwards, completed in M10 |
+
+When sources differ, apply them in descending order of precedence.
+
+1. Approved functional, financial integrity, security and privacy requirements.
+2. [DESIGN.md](../DESIGN.md) and approved design decisions.
+3. Approved batch-specific adaptation guides.
+4. Archived Stitch-generated HTML and screenshots.
+
+Use generated HTML only as a visual reference. Recreate the approved designs in Vue, Bootstrap and SCSS. Exclude Stitch-generated code, its dependencies and frameworks, and any unapproved workflows from production. Regenerate Stitch designs only when a material design change requires it.
+
+For each screen, load the relevant requirements and archived references. Reuse components where practical, implement responsive layouts and approved interactions, and connect API operations and application states. Keep non-functional actions hidden from real users.
+
+Verify [browser-rendered behaviour](ARCHITECTURE.md#browser-and-accessibility-verification) during each milestone. Check each screen for accessibility and appearance modes, giving mobile, tablet and desktop equal priority. Use exclusively synthetic data for development and testing. Collect representative synthetic screenshots as [competition evidence](../AGENTS.md#competition-evidence) outside the public repository.
+
+## Open requirements and approvals
+
+Resolve these topics through targeted discussions at the checkpoints below. Preserve the existing [pending requirements](REQUIREMENTS.md#pending-requirements-and-designs) and [technical validation obligations](ARCHITECTURE.md#pending-decisions). Avoid repeating comprehensive requirements or architecture reviews.
+
+| Pending topic | Resolution checkpoint |
+|---|---|
+| Categorisation rule lifecycle dependencies | Before M04, revisit as necessary in M09 |
+| Same-day credit card allocation ordering | Before M06 |
+| Refund allocation after historical changes | Before M06 |
+| Retained recurring occurrence fields after deletion | Before M07 |
+| Recurring associations during imports | Before M09 |
+| Concurrent import duplicate handling | Before M09 |
+| Initial supported institutions and PDF layouts | Before M09 |
+| Transfer charges during import rollback | Before M09 |
+| Exact export schemas and memory limits | Before affected export implementation |
+| Deletion registry and recovery specifications | Before dependent implementation |
+
+See the [shared Decision 03 questions](REQUIREMENTS.md#deferred-decision-03-product-refinements), [refund allocation](requirements/reconciliation.md#deferred-decision-03-product-refinements), [recurring occurrence retention](requirements/recurring-transactions.md#deferred-decision-03-product-refinements), [statement import refinements](requirements/statement-imports.md#deferred-decision-03-product-refinements) and [export and recovery prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
+
+Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour under the [development authorisation rules](#development-authorisation).
+
+## Quality gates
+
+[Decision 12.4](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) applies three gates throughout Phase 1.
+
+| Gate | Required verification |
+|---|---|
+| Task completion | Implementation, applicable tests, linting, build and self-review |
+| PR merge | Mandatory CI checks, security scans, human review and approval |
+| Milestone completion | Integrated functionality, acceptance criteria, responsive verification, documentation and representative evidence |
+
+Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) continuously. Prioritise financial integrity, security, privacy and critical journeys. Add regression tests for confirmed defects where practical. Mock external services in routine tests. Use only synthetic data, excluding all production-derived records, even anonymised ones.
+
+- Use JUnit and Mockito for backend unit tests, Testcontainers with PostgreSQL for database integration, and MockMvc and Spring Security Test for APIs and security.
+- Use Vitest and Vue Test Utils for frontend tests, Playwright for critical journeys, and axe-core plus manual checks for [accessibility](ARCHITECTURE.md#browser-and-accessibility-verification). Exercise backup and restoration with synthetic data.
+- Use JaCoCo and Vitest V8 reports to identify gaps. Coverage percentages are informational and carry no arbitrary thresholds.
+
+Before merging into `main`, require human review, explicit project owner approval and passing [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). These cover documentation and links, backend compilation, unit and integration tests, migration validation, frontend linting, tests and builds, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
+
+[Phase 2 release-readiness validation and Phase 3 production deployment](ROADMAP.md#development-and-release-verification) remain separate. Production deployment requires project owner approval. Unresolved critical or high-severity security findings block real-user releases.
+
+## Codex workflow
+
+### Tasks and branches
+
+Immediately before each milestone begins, define its detailed tasks and create the corresponding GitHub Issues. Give each task an identifier of the form `M<milestone-number>-T<task-number>`, for example `M04-T01`. Keep tasks small, coherent and independently reviewable. Deliver related database, server, client and test changes together. Avoid speculative backlogs, oversized pull requests and unnecessary splits.
+
+Follow the [Git workflow](../AGENTS.md#git-workflow). Example branch names include the following.
+
+- `feature/m04-t01-account-management`
+- `feature/m04-t02-account-lifecycle`
+- `fix/m04-account-validation`
+- `chore/m01-development-environment`
+- `refactor/shared-financial-calculations`
+
+### Responsibilities and environments
+
+- ChatGPT and the project owner work together on product decisions, architecture, milestone planning and task decomposition. The project owner approves material decisions, PR merges and production deployments.
+- Codex handles approved implementation, automated tests, documentation and initial code review within the [approval boundaries](#open-requirements-and-approvals).
+- Google Stitch supplies [approved visual references](#google-stitch-integration). Local Codex and the project owner verify the rendered UI in a browser.
+
+| Activity | Preferred environment |
+|---|---|
+| Documentation | Local or cloud |
+| Backend implementation | Local or cloud |
+| Frontend implementation | Local preferred |
+| Visual verification | Local |
+| PostgreSQL integration testing | Local or GitHub Actions, cloud if supported |
+| Full-stack Playwright testing | Local or GitHub Actions |
+| Source code security review | Local or cloud |
+| Infrastructure configuration | Local or cloud without real credentials |
+| Production operations | Authorised human or restricted deployment automation |
+
+Verify environment capabilities before testing. Report unsupported or unexecuted checks and explain why they did not run. Never count them as passed. Apply the [AI-agent access restrictions](../AGENTS.md#ai-agent-access) in every environment.
+
+### Context and task prompts
+
+Follow the [three stages of context loading](../AGENTS.md#load-project-context-in-stages). Start with mandatory project context, then read the task-specific plan, requirements, decisions and dependencies. Load only the technical references, code and tests needed for the task. Keep common policies in `AGENTS.md`.
+
+Use these fields in order for each implementation handoff.
+
+1. Task ID
+2. Milestone
+3. Objective
+4. Approved requirement references
+5. Implementation scope
+6. Acceptance criteria
+7. Out-of-scope items
+8. Expected validation
+9. Documentation updates
+
+## Progress tracking
+
+| Area | Source |
+|---|---|
+| Requirements | docs/requirements/ |
+| Decisions | docs/DECISIONS.md |
+| Milestone plan | docs/IMPLEMENTATION.md |
+| Development status | docs/STATUS.md |
+| Implementation tasks | GitHub Issues |
+| Code changes | GitHub Pull Requests |
+| Automated verification | GitHub Actions |
+| Competition evidence | Separate local evidence folder |
+
+GitHub Projects is optional. Introduce another project management platform only if a demonstrated need arises.
+
+## Competition evidence
+
+From M01, collect representative evidence continuously in a separate local folder outside the public repository. Use this recommended layout.
+
+```text
+finventory-evidence/
+├── 00-project-overview/
+├── 01-planning-and-decisions/
+├── 02-design-and-stitch/
+├── 03-architecture/
+├── 04-implementation/
+│   ├── M01/
+│   ├── M02/
+│   └── ...
+├── 05-testing-and-quality/
+├── 06-bug-fixes-and-reviews/
+├── 07-deployment/
+├── 08-final-demonstration/
+└── EVIDENCE_INDEX.md
+```
+
+- Retain approved decisions, representative handoff prompts, changes in architecture and design, implementation summaries, commit and PR references, significant AI-assisted fixes and reviews.
+- Capture available Codex task links and local and cloud session references before access expires. Record actual model names where known. Never invent missing model information or task references.
+- Save representative test results and synthetic UI screenshots. Copy selected CI artifacts separately before the initial seven-day retention period expires.
+
+Record each item in `EVIDENCE_INDEX.md` using these fields.
+
+| Evidence ID | Milestone | AI tool | Model (if known) | Task reference | PR reference | Evidence file |
+| --- | --- | --- | --- | --- | --- | --- |
+
+Before publication, check all evidence for credentials, sensitive information and [privacy violations](PRIVACY.md#public-repository-safeguards). The official competition requirements determine the final submission format.
+
+## Infrastructure provisioning sequence
+
+[Decision 12.5](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) calls for local development first in Phase 1. Check feasibility in M01 and provision each cloud service only when its dependency arises. Follow the [provider and access checks](OPERATIONS.md#provisioning-and-access) before provisioning.
+
+| Infrastructure | Provisioning milestone |
+|---|---|
+| Local PostgreSQL and Docker Compose | M01 |
+| GitHub Actions | M01 |
+| OCI account, region and capacity verification | M01 |
+| Neon account and regional compatibility verification | M01 |
+| Brevo transactional email | M03 |
+| OCI Object Storage | Before dependent deletion implementation |
+| OCI VM | Early feasibility verification, provision when required |
+| Neon PostgreSQL | When cloud deployment validation begins |
+| Caddy and HTTPS | Alongside cloud deployment |
+| Healthchecks.io | M07 onwards |
+| Encrypted backup automation | M11 |
+| OCI Monitoring and Notifications | Alongside cloud deployment |
+| Complete recovery verification | M11–M12 |
+
+Implement the [durable deletion safeguards](ARCHITECTURE.md#durable-deletion-workflow), including the independent registry, before any destructive financial operation that depends on them. Backup automation follows in M11.
+
+### Environment strategy
+
+Use exclusively synthetic data for local development, Codex cloud, GitHub Actions and controlled pre-release validation on the intended production infrastructure. Start without a permanent staging environment. Complete the [pre-launch cleanup](OPERATIONS.md#pre-launch-cleanup) and verify a clean environment before launch. Allow approved user financial records in production only after the project owner authorises the Phase 3 launch.
+
+### Production deployment workflow
+
+Use GitHub Actions for [manually authorised deployment](ARCHITECTURE.md#application-deployment).
+
+1. Verify that all [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) passed for the release commit.
+2. Confirm that reviewed and approved changes have merged into `main`.
+3. Build and scan the ARM64-compatible application image.
+4. Identify the release by commit SHA and immutable image reference.
+5. Obtain manual production deployment authorisation from the project owner for that release.
+6. Apply required Flyway migrations with restricted migration credentials.
+7. Deploy the identified image through Docker Compose.
+8. Verify application health and run essential smoke tests.
+
+On failure, follow the [deployment recovery procedure](OPERATIONS.md#recovery-runbooks). Never reverse database migrations automatically.
+
+### Operational readiness
+
+Complete operational implementation and synthetic recovery verification across M11–M12. Verify each of the following.
+
+- Reproduce the infrastructure from documented configuration. Verify HTTPS, restricted network access, database permissions and separate migration and runtime roles.
+- Exercise deployment and application recovery, scheduled execution and missed-job recovery without duplicate writes.
+- Use the [synthetic recovery exercises](OPERATIONS.md#backup-and-recovery-verification) to verify encrypted backup creation, upload, retention, restoration, deletion replay, financial integrity and user isolation.
+- Test [monitoring and failure notifications](OPERATIONS.md#monitoring-and-alert-privacy), including independent detection of missed jobs and delivery to the project owner.
+- Verify provider costs, privacy compatibility and isolation of credentials and recovery keys from AI agents. Check operational documentation and recovery runbooks against the exercises.
+
+[Phase 2](ROADMAP.md#development-and-release-verification) still requires formal release-readiness verification, including security, privacy, financial integrity and [recovery release prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
+
+## Milestone completion
+
+Mark a milestone complete only when all applicable conditions are met.
+
+- The increment satisfies approved requirements and acceptance criteria, including financial integrity.
+- Required migrations are applied and verified, and the UI is integrated with the backend and data model.
+- Automated tests and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Security, privacy and accessibility checks are complete. Verify responsive behaviour on mobile, tablet and desktop.
+- Affected documentation is current and representative competition evidence is collected.
+- All pull requests for the milestone have been reviewed and merged into `main`.
+
+## Phase 1 completion criteria
+
+Phase 1 is complete only when all of the following conditions hold.
+
+- **Delivery.** All [milestones M01–M12](#milestones) meet the [milestone completion rules](#milestone-completion). All [Essential MVP functionality](REQUIREMENTS.md#requirement-classifications) is implemented. All milestone pull requests have been reviewed and merged into `main`.
+- **Financial integrity.** Required database migrations and integrity constraints are implemented and tested. Financial calculations and transaction relationships are verified.
+- **Access and privacy.** Authentication, session management and workspace isolation are implemented. All [privacy policies](PRIVACY.md), including on-device statement processing, are enforced. Financial data export and permanent deletion are implemented and tested.
+- **User experience.** All [eight approved Stitch batches](#google-stitch-integration) are implemented and browser-tested. Mobile, tablet and desktop experiences are supported.
+- **Operations.** The approved deployment infrastructure is configured. [Synthetic backup restoration and deletion replay exercises](OPERATIONS.md#backup-and-recovery-verification) are complete.
+- **Verification and records.** All applicable [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Requirements, architecture and operational documentation are current. Representative [competition evidence](#competition-evidence) has been collected.
+
+Unresolved defects or requirements affecting Essential functionality, financial integrity, security or privacy block completion. Document the justification for deferring any non-essential refinement and obtain human approval where required.
+
+Completing Phase 1 finishes development. Production readiness still requires validation. [Phase 2](ROADMAP.md#development-and-release-verification) requires formal integrated security, performance, accessibility, privacy and disaster recovery validation. Prohibit real-user access until all release prerequisites are satisfied and the project owner authorises the Phase 3 launch.

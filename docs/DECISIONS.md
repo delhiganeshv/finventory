@@ -246,9 +246,13 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 **Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
 
+**Amended by [Decision 12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing).** The project owner replaced the original feature-based frontend organisation with a layer-based Vue application.
+
 ## Decision 11.2 — Backend Architecture
 
 **Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
+
+**Amended by [Decision 12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing).** The project owner replaced the original package-by-feature backend organisation with packages by layer in a single Maven module.
 
 ## Decision 11.3 — Database and Data Access
 
@@ -298,7 +302,39 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 **Approved by the project owner on 15 December 2026.** Maintain the ₹0 monthly infrastructure target and require explicit human approval for paid services or scaling. Follow the [operational architecture](ARCHITECTURE.md#operational-costs-monitoring-and-maintenance) and [cost, monitoring, maintenance and recovery procedures](OPERATIONS.md).
 
-All thirteen technical architecture decisions (11.1–11.13) are approved. [Implementation planning and explicit Phase 0 closure](ROADMAP.md#remaining-phase-0-milestones) remain outstanding. Operational compliance requires implementation and verification.
+All thirteen technical architecture decisions (11.1–11.13) are approved. Operational compliance requires implementation and verification.
+
+## Decision 12.1 — Implementation Sequence and Milestone Structure
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 implementation plan](IMPLEMENTATION.md), including milestones M01–M12, the [five delivery groups](ROADMAP.md#phase-1-delivery-groups), dependencies and milestone completion rules. Deliver small, focused end-to-end increments in dependency order without fixed calendar deadlines. Test continuously, enforce security and privacy throughout and collect competition evidence from M01.
+
+Phase 0 remains documentation-only. Existing human approval requirements remain in force. [Decision 12.6](#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval) defines when closure and development authorisation take effect.
+
+## Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing
+
+**Approved by the project owner on 15 December 2026.** Follow the [Phase 1 repository structure](IMPLEMENTATION.md#repository-structure), [M01 initialisation, development, deployment and CI/CD plan](IMPLEMENTATION.md#m01-application-initialisation) and [Flyway migration sequence](IMPLEMENTATION.md#database-migration-sequencing).
+
+The project owner explicitly approved the layer-based organisation amendments to [Decision 11.1](#decision-111--frontend-framework-and-pwa-architecture) and [Decision 11.2](#decision-112--backend-architecture). All other architecture, technology, privacy and financial integrity decisions remain in force. Phase 0 remains documentation-only.
+
+## Decision 12.3 — Shared Application Foundations, Financial Feature Dependencies and Stitch Integration
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [shared foundations and financial dependencies](IMPLEMENTATION.md#shared-application-foundations), [Stitch integration and source precedence](IMPLEMENTATION.md#google-stitch-integration) and [deferred requirement checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). The checkpoints preserve existing human approval obligations. Phase 0 remains documentation-only.
+
+## Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [task, PR and milestone gates](IMPLEMENTATION.md#quality-gates), [Codex responsibilities, environments and context management](IMPLEMENTATION.md#codex-workflow), [progress tracking](IMPLEMENTATION.md#progress-tracking) and [competition evidence guidance](IMPLEMENTATION.md#competition-evidence). The project owner retains approval of material decisions, PR merges and production deployments. Phase 0 remains documentation-only.
+
+## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
+
+## Decision 12.6 — Phase 1 Completion Criteria, Phase 0 Closure and Development Approval
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria), Phase 0 closure and [Phase 1 development authorisation](IMPLEMENTATION.md#development-authorisation). This completes Decision 12 planning (12.1–12.6).
+
+Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development without another approval cycle. No implementation may begin before the merge. The first activity afterwards is M01 — Repository initialisation, development environment and CI.
+
+The approval preserves [deferred requirements and their checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals), separate approval for PR merges and production deployment, and all [release prerequisites](ROADMAP.md#development-and-release-verification).
 
 ## Approved Git workflow
 
