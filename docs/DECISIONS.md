@@ -22,6 +22,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.6 — Data Model and Financial Integrity](#decision-116--data-model-and-financial-integrity) | [Architecture](ARCHITECTURE.md#data-model-and-financial-integrity) |
 | Approved | [Decision 11.7 — Financial Calculation Architecture](#decision-117--financial-calculation-architecture) | [Architecture](ARCHITECTURE.md#financial-calculation-architecture) |
 | Approved | [Decision 11.8 — Local Statement Processing and Sanitisation](#decision-118--local-statement-processing-and-sanitisation) | [Architecture](ARCHITECTURE.md#on-device-statement-processing) |
+| Approved | [Decision 11.9 — Recurring Transaction Execution](#decision-119--recurring-transaction-execution) | [Architecture](ARCHITECTURE.md#recurring-transaction-execution) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -217,7 +218,7 @@ The Decision 03 refinement for [recurring projections across reporting periods](
 
 **Approved by the project owner on 14 December 2026.** Batch 6 covers the recurring overview, Needs Attention, upcoming occurrences, rule management, creation, editing, schedule previews, details and lifecycle actions. Approval includes confirmation, failure recovery, duplicate resolution, Occurrence History, Record Again, expected and remaining expected projections, in-app reminder preferences, application states and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-6--recurring-transactions) and [implementation considerations](../DESIGN.md#batch-6-implementation-considerations).
 
-[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to technical architecture. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
+[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. See [Decision 11.9](#decision-119--recurring-transaction-execution) for scheduling, execution and notification deduplication. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
 
 ## Decision 10.7 — Statement Imports and Duplicate Detection
 
@@ -272,6 +273,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.8 — Local Statement Processing and Sanitisation
 
 **Approved by the project owner on 15 December 2026.** Process statements entirely on-device through explicit user approval. Revalidate approved submissions on the server and persist them atomically. See the [parser and persistence architecture](ARCHITECTURE.md#on-device-statement-processing), [import limits and acceptance criteria](requirements/statement-imports.md#processing-limits) and [financial text safeguards](PRIVACY.md#financial-text-validation).
+
+## Decision 11.9 — Recurring Transaction Execution
+
+**Approved by the project owner on 15 December 2026.** Use native Spring scheduling and PostgreSQL execution state for recurring transactions and recovery. Share the cycle with budget renewal, approved in-app reminders and authentication cleanup. See the [execution architecture](ARCHITECTURE.md#recurring-transaction-execution) and [recurring acceptance criteria](requirements/recurring-transactions.md#acceptance-criteria).
 
 ## Approved Git workflow
 

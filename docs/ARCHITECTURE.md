@@ -204,6 +204,30 @@ Keep signed account balances separate from statement billing. A dedicated Java c
 - Run each multi-query report or export in a single read-only PostgreSQL `REPEATABLE READ` transaction so every query sees the same snapshot. Verify the [calculation acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria) with synthetic records.
 - Defer persistent calculation caches, redundant financial summary tables, materialised views, background recalculation queues, Redis and separate financial calculation services.
 
+## Recurring transaction execution
+
+[Decision 11.9](DECISIONS.md#decision-119--recurring-transaction-execution) is **Approved**. Use Spring’s native `@Scheduled` mechanism in the single Spring Boot instance on OCI Always Free. Run a configurable hourly cycle independently of user sessions. PostgreSQL is the authoritative source of execution state.
+
+### Scheduling and recovery
+
+- At application startup and during each scheduled cycle, recover missed work from persisted state after restarts, VM reclamation or database interruptions. Process eligible occurrences chronologically using each user's financial timezone and the [calendar anchors, intervals and limits](requirements/recurring-transactions.md#0373-frequency-and-scheduling-rules). Preserve original scheduled dates for automatic records.
+- Prevent overlapping runs, including startup recovery. Process bounded batches, isolate failures by occurrence and continue with unrelated rules and users. Retry temporary failures automatically. Apply the [confirmation, failure and pause rules](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) before recording.
+- Consolidate compatible tasks and avoid unnecessary queries to minimise Neon wake-ups. Monitor actual compute consumption and avoid artificial keep-alive traffic to bypass provider inactivity policies. Render Free remains a [conditional fallback](#availability-and-recovery) pending independent scheduled execution and resolution of resource and privacy limitations.
+
+### Atomic execution and duplicate prevention
+
+1. For each occurrence, start a separate atomic operation. Acquire the [per-user workspace write lock](#integrity-and-concurrent-writes) before revalidating eligibility, existing fulfilment and duplicate risks. Reuse the financial validation and transaction creation services.
+2. Enforce a unique constraint on the recurring rule ID and scheduled occurrence date. Allow at most one financial transaction to fulfil an occurrence across automatic execution, manual confirmation and [import matching](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching).
+3. Commit any transaction creation, occurrence changes, schedule advancement and applicable notifications together. On retry, check persisted state to avoid repeating financial effects, advancing twice or duplicating notifications. Preserve [deletion and import rollback safeguards](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).
+
+### Shared scheduled work
+
+- [Renew eligible monthly budgets](requirements/budgets.md#budget-lifecycle) and recover missing periods. Calculate utilisation on demand.
+- Generate [recurring reminders and notifications](requirements/recurring-transactions.md#0376-notifications-and-recurring-transaction-overview) and [credit card payment reminders](requirements/accounts.md#015-credit-card-billing) in-app only. Respect preferences and reminder periods, deduplicate across retries and recovery, and keep financial details inside the authenticated application. Budget warnings remain contextual with no background notifications.
+- Clean up expired authentication records according to retention requirements. Override Spring Session JDBC’s default frequent cleanup schedule to reduce database wake-ups while preserving [server-side expiry and revocation](requirements/user-management.md#sessions-and-financial-access).
+
+Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queues, external cloud schedulers and exact-time recurring execution.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -214,7 +238,8 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
 - Detailed rate-limit implementation and authentication backup and restoration mechanisms.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.
-- **Decision 11.9 — Pending.** Recurring transaction scheduling and missed-execution recovery mechanisms.
+- Retry backoff, bounded batch sizes, authentication cleanup frequency, Render fallback scheduling and validation of scheduling performance and actual Neon compute consumption.
+- [Exact occurrence fields retained after deletion](requirements/recurring-transactions.md#deferred-decision-03-product-refinements).
 - Detailed same-day credit card allocation ordering remains pending implementation planning. Preserve the [open refund allocation questions](requirements/reconciliation.md#deferred-decision-03-product-refinements).
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
