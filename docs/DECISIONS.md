@@ -298,7 +298,23 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 **Approved by the project owner on 15 December 2026.** Maintain the ₹0 monthly infrastructure target and require explicit human approval for paid services or scaling. Follow the [operational architecture](ARCHITECTURE.md#operational-costs-monitoring-and-maintenance) and [cost, monitoring, maintenance and recovery procedures](OPERATIONS.md).
 
-All thirteen technical architecture decisions (11.1–11.13) are approved. [Implementation planning and explicit Phase 0 closure](ROADMAP.md#remaining-phase-0-milestones) remain outstanding. Operational compliance requires implementation and verification.
+All thirteen technical architecture decisions (11.1–11.13) are approved. Operational compliance requires implementation and verification.
+
+## Decision 12.1 — Implementation Sequence and Milestone Structure
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 implementation plan](IMPLEMENTATION.md), including milestones M01–M12, the [five delivery groups](ROADMAP.md#phase-1-delivery-groups), dependencies and milestone completion rules. Deliver small, focused end-to-end increments in dependency order without fixed calendar deadlines. Test continuously, enforce security and privacy throughout and collect competition evidence from M01.
+
+Phase 0 remains documentation-only. Existing human approval requirements remain in force. Phase 0 closure and development approval are pending.
+
+## Remaining Decision 12 discussions
+
+| Decision | Discussion | Status |
+| --- | --- | --- |
+| 12.2 | Repository structure, application initialisation and database migration sequencing | Pending |
+| 12.3 | Shared foundations, financial feature dependencies and Stitch integration | Pending |
+| 12.4 | Quality gates, Codex task decomposition, context management and competition evidence | Pending |
+| 12.5 | Infrastructure provisioning and operational readiness | Pending |
+| 12.6 | Phase 1 completion criteria, Phase 0 closure and development approval | Pending |
 
 ## Approved Git workflow
 

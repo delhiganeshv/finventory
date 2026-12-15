@@ -63,7 +63,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.12 — Testing and Development Workflows](DECISIONS.md#decision-1112--testing-and-development-workflows) | Complete. The project owner approved the [testing and development workflows](ARCHITECTURE.md#testing-and-development-workflows). Tool setup and execution remain pending. |
 | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) | Complete. The project owner approved the [operating plan](OPERATIONS.md). Operational compliance remains unverified. |
 | Decision 11 — Technical Architecture | Complete. All 13 subdecisions (11.1–11.13) are approved. [Technical validation](ARCHITECTURE.md#pending-decisions) remains open. |
-| [Implementation planning](ROADMAP.md#remaining-phase-0-milestones) | Next in Phase 0. Phase 0 closure and development approval remain pending. |
+| [Decision 12.1 — Implementation Sequence and Milestone Structure](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure) | Approved by the project owner. The [implementation plan](IMPLEMENTATION.md) covers M01–M12. Development has not started. |
+| [Decisions 12.2–12.6](DECISIONS.md#remaining-decision-12-discussions) | Pending. Next is 12.2 — Repository structure, application initialisation and database migration sequencing. |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Exact sanitisation patterns, algorithms and accuracy criteria | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

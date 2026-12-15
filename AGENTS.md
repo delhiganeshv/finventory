@@ -18,7 +18,7 @@ Repository documentation is the single source of truth for approved decisions. B
 
 1. Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
 2. Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
-3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
+3. Consult the [implementation plan](docs/IMPLEMENTATION.md) for milestone scope and dependencies. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
 
 ## Approved decision documentation
 

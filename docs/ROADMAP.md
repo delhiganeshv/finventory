@@ -14,6 +14,18 @@ The project owner approved the following phase structure. The approved product r
 
 Application development begins in Phase 1 only after the project owner explicitly closes Phase 0 and approves development. The project owner approved [Decisions 11.1–11.13](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance), completing technical architecture selection. Routine implementation details within approved requirements, architecture and policies proceed under the development approval. Changes to approved requirements, architecture or privacy policies follow the existing [human approval rules](../AGENTS.md#safeguards).
 
+## Phase 1 delivery groups
+
+The project owner approved [Decision 12.1](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure). Follow the [implementation plan](IMPLEMENTATION.md) for milestone dependencies and completion rules. Delivery follows milestones without fixed calendar deadlines.
+
+| Group | Focus | Milestones |
+| --- | --- | --- |
+| A | Application foundations | M01–M03 |
+| B | Core expense tracker | M04–M06 |
+| C | Financial management | M07–M08 |
+| D | Imports and data ownership | M09–M10 |
+| E | Operational readiness | M11–M12 |
+
 ## Development and release verification
 
 - **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones.
@@ -32,9 +44,7 @@ Screen design planning is complete under [Decision 10](DECISIONS.md#decision-10-
 
 ## Remaining Phase 0 milestones
 
-1. **Next — Implementation planning.** Document the implementation sequence and dependencies for project owner approval. Plan the [remaining technical validation](ARCHITECTURE.md#pending-decisions), including [provider checks](OPERATIONS.md#free-tier-planning-reference) and [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
-2. Obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
+1. Continue [Decision 12 planning](DECISIONS.md#remaining-decision-12-discussions) with 12.2–12.5, starting with repository structure, application initialisation and migration sequencing. Plan the [remaining technical validation](ARCHITECTURE.md#pending-decisions), including [provider checks](OPERATIONS.md#free-tier-planning-reference) and [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
+2. Agree on Phase 1 completion criteria under Decision 12.6 and obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.
-
-Phase dates and detailed implementation sequencing are pending. See [Decisions](DECISIONS.md) for approval status.
