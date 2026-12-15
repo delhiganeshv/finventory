@@ -2,7 +2,17 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) will use strict TypeScript for the frontend.
 
-**M01-T01 through M01-T06 remain planned.** With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+**M01-T01 is in progress separately and unmerged. M01-T02 through M01-T06 remain planned.** Follow the [M01-T01 merge dependency](IMPLEMENTATION.md#m01-t01-merge-dependency). With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+
+## AI workflow
+
+- **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management), 15 December 2026.
+- **Configured** — Six roles, twelve repository skills, model preferences and [review gates](IMPLEMENTATION.md#independent-review) on the setup branch.
+- **Validated** — Cloud workspace CLI prompt discovery and synthetic Sol-to-Astra defect detection in a fresh Cloud conversation. A metadata-only evaluation selected the expected skills for Vue, documentation and migration tasks and none for an unrelated prompt. These were separate checks.
+- **Pending** — Isolated security review, target-client activation, concurrency and depth enforcement, owner review, CI and setup merge.
+- **Blocked** — Enforced read-only review remains unverified. The nested sandbox failed to start and the bundled offline CLI catalogue omitted the preferred reviewer. Verify in a capable session before relying on review. M01-T01 awaits setup merge and subsequent independent verification.
+
+## Project status
 
 | Area | Status |
 | --- | --- |

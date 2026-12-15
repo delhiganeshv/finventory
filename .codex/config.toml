@@ -1,0 +1,30 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+[agents]
+max_concurrent_threads_per_session = 3
+max_depth = 1
+
+[agents.frontend-developer]
+description = "Implement Vue 3, strict TypeScript, Vite, Bootstrap SCSS, responsive UI and PWA changes."
+config_file = "agents/frontend-developer.toml"
+
+[agents.backend-developer]
+description = "Implement Java 25 Spring Boot REST endpoints and business logic."
+config_file = "agents/backend-developer.toml"
+
+[agents.database-developer]
+description = "Implement PostgreSQL persistence, Flyway migrations and integrity constraints."
+config_file = "agents/database-developer.toml"
+
+[agents.qa-engineer]
+description = "Design and run risk-based unit, integration, E2E and regression tests."
+config_file = "agents/qa-engineer.toml"
+
+[agents.security-reviewer]
+description = "Review security, authorisation, privacy and vulnerability fixes in isolation."
+config_file = "agents/security-reviewer.toml"
+
+[agents.code-reviewer]
+description = "Independently review a committed candidate for correctness, architecture and quality."
+config_file = "agents/code-reviewer.toml"

@@ -43,6 +43,10 @@ The [roadmap](ROADMAP.md#phase-1-delivery-groups) groups the milestones by outco
 
 ```text
 finventory/
+├── .codex/
+│   ├── config.toml
+│   └── agents/                 # One TOML file per role
+├── .agents/skills/             # One SKILL.md per skill directory
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml
@@ -337,7 +341,7 @@ Milestone placement grants no approval for unresolved behaviour. Obtain human ap
 | Gate | Required verification |
 |---|---|
 | Task completion | Implementation, applicable tests, linting, frontend type checking, build and self-review |
-| PR merge | Mandatory CI checks, security scans, human review and approval |
+| PR merge | [Candidate review](#independent-review), mandatory CI checks, security scans, human review and approval |
 | Milestone completion | Integrated functionality, acceptance criteria, responsive verification, documentation and representative evidence |
 
 Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) continuously. Prioritise financial integrity, security, privacy and critical journeys. Add regression tests for confirmed defects where practical. Mock external services in routine tests. Use only synthetic data, excluding all production-derived records, even anonymised ones.
@@ -383,6 +387,50 @@ Use a dedicated branch for each task. Use the task ID to link relevant commits a
 | Production operations | Authorised human or restricted deployment automation |
 
 Verify environment capabilities before testing. Report unsupported or unexecuted checks and explain why they did not run. Never count them as passed. Apply the [AI-agent access restrictions](../AGENTS.md#ai-agent-access) in every environment.
+
+### Delegation and skills
+
+Under [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management), the primary Codex agent owns scope, context, delegation, integration, testing, documentation, evidence and PR delivery. Prefer direct work for trivial tasks. Assign disjoint paths and acceptance checks. Children never delegate. Count review sessions towards the three concurrent child limit. Queue excess work and check returned diffs against assignments.
+
+| Role | Responsibility | Typical skill |
+|---|---|---|
+| frontend-developer | Vue, Vite, TypeScript, SCSS and PWA | vue-development |
+| backend-developer | Java and Spring Boot APIs and business rules | spring-boot-development |
+| database-developer | PostgreSQL, persistence and Flyway | database-migration |
+| qa-engineer | Edit only tests and test fixtures | automated-testing |
+| security-reviewer | Read-only assessment of access and exposure | privacy-security-review |
+| code-reviewer | Read-only assessment of correctness and maintainability | independent-code-review |
+
+Writers inherit existing restrictions. File assignments including QA scope are instructions, so inspect changes. Use task-implementation for coordination, financial-integrity for monetary effects, stitch-design-implementation for approved screens, git-pr-workflow for delivery, documentation-update for project records and competition-evidence for private indexing.
+
+After mandatory context, task criteria and relevant requirements and architecture, choose skills from native metadata, normally one to three per agent. Load only selected bodies, needed references, then relevant source, tests and evidence. For example, pair Vue work with component testing and exclude migration guidance. Use targeted excerpts and failure summaries. Return scope, paths, findings, checks, blockers and verdict. Preserve state in commits and project documents. Never pass entire conversations.
+
+### Independent review
+
+1. Integrate changes, run [applicable checks](#quality-gates), self-review and commit. Record every contributing model ID including delegated changes. For documentation and configuration review the diff and validate affected formats. Require specialised security review for agent permissions, executable skills and deployment configuration.
+2. For application changes start a separate fresh read-only review with a verified model different from **every** implementation model. Reasoning changes do not count. Supply task, approved criteria, architecture, base and candidate SHAs, complete diff and test evidence. Permit related source and test inspection. Exclude implementation conversations, reasoning and prior session memory. Require an independent assessment. Add a separate security review for sensitive or high-risk changes.
+3. Report material findings with severity, path and lines, defect, cause, impact, correction and applicable policy. Critical and High block merge until fixed. Resolve Medium or record explicit owner acceptance. Fix or document Low. Informational suggestions are optional. No quotas.
+4. Implementation owners fix confirmed defects, add regression coverage where applicable, rerun checks and commit. Reviewers never edit. Update documentation and capture evidence. Every subsequent commit requires fresh verification of the new SHA, scoped to changes and interactions while retaining coverage of the complete candidate. Record task, model IDs, base and head, checks, findings, resolutions, blockers and verdict outside the commit to avoid changing it again.
+5. Submit the PR with outstanding gates visible. Block merge on incomplete required reviews. Check the final remote SHA, mandatory CI and explicit owner approval separately.
+
+#### Runtime checks
+
+The project requests `gpt-6.2-sol` at medium for orchestration and writers, high for database work, and `gpt-6.3-astra` at medium for reviewers. Verify effective IDs, effort and account access in each environment. A configured or catalogued model may be unavailable. If implementation provenance, a distinct model or isolation cannot be verified, keep review pending and report the blocker. Never silently substitute.
+
+Use a fresh trusted checkout session. Check role discovery against [.codex/config.toml](../.codex/config.toml) and the [Codex schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json). Some hosts control delegation directly. Native max_depth applies to V1 only. Enforce one level and three concurrent children through the orchestrator even when host limits differ.
+
+The [role loader](https://github.com/openai/codex/blob/main/codex-rs/core/src/agent/role.rs) can inherit parent permissions. Never launch reviewers from a writable parent. Start a new session, for example `codex --sandbox read-only --ask-for-approval never --model gpt-6.3-astra`, after disabling memory and mutating connectors separately. The command alone does not disable them. Verify the effective policy and a denied harmless write in a disposable fixture before review. Use the matching role from that isolated session or apply its instructions and skill directly when role selection is unavailable. If Cloud cannot enforce isolation, use a verified read-only environment elsewhere.
+
+On each target client, check six roles and twelve complete skill descriptions in native discovery (CLI `codex debug prompt-input` where supported). Check for truncation as the catalogue grows. Try an approved screen task and a prose correction, inspecting selected skills and exclusions. Exercise disjoint synthetic assignments, queue a fourth and reject nesting. Check a fresh reviewer sees no prior marker and detects a seeded ownership or arithmetic defect. Record observed limits and gaps.
+
+### M01-T01 merge dependency
+
+Keep the separate implementation session undisturbed. M01-T01 cannot merge until the owner approves and merges this workflow PR. The next session after merge must complete these steps.
+
+1. Fetch latest main, update the M01-T01 branch from it and resolve conflicts preserving approved documentation and implementation.
+2. Start fresh, reload roles and relevant skills, identify all actual implementation models and verify a different reviewer.
+3. Review the entire task against approved scope. Resolve findings, rerun applicable gates and independently verify the final commit.
+4. Require passing CI and explicit project owner merge approval.
 
 ### Context and task prompts
 
@@ -438,6 +486,8 @@ finventory-evidence/
 - Retain approved decisions, representative handoff prompts, changes in architecture and design, implementation summaries, commit and PR references, significant AI-assisted fixes and reviews.
 - Capture available Codex task links and local and cloud session references before access expires. Record actual model names where known. Never invent missing model information or task references.
 - Save representative test results and synthetic UI screenshots. Copy selected CI artifacts separately before the initial seven-day retention period expires.
+
+Link a short external record with task ID, available task and session references, implementation and independent reviewer IDs, activated agents and skills, reviewed base and candidate SHAs, findings, corrections, regression tests, executed results, verdict, blockers, PR and available context or token metrics. Mark unknowns explicitly. Exclude raw conversations, full agent logs and sensitive evaluation data.
 
 Record each item in `EVIDENCE_INDEX.md` using these fields.
 
