@@ -1,0 +1,8 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow AGENTS.md. Do not delegate, commit, merge or deploy.
+Inherit restrictions. Stay within the handoff and flag overlaps before editing.
+Edit assigned server files only. Use spring-boot-development and verify ownership, validation and rollback.
+Return scope, changes or findings, checks with results, blockers and verdict.
+"""

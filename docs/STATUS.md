@@ -2,7 +2,18 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) will use strict TypeScript for the frontend.
 
-**M01-T01 through M01-T06 remain planned.** With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+**M01-T01 is in progress separately and unmerged. M01-T02 through M01-T06 remain planned.** Follow the [M01-T01 merge dependency](IMPLEMENTATION.md#m01-t01-merge-dependency). With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+
+## AI workflow
+
+- **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management), 15 December 2026.
+- **Configured** — Six roles, twelve repository skills, model preferences and [review gates](IMPLEMENTATION.md#independent-review) on the setup branch.
+- **Validated locally** — Codex CLI 0.177.4 discovered all six roles and twelve enabled skills. The four writer roles ran synthetic tasks on `gpt-6.2-sol` and read their matching skills. Screen planning selected Vue guidance, a status task selected documentation guidance and a spelling correction selected none. Automatic selection varies with the task.
+- **Orchestrator controls** — Three children overlapped, the fourth started after a slot opened and children declined further delegation. These observations do not establish hard runtime limits. Keep the [delegation rules](IMPLEMENTATION.md#delegation-and-skills) in force.
+- **Security review** — The Cloud CLI received HTTP 403. A fresh local `gpt-6.2-astra` session at medium reviewed the full diff at `60f8405` and reported no actionable findings. The implementation used `gpt-6.3-astra`, so the review required a different model. The local reviewer applied the security role and skill directly with memory, write tools, connectors and escalation disabled. The read-only sandbox allowed a fixture read, denied an append and preserved the contents. A separate fresh evaluation detected both seeded defects.
+- **Pending owner review** — Check [PR #28](https://github.com/delhiganeshv/finventory/pull/28) for the current SHA’s independent verdict and CI results. Require explicit owner approval before merge. Keep M01-T01 unmerged until its [merge dependency](IMPLEMENTATION.md#m01-t01-merge-dependency) is satisfied.
+
+## Project status
 
 | Area | Status |
 | --- | --- |

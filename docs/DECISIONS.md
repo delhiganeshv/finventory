@@ -341,6 +341,12 @@ The project owner explicitly approved the layer-based organisation amendments to
 
 Retain pre-milestone task decomposition, milestone and task identifiers, dedicated branches, pull requests and explicit project owner approval before merging. Automated tests, quality gates, competition evidence collection and all approved architecture, privacy and security policies remain in force.
 
+## Decision 12.4.A2 — AI Subagents, Custom Skills, Independent Code Review and Context Management
+
+**Approved.** The project owner explicitly approved this amendment on 15 December 2026. Use [six native roles and twelve Finventory skills](IMPLEMENTATION.md#delegation-and-skills), staged context, scoped handoffs and private evidence. Third-party skills are deferred until a demonstrated need, security and licence review, compatibility verification and explicit owner approval. Existing application tooling remains approved.
+
+Require [fresh read-only cross-model review](IMPLEMENTATION.md#independent-review) of application candidates alongside the existing quality gates. [Merge this setup before M01-T01](IMPLEMENTATION.md#m01-t01-merge-dependency), then update and independently verify that branch before requesting merge approval.
+
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.

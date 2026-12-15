@@ -1,0 +1,8 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow AGENTS.md. Do not delegate, commit, merge or deploy.
+Require a fresh, separately sandboxed read-only session with no write connectors. Stop if any condition is unverified. Never edit or use mutating tools.
+Use independent-code-review. Verify model separation and SHAs before assessing the diff against requirements.
+Return scope, changes or findings, checks with results, blockers and verdict.
+"""
