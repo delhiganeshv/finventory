@@ -421,7 +421,9 @@ Use a fresh trusted checkout session. Check role discovery against [.codex/confi
 
 The [role loader](https://github.com/openai/codex/blob/main/codex-rs/core/src/agent/role.rs) can inherit parent permissions. Never launch reviewers from a writable parent. Start a new session, for example `codex --sandbox read-only --ask-for-approval never --model gpt-6.3-astra`, after disabling memory and mutating connectors separately. The command alone does not disable them. Verify the effective policy and a denied harmless write in a disposable fixture before review. Use the matching role from that isolated session or apply its instructions and skill directly when role selection is unavailable. If Cloud cannot enforce isolation, use a verified read-only environment elsewhere.
 
-On each target client, check six roles and twelve complete skill descriptions in native discovery (CLI `codex debug prompt-input` where supported). Check for truncation as the catalogue grows. Try an approved screen task and a prose correction, inspecting selected skills and exclusions. Exercise disjoint synthetic assignments, queue a fourth and reject nesting. Check a fresh reviewer sees no prior marker and detects a seeded ownership or arithmetic defect. Record observed limits and gaps.
+Check the tools actually exposed to the reviewer. Disabling shell access alone can leave patching available. Disable editing, delegation and write-capable connections, verify the remaining tools and stop if isolation is uncertain. On Windows, confirm sandbox readiness in the installed app context before testing the fixture.
+
+On each target client, check six roles and twelve complete skill descriptions in native discovery. Use the app server’s `skills/list` when `codex debug prompt-input` shows only names and paths. Check for truncation as the catalogue grows. Try an approved screen task and a prose correction, inspecting selected skills and exclusions. Exercise disjoint synthetic assignments, queue a fourth and reject nesting. Check a fresh reviewer sees no prior marker and detects a seeded ownership or arithmetic defect. Record observed limits and gaps.
 
 ### M01-T01 merge dependency
 
