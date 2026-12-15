@@ -13,11 +13,17 @@ Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, 
 
 ## 02.3 Platform and navigation
 
-- Provide a mobile-first, online-first progressive web app (PWA). Give mobile and desktop equal priority, test both equally and maintain feature parity. Adapt layouts for mobile, tablet and desktop.
+- Provide a mobile-first, online-first progressive web app (PWA). Give mobile and desktop equal priority, test both equally and maintain feature parity across mobile, tablet and desktop layouts.
 - Use bottom navigation on mobile and a collapsible sidebar on desktop. Make quick transaction entry prominent. See the [Decision 09 navigation hierarchy](../../DESIGN.md#navigation-hierarchy).
 - Offer PWA installation where supported and provide a clear offline state. Defer offline financial operations and synchronisation.
-- Cache only non-sensitive application assets. Never cache financial records or authenticated API responses through service workers.
+- Cache only explicitly permitted non-sensitive application assets. Keep financial records and authenticated responses out of all persistent caches, including service worker caches. Follow the [Decision 11.1 caching and session rules](../ARCHITECTURE.md#installation-caching-and-session-privacy).
 - Obtain approval for mobile and desktop Google Stitch screen designs with tablet adaptation guidelines before implementation.
+
+### PWA acceptance criteria
+
+- Verify installation where supported. With synthetic records open, disconnect and confirm that the offline state hides financial data, including on previously visited screens.
+- Restore a previously authenticated page using browser history after logout, session expiry or revocation. Verify that no synthetic financial information appears, even briefly. With a valid session, reveal it only after [server revalidation](../PRIVACY.md#browser-privacy) succeeds.
+- Verify that authenticated responses carry `Cache-Control: no-store` and that persistent browser and service worker caches contain only permitted assets. Check [session cleanup](user-management.md#061-authentication-and-session-management) on logout and expiry.
 
 ## 02.4 Appearance and theme
 

@@ -4,7 +4,7 @@
 
 ## 03.8 Statement Imports and Duplicate Detection
 
-The project owner approved all eight subdecisions on 10 December 2026. These are functional requirements for the Expense Tracker. Implementation and technical design remain pending.
+The project owner approved all eight subdecisions on 10 December 2026. These are functional requirements for the Expense Tracker. Apply the [Decision 11.8 parser selections and processing architecture](../ARCHITECTURE.md#on-device-statement-processing). Implementation remains pending.
 
 [Decision 10.7](../DECISIONS.md#decision-107--statement-imports-and-duplicate-detection) approves the [Batch 7 references](../../DESIGN.md#batch-7--statement-imports-and-duplicate-detection) and [implementation considerations](../../DESIGN.md#batch-7-implementation-considerations). The existing [statement import privacy policy](../PRIVACY.md#statement-import-privacy) applies throughout.
 
@@ -31,7 +31,7 @@ Keep permanent history limited to the [approved metadata](#minimal-import-histor
 - Introduce additional institution-specific compatibility incrementally.
 - Support bank accounts, credit cards, compatible digital wallet statements and cash transaction imports through CSV/XLSX.
 - Require an existing active financial account. Apply the [account lifecycle and eligibility requirements](accounts.md#014-account-lifecycle).
-- Support one file and one selected account per import session.
+- Apply the [per-session processing limits](#processing-limits).
 - Allow sequential imports and overlapping statement periods with duplicate detection.
 - Process statements entirely on the user's device.
 - Require explicit approval before saving extracted transactions.
@@ -42,7 +42,7 @@ Keep permanent history limited to the [approved metadata](#minimal-import-histor
 
 Defer XLS, scanned PDFs, screenshots, XML, OFX, QIF, investment account imports, multi-file and multi-account imports, direct banking integrations, RBI Account Aggregator integration, email and SMS extraction, scheduled imports, OCR and AI-based statement interpretation.
 
-Specific supported institutions, parser libraries, resource limits and performance requirements remain undecided.
+Universal PDF extraction and advanced similarity matching remain deferred. Deferral grants no exception to the prohibitions on server-side statement processing, AI document processing or external OCR.
 
 ### 03.8.2 Statement Processing and Privacy
 
@@ -52,7 +52,7 @@ Process statement imports on the user’s device as required by the [statement i
 
 - Never transmit original statements, passwords or unsanitised statement contents to servers.
 - Extract, sanitise, categorise and review candidates locally.
-- Transmit only explicitly approved, sanitised transaction records for persistence.
+- Submit only explicitly approved, sanitised transaction records and [permitted metadata](#minimal-import-history) for persistence.
 - Revalidate approved records at the server boundary.
 - Never fall back to server-side statement processing.
 - Never use external AI, OCR or document-processing services.
@@ -93,10 +93,25 @@ Do not retain hashes of external transaction identifiers or original statement f
 #### Temporary data lifecycle
 
 - Keep temporary import data exclusively in application memory.
-- Clear it after completion, cancellation, logout or session expiry.
+- On completion, cancellation, logout or session expiry, follow the [parser and memory cleanup rules](../PRIVACY.md#temporary-processing-and-file-safety).
 - Do not restore unsaved import sessions after browser refresh.
 - Preserve temporary review data during recoverable network failures while the authenticated session remains valid.
 - Prohibit persistence in browser storage, service worker caches, server-side drafts, logs, analytics and crash reports.
+
+#### Processing limits
+
+| Scope | Limit |
+| --- | --- |
+| Import session | One file and one selected active account |
+| XLSX selection | One worksheet |
+| File size | 10 MB |
+| PDF length | 100 pages |
+| Expanded XLSX contents | 100 MB |
+| Extracted transaction candidates before matching or exclusions | 5,000 |
+| Active parsing time | 60 seconds |
+| Transaction description | 250 characters |
+
+Treat the new size, page, candidate and time limits as configurable initial defaults. Enforce them during processing, including during decompression. Stop safely on excess resource use without silently truncating results. Preserve the existing description and session rules.
 
 #### Security
 
@@ -107,7 +122,7 @@ Do not retain hashes of external transaction identifiers or original statement f
 - Reject malformed, unsupported or unsafe files.
 - Use exclusively synthetic statements for development and testing.
 
-Detailed sanitisation patterns, parser security mechanisms and resource limits remain pending.
+Render extracted text as plain text. Apply a restrictive Content Security Policy. Guard against compressed-file expansion and excessive resource consumption independently of worker isolation.
 
 ### 03.8.3 Transaction Extraction and Normalisation
 
@@ -442,7 +457,7 @@ Support filtering by account, import date, file format and status, and navigatio
 - Check submission outcomes before retrying uncertain submissions.
 - Recover previously committed results when responses are lost.
 - Prevent duplicate creation during retries.
-- Use a unique internal import operation identifier.
+- Generate a unique internal operation UUID and reuse it when retrying the same approved submission.
 - Clear local data after session expiry while preserving successfully committed imports.
 - Do not persist failed drafts or raw extraction errors.
 
@@ -489,6 +504,9 @@ Defer partial, automatic and cascading rollback, automated dependency resolution
 
 ### Acceptance criteria
 
+- **Resource boundaries.** Use synthetic files at and just beyond each configured limit. Verify that valid inputs at the limit pass the resource checks and excessive inputs stop safely without partial imports. Include a small XLSX exceeding the expansion limit, a parsing timeout and 5,001 candidates before matching. Enforce one file, one account, one worksheet for XLSX and the 250-character description limit.
+- **Parser safety and precision.** Verify local on-demand loading and dedicated worker use for expensive parsing. Render markup literally under the restrictive Content Security Policy. Verify that a CSV amount of `90071992547409.93` becomes exactly `9007199254740993` paise and matches the equivalent authorised record without floating-point conversion.
+- **Cleanup.** On completion, cancellation, logout and expiry, verify that parser instances are destroyed, workers terminate and temporary references are released. Check that no failed statement archive or server draft remains.
 - **Supported inputs.** On mobile and desktop, a user can import multiple files sequentially, choosing one file and one active account each time. A synthetic CSV or XLSX can populate a cash account. Recognised statements from bank accounts, credit cards and compatible wallets work in their supported formats. An unsupported PDF layout, a scanned PDF, a malformed file and a file with misleading extension and unsupported contents each fail safely. After failure, the user can select another file.
 - **Spreadsheet and PDF extraction.** A synthetic XLSX with two worksheets processes only the selected sheet, after the user confirms or corrects suggested mappings. Separate debit and credit columns, signed amounts, and amount-plus-direction columns identify the same financial effects when correctly mapped. A recognised text PDF uses its layout rules and produces the expected dates, amounts and directions for the synthetic statement, with every genuine transaction represented and corrections available. Opening balances, totals, empty rows and other recognised metadata contribute to the excluded row count. Fees and interest remain transactions. Unrecognised rows require review. An inconsistent running balance prompts a warning without creating an adjustment.
 - **Date and amount fidelity.** An ambiguous date such as `03/04/2026` defaults to 3 April after confirmation and changes to 4 March if the user selects month-first for the same year. Valid Excel, ISO and month-name dates resolve to the expected calendar date. Transaction dates take precedence over settlement dates. Missing dates never become today's date. Invalid dates are rejected and dates outside existing limits are flagged. Synthetic amounts using Indian and international grouping normalise to the expected positive amount with up to two decimal places. Zero, excess precision and unknown direction require correction or exclusion. Bank debits reduce balance and bank credits increase it. Credit card debits increase liability and card credits reduce it under the applicable confirmed convention.
@@ -502,7 +520,7 @@ Defer partial, automatic and cascading rollback, automated dependency resolution
 - **Transfer and refund integrity.** A synthetic ₹1,000 repayment from a bank account to an eligible credit card can create one complete logical transfer after confirmation. Importing the card side later matches the existing side once and has no second balance effect. Multiple possible accounts or differing dates require review. A transfer charge uses a separate linked Expense. A synthetic ₹200 partial refund of an eligible ₹500 expense can go to a different eligible account, with confirmation and inheritance of category. A further refund above the remaining cap or with an invalid relationship is rejected. An unidentified credit does not automatically become Income, and a missing historical expense is never fabricated.
 - **Recurring integrity.** Upcoming and Skipped occurrences are not automatically fulfilled or reopened. Pending Confirmation and eligible Failed occurrences can be resolved by a confirmed import. Recorded occurrences trigger duplicate checks. Fulfilment that creates a transaction creates one record with Imported as its source, marks the occurrence Recorded and preserves internal links without modifying the rule. A possible duplicate during automatic execution moves the occurrence to Pending Confirmation. The user can associate the existing record with its original source, confirm a separate transaction or skip. One transaction cannot fulfil two occurrences.
 - **Review and financial approval.** Both form factors provide search, filters, sorting, selection, comparison and restoration with the specified review statuses. The review defaults to Needs Review when candidates are unresolved. The user must resolve or explicitly exclude every unresolved candidate and confirm the final import. For a batch with one matched existing transaction, its value contributes nothing to the previewed balance changes. The preview shows the required counts, financial totals and balances of every affected account. Non-blocking warnings remain visible. A concurrent change that invalidates a category, account, duplicate decision, link or amount is revalidated before persistence. When a change alters the approved result, renewed confirmation is required.
-- **Atomic commit and retry.** If a synthetic batch includes a transfer, refund and recurring association and one operation fails final validation, the batch reports zero new records, leaves no partial associations or balance changes and requires no permanent failed-batch entry. Concurrent submissions revalidate affected records, refundable amounts and occurrence fulfilment. If the successful response is lost, checking the operation identifier recovers the committed outcome and a retry creates no records again. A recoverable network failure preserves temporary review while authenticated. Completion, confirmed cancellation, logout, expiry and refresh clear unsaved data as specified. Completion shows imported, skipped and failed transaction counts.
+- **Atomic commit and retry.** If a synthetic batch includes a transfer, refund and recurring association and one operation fails final validation, the batch reports zero new records, leaves no partial associations or balance changes and requires no permanent failed-batch entry. Concurrent submissions revalidate affected records, refundable amounts and occurrence fulfilment. If the successful response is lost, checking the operation UUID recovers the committed outcome and retrying with the same UUID creates no duplicate records or associations. A recoverable network failure preserves temporary review while authenticated. Completion, confirmed cancellation, logout, expiry and refresh clear unsaved data as specified. Completion shows imported, skipped and failed transaction counts.
 - **History and rollback.** A completed synthetic batch is discoverable by date, account, format and status and links to its transactions. Its metadata contains only the approved fields. Later edits or deletions mark it Partially Modified. Confirmed rollback previews the effects, preserves matched existing transactions, removes an eligible imported transfer as a unit, recalculates the refundable amount when a refund is removed, skips already-deleted records and restores eligible recurring occurrences to their prior unresolved status for manual review. An unresolved refund, reversal or subsequent edit that blocks rollback leaves the entire batch unchanged. A successful rollback marks the batch Rolled Back and creates no banking activity. Deleting its history separately warns that batch rollback and provenance will be lost, removes only the selected metadata and import matching associations, preserves financial records and their refund, transfer and recurring relationships, and leaves field-based duplicate detection available.
 - **Cross-batch dependencies.** A synthetic batch creates an expense and a transfer. A later batch matches the transfer and creates a refund against the expense. Attempting rollback of the first batch identifies both blockers, links to the records and batches, and leaves all records unchanged. Explicitly removing the transfer match marks the later matching batch Partially Modified without changing either transfer side. Resolving the refund through ordinary validation or independently rolling back its batch permits revalidation of the first rollback. A concurrent blocking change prevents any partial rollback.
 - **Recurring links on rollback.** An imported transaction that fulfilled a previously unresolved occurrence is removed and the occurrence is restored for manual review when safe. If only an import-created association is removed, the existing transaction and original source remain. If the relationship was subsequently changed and requires resolution, the entire rollback is blocked. Neither case automatically generates another transaction.
@@ -522,4 +540,5 @@ Obtain human approval before implementing the affected functionality. See the [s
 
 See also the [shared technical design topics](../REQUIREMENTS.md#deferred-decision-03-technical-design).
 
-- Statement parser libraries, parser security controls, file and processing resource limits, and performance targets.
+- Specific financial institutions and PDF layouts, compatible stable parser versions and exact sanitisation patterns and detection algorithms remain open.
+- Benchmark the initial resource limits and mobile performance in Phase 1 using exclusively synthetic statements.

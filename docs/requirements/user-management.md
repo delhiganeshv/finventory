@@ -4,7 +4,7 @@
 
 ## 06.1 Authentication and Session Management
 
-See the [Decision 10.2 screen approval](#102-authentication-and-onboarding-screen-design) for the authentication references and their implementation considerations.
+Apply the [Decision 11.4 authentication architecture](../ARCHITECTURE.md#authentication-and-authorisation). See the [Decision 10.2 screen approval](#102-authentication-and-onboarding-screen-design) for the authentication references and their implementation considerations.
 
 ### Registration and login
 
@@ -14,27 +14,33 @@ See the [Decision 10.2 screen approval](#102-authentication-and-onboarding-scree
 
 ### Password policy
 
-- Require at least 15 characters and support passwords of at least 64 characters without truncation. Do not impose character composition rules or periodic password changes. Reject common or compromised passwords.
+- Require 15–128 characters inclusive. Reject out-of-range passwords without truncation. Do not impose character composition rules or periodic password changes. Reject common or compromised passwords using a locally maintained blocklist.
 - Support password visibility controls, password managers and autofill. Apply the approved [responsive interaction and accessibility requirements](ui-ux.md).
 - Rate-limit failed authentication attempts. Store passwords only as secure salted hashes and never retain plaintext passwords.
 
 ### Verification and recovery
 
 - Allow users to request another verification email, subject to rate limits.
+- Registration email verification tokens expire after 24 hours. Password reset and email change tokens expire after 30 minutes. Invalidate each token on successful use or replacement.
 - Provide password recovery through time-limited, single-use email reset links. Invalidate all existing authenticated sessions on successful password reset.
 - Use generic responses for failed login, password reset requests and verification email resend requests to prevent account enumeration.
 - Exclude security questions, recovery phone numbers and identity document verification.
 
+### Initial rate limits
+
+Use configurable per-account defaults of five failed login attempts per 15 minutes and three requests per hour each for password resets, verification email resends and email changes. Apply complementary IP-based throttling with minimal, expiring state. Preserve generic responses and avoid permanent account lockouts.
+
 ### Sessions and financial access
 
-- Expire sessions after 30 minutes of inactivity or 7 days from authentication, whichever comes first. Require authentication again after expiry.
+- Enforce expiry on the server after 30 minutes of inactivity or 7 days from authentication, whichever comes first. Background polling must not reset the inactivity timer. Require authentication again after expiry.
+- Override Spring Session JDBC’s default frequent cleanup schedule under [Decision 11.9](../ARCHITECTURE.md#shared-scheduled-work). Physical removal of expired authentication records follows retention requirements. Enforce expiry and revocation independently of cleanup.
 - Allow concurrent authenticated sessions on multiple devices. Provide logout for the current device and logout for all devices.
 - On logout or session expiry, clear temporary financial information and unsaved drafts, including [transaction drafts](../PRIVACY.md#unsaved-transaction-information), [import review data](../PRIVACY.md#temporary-processing-and-file-safety) and [report filters](../PRIVACY.md#transaction-history-search-and-summaries). Prohibit offline access to financial records.
 
 ### Security and privacy
 
 - Require HTTPS. Enforce authentication and resource-level authorisation on the server and strictly isolate each user's financial data.
-- Require recent authentication before sensitive operations, including email changes, financial data export and account deletion.
+- Require authentication within the preceding 5 minutes for sensitive operations, including email changes, financial data export and account deletion.
 - Keep authentication secrets and financial information out of application logs, analytics, AI services and persistent browser caches. Apply the [authentication and session privacy policy](../PRIVACY.md#authentication-and-session-privacy).
 
 ### Essential acceptance criteria
@@ -42,18 +48,22 @@ See the [Decision 10.2 screen approval](#102-authentication-and-onboarding-scree
 Use synthetic accounts and financial records for verification.
 
 - **Registration and activation.** A user can register with an email, a valid password and matching confirmation, without a display name, mobile number, date of birth or identity document. A mismatched confirmation blocks registration and the confirmation is never stored. Omitting either required policy acceptance prevents activation. An unverified user cannot access financial features, including through direct server requests. After fulfilling both gates, the user can log in with email and password and access their financial features.
-- **Password rules and usability.** Reject a 14-character password and accept otherwise valid 15- and 64-character passwords without truncation or mandatory character mixes. Reject common or compromised passwords at registration and reset. Verify there is no periodic change requirement. Verify visibility controls, password manager use and autofill. Repeated failed login attempts are rate-limited. Stored credentials use secure salted hashes and contain no plaintext passwords or confirmation values.
+- **Password rules and usability.** Reject 14- and 129-character passwords and accept otherwise valid 15-, 64- and 128-character passwords without truncation or mandatory character mixes. Reject common or compromised passwords at registration and reset. Verify there is no periodic change requirement. Verify visibility controls, password manager use and autofill. Repeated failed login attempts are rate-limited. Stored credentials use salted Argon2id hashes and contain no plaintext passwords or confirmation values.
 - **Verification and recovery.** Verification email resends are rate-limited. A valid reset link works once, and expired or used links cannot reset a password. After a successful reset, previously authenticated sessions on all devices lose access. Failed login, reset request and verification resend responses do not reveal whether an email is registered. Recovery requires no security questions, phone numbers or identity documents.
+- **Token handling.** For each purpose, verify that a valid token works once and that replaced, used and expired tokens fail. Check both sides of each expiry limit and verify that storage contains only token hashes.
+- **Throttling.** At the initial defaults, verify throttling after five failed logins in 15 minutes and after three requests in an hour for each limited email action independently. Verify generic responses, complementary IP limits, expiry of throttle state and recovery without permanent lockout.
+- **Session protection.** Verify that login changes the session identifier, the session cookie has all approved attributes and state-changing requests without valid CSRF protection fail. Restart the backend with two active sessions and verify both retain their original expiry limits. Verify that polling alone allows server-side expiry after 30 minutes.
+- **Deferred physical cleanup.** Delay cleanup with synthetic sessions. Verify the server rejects idle-expired, absolute-expired and revoked sessions even while their rows remain. Run cleanup and verify eligible expired records are removed without disrupting valid sessions.
 - **Session lifecycle.** With two devices signed in, logging out from one ends only its session. Logging out from all devices ends both. A session expires at 30 minutes of inactivity, and continued activity cannot extend it past 7 days. Expired sessions require authentication again. Logout and expiry clear temporary financial information and drafts. Financial records cannot be viewed offline, including from previously visited screens or cached responses.
-- **Authorisation and recent authentication.** Financial access requires HTTPS and valid server-side authentication. With two synthetic users, direct requests for the other user's financial resources cannot read or change them. An otherwise valid session without recent authentication cannot change the email address, export financial data or delete the account until the user authenticates again.
-- **Data exposure.** Inspect application logs, analytics, AI service payloads and persistent browser caches, including service worker caches, during normal and failed flows. Verify that authentication secrets and financial information are absent.
+- **Authorisation and recent authentication.** Financial access requires HTTPS and valid server-side authentication. With two synthetic users, direct requests for the other user's financial resources cannot read or change them. Supplying another user’s identifier grants no access, including through linked resources. Check email changes, financial exports and account deletion inside and outside the 5-minute window. After it lapses, require fresh authentication even if the session remains valid.
+- **Data exposure.** Inspect application and URL logs, analytics, AI service payloads and persistent browser caches, including service worker caches, during normal and failed flows. Verify that authentication secrets and financial information are absent.
 
 ### Scope and deferred work
 
 | Classification | Scope |
 | --- | --- |
 | Essential | Email authentication, verification, password recovery, session management and financial data isolation. |
-| Deferred | At technical design and implementation planning, resolve authentication provider, hashing algorithms, token management, session storage, email delivery provider, exact rate limits and technical security mechanisms. |
+| Deferred | Resolve [pending delivery, deployment, throttling and recovery details](../ARCHITECTURE.md#pending-decisions) during technical planning. |
 | Future | Social login, email magic links, passkeys, MFA, device management dashboard and biometric application lock. |
 
 ## 06.2 User Onboarding

@@ -4,16 +4,376 @@
 
 Finventory’s long-term vision is a **Personal Finance Manager**. The **Expense Tracker** is the approved product scope for Phase 0, which is documentation-only. Individual feature requirements and future architectural decisions require human approval. Use the [requirements index](REQUIREMENTS.md) to find the relevant feature modules and the [decision log](DECISIONS.md) for approval status.
 
-## Approved design constraints
+## Frontend and PWA architecture
 
-Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Keep customer financial data out of AI agents, external AI services, analytics and application logs. See the [statement import privacy policy](PRIVACY.md#statement-import-privacy) and [processing requirements](requirements/statement-imports.md#0382-statement-processing-and-privacy).
+[Decision 11.1](DECISIONS.md#decision-111--frontend-framework-and-pwa-architecture) is **Approved**. Keep the frontend independent of the backend technology and hosting provider.
+
+### Application structure and quality
+
+- Build a client-rendered single-page application organised by feature. Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
+- Use Vue Router for navigation and Vue reactivity and composables for state management. Bundle dependencies locally and avoid external CDNs.
+- Use ESLint for code quality and JSDoc for critical function contracts. Validate financial inputs and relationships at runtime. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
+
+### Design and interaction
+
+Preserve the framework-independent [design system](../DESIGN.md#approved-specifications) and all [eight approved Google Stitch batches](../DESIGN.md#google-stitch-design-sequence). Maintain feature parity across mobile, tablet and desktop.
+
+Use Bootstrap primarily for styling and Vue for interactive behaviour. Compile SCSS with Dart Sass and import only the necessary Bootstrap Sass modules. Customise Bootstrap to match `DESIGN.md` for responsive breakpoints, typography, colours, spacing and accessibility. Use CSS custom properties for semantic design tokens and runtime theme switching under the [appearance requirements](requirements/ui-ux.md#024-appearance-and-theme).
+
+### Installation, caching and session privacy
+
+- Use a Web App Manifest and a minimal service worker for the [online-first, installable PWA](requirements/ui-ux.md#023-platform-and-navigation). Show a clear offline state and block offline access to financial records.
+- Allow caching only for explicitly permitted non-sensitive application assets. Never persistently cache financial records or authenticated responses, including in service worker caches. Send `Cache-Control: no-store` on authenticated responses.
+- Keep temporary financial information and unsaved drafts exclusively in application memory. Clear them on logout or session expiry. Apply all existing [security and privacy policies](PRIVACY.md), including server-side authentication and resource-level authorisation.
+
+### On-device statement processing
+
+[Decision 11.8](DECISIONS.md#decision-118--local-statement-processing-and-sanitisation) is **Approved**. Use browser APIs and dedicated Web Workers for resource-intensive tasks. Never provide a server-side statement upload or parsing endpoint. Apply the [statement import privacy policy](PRIVACY.md#statement-import-privacy) throughout.
+
+1. Validate file contents locally and unlock protected PDFs on-device. Use Papa Parse for CSV, SheetJS Community Edition for XLSX and Mozilla PDF.js for text-based PDFs, including password-protected files. Bundle security-patched stable releases from official distribution sources locally, load them on demand and keep them updated.
+2. Confirm spreadsheet column mappings and use institution-specific PDF adapters. Reject unsupported layouts without guessing. Extract transactions into a common in-memory candidate structure and normalise dates and amounts. Disable automatic numeric conversions that risk precision loss. Enforce [processing limits and parser safeguards](requirements/statement-imports.md#processing-limits) throughout.
+3. Sanitise financial text before categorisation. Implement deterministic sanitisation and validation independently in JavaScript and Java. Verify both against shared synthetic fixtures under the [financial text validation policy](PRIVACY.md#financial-text-validation).
+4. Match in memory against authorised existing records using exact integer paise with JavaScript `BigInt`. Apply the [duplicate rules](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources) for account, date, amount, direction and description. Preserve one-to-one matches and legitimate identical transactions. Resolve [transfer, refund and recurring relationships](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) locally. Never transmit unapproved candidates for matching.
+5. Preview financial effects, review candidates and obtain explicit approval on-device. Submit only approved, sanitised transactions and permitted metadata. Generate a unique internal operation UUID for each approved submission. Check uncertain outcomes before retrying and reuse the same UUID to prevent duplicate persistence.
+
+On the server, revalidate submitted financial fields, duplicate risks and relationships under the [workspace write lock](#integrity-and-concurrent-writes). Commit records and associations atomically under the [import history, recovery and rollback rules](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback).
+
+### Deferred selections
+
+Select compatible stable dependency versions during Phase 1, after explicit Phase 0 closure and development approval. TypeScript, Pinia, Nuxt, Tailwind CSS, BootstrapVueNext, additional UI, charting and form libraries, and offline financial operations and synchronisation remain deferred and require separate approval.
+
+## Backend architecture
+
+[Decision 11.2](DECISIONS.md#decision-112--backend-architecture) is **Approved**. Build a single deployable Spring Boot application with Java 25 LTS. Organise this modular monolith into packages by feature. Use Maven with the Maven Wrapper for builds and Docker for deployment packaging. Avoid unnecessary abstraction layers and premature optimisation.
+
+### API and database boundaries
+
+Route all financial operations from the Vue frontend through the Spring Boot REST API over HTTPS. The frontend must never access PostgreSQL directly. Keep database credentials exclusively on the server. Maintain independence from database and hosting providers where practical.
+
+- **Controllers** handle HTTP requests and responses with Spring MVC. Document the REST API with OpenAPI.
+- **Services** enforce business rules and coordinate database transactions. Use Java `BigDecimal` for monetary calculations and preserve the [approved INR input rules](requirements/transactions.md#032-transaction-fields-and-validation).
+- **Repositories** handle persistence in PostgreSQL. Use database constraints alongside transactions to protect financial records and their relationships.
+
+### Security and financial integrity
+
+- Use Spring Security to enforce server-side authentication and resource-level authorisation. Validate inputs on the server with Jakarta Bean Validation and enforce financial and privacy rules even when client checks are bypassed.
+- Enforce the [on-device processing and import submission boundary](#on-device-statement-processing). Failed validation leaves no partial records or associations.
+- Keep financial data and authentication secrets out of application logs, analytics, AI agents and AI services. Apply the [session privacy rules](PRIVACY.md#authentication-and-session-privacy) and [authenticated response caching restrictions](#installation-caching-and-session-privacy).
+
+### Deferred backend technologies
+
+Microservices, Spring WebFlux, Spring Modulith, Kafka and other message brokers, Redis, Kubernetes and Supabase Edge Functions as the application backend require a demonstrated need and explicit approval before adoption.
+
+## Database and data access
+
+[Decision 11.3](DECISIONS.md#decision-113--database-and-data-access) is **Approved**. Start with Neon Free for one logical PostgreSQL application database under the [initial operating model](PRODUCT.md#initial-operating-model). Use standard PostgreSQL and the PostgreSQL JDBC driver to preserve provider independence.
+
+### Persistence and isolation
+
+- Route all financial operations through [Spring Boot](#api-and-database-boundaries). Isolate each user's data by explicitly checking ownership of every affected resource against the authenticated user. Scope reads, writes and aggregates to that user.
+- Use Spring Data JPA with Hibernate and use `JdbcClient` where custom SQL is justified. Parameterise queries and perform financial aggregations in PostgreSQL where appropriate.
+- Use Spring `@Transactional` for atomic operations and database constraints to enforce financial integrity.
+
+### Schema and connection management
+
+- Manage schema changes exclusively through version-controlled Flyway Community migrations. Use Hibernate for schema validation and disable automatic schema creation and modification.
+- Use separate restricted runtime and migration roles. Connect over TLS with certificate and hostname verification. Keep financial data and credentials out of application and SQL logs.
+- Start HikariCP with a maximum of five connections, zero minimum idle connections and no periodic keep-alive queries. These are tunable initial defaults.
+
+### Development and deferred infrastructure
+
+Run PostgreSQL in Docker for local development. Use exclusively synthetic financial data for development, testing and competition demonstrations. Never use database branches derived from production for development or testing.
+
+Defer database sharding, read replicas, distributed caching, high-availability infrastructure and horizontal scaling. Defer provider-side connection pooling unless necessary.
+
+## Authentication and authorisation
+
+[Decision 11.4](DECISIONS.md#decision-114--authentication-and-authorisation) is **Approved**. Manage email and password authentication in the Spring Boot application with Spring Security. Serve the frontend and API under the [same HTTPS origin](#hosting-and-deployment).
+
+### Sessions and access control
+
+- Use stateful authentication with Spring Session JDBC and PostgreSQL. Issue securely generated opaque session identifiers in cookies with `Secure`, `HttpOnly` and `SameSite=Lax`. Enable Spring Security CSRF and session fixation protection.
+- Enforce the [session limits and logout rules](requirements/user-management.md#sessions-and-financial-access) on the server. Preserve valid sessions across backend restarts without resetting their expiry. Invalidate restored sessions under the [restoration safeguards](requirements/data-management.md#restoration-safeguards).
+- Derive identity from the server-side security context. Require verified email and acceptance of the applicable Terms of Service and Privacy Policy for financial access. Enforce the [recent authentication window](requirements/user-management.md#security-and-privacy) for sensitive operations.
+- Apply [user isolation](#persistence-and-isolation) to every financial query and referenced resource. Never accept a client-supplied user identifier as proof of ownership. Provide no administrative access to customer financial records.
+
+### Passwords, tokens and throttling
+
+- Use Argon2id through Spring Security’s `PasswordEncoder`. Start with OWASP’s recommended minimum Argon2id parameters and benchmark on the selected host. Enforce the [password policy](requirements/user-management.md#password-policy) locally.
+- Generate cryptographically secure random single-use tokens for registration verification, password resets and email changes. Persist only token hashes. Enforce [token lifetimes and invalidation](requirements/user-management.md#verification-and-recovery) and deliver messages through a transactional email API over HTTPS.
+- Apply the [configurable account and IP throttling rules](requirements/user-management.md#initial-rate-limits) and [authentication privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
+### Deferred authentication technologies
+
+Defer JWT-based authentication, external identity providers, Keycloak, OAuth social login, MFA, passkeys, Redis and complex role and permission hierarchies.
+
+## Hosting and deployment
+
+[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Avoid Kubernetes, paid container registries, dedicated staging infrastructure and unnecessary cloud services.
+
+### Application deployment
+
+- Keep Vue and Spring Boot sources independently organised. Use a multi-stage Docker build with ARM64-compatible images. Package the compiled Vue SPA with Spring Boot so it serves both the SPA and REST API under one HTTPS origin. Keep the deployment portable between OCI and Render.
+- Prefer Oracle Cloud Infrastructure (OCI) Always Free. Target an ARM64-compatible Ubuntu LTS VM with 1 OCPU and 4 GB RAM, subject to regional free-tier capacity. Use Docker Compose to manage containers and Caddy as the reverse proxy and HTTPS endpoint on the VM.
+- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
+
+### Availability and recovery
+
+OCI may reclaim idle instances and regional capacity may limit replacements. Plan for interruptions. After restarts or outages, [recover eligible missed occurrences](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) chronologically, including while users are logged out. Preserve original scheduled dates for automatic records and prevent duplicate or partial writes.
+
+Render Free is the fallback. Resolve its recurring execution, resource and privacy limitations before treating it as equivalent to OCI.
+
+### Operations and transactional email
+
+- Maintain VM firewall rules, OS security updates, secure TLS configuration and restricted administrative access. Keep financial information and authentication secrets out of infrastructure and application logs, including proxy and URL logs.
+- Send transactional email through the Brevo Free HTTPS API. Disable tracking and stored email previews wherever supported. Before deploying to real users, verify how Brevo handles authentication tokens and email content against the [authentication privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
+## Data model and financial integrity
+
+[Decision 11.6](DECISIONS.md#decision-116--data-model-and-financial-integrity) is **Approved**. Use a normalised relational PostgreSQL model within the [approved data access architecture](#database-and-data-access). The following entities describe logical responsibilities and relationships. Define physical tables, columns, constraints and indexes in Phase 1.
+
+### Logical entities and authoritative records
+
+| Logical entities | Information and relationships |
+| --- | --- |
+| `users`, `user_preferences` | Each user owns an individual workspace and its approved preferences. |
+| Spring Session tables, `auth_tokens`, `rate_limits` | Persist [server-side sessions](#authentication-and-authorisation), verification and recovery token hashes and minimal expiring throttle state. |
+| `accounts` | Store opening balances as account initialisation data, outside transaction history. |
+| `categories`, `subcategories` | Preserve the [two-level hierarchy](requirements/categories.md#hierarchy-and-attributes). A subcategory requires a parent and inherits its type. Transactions may use the parent alone. |
+| `transactions` | Use one table for Income, Expense, Transfer, Refund and Balance Adjustment. Apply the [transaction rules](requirements/transactions.md#031-transaction-management-and-transaction-types) and links below. |
+| `credit_card_statements`, `credit_card_allocations` | Persist user-confirmed statement amounts and due dates and retain allocation decisions under the [billing and allocation rules](requirements/reconciliation.md#0366-credit-card-payment-allocation-and-billing-edge-cases). |
+| `budgets`, `budget_periods` | Persist budget scope, limits and historical periods. Enforce [monthly uniqueness](requirements/budgets.md#051-budget-types-limits-and-periods) per workspace for the overall budget and each eligible parent expense category. |
+| `recurring_rules`, `recurring_occurrences` | Persist rules and uniquely identified occurrences. Associate each fulfilled occurrence with its recorded transaction. |
+| `import_batches`, `import_transaction_links` | Keep only [approved batch metadata](requirements/statement-imports.md#minimal-import-history) and internal links distinguishing newly imported records from matched existing transactions. |
+| `categorisation_rules` | Store only explicitly approved rules with validated keywords or phrases and permitted account and category references. |
+| `notifications` | Keep approved in-app notifications scoped to the user and prevent duplicates on retry. |
+| `deletion_registry` | Retain only internal identifiers, record types and deletion timestamps for [restoration safeguards](requirements/data-management.md#restoration-safeguards). |
+
+Store each transfer as one logical record referencing its source and destination accounts. Link a charge as a separate Expense and a reversal as a reverse Transfer. Link each Refund to its original Expense and derive its category and subcategory from that expense, including after edits. Apply the [reconciliation and dependency rules](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases).
+
+Derive account balances, financial position, income and expense totals, budget utilisation, refund statuses, calculated credit card metrics and future recurring projections from authoritative records. Avoid redundant balance and reporting summary tables.
+
+### Data types
+
+- Use UUIDs for application-generated record identifiers. Persist Java enums as strings with database constraints for system-controlled values.
+- Use PostgreSQL `NUMERIC(19,2)` and Java `BigDecimal` for persisted money under the [monetary rules](#monetary-representation).
+- Map financial dates to `DATE` and `LocalDate`, optional transaction times to `TIME` and `LocalTime`, and system timestamps to `TIMESTAMPTZ` and `Instant`.
+
+### Integrity and concurrent writes
+
+- Use primary keys, foreign keys, unique constraints and check constraints. Include ownership in composite foreign keys to prevent cross-user links and orphaned records. Enforce business rules in Spring services, including category eligibility, budget uniqueness and duplicate recurring execution prevention.
+- Within a Spring `@Transactional` operation, acquire a PostgreSQL row-level lock for the workspace before revalidating current state and applying conflicting financial writes atomically. Use the same protocol for manual entry, imports and rollback, refunds, transfers, reconciliation, recurring execution and destructive operations.
+- Keep transactions short. Never hold locks while waiting for external services or user input. If concurrent changes require renewed approval, end the transaction and release the lock before asking. Revalidate under the lock on resubmission.
+
+### Deletion and privacy
+
+- Archiving preserves records and their relationships. Use explicit [dependency-aware permanent deletion](requirements/data-management.md#individual-record-deletion). Avoid generic soft deletion, unrestricted cascades and financial audit-history copies.
+- On transaction deletion, remove the occurrence link and retain only [permitted occurrence information](requirements/recurring-transactions.md#record-deleted-and-manual-recovery). Preserve the approved rollback exception. Apply [import history and rollback rules](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback), including independent history deletion without deleting financial records.
+- Never persist original statement files, prohibited identifiers or unsanitised financial information. Apply the [statement import privacy policy](PRIVACY.md#statement-import-privacy) and [deletion registry retention rules](PRIVACY.md#backup-and-retention-privacy).
+
+### Indexing and deferred architecture
+
+Start with PostgreSQL B-tree indexes for user-scoped transaction dates, account and category lookups, transfer destinations, linked transactions, recurring occurrence uniqueness and scheduling, budget scope and monthly uniqueness, import history and foreign-key relationships. Add indexes only for demonstrated query needs.
+
+Defer a double-entry accounting engine, event sourcing, redundant financial summary tables, financial audit-history tables, distributed locking, table partitioning, materialised views and dedicated search infrastructure.
+
+## Financial calculation architecture
+
+[Decision 11.7](DECISIONS.md#decision-117--financial-calculation-architecture) is **Approved**. The Spring Boot API provides authoritative financial results. Java handles validation, business rules, complex calculations, credit card allocations and recurring projections. PostgreSQL aggregates account balances, financial summaries, category totals and period totals on demand. Vue presents results and may calculate temporary on-device previews.
+
+### Monetary representation
+
+- Apply the [approved data types](#data-types). Keep monetary arithmetic exact to two decimal places. Reject inputs exceeding two decimal places or the field range before persistence. Never silently round invalid inputs or use floating-point arithmetic for authoritative monetary calculations.
+- Exchange monetary values as decimal strings across API boundaries. When exact client-side arithmetic is needed, use integer paise with JavaScript `BigInt`. Format INR with `Intl.NumberFormat` using Indian grouping without losing precision.
+- Evaluate thresholds using exact values. For display only, round percentages to at most two decimal places using `RoundingMode.HALF_UP`. Preserve the existing rules for suppressing percentages and bounding visual indicators.
+
+### Shared calculations and periods
+
+- Derive each [account balance](requirements/accounts.md#013-balance-calculation-and-transfers) from its opening balance and recorded effects through the requested date. Validate account and transaction eligibility before applying direction. For ordinary asset accounts, Income, Refund and incoming Transfer increase the balance. Expense and outgoing Transfer decrease it. Reverse those effects for signed card liabilities. Apply Balance Adjustment in its explicit increase or decrease direction.
+- Reuse calculations and filters across Dashboard, Reports, Transaction History, Budgets and exports. Apply [summary rules](requirements/transactions.md#summary-calculations) to the full matching dataset. Count each logical transfer once. Respect financial exclusions, archived history and signed totals. Count direct category and subcategory activity once and deduct refunds on their own dates. Derive refundable and reversible amounts by subtracting linked refunds or reversals from the original amount.
+- Use the same eligible expenses less refunds for net expenses and [budget utilisation](requirements/budgets.md#budget-metrics) within each scope. Subtract net expenses from income for net savings and utilisation from the limit for remaining budget. Calculate current net financial position as assets less liabilities independently of activity filters. Count excess card credit once and exclude available credit from assets.
+- Use `LocalDate` for financial dates, `Instant` for system timestamps and an injectable Java `Clock` for deterministic tests. Apply the user's [IANA financial timezone](requirements/recurring-transactions.md#financial-timezone) without shifting historical transaction dates. The Indian financial year runs from 1 April through 31 March. Attribute [recurring actuals and projections](requirements/recurring-transactions.md#cross-period-recurring-projections) to saved transaction dates and scheduled occurrence dates respectively.
+
+### Credit card billing
+
+Keep signed account balances separate from statement billing. A dedicated Java component handles [billing cycles, payments and confirmed refund allocations](requirements/reconciliation.md#0366-credit-card-payment-allocation-and-billing-edge-cases). Exclude opening liabilities from automatic statement allocation. Balance adjustments affect the signed balance and leave confirmed dues unchanged. Recompute derived allocations after applicable historical changes, preserve user-confirmed statement values and allocation decisions, and flag discrepancies for review.
+
+### Calculation consistency
+
+- Apply [atomic mutations and the per-user workspace write lock](#integrity-and-concurrent-writes). Recalculate affected historical and current balances after changes. Refetch affected Vue data after successful mutations. Avoid redundant balance tables and balance synchronisation jobs.
+- Run each multi-query report or export in a single read-only PostgreSQL `REPEATABLE READ` transaction so every query sees the same snapshot. Verify the [calculation acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria) with synthetic records.
+- Defer persistent calculation caches, redundant financial summary tables, materialised views, background recalculation queues, Redis and separate financial calculation services.
+
+## Recurring transaction execution
+
+[Decision 11.9](DECISIONS.md#decision-119--recurring-transaction-execution) is **Approved**. Use Spring’s native `@Scheduled` mechanism in the single Spring Boot instance on OCI Always Free. Run a configurable hourly cycle independently of user sessions. PostgreSQL is the authoritative source of execution state.
+
+### Scheduling and recovery
+
+- At application startup and during each scheduled cycle, recover missed work from persisted state after restarts, VM reclamation or database interruptions. Process eligible occurrences chronologically using each user's financial timezone and the [calendar anchors, intervals and limits](requirements/recurring-transactions.md#0373-frequency-and-scheduling-rules). Preserve original scheduled dates for automatic records.
+- Prevent overlapping runs, including startup recovery. Process bounded batches, isolate failures by occurrence and continue with unrelated rules and users. Retry temporary failures automatically. Apply the [confirmation, failure and pause rules](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) before recording.
+- Consolidate compatible tasks and avoid unnecessary queries to minimise Neon wake-ups. Monitor actual compute consumption and avoid artificial keep-alive traffic to bypass provider inactivity policies. Render Free remains a [conditional fallback](#availability-and-recovery) pending independent scheduled execution and resolution of resource and privacy limitations.
+
+### Atomic execution and duplicate prevention
+
+1. For each occurrence, start a separate atomic operation. Acquire the [per-user workspace write lock](#integrity-and-concurrent-writes) before revalidating eligibility, existing fulfilment and duplicate risks. Reuse the financial validation and transaction creation services.
+2. Enforce a unique constraint on the recurring rule ID and scheduled occurrence date. Allow at most one financial transaction to fulfil an occurrence across automatic execution, manual confirmation and [import matching](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching).
+3. Commit any transaction creation, occurrence changes, schedule advancement and applicable notifications together. On retry, check persisted state to avoid repeating financial effects, advancing twice or duplicating notifications. Preserve [deletion and import rollback safeguards](requirements/recurring-transactions.md#record-deleted-and-manual-recovery).
+
+### Shared scheduled work
+
+- [Renew eligible monthly budgets](requirements/budgets.md#budget-lifecycle) and recover missing periods. Calculate utilisation on demand.
+- Generate [recurring reminders and notifications](requirements/recurring-transactions.md#0376-notifications-and-recurring-transaction-overview) and [credit card payment reminders](requirements/accounts.md#015-credit-card-billing) in-app only. Respect preferences and reminder periods, deduplicate across retries and recovery, and keep financial details inside the authenticated application. Budget warnings remain contextual with no background notifications.
+- Clean up expired authentication records according to retention requirements. Override Spring Session JDBC’s default frequent cleanup schedule to reduce database wake-ups while preserving [server-side expiry and revocation](requirements/user-management.md#sessions-and-financial-access).
+
+Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queues, external cloud schedulers and exact-time recurring execution.
+
+## Security and privacy enforcement
+
+[Decision 11.10](DECISIONS.md#decision-1110--security-and-privacy-enforcement) is **Approved**. Apply defence in depth across the existing stack, targeting ₹0 in additional security infrastructure costs under the [initial operating model](PRODUCT.md#initial-operating-model). Preserve financial integrity, data minimisation and all [privacy policies](PRIVACY.md).
+
+### API and browser controls
+
+- Deny access by default. Explicitly allow only necessary public endpoints and static resources. Retain same-origin requests, [session authentication and CSRF protection](#sessions-and-access-control). Restrict OpenAPI documentation and management endpoints in real-user environments.
+- Use explicit request and response DTOs. Never expose persistence entities. Allow only authorised field changes, limit request sizes and validate inputs and ownership on the server. Return safe errors without financial values, credentials, SQL statements or stack traces.
+- Enforce HTTP Strict Transport Security, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and a restrictive Permissions-Policy disabling camera, microphone and geolocation. Send `Cache-Control: no-store` on authenticated responses and retain `Secure`, `HttpOnly`, `SameSite=Lax` session cookies.
+- Use a restrictive Content Security Policy (CSP) with `frame-ancestors 'none'`. Prohibit unsafe JavaScript evaluation and arbitrary HTML rendering. Permit only required Web Worker and document-processing capabilities. Validate the final policy against Vue, Bootstrap, PDF.js and other approved dependencies. Apply [history restoration and offline safeguards](PRIVACY.md#browser-privacy).
+
+### Database and secrets
+
+- Keep database access server-side. Use parameterised SQL, application ownership checks and [composite ownership foreign keys](#integrity-and-concurrent-writes) to prevent cross-user relationships. Require TLS with certificate and hostname verification. Keep migration and runtime roles separate and restricted. Never grant the runtime role superuser privileges.
+- Use Neon-managed encryption at rest. Authorisation remains mandatory because provider-managed encryption cannot protect against every privileged compromise.
+- Store runtime secrets in restricted server configuration, authorised deployment credentials in GitHub Actions secrets and local development credentials in Git-ignored configuration. Protect SSH keys and restrict their use. Keep backup encryption keys in separate protected storage under Decision 11.11.
+- Never embed secrets in source code, frontend builds, container images, documentation or logs. Rotate compromised credentials and revoke unused ones. Follow the [AI-agent access restrictions](../AGENTS.md#ai-agent-access).
+
+### Infrastructure and repository safeguards
+
+- Apply OCI network restrictions and host firewall rules. Expose only necessary HTTP and HTTPS application ports. Keep Spring Boot ports internal. Never publicly expose Docker management interfaces, database administration services or management endpoints.
+- Restrict SSH to authorised sources with key-based authentication. Disable root SSH login and password-based SSH authentication. Require MFA for cloud administrators. Apply automatic Ubuntu security updates and run the application container as a non-root user with minimum privileges.
+- Apply the [operational logging allowlist and retention rules](PRIVACY.md#operational-logging) across all layers.
+- Use GitHub Dependabot, GitHub CodeQL for Java and JavaScript, GitHub Secret Scanning, GitHub Push Protection, GitHub Dependency Review and Trivy for container vulnerability scanning. Validate security-related dependency updates with automated tests before deployment.
+- Pin third-party GitHub Actions to reviewed commit SHAs. Restrict workflow permissions and prevent untrusted pull requests from accessing deployment secrets.
+
+### Essential security release checks
+
+Use relevant OWASP ASVS controls as a verification reference without requiring formal certification. Use exclusively synthetic financial records and statements. **Block real-user releases while any critical or high-severity security finding remains unresolved.**
+
+- Verify cross-user isolation for reads, writes, linked resources and exports. Check rejection of unauthorised field changes and protection against SQL injection, XSS and CSRF.
+- Verify authentication rate limits, generic responses that prevent account enumeration, session expiry and revocation, including [browser history restoration](requirements/ui-ux.md#pwa-acceptance-criteria).
+- Verify [malicious file handling](requirements/statement-imports.md#acceptance-criteria) and rejection of [sanitisation bypass attempts](PRIVACY.md#acceptance-criteria) without partial persistence.
+- Check for financial data leakage through logs, browser storage, caches and exports. Verify that exports contain only authorised data. Check source, builds, images, workflows and logs for exposed credentials. Review dependency and container vulnerability findings.
+
+Defer PostgreSQL Row-Level Security, application-level field encryption, HashiCorp Vault, a dedicated WAF, SIEM and external security monitoring platforms.
+
+## Export, deletion, backup and recovery
+
+[Decision 11.11](DECISIONS.md#decision-1111--export-deletion-backup-and-recovery) is **Approved**. Target ₹0 in additional monthly infrastructure costs under the [initial operating model](PRODUCT.md#initial-operating-model). Neon native recovery is supplementary. The independent backup design below addresses the gap in Decision 11.3.
+
+### Authenticated exports
+
+Generate UTF-8 CSVs with Apache Commons CSV and assemble complete ZIP downloads with Java `ZipOutputStream` in bounded temporary memory. Use one read-only PostgreSQL `REPEATABLE READ` snapshot per export. Reuse financial calculations, filters and authorisation checks. Preserve precision and internal relationships, prevent CSV formula injection and enforce the [export exclusions](PRIVACY.md#data-export-privacy). Require recent authentication and deliver directly in the authenticated HTTPS response. Never persist exports, publish download links or deliver by email.
+
+### Durable deletion workflow
+
+PostgreSQL and OCI Object Storage do not share an ordinary atomic transaction. Use a durable, retryable workflow for [permanent deletions](requirements/data-management.md#072-data-deletion). Keep database transactions short and release workspace locks before external requests.
+
+1. Under the [workspace write lock](#integrity-and-concurrent-writes), revalidate authorisation, confirmation, eligibility and applicable dependencies. For whole-account deletion require recent authentication, entry of `DELETE` and explicit confirmation. Durably record acceptance and freeze affected workspace operations. Mark a closing workspace as undergoing deletion, block financial access and writes and stop recurring processing.
+2. Write and verify the required entries in a separate private OCI Object Storage bucket before destructive changes. This encrypted, access-restricted [deletion registry](PRIVACY.md#backup-and-retention-privacy) must survive PostgreSQL restoration and VM loss. Include applicable deleted associations and occurrence deletion markers using only approved metadata.
+3. Reacquire the lock and check pending state before applying the deletion. Prevent concurrent or retried writes from recreating deleted data. For account deletion, permanently remove the entire workspace and authentication account and invalidate all sessions. Use no recycle bin, financial revision history or generic soft deletion.
+4. Resume interrupted accepted operations safely. Keep partially deleted workspaces inaccessible. Report success only after verifying active-system removal and completion of all required steps. Backup expiry is separate.
+
+### Daily encrypted backups
+
+- Schedule an Ubuntu systemd timer independently of Spring Boot. Stream compressed PostgreSQL `pg_dump` custom-format output through the open-source `age` utility for public-key encryption before upload. Avoid plaintext backup files on the VM.
+- Keep the public encryption key on the backup host, the private decryption key in protected offline storage and a recovery copy under separate protection. Transfer backups over HTTPS to a private OCI Object Storage bucket with OCI-managed encryption in addition to client-side encryption. Separate write and restore permissions wherever practical.
+- Apply the [retention and monitoring policy](requirements/data-management.md#backup-policy). A systemd timer cannot run while the VM is unavailable or reclaimed. The 24-hour recovery point and recovery time objectives are best-effort targets subject to measurement, with no guaranteed service level.
+
+### Controlled restoration
+
+1. Disable application access and suspend scheduled processing.
+2. Retrieve and verify the encrypted backup.
+3. Decrypt and restore PostgreSQL with `pg_restore`.
+4. Verify the independent deletion registry for completeness and integrity.
+5. Reapply permanent deletions, remove affected associations and enforce occurrence deletion markers.
+6. Invalidate restored sessions and outstanding authentication tokens.
+7. Validate financial integrity, recalculated balances, user isolation and recurring occurrence relationships.
+8. Resume eligible scheduled processing with [duplicate protection](#atomic-execution-and-duplicate-prevention).
+9. Reopen access only after all safeguards pass. Fail closed if registry completeness, restoration integrity or user isolation cannot be verified. Never recover intentionally deleted records or accounts for use.
+
+### Recovery release prerequisites
+
+Before introducing real users, resolve and successfully verify the following with exclusively synthetic financial data. Design approval alone establishes no operational compliance.
+
+- Exact CSV schemas, filenames and export memory limits, and the permitted recurring occurrence fields retained after deletion.
+- Cross-service deletion failure recovery and independent registry completeness checks.
+- Independent detection of missed backups during VM outages, provider-controlled retention and privacy compatibility.
+- Encryption key recovery procedures and measured backup and restoration performance against the [recovery acceptance criteria](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration).
+
+Defer dedicated backup platforms, continuous point-in-time recovery infrastructure, multi-region disaster recovery and user-managed workspace restoration. Persistent export storage remains prohibited.
+
+## Testing and development workflows
+
+[Decision 11.12](DECISIONS.md#decision-1112--testing-and-development-workflows) is **Approved**. Follow the [Codex workflow](../AGENTS.md#codex-implementation-workflow) and keep test infrastructure proportional to the [initial operating model](PRODUCT.md#initial-operating-model).
+
+### Development environment
+
+Use Eclipse Temurin Java 25 LTS and the Maven Wrapper with pinned Maven dependency versions. Use Node.js LTS and npm with a committed lockfile. Run local PostgreSQL in Docker with Docker Compose. Run Vue/Vite and Spring Boot as independent development processes, using the Vite API proxy to preserve same-origin browser behaviour.
+
+### Risk-based testing
+
+Use the [feature acceptance criteria](REQUIREMENTS.md#feature-requirements) to select tests. Generate JaCoCo and Vitest V8 coverage reports to identify gaps without arbitrary mandatory coverage percentages.
+
+| Area | Tools and priorities |
+| --- | --- |
+| Backend | Use JUnit Jupiter and Mockito for financial calculations, monetary precision, transfers, refunds, credit card allocations and recurring execution, recovery and duplicate prevention. |
+| API and persistence | Use Spring MockMvc and Spring Security Test for authentication, session management and cross-user isolation. Use Testcontainers with real PostgreSQL for database integration, including constraints, concurrent financial mutations and queries. Never substitute H2 for PostgreSQL-specific tests. |
+| Frontend and imports | Use Vitest and Vue Test Utils for component behaviour, statement parsing, sanitisation and malicious inputs. |
+| User journeys | Use Playwright for critical workflows, including financial exports and permanent deletion. Verify backup and disaster recovery through [full synthetic restoration exercises](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration). |
+
+Keep deterministic synthetic fixtures under version control. Share [sanitisation fixtures](PRIVACY.md#acceptance-criteria) between JavaScript and Java. Include synthetic CSV, XLSX, PDF and malformed statements. Use injectable clocks and deterministic identifiers where needed. Mock external email and storage services in routine tests. Exclude all production-derived data, including anonymised records.
+
+### Browser and accessibility verification
+
+Run Chromium desktop and mobile viewport checks on application pull requests. Include Firefox and WebKit in release validation and verify on physical Android and iOS devices where available. Use axe-core with `@axe-core/playwright` for automated accessibility checks. Manually verify keyboard navigation, screen reader behaviour, responsive layouts and PWA installation against the [approved design](../DESIGN.md#pending-verification) and [PWA requirements](requirements/ui-ux.md#pwa-acceptance-criteria).
+
+### Mandatory CI checks
+
+Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by changed paths within workflows that report all required branch-protection checks. Ensure each required check reaches a conclusion even when its associated work does not apply.
+
+- Validate documentation and relevant links.
+- Compile the backend and run unit and integration tests.
+- Run frontend ESLint, unit tests and production builds.
+- Run critical Playwright journeys and applicable browser and accessibility checks.
+- Apply the [Decision 11.10 security scans and workflow safeguards](#infrastructure-and-repository-safeguards). Build Docker images and scan them with Trivy.
+
+Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
+
+Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
+
+## Operational costs, monitoring and maintenance
+
+[Decision 11.13](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) is **Approved**. Retain the [single-instance deployment](#application-deployment) and follow the [operations reference](OPERATIONS.md) for free-tier allowances, quota thresholds, paid infrastructure approval, maintenance and incident recovery.
+
+- Use Spring Boot Actuator privately for application health and Docker health checks for containers. Use OCI Monitoring for infrastructure metrics and OCI synthetic monitoring for availability. Probe only a minimal public status without exposing management endpoints or unnecessarily waking Neon.
+- Track database consumption in Neon Console. Use Healthchecks.io Free for [independent job monitoring](OPERATIONS.md#independent-job-monitoring) and OCI Notifications for applicable alerts. Send alerts only to the authorised project owner. Retain the [GitHub security tools](#infrastructure-and-repository-safeguards) for dependency and code checks.
+- Defer Prometheus, Grafana, Sentry, ELK, distributed tracing, dedicated monitoring servers, automated scaling and enterprise observability infrastructure.
 
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
 
-- Technology stack, supported platforms and application architecture.
+- OCI home region, corresponding Neon database region and actual Always Free capacity.
+- Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
+- Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
+- Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
+- Detailed rate-limit implementation.
+- Actual operating costs, supported platform details and exact compatible stable dependency versions.
+- Retry backoff, bounded batch sizes, authentication cleanup frequency, Render fallback scheduling and validation of scheduling performance and actual Neon compute consumption.
+- [Exact occurrence fields retained after deletion](requirements/recurring-transactions.md#deferred-decision-03-product-refinements).
+- Detailed same-day credit card allocation ordering remains pending implementation planning. Preserve the [open refund allocation questions](requirements/reconciliation.md#deferred-decision-03-product-refinements).
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
-- Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
-- Export, deletion and any backup and restore design.
-- Security controls and validation methods for the approved data flows.
+- Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
+- [Export, deletion and recovery release prerequisites](#recovery-release-prerequisites).
+- Final CSP configuration, provider-controlled logging and retention, and applicable data protection obligations.
+- Validate Codex cloud Docker and Testcontainers compatibility, physical device availability and GitHub Actions artifact storage consumption. Detailed CI workflow configuration and exact compatible dependency versions remain open.
+- Verify [provider allowances](OPERATIONS.md#free-tier-planning-reference), monitoring privacy, probe behaviour, measured backup transfer and independent alert delivery. Test the [recovery runbooks](OPERATIONS.md#recovery-runbooks) using synthetic data.

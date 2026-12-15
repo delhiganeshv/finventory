@@ -13,7 +13,21 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt mandatory MVP and anti-overengineering principles for product decisions, requirements prioritisation and completion, architecture, development, testing and code review. Preserve existing safeguards and human approval requirements. | Project owner approval. See [contributor and agent guidance](../AGENTS.md#mvp-product-decisions). |
 | Approved | Adopt the documentation architecture and progressive AI context loading workflow. Keep global constraints, decision mappings, cross-feature dependencies and shared planning in the requirements index. Maintain feature details, acceptance criteria and feature-specific deferrals in the relevant modules. | Project owner approval in the documentation refactor brief. See the [requirements index](REQUIREMENTS.md) and [context loading instructions](../AGENTS.md#load-project-context-in-stages). |
 | Approved | Consolidate the target audience, first-release scope and MVP success criteria. | Project owner approval. See [Decision 08](#decision-08--mvp-scope-consolidation). |
-| Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
+| Approved | [Decision 11.1 — Frontend Framework and PWA Architecture](#decision-111--frontend-framework-and-pwa-architecture) | [Architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) |
+| Approved | [Decision 11.2 — Backend Architecture](#decision-112--backend-architecture) | [Architecture](ARCHITECTURE.md#backend-architecture) |
+| Approved | [Decision 11.3 — Database and Data Access](#decision-113--database-and-data-access) | [Architecture](ARCHITECTURE.md#database-and-data-access) |
+| Approved | [Hobby-project planning principle](#hobby-project-planning-principle) | [Initial operating model](PRODUCT.md#initial-operating-model) |
+| Approved | [Decision 11.4 — Authentication and Authorisation](#decision-114--authentication-and-authorisation) | [Architecture](ARCHITECTURE.md#authentication-and-authorisation) |
+| Approved | [Decision 11.5 — Hosting and Deployment](#decision-115--hosting-and-deployment) | [Architecture](ARCHITECTURE.md#hosting-and-deployment) |
+| Approved | [Decision 11.6 — Data Model and Financial Integrity](#decision-116--data-model-and-financial-integrity) | [Architecture](ARCHITECTURE.md#data-model-and-financial-integrity) |
+| Approved | [Decision 11.7 — Financial Calculation Architecture](#decision-117--financial-calculation-architecture) | [Architecture](ARCHITECTURE.md#financial-calculation-architecture) |
+| Approved | [Decision 11.8 — Local Statement Processing and Sanitisation](#decision-118--local-statement-processing-and-sanitisation) | [Architecture](ARCHITECTURE.md#on-device-statement-processing) |
+| Approved | [Decision 11.9 — Recurring Transaction Execution](#decision-119--recurring-transaction-execution) | [Architecture](ARCHITECTURE.md#recurring-transaction-execution) |
+| Approved | [Decision 11.10 — Security and Privacy Enforcement](#decision-1110--security-and-privacy-enforcement) | [Architecture](ARCHITECTURE.md#security-and-privacy-enforcement) |
+| Approved | [Decision 11.11 — Export, Deletion, Backup and Recovery](#decision-1111--export-deletion-backup-and-recovery) | [Architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) |
+| Approved | [Decision 11.12 — Testing and Development Workflows](#decision-1112--testing-and-development-workflows) | [Architecture](ARCHITECTURE.md#testing-and-development-workflows) |
+| Approved | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](#decision-1113--operational-costs-monitoring-and-maintenance) | [Operations](OPERATIONS.md) |
+| Pending | Implementation details, validation and remaining data flows. | [Architecture](ARCHITECTURE.md#pending-decisions) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
@@ -136,7 +150,7 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | 07.2 — Data Deletion | Approved | The project owner explicitly approved individual record deletion, permanent user account deletion, and the security and recovery requirements in the Decision 07.2 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). |
 | 07.3 — Backup and Retention | Approved | The project owner explicitly approved daily disaster recovery backups, the 30-day retention maximum and deletion-aware restoration safeguards in the Decision 07.3 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention) and [backup privacy policy](PRIVACY.md#backup-and-retention-privacy). |
 
-Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Decision 10.8 approves the data management designs. Technical mechanisms and recovery target feasibility remain open at their designated stages.
+Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Decision 10.8 approves the data management designs. Decision 11.11 approves the architecture. Recovery target feasibility still requires measurement.
 
 ## Decision 08 — MVP Scope Consolidation
 
@@ -208,7 +222,7 @@ The Decision 03 refinement for [recurring projections across reporting periods](
 
 **Approved by the project owner on 14 December 2026.** Batch 6 covers the recurring overview, Needs Attention, upcoming occurrences, rule management, creation, editing, schedule previews, details and lifecycle actions. Approval includes confirmation, failure recovery, duplicate resolution, Occurrence History, Record Again, expected and remaining expected projections, in-app reminder preferences, application states and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-6--recurring-transactions) and [implementation considerations](../DESIGN.md#batch-6-implementation-considerations).
 
-[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. Scheduler mechanisms, execution architecture and notification deduplication remain deferred to technical architecture. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
+[Decision 03.7](requirements/recurring-transactions.md#037-recurring-transactions), [Decision 10.5.1](#decision-1051--final-reporting-refinements) and [recurring privacy requirements](PRIVACY.md#recurring-transactions-and-notifications) remain in force. Retained occurrence fields remain deferred to privacy and data design. See [Decision 11.9](#decision-119--recurring-transaction-execution) for scheduling, execution and notification deduplication. Phase 0 remains documentation-only. Browser-rendered accessibility, responsiveness, interaction, scheduling and financial integrity testing remain pending.
 
 ## Decision 10.7 — Statement Imports and Duplicate Detection
 
@@ -227,6 +241,64 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 **Approved by the project owner on 14 December 2026.** Batch 8 covers the Settings overview, account and email verification, passwords and sessions, appearance and financial preferences, timezone selection, Data & Privacy, complete ZIP and filtered CSV exports, permanent user account deletion, processing, recovery, completion, backup retention disclosure and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-8--settings-and-data-management) and [implementation considerations](../DESIGN.md#batch-8-implementation-considerations).
 
 [Decision 06.3](requirements/user-management.md#063-user-settings), [Decisions 07.1–07.3](requirements/data-management.md) and the [privacy policy](PRIVACY.md) remain in force. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing remain pending.
+
+## Decision 11.1 — Frontend Framework and PWA Architecture
+
+**Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
+
+## Decision 11.2 — Backend Architecture
+
+**Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
+
+## Decision 11.3 — Database and Data Access
+
+**Approved by the project owner on 15 December 2026.** Start with Neon Free for managed PostgreSQL and use the [approved data access stack and safeguards](ARCHITECTURE.md#database-and-data-access). [Decision 11.11](#decision-1111--export-deletion-backup-and-recovery) addresses the backup gap at the design level.
+
+## Hobby-project planning principle
+
+**Approved by the project owner on 15 December 2026.** Apply the [initial operating model](PRODUCT.md#initial-operating-model) to remaining architecture decisions. Require actual usage to justify paid infrastructure, scaling and performance optimisations. Follow the [architecture guidance](../AGENTS.md#architecture-and-development) without weakening approved safeguards.
+
+## Decision 11.4 — Authentication and Authorisation
+
+**Approved by the project owner on 15 December 2026.** Use application-managed email and password authentication with Spring Security, PostgreSQL-backed sessions and server-side ownership checks. Apply the [authentication architecture](ARCHITECTURE.md#authentication-and-authorisation), [user management requirements and acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
+## Decision 11.5 — Hosting and Deployment
+
+**Approved by the project owner on 15 December 2026.** Prefer Oracle Cloud Infrastructure (OCI) Always Free for the combined Vue and Spring Boot deployment, with Render Free as a conditional fallback. Use Neon Free for PostgreSQL, Brevo Free for transactional email and GitHub Actions for CI/CD. See the [deployment boundaries and provider limitations](ARCHITECTURE.md#hosting-and-deployment).
+
+## Decision 11.6 — Data Model and Financial Integrity
+
+**Approved by the project owner on 15 December 2026.** Use a normalised PostgreSQL model with a unified transaction table. Enforce ownership and financial integrity through database constraints, service validation and atomic writes serialised within each workspace. See the [logical entities, relationships and deletion rules](ARCHITECTURE.md#data-model-and-financial-integrity). Detailed physical schema definitions remain for Phase 1.
+
+## Decision 11.7 — Financial Calculation Architecture
+
+**Approved by the project owner on 15 December 2026.** Use exact decimal arithmetic and shared financial rules. The Spring Boot API supplies authoritative results using Java business logic and PostgreSQL aggregations. See the [calculation architecture](ARCHITECTURE.md#financial-calculation-architecture) and [synthetic acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria).
+
+## Decision 11.8 — Local Statement Processing and Sanitisation
+
+**Approved by the project owner on 15 December 2026.** Process statements entirely on-device through explicit user approval. Revalidate approved submissions on the server and persist them atomically. See the [parser and persistence architecture](ARCHITECTURE.md#on-device-statement-processing), [import limits and acceptance criteria](requirements/statement-imports.md#processing-limits) and [financial text safeguards](PRIVACY.md#financial-text-validation).
+
+## Decision 11.9 — Recurring Transaction Execution
+
+**Approved by the project owner on 15 December 2026.** Use native Spring scheduling and PostgreSQL execution state for recurring transactions and recovery. Share the cycle with budget renewal, approved in-app reminders and authentication cleanup. See the [execution architecture](ARCHITECTURE.md#recurring-transaction-execution) and [recurring acceptance criteria](requirements/recurring-transactions.md#acceptance-criteria).
+
+## Decision 11.10 — Security and Privacy Enforcement
+
+**Approved by the project owner on 15 December 2026.** Apply defence in depth using the existing stack. Enforce the [security controls and release checks](ARCHITECTURE.md#security-and-privacy-enforcement), [operational logging restrictions](PRIVACY.md#operational-logging) and [AI-agent access boundaries](../AGENTS.md#ai-agent-access). Unresolved critical or high-severity security findings block releases to real users.
+
+## Decision 11.11 — Export, Deletion, Backup and Recovery
+
+**Approved by the project owner on 15 December 2026.** Generate authenticated exports in bounded memory. Use encrypted daily PostgreSQL backups and a separate deletion registry in private OCI Object Storage buckets. The [approved architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) resolves Decision 11.3’s design gap. Implementation and [recovery verification](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration) remain prerequisites for real-user deployment.
+
+## Decision 11.12 — Testing and Development Workflows
+
+**Approved by the project owner on 15 December 2026.** Use the [development tools, risk-based tests and mandatory CI checks](ARCHITECTURE.md#testing-and-development-workflows) and follow the [Codex implementation workflow](../AGENTS.md#codex-implementation-workflow). The [verification milestones](ROADMAP.md#development-and-release-verification) apply after explicit Phase 0 closure and development approval.
+
+## Decision 11.13 — Operational Costs, Monitoring and Maintenance
+
+**Approved by the project owner on 15 December 2026.** Maintain the ₹0 monthly infrastructure target and require explicit human approval for paid services or scaling. Follow the [operational architecture](ARCHITECTURE.md#operational-costs-monitoring-and-maintenance) and [cost, monitoring, maintenance and recovery procedures](OPERATIONS.md).
+
+All thirteen technical architecture decisions (11.1–11.13) are approved. [Implementation planning and explicit Phase 0 closure](ROADMAP.md#remaining-phase-0-milestones) remain outstanding. Operational compliance requires implementation and verification.
 
 ## Approved Git workflow
 

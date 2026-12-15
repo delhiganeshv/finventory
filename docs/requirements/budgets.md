@@ -53,7 +53,7 @@ Preserve negative utilised amounts and percentages, remaining amounts above the 
 - Calculate the overall budget from all eligible expenses and refunds across tracked accounts, including activity in categories without their own budget. For a category budget, include eligible direct category and associated subcategory activity once per transaction. Never add overall and category utilisation together.
 - Include eligible historical transactions from archived accounts or categories. Apply the same rules to current and historical budget periods.
 - Recalculate all affected periods and budgets automatically after successful transaction creation, editing, deletion, category reassignment, refund changes, import, import rollback or recurring transaction recording. When a saved change moves activity between periods or categories, update both the prior and new scopes, including any affected inherited refund categorisation.
-- Use saved financial records as the source of truth. Defer calculation and caching implementation to [technical architecture](../ARCHITECTURE.md#pending-decisions), subject to the [budget privacy policy](../PRIVACY.md#budget-privacy).
+- Use saved financial records as the source of truth. Calculate utilisation on demand under [Decision 11.7](../ARCHITECTURE.md#calculation-consistency), subject to the [budget privacy policy](../PRIVACY.md#budget-privacy).
 
 ### Essential acceptance criteria
 
@@ -74,7 +74,7 @@ Preserve negative utilised amounts and percentages, remaining amounts above the 
 
 ### Status and contextual warnings
 
-Determine the status from the calculated utilisation percentage before bounding the visual progress indicator.
+Determine status from exact utilisation before rounding the displayed percentage or bounding the visual progress indicator.
 
 | Utilisation percentage | Status |
 | --- | --- |
@@ -88,6 +88,7 @@ Automatically update status after financial changes and when an applicable limit
 ### Budget lifecycle
 
 - Create budgets starting in the current or next calendar month. Allow a limit change to take effect in the current or next month and continue into subsequent renewals. Apply the [Decision 05.1 limit validation and monthly uniqueness rules](#051-budget-types-limits-and-periods) to budget management.
+- Use the [shared scheduling cycle](../ARCHITECTURE.md#shared-scheduled-work) to create missing eligible monthly periods once per scope and month. Ensure applicable periods exist before displaying or modifying current-month budgets, even before the next cycle. Preserve historical limits and apply scheduled changes from their effective month.
 - Automatically renew budgets whose renewal is enabled using the applicable limit and the configured [financial timezone](recurring-transactions.md#financial-timezone). Allow users to stop future renewal and retain the current and historical periods. Allow manual resumption starting in the current or next month, subject to the same monthly uniqueness and category eligibility rules.
 - Keep historical limits read-only. Continue to recalculate historical utilisation from financial record changes under Decision 05.2.
 - After explicit confirmation, permanently delete the budget and its associated budget history. Preserve financial transactions, including the contributing expenses and refunds.
@@ -101,8 +102,10 @@ Automatically update status after financial changes and when an applicable limit
 ### Essential acceptance criteria
 
 - The Budgets page displays the required figures, progress and status for each configured budget in the selected current or historical month and provides creation, editing and management actions. Drill-down shows the authorised records that contribute to that budget and month. A refund from an earlier purchase appears in the month of the refund, with its inherited category. A current overall budget appears in a compact Dashboard summary that opens Budgets. A category-only setup has no overall budget summary.
+- With a synthetic ₹2,000 limit, ₹1,599.99 yields 79.9995% and displays as 80% while remaining Within budget. ₹2,000.01 displays as 100% but is Exceeded. Verify that 80.125% displays as 80.13%.
 - For synthetic utilisation of 79.99%, 80%, 99.99%, 100% and 100.01%, show Within budget, Approaching limit, Approaching limit, Limit reached and Exceeded respectively. At 100.01%, visual progress is 100% and the status is still Exceeded. Recording an expense or refund that moves utilisation across a threshold updates status and contextual warnings. The text remains understandable without colour. Warnings are visible only in the authenticated application and generate no background notifications, alert history or external delivery.
 - Create budgets for either allowed start month and reject duplicate overall or same-category budgets in a month. In a synthetic budget with a ₹1,000 current limit, a current-month change to ₹1,200 applies immediately and carries into renewal. With a next-month change to ₹1,200, the current limit remains ₹1,000 and the new limit takes effect at the next month boundary in the financial timezone and continues in later renewals. An edit to a historical limit is rejected, while changing an eligible historical expense refreshes utilisation and status against the same limit.
+- Simulate an interruption across month boundaries with a scheduled limit change. Open and edit the current budget before the next cycle, then repeat recovery. Verify one period per eligible scope and month, correct limits, unchanged history and no renewal for stopped budgets or archived categories. Verify utilisation against saved activity on demand.
 - Stopping renewal retains the current and historical periods and prevents future renewal. Manually resuming in either allowed start month produces at most one budget period per scope and month. Cancelling deletion preserves the budget and its history. Confirming deletion removes both and keeps the contributing transactions.
 - Renaming, recolouring or changing a category icon updates its associated budgets. Archiving the category preserves existing current and historical periods and stops future renewal. Restoring the category permits manual resumption without restarting renewal automatically. With a dependent budget, category deletion and conversion to Income are blocked even if the category has no transactions. Removing that budget leaves the existing transaction and subcategory dependency checks in force.
 - Only the authorised user can view or manage their budgets and access contributing transactions. The [budget privacy restrictions](../PRIVACY.md#budget-privacy) also apply to the Dashboard summary, contextual warnings and drill-down.
@@ -112,5 +115,5 @@ Automatically update status after financial changes and when an applicable limit
 | Classification | Scope |
 | --- | --- |
 | Essential | Overall budgets, category budgets, monthly periods, automatic renewal and limit validation. Actual net expense calculations, refund-date attribution, aggregation, automatic recalculation, historical accuracy and privacy. Budget monitoring, Dashboard integration, fixed thresholds, contextual warnings, transaction drill-down, historical budgets, lifecycle management and category dependencies. |
-| Deferred | Renewal mechanism, technical data model, calculation and caching strategies during technical architecture. |
+| Deferred | Detailed physical schema. Persistent calculation caches remain deferred. |
 | Future | Subcategory budgets, account-specific budgets, income budgets, weekly and yearly budgets, custom periods, rollover, predictive budgeting, automatic allocations and savings goals. Projected utilisation, predictive overspending and spending recommendations. External notifications, custom thresholds, budget comparison reports, predictive alerts and scheduled limit changes beyond the next month. |

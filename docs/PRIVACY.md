@@ -14,9 +14,22 @@
 [Decision 06.1](requirements/user-management.md#061-authentication-and-session-management) governs authentication and financial access.
 
 - Collect only essential authentication information. Require email verification for financial access and acceptance of the applicable Terms of Service and Privacy Policy for account activation. Do not require a display name or collect mobile numbers, dates of birth or identity verification documents. Exclude recovery phone numbers, security questions and identity document verification from recovery.
-- Use secure salted password hashing. Never retain plaintext passwords or registration password confirmations. Keep authentication secrets and financial information out of application logs, analytics, AI agents, external AI services and persistent browser caches.
+- Follow the [Decision 11.4 safeguards](ARCHITECTURE.md#authentication-and-authorisation). Store only salted password hashes and hashes of verification, reset and email change tokens. Never store plaintext passwords or confirmation values. Keep authentication secrets and financial information out of application and URL logs, analytics, AI agents, external AI services and persistent browser caches.
+- Keep account and IP throttling data minimal and short-lived. Use generic responses to prevent account enumeration. Do not grant administrators access to customer financial records.
 - Require HTTPS, server-side authentication and resource-level authorisation to isolate each user's financial data. Require recent authentication for sensitive operations, including email changes, financial data export and account deletion.
 - Prohibit offline access to financial records. Keep financial records and authenticated responses out of persistent browser caches, including service worker caches. Clear temporary financial information and unsaved drafts on logout or session expiry. Invalidate all existing authenticated sessions after a successful password reset.
+
+## Browser privacy
+
+Apply the [browser controls](ARCHITECTURE.md#api-and-browser-controls) and [PWA cache restrictions](ARCHITECTURE.md#installation-caching-and-session-privacy). Revalidate authentication with the server before revealing financial information on pages restored from browser history. Block financial access offline. During recoverable network interruptions, preserve [unsaved entries](#unsaved-transaction-information) and [import review data](#temporary-processing-and-file-safety) only in memory while the session remains valid. Clear temporary financial state and drafts on logout or expiry.
+
+## Operational logging
+
+Apply an allowlist for structured operational logs across the application, database, reverse proxy, containers and infrastructure. Permit only non-sensitive fields such as application lifecycle events, sanitised error codes, response status, duration and aggregate resource utilisation.
+
+- Exclude financial amounts, balances, descriptions, search queries, report filters, statement contents, extracted information and financial export contents.
+- Exclude request and response bodies, authentication secrets, cookies, credentials, SQL parameter values and sensitive URL parameters, including on error paths.
+- Rotate application-controlled operational logs automatically and expire them after seven days. Verify provider-managed logging and retention before introducing real users. [AI agents](../AGENTS.md#ai-agent-access) must never access live application logs.
 
 ## Onboarding privacy
 
@@ -40,14 +53,14 @@
 
 - Require explicit confirmation for permanent record deletion and enforce feature-specific dependencies. Keep no hidden copies of deleted financial records. Retain only previously permitted metadata without deleted transaction contents. Apply the [approved export exclusions](#data-export-privacy) to subsequent downloads.
 - Require recent authentication, entry of `DELETE` and explicit confirmation for permanent user account deletion. Enforce authentication, authorisation and user isolation on the server. Explain the deletion scope and offer optional export before processing begins. Previously downloaded exports remain outside Finventory's control.
-- Prevent further financial access and writes once deletion begins. Keep partially deleted workspaces inaccessible during processing and recovery. Remove the complete workspace and authentication account from active systems, invalidate all sessions and clear temporary application data. Report completion only after active-system deletion succeeds and communicate backup retention separately under [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
+- Follow the [durable deletion workflow](ARCHITECTURE.md#durable-deletion-workflow). Freeze affected operations and verify independent registry entries before destructive changes. Prevent further financial access and writes once account deletion begins. Keep partially deleted workspaces inaccessible during processing and recovery. Remove the complete workspace and authentication account from active systems, invalidate all sessions and clear temporary application data. Report completion only after active-system deletion succeeds and communicate backup retention separately under [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
 
 ## Backup and retention privacy
 
-- Use automated daily disaster recovery backups with a maximum retention period of 30 days and automatic expiry. Encrypt backups in transit and at rest. Restrict and monitor access.
+- Use automated daily disaster recovery backups with 14-day lifecycle deletion. Independently enforce the absolute 30-day maximum. Encrypt before upload, in transit and at rest. Restrict and monitor access. Never place real financial backups in GitHub, GitHub Actions artifacts or AI-accessible environments. Keep customer financial information out of alerts.
 - Remove deleted records and accounts from active systems under [Decision 07.2](requirements/data-management.md#072-data-deletion) and exclude them from subsequent backups. Existing encrypted backups may contain deleted data until they expire within the 30-day maximum. Disclose this retention in the Privacy Policy and account deletion confirmation.
-- Never use backups to recover intentionally deleted records or accounts. Keep only internal identifiers, record types and deletion timestamps in the deletion registry. Exclude financial contents, email addresses and copies of deleted records. Keep the registry available across restores and remove entries after all affected backups expire.
-- Reapply deletions and invalidate restored sessions before allowing access. Verify financial integrity and user isolation and keep restored data inaccessible when deletion safeguards cannot be verified. See [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
+- Never use backups to recover intentionally deleted records or accounts. Keep only internal identifiers, record types and deletion timestamps in the deletion registry. Exclude financial contents, email addresses and copies of deleted records. Keep the encrypted registry in a separate restricted private OCI bucket independent of database restores and VM loss. Keep entries immutable, including association and occurrence deletion markers, until all affected backups have actually expired. Only then remove the entries.
+- Verify registry completeness and integrity, reapply deletions and invalidate restored sessions and outstanding authentication tokens before allowing access. Verify financial integrity and user isolation and keep restored data inaccessible when deletion safeguards cannot be verified. See [Decision 07.3](requirements/data-management.md#073-backup-and-retention).
 
 ## Transaction privacy restrictions
 
@@ -65,16 +78,16 @@ Apply [financial text validation](#financial-text-validation) to descriptions fr
 
 Apply Decision 03.R.09 to manual and imported transaction descriptions and edits, account names, category and subcategory names, recurring rule names and descriptions, and categorisation keywords and phrases.
 
-- Use deterministic local sanitisation and validation with fail-closed behaviour. Revalidate permitted submitted fields at the server boundary. Never transmit locally rejected descriptions or allow privacy validation to be bypassed.
+- Apply independent, deterministic JavaScript and Java checks to all fields above. Fail closed locally and on the server. Revalidate permitted submitted fields at the server boundary. Never transmit locally rejected descriptions or allow privacy validation to be bypassed.
 - Remove or reject PAN, Aadhaar, bank account numbers, full or masked card numbers, UPI IDs, UTR numbers and other external references, mobile numbers, email addresses, banking credentials, OTPs, names of people identified in statements, and any other potentially sensitive identifiers that cannot safely be retained. Preserve safe merchant names and meaningful general transaction context.
 - Use the temporary outcomes **Safe**, **Sanitised**, **Uncertain** and **Prohibited**. An uncertain value requires correction or removal. Reject prohibited values. Allow optional descriptions to be cleared if safe sanitisation is uncertain. Require correction of mandatory names and never silently clear them.
 - Reject affected submissions when server validation fails. Apply all-or-nothing persistence to imports. Never keep rejected values for debugging or reproduce them in errors, logs or analytics. Deterministic sanitisation has limited coverage and must never be presented as detecting every possible sensitive value.
 
 ### Acceptance criteria
 
-- Use only synthetic inputs. Cover standard, masked and separated identifiers, several identifiers in one field, Unicode, whitespace and punctuation variations, and legitimate merchant names and numbers. Safe values retain meaningful context and repeating sanitisation yields the same result.
+- Use exclusively synthetic inputs. Run shared fixtures through both implementations. Verify identical Safe, Sanitised, Uncertain and Prohibited outcomes and permitted output text. Cover standard, masked and separated identifiers, several identifiers in one field, Unicode, whitespace and punctuation variations, and legitimate merchant names and numbers. Safe values retain meaningful context and repeating sanitisation yields the same result.
 - Locally rejected descriptions produce no network submission. An uncertain optional description can be cleared, and a mandatory name needs correction. In synthetic client validation bypass checks, server validation rejects unsafe permitted fields without reproducing the rejected values. One failing approved import candidate blocks persistence of the entire batch. Inspect logs, analytics and errors for leakage and verify rejected text is absent.
-- Exact patterns, algorithms, shared validation mechanisms and measurable accuracy criteria remain pending technical design.
+- Exact patterns, detection algorithms and measurable accuracy criteria remain pending technical design.
 
 ## Financial timezone preference
 
@@ -122,8 +135,8 @@ Apply the approved financial data and privacy validation rules to recurring rule
 
 ### Temporary processing and file safety
 
-- Keep temporary import data exclusively in application memory. Clear it on completion, cancellation, logout or authenticated session expiry. Browser refresh discards unsaved sessions. Recoverable network failures preserve review data only during a valid authenticated session.
-- Keep temporary data out of browser storage, service worker caches, server-side drafts, logs, analytics and crash reports. Keep financial import information out of logs and analytics.
+- Keep temporary import data exclusively in application memory. On completion, cancellation, logout or authenticated session expiry, clear temporary data, release references, destroy parser instances and terminate workers. This cleanup cannot guarantee physical memory zeroisation. Web Workers do not provide a complete security sandbox. Browser refresh discards unsaved sessions. Recoverable network failures preserve review data only during a valid authenticated session.
+- Keep temporary data out of browser storage, service worker caches, server-side drafts, failed statement archives, logs, analytics and crash reports. Keep financial import information out of logs and analytics.
 - Validate the contents of untrusted files and reject malformed, unsupported or unsafe files. Never execute spreadsheet macros, formulas or embedded scripts and never automatically retrieve external references. Use exclusively synthetic statements during development and testing.
 
 ### Categorisation and matching
@@ -133,10 +146,10 @@ Apply the approved financial data and privacy validation rules to recurring rule
 
 ## Public repository safeguards
 
-- Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
+- Use exclusively synthetic financial data in repository examples, fixtures, competition evidence packs, screenshots and demonstrations.
 - Never commit credentials, secrets, personal information or actual financial records. Keep them out of issues, pull requests, review comments and attachments.
 - Review staged changes before committing. Keep sensitive local files out of Git and use the [ignore rules](../.gitignore) as a safeguard against accidental staging.
 
 ## Pending decisions
 
-- Which remaining fields are permitted outside the approved scope, and which technical sanitisation and verification mechanisms should apply? See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).
+- Which remaining fields are permitted outside the approved scope, and which exact sanitisation patterns, detection algorithms and accuracy criteria should apply? See the [deferred Decision 03 technical design](REQUIREMENTS.md#deferred-decision-03-technical-design).

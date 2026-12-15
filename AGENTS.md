@@ -7,13 +7,18 @@
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## AI-agent access
+
+- Limit AI-agent access to approved source code, documentation, synthetic fixtures and appropriately restricted synthetic development environments. Never grant access to real-user databases, customer financial records, real statements or exports, live application logs, or production or deployment credentials.
+- Authorised deployment automation may use restricted credentials without exposing their values to AI agents. Apply the [security and privacy controls](docs/ARCHITECTURE.md#security-and-privacy-enforcement) to all development and evaluation work.
+
 ## Load project context in stages
 
 Repository documentation is the single source of truth for approved decisions. Before making changes, load context in this order.
 
 1. Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
 2. Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
-3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
+3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
 
 ## Approved decision documentation
 
@@ -53,14 +58,35 @@ A product decision is sufficiently complete when its core behaviour is clear, si
 
 ## Architecture and development
 
+- Apply the [approved hobby-project operating model](docs/PRODUCT.md#initial-operating-model) to remaining architecture decisions. Plan for a handful of users, one backend instance and one application database. Target ₹0 per month for infrastructure. Prefer free tiers, open-source technologies and conventional architecture. Accept reasonable cold starts and best-effort availability.
+- Require evidence from actual usage before introducing paid infrastructure, scaling or performance optimisations. Obtain explicit human approval before adding paid services or scaling infrastructure. Verify [current provider limits](docs/OPERATIONS.md#free-tier-planning-reference) against official documentation before provisioning. Avoid designing for hypothetical scale. Preserve all financial integrity, security, privacy, export, permanent deletion and backup requirements.
 - Make technology and architecture choices once the relevant requirements are understood and approved. Avoid premature abstractions and optimisations, unnecessary design patterns or layers, and microservices or infrastructure without a demonstrated need.
 - Prefer established, maintainable solutions. Introduce dependencies or external services only when justified by approved requirements. Prefer open-source technologies and cost-effective services where practical, weighing development effort, operating costs, performance and long-term maintenance.
 - Allow reasonable extensibility within the approved scope. Avoid speculative functionality, unrelated refactoring and scope expansion.
+
+## Codex implementation workflow
+
+Use local or cloud Codex environments for documentation, approved implementation and supported tests within the [AI-agent access boundaries](#ai-agent-access). After Phase 0 closure and development approval, routine implementation details within approved scope need no repeated approval. Changes to approved requirements, architecture or privacy policies require explicit human approval.
+
+1. Read `AGENTS.md` and [load the relevant approved context](#load-project-context-in-stages).
+2. Create a dedicated branch under the [Git workflow](#git-workflow).
+3. Implement only the approved scope.
+4. Add or update relevant automated tests and run the applicable [quality checks](docs/ARCHITECTURE.md#mandatory-ci-checks).
+5. Review security, privacy, financial integrity and unnecessary complexity.
+6. Update affected documentation.
+7. Report results, test evidence and unresolved issues. Identify checks that could not run and explain why. Never report an unexecuted check as passed.
+8. Submit a pull request targeting `main` without independently merging it.
 
 ## Testing and code review
 
 - Prioritise coverage of core functionality, financial calculations, data integrity, security, privacy and critical user journeys. Add tests that provide meaningful coverage and keep test infrastructure proportional to application complexity. Choose tests for the behaviour and risks they cover, regardless of arbitrary coverage targets.
 - In code review, challenge unnecessary abstractions, dependencies and implementation complexity. Apply the synthetic financial data policy above to all tests.
+- Follow the [testing strategy](docs/ARCHITECTURE.md#risk-based-testing). Never use production-derived records, even anonymised ones. Add regression tests for confirmed defects where practical.
+- Verify Docker and Testcontainers availability before cloud integration tests. Run unsupported integration checks locally or through GitHub Actions. Verify visual designs in a local browser.
+
+## Competition evidence
+
+Collect representative milestones throughout development in a separate local evidence folder outside the public repository. Include approved decisions and handoff prompts, Codex task references and model names where available, representative implementation and review sessions, commit and pull request references, test results, synthetic screenshots and significant defects identified and resolved with AI assistance. Review evidence for privacy and credential exposure before any publication. Apply the [public repository safeguards](#public-repository-safeguards) throughout.
 
 ## Safeguards
 
@@ -68,7 +94,7 @@ MVP trade-offs must preserve financial calculation accuracy, transaction and rel
 
 ## Public repository safeguards
 
-- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
+- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, competition evidence packs, screenshots, demonstrations and debugging. Apply the same access and privacy restrictions to these materials.
 - Never commit credentials, secrets, personal information or actual financial records. Keep these out of issues, pull requests, review comments and attachments.
 - Review staged files and their contents before every commit. Keep sensitive local files out of Git and never force-add them through [ignore rules](.gitignore).
 - Select an open-source licence only with explicit user approval.

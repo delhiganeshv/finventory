@@ -47,6 +47,16 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 - Income and expense totals exclude transfers, opening balances and balance adjustments. Credit card repayments, ATM withdrawals, cash deposits and wallet top-ups follow the transfer rule. ATM charges and credit card fees count as expenses. Refunds reduce expense totals and contribute zero to income totals.
 - Each transaction type follows the category applicability table.
 
+### Calculation acceptance criteria
+
+Apply [Decision 11.7](../ARCHITECTURE.md#financial-calculation-architecture) with exclusively synthetic records.
+
+- **Precision.** ₹0.10 plus ₹0.20 yields ₹0.30. Verify that `99999999999999999.99` survives a monetary field and API decimal-string round trip with both paise digits intact in the INR display. Reject `100000000000000000.00` and `1.001` before storage without rounding or partial writes.
+- **Linked records.** Transfer ₹500 with a ₹10 source fee, reverse ₹200 and refund ₹4 of the fee to the source account. The source falls by ₹306 and the destination rises by ₹300. The reversible amount is ₹300 and the refundable amount is ₹6. Check the [reconciliation cases](reconciliation.md#acceptance-criteria), including concurrent refunds, signed liabilities, excess credit and payment and refund allocations.
+- **Historical recalculation.** Backdate a ₹25 expense. Earlier balances stay unchanged and all affected later asset balances fall by ₹25. Deleting the expense restores those balances. Verify that the frontend refetches the affected results.
+- **Recurring activity.** With a fixed clock, retry recording one January occurrence saved in February. Count one actual in February and the recorded amount once in January’s expected total, with nothing remaining. Verify the [cross-period rules](recurring-transactions.md#cross-period-recurring-projections) and the 31 March to 1 April boundary in the financial timezone.
+- **Consistent views.** With the same eligible records and period, reconcile Dashboard, Reports, budget utilisation, full Transaction History results and filtered export rows. Include archived categories, a later refund, linked fees and transfers. Verify [exact budget thresholds](budgets.md#status-and-contextual-warnings). Commit a financial mutation between queries of a report or export. Each result must reflect one coherent snapshot without mixing old and new totals or rows.
+
 ## 03.2 Transaction Fields and Validation
 
 ### Category-derived transaction types
@@ -87,7 +97,7 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 
 ### System-managed information
 
-Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, [entry source](#entry-source-classification), and transaction relationships for transfers and refunds. See [Decision 03.7](recurring-transactions.md#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. These requirements describe application behaviour. Database schema design remains an architecture decision.
+Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, [entry source](#entry-source-classification), and transaction relationships for transfers and refunds. See [Decision 03.7](recurring-transactions.md#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. Follow the [Decision 11.6 logical model](../ARCHITECTURE.md#logical-entities-and-authoritative-records) for persistence. Detailed physical schema definitions remain for Phase 1.
 
 ### Validation rules
 

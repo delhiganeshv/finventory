@@ -4,6 +4,10 @@
 
 **Finventory** is a privacy-first personal finance application for the Indian market. Its long-term vision is a **Personal Finance Manager**, and its first release is an **Expense Tracker**. Phase 0 defines the product through documentation and planning. Prioritise simplicity, privacy, maintainability and extensibility. See the [project owner's approval of Decision 08](DECISIONS.md#decision-08--mvp-scope-consolidation).
 
+## Initial operating model
+
+Finventory starts as a small, non-commercial hobby project serving a handful of users. Target ₹0 in monthly infrastructure costs with one backend instance and one application database. Reasonable cold starts and best-effort availability are acceptable. The [approved planning principle](DECISIONS.md#hobby-project-planning-principle) preserves all existing safeguards, the long-term Personal Finance Manager vision and plans for future commercialisation.
+
 ## Target users
 
 - **Primary** — Salaried employees, self-employed individuals managing personal finances, and individuals managing multiple financial accounts.
