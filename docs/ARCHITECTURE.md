@@ -311,6 +311,45 @@ Before introducing real users, resolve and successfully verify the following wit
 
 Defer dedicated backup platforms, continuous point-in-time recovery infrastructure, multi-region disaster recovery and user-managed workspace restoration. Persistent export storage remains prohibited.
 
+## Testing and development workflows
+
+[Decision 11.12](DECISIONS.md#decision-1112--testing-and-development-workflows) is **Approved**. Follow the [Codex workflow](../AGENTS.md#codex-implementation-workflow) and keep test infrastructure proportional to the [initial operating model](PRODUCT.md#initial-operating-model).
+
+### Development environment
+
+Use Eclipse Temurin Java 25 LTS and the Maven Wrapper with pinned Maven dependency versions. Use Node.js LTS and npm with a committed lockfile. Run local PostgreSQL in Docker with Docker Compose. Run Vue/Vite and Spring Boot as independent development processes, using the Vite API proxy to preserve same-origin browser behaviour.
+
+### Risk-based testing
+
+Use the [feature acceptance criteria](REQUIREMENTS.md#feature-requirements) to select tests. Generate JaCoCo and Vitest V8 coverage reports to identify gaps without arbitrary mandatory coverage percentages.
+
+| Area | Tools and priorities |
+| --- | --- |
+| Backend | Use JUnit Jupiter and Mockito for financial calculations, monetary precision, transfers, refunds, credit card allocations and recurring execution, recovery and duplicate prevention. |
+| API and persistence | Use Spring MockMvc and Spring Security Test for authentication, session management and cross-user isolation. Use Testcontainers with real PostgreSQL for database integration, including constraints, concurrent financial mutations and queries. Never substitute H2 for PostgreSQL-specific tests. |
+| Frontend and imports | Use Vitest and Vue Test Utils for component behaviour, statement parsing, sanitisation and malicious inputs. |
+| User journeys | Use Playwright for critical workflows, including financial exports and permanent deletion. Verify backup and disaster recovery through [full synthetic restoration exercises](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration). |
+
+Keep deterministic synthetic fixtures under version control. Share [sanitisation fixtures](PRIVACY.md#acceptance-criteria) between JavaScript and Java. Include synthetic CSV, XLSX, PDF and malformed statements. Use injectable clocks and deterministic identifiers where needed. Mock external email and storage services in routine tests. Exclude all production-derived data, including anonymised records.
+
+### Browser and accessibility verification
+
+Run Chromium desktop and mobile viewport checks on application pull requests. Include Firefox and WebKit in release validation and verify on physical Android and iOS devices where available. Use axe-core with `@axe-core/playwright` for automated accessibility checks. Manually verify keyboard navigation, screen reader behaviour, responsive layouts and PWA installation against the [approved design](../DESIGN.md#pending-verification) and [PWA requirements](requirements/ui-ux.md#pwa-acceptance-criteria).
+
+### Mandatory CI checks
+
+Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by changed paths within workflows that report all required branch-protection checks. Ensure each required check reaches a conclusion even when its associated work does not apply.
+
+- Validate documentation and relevant links.
+- Compile the backend and run unit and integration tests.
+- Run frontend ESLint, unit tests and production builds.
+- Run critical Playwright journeys and applicable browser and accessibility checks.
+- Apply the [Decision 11.10 security scans and workflow safeguards](#infrastructure-and-repository-safeguards). Build Docker images and scan them with Trivy.
+
+Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
+
+Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -328,5 +367,5 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
 - [Export, deletion and recovery release prerequisites](#recovery-release-prerequisites).
 - Final CSP configuration, provider-controlled logging and retention, and applicable data protection obligations.
-- **Decision 11.12 — Pending.** Detailed security testing and CI enforcement.
+- Validate Codex cloud Docker and Testcontainers compatibility, physical device availability and GitHub Actions artifact storage consumption. Detailed CI workflow configuration and exact compatible dependency versions remain open.
 - **Decision 11.13 — Pending.** Operational monitoring.

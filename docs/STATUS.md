@@ -60,7 +60,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.9 — Recurring Transaction Execution](DECISIONS.md#decision-119--recurring-transaction-execution) | Complete. The project owner approved the [scheduling and recovery architecture](ARCHITECTURE.md#recurring-transaction-execution). |
 | [Decision 11.10 — Security and Privacy Enforcement](DECISIONS.md#decision-1110--security-and-privacy-enforcement) | Complete. The project owner approved the [security architecture and release checks](ARCHITECTURE.md#security-and-privacy-enforcement). Implementation and verification remain pending. |
 | [Decision 11.11 — Export, Deletion, Backup and Recovery](DECISIONS.md#decision-1111--export-deletion-backup-and-recovery) | Complete. The project owner approved the [architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery). Operational compliance remains unverified pending implementation and [release checks](ARCHITECTURE.md#recovery-release-prerequisites). |
-| Decision 11.12 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
+| [Decision 11.12 — Testing and Development Workflows](DECISIONS.md#decision-1112--testing-and-development-workflows) | Complete. The project owner approved the [testing and development workflows](ARCHITECTURE.md#testing-and-development-workflows). Tool setup and execution remain pending. |
+| Decision 11.13 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Exact sanitisation patterns, algorithms and accuracy criteria | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

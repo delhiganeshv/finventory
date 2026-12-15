@@ -25,6 +25,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.9 — Recurring Transaction Execution](#decision-119--recurring-transaction-execution) | [Architecture](ARCHITECTURE.md#recurring-transaction-execution) |
 | Approved | [Decision 11.10 — Security and Privacy Enforcement](#decision-1110--security-and-privacy-enforcement) | [Architecture](ARCHITECTURE.md#security-and-privacy-enforcement) |
 | Approved | [Decision 11.11 — Export, Deletion, Backup and Recovery](#decision-1111--export-deletion-backup-and-recovery) | [Architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) |
+| Approved | [Decision 11.12 — Testing and Development Workflows](#decision-1112--testing-and-development-workflows) | [Architecture](ARCHITECTURE.md#testing-and-development-workflows) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -287,6 +288,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.11 — Export, Deletion, Backup and Recovery
 
 **Approved by the project owner on 15 December 2026.** Generate authenticated exports in bounded memory. Use encrypted daily PostgreSQL backups and a separate deletion registry in private OCI Object Storage buckets. The [approved architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) resolves Decision 11.3’s design gap. Implementation and [recovery verification](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration) remain prerequisites for real-user deployment.
+
+## Decision 11.12 — Testing and Development Workflows
+
+**Approved by the project owner on 15 December 2026.** Use the [development tools, risk-based tests and mandatory CI checks](ARCHITECTURE.md#testing-and-development-workflows) and follow the [Codex implementation workflow](../AGENTS.md#codex-implementation-workflow). The [verification milestones](ROADMAP.md#development-and-release-verification) apply after explicit Phase 0 closure and development approval.
 
 ## Approved Git workflow
 

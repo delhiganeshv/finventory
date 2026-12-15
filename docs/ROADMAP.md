@@ -14,6 +14,12 @@ The project owner approved the following phase structure. The approved product r
 
 Application development begins in Phase 1 only after the project owner explicitly closes Phase 0 and approves development. Phase 0 still requires approval of technology and architecture decisions. Routine implementation details within approved requirements, architecture and policies proceed under the development approval. Changes to approved requirements, architecture or privacy policies follow the existing [human approval rules](../AGENTS.md#safeguards).
 
+## Development and release verification
+
+- **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones.
+- **Phase 2.** Validate integrated critical journeys, performance and [browser and accessibility behaviour](ARCHITECTURE.md#browser-and-accessibility-verification). Complete the [security checks](ARCHITECTURE.md#essential-security-release-checks) and verify [deletion and disaster recovery](ARCHITECTURE.md#recovery-release-prerequisites) with synthetic data before real-user launch.
+- **Phase 3.** Deploy from `main` only after mandatory checks pass. Keep real-user launch blocked until all release prerequisites are met, including resolution of critical and high-severity security findings.
+
 ## Approved Phase 0 scope
 
 The project owner approved [Decision 08 — MVP Scope Consolidation](DECISIONS.md#decision-08--mvp-scope-consolidation). The [consolidated Expense Tracker MVP scope](PRODUCT.md) builds on the approved requirements from Decisions 01–07 in the [feature modules](REQUIREMENTS.md#feature-requirements).

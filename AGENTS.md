@@ -64,10 +64,29 @@ A product decision is sufficiently complete when its core behaviour is clear, si
 - Prefer established, maintainable solutions. Introduce dependencies or external services only when justified by approved requirements. Prefer open-source technologies and cost-effective services where practical, weighing development effort, operating costs, performance and long-term maintenance.
 - Allow reasonable extensibility within the approved scope. Avoid speculative functionality, unrelated refactoring and scope expansion.
 
+## Codex implementation workflow
+
+Use local or cloud Codex environments for documentation, approved implementation and supported tests within the [AI-agent access boundaries](#ai-agent-access). After Phase 0 closure and development approval, routine implementation details within approved scope need no repeated approval. Changes to approved requirements, architecture or privacy policies require explicit human approval.
+
+1. Read `AGENTS.md` and [load the relevant approved context](#load-project-context-in-stages).
+2. Create a dedicated branch under the [Git workflow](#git-workflow).
+3. Implement only the approved scope.
+4. Add or update relevant automated tests and run the applicable [quality checks](docs/ARCHITECTURE.md#mandatory-ci-checks).
+5. Review security, privacy, financial integrity and unnecessary complexity.
+6. Update affected documentation.
+7. Report results, test evidence and unresolved issues. Identify checks that could not run and explain why. Never report an unexecuted check as passed.
+8. Submit a pull request targeting `main` without independently merging it.
+
 ## Testing and code review
 
 - Prioritise coverage of core functionality, financial calculations, data integrity, security, privacy and critical user journeys. Add tests that provide meaningful coverage and keep test infrastructure proportional to application complexity. Choose tests for the behaviour and risks they cover, regardless of arbitrary coverage targets.
 - In code review, challenge unnecessary abstractions, dependencies and implementation complexity. Apply the synthetic financial data policy above to all tests.
+- Follow the [testing strategy](docs/ARCHITECTURE.md#risk-based-testing). Never use production-derived records, even anonymised ones. Add regression tests for confirmed defects where practical.
+- Verify Docker and Testcontainers availability before cloud integration tests. Run unsupported integration checks locally or through GitHub Actions. Verify visual designs in a local browser.
+
+## Competition evidence
+
+Collect representative milestones throughout development in a separate local evidence folder outside the public repository. Include approved decisions and handoff prompts, Codex task references and model names where available, representative implementation and review sessions, commit and pull request references, test results, synthetic screenshots and significant defects identified and resolved with AI assistance. Review evidence for privacy and credential exposure before any publication. Apply the [public repository safeguards](#public-repository-safeguards) throughout.
 
 ## Safeguards
 
