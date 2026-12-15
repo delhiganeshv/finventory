@@ -15,6 +15,8 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Consolidate the target audience, first-release scope and MVP success criteria. | Project owner approval. See [Decision 08](#decision-08--mvp-scope-consolidation). |
 | Approved | [Decision 11.1 — Frontend Framework and PWA Architecture](#decision-111--frontend-framework-and-pwa-architecture) | [Architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) |
 | Approved | [Decision 11.2 — Backend Architecture](#decision-112--backend-architecture) | [Architecture](ARCHITECTURE.md#backend-architecture) |
+| Approved | [Decision 11.3 — Database and Data Access](#decision-113--database-and-data-access) | [Architecture](ARCHITECTURE.md#database-and-data-access) |
+| Approved | [Hobby-project planning principle](#hobby-project-planning-principle) | [Initial operating model](PRODUCT.md#initial-operating-model) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -237,6 +239,14 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.2 — Backend Architecture
 
 **Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
+
+## Decision 11.3 — Database and Data Access
+
+**Approved by the project owner on 15 December 2026.** Start with Neon Free for managed PostgreSQL and use the [approved data access stack and safeguards](ARCHITECTURE.md#database-and-data-access). Decision 11.11 must address the remaining [backup and restoration requirements](requirements/data-management.md#073-backup-and-retention).
+
+## Hobby-project planning principle
+
+**Approved by the project owner on 15 December 2026.** Apply the [initial operating model](PRODUCT.md#initial-operating-model) to remaining architecture decisions. Require actual usage to justify paid infrastructure, scaling and performance optimisations. Follow the [architecture guidance](../AGENTS.md#architecture-and-development) without weakening approved safeguards.
 
 ## Approved Git workflow
 

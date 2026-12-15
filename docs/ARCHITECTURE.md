@@ -56,15 +56,39 @@ Route all financial operations from the Vue frontend through the Spring Boot RES
 
 Microservices, Spring WebFlux, Spring Modulith, Kafka and other message brokers, Redis, Kubernetes and Supabase Edge Functions as the application backend require a demonstrated need and explicit approval before adoption.
 
+## Database and data access
+
+[Decision 11.3](DECISIONS.md#decision-113--database-and-data-access) is **Approved**. Start with Neon Free for one logical PostgreSQL application database under the [initial operating model](PRODUCT.md#initial-operating-model). Use standard PostgreSQL and the PostgreSQL JDBC driver to preserve provider independence.
+
+### Persistence and isolation
+
+- Route all financial operations through [Spring Boot](#api-and-database-boundaries). Isolate each user's data by explicitly checking ownership of every affected resource against the authenticated user. Scope reads, writes and aggregates to that user.
+- Use Spring Data JPA with Hibernate and use `JdbcClient` where custom SQL is justified. Parameterise queries and perform financial aggregations in PostgreSQL where appropriate.
+- Use Spring `@Transactional` for atomic operations and database constraints to enforce financial integrity.
+
+### Schema and connection management
+
+- Manage schema changes exclusively through version-controlled Flyway Community migrations. Use Hibernate for schema validation and disable automatic schema creation and modification.
+- Use separate restricted runtime and migration roles. Connect over TLS with certificate and hostname verification. Keep financial data and credentials out of application and SQL logs.
+- Start HikariCP with a maximum of five connections, zero minimum idle connections and no periodic keep-alive queries. These are tunable initial defaults.
+
+### Development and deferred infrastructure
+
+Run PostgreSQL in Docker for local development. Use exclusively synthetic financial data for development, testing and competition demonstrations. Never use database branches derived from production for development or testing.
+
+Defer database sharding, read replicas, distributed caching, high-availability infrastructure and horizontal scaling. Defer provider-side connection pooling unless necessary.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
 
-- PostgreSQL provider (Supabase or Neon), persistence technology (JPA, JDBC or a suitable alternative), connection pooling and database migrations.
-- Authentication provider and session architecture.
+- Detailed database schema, indexes and integrity constraints.
+- Database region and applicable data-processing requirements.
+- Authentication provider, session architecture and persistence for authentication and sessions.
 - Backend hosting provider, production operating costs, supported platform details and exact compatible stable dependency versions.
 - Recurring transaction scheduling and detailed financial calculation architecture, including calculation precision and rounding rules.
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
-- Export and deletion implementation, and mechanisms for backup, retention and disaster recovery under the [approved policy](requirements/data-management.md#073-backup-and-retention).
+- Export and deletion implementation.
+- **Decision 11.11 — Pending.** Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. All existing policy requirements remain in force.
 - Remaining security controls and validation methods for the approved data flows.
