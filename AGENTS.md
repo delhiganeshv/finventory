@@ -16,9 +16,9 @@
 
 Repository documentation is the single source of truth for approved decisions. Before making changes, load context in this order.
 
-1. Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
-2. Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
-3. Consult the [implementation plan](docs/IMPLEMENTATION.md) for milestone scope, [shared foundations](docs/IMPLEMENTATION.md#shared-application-foundations), [Stitch integration](docs/IMPLEMENTATION.md#google-stitch-integration) and [approval checkpoints](docs/IMPLEMENTATION.md#open-requirements-and-approvals). Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
+1. **Mandatory context.** Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
+2. **Task-specific context.** Consult the [implementation plan](docs/IMPLEMENTATION.md) for milestone scope, [shared foundations](docs/IMPLEMENTATION.md#shared-application-foundations), [Stitch integration](docs/IMPLEMENTATION.md#google-stitch-integration) and [approval checkpoints](docs/IMPLEMENTATION.md#open-requirements-and-approvals). Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
+3. **Technical context.** Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
 
 ## Approved decision documentation
 
@@ -69,9 +69,9 @@ A product decision is sufficiently complete when its core behaviour is clear, si
 Use local or cloud Codex environments for documentation, approved implementation and supported tests within the [AI-agent access boundaries](#ai-agent-access). After Phase 0 closure and development approval, routine implementation details within approved scope need no repeated approval. Changes to approved requirements, architecture or privacy policies require explicit human approval.
 
 1. Read `AGENTS.md` and [load the relevant approved context](#load-project-context-in-stages).
-2. Create a dedicated branch under the [Git workflow](#git-workflow).
+2. For Phase 1 tasks, follow the [task and handoff guidance](docs/IMPLEMENTATION.md#codex-workflow). Create a dedicated branch under the [Git workflow](#git-workflow).
 3. Implement only the approved scope. In Phase 1, follow the [layered repository structure](docs/IMPLEMENTATION.md#repository-structure) and [migration sequence](docs/IMPLEMENTATION.md#database-migration-sequencing). Create files and directories only as needed.
-4. Add or update relevant automated tests and run the applicable [quality checks](docs/ARCHITECTURE.md#mandatory-ci-checks).
+4. Verify [environment capabilities](docs/IMPLEMENTATION.md#responsibilities-and-environments) before testing. Add or update relevant automated tests and apply the [quality gates](docs/IMPLEMENTATION.md#quality-gates).
 5. Review security, privacy, financial integrity and unnecessary complexity.
 6. Update affected documentation.
 7. Report results, test evidence and unresolved issues. Identify checks that could not run and explain why. Never report an unexecuted check as passed.
@@ -86,7 +86,7 @@ Use local or cloud Codex environments for documentation, approved implementation
 
 ## Competition evidence
 
-Collect representative milestones throughout development in a separate local evidence folder outside the public repository. Include approved decisions and handoff prompts, Codex task references and model names where available, representative implementation and review sessions, commit and pull request references, test results, synthetic screenshots and significant defects identified and resolved with AI assistance. Review evidence for privacy and credential exposure before any publication. Apply the [public repository safeguards](#public-repository-safeguards) throughout.
+Follow the [evidence collection and indexing guidance](docs/IMPLEMENTATION.md#competition-evidence) throughout development. Keep evidence outside the public repository. Capture local and cloud session references and representative CI artifacts before they expire. Record only known model and task details. Review all evidence for sensitive information, credentials and privacy violations before publication under the [public repository safeguards](#public-repository-safeguards).
 
 ## Safeguards
 

@@ -30,7 +30,7 @@ The project owner approved [Decision 12.1](DECISIONS.md#decision-121--implementa
 
 - **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones.
 - **Phase 2.** Validate integrated critical journeys, performance and [browser and accessibility behaviour](ARCHITECTURE.md#browser-and-accessibility-verification). Complete the [security checks](ARCHITECTURE.md#essential-security-release-checks) and verify [deletion and disaster recovery](ARCHITECTURE.md#recovery-release-prerequisites) with synthetic data before real-user launch.
-- **Phase 3.** Deploy from `main` only after mandatory checks pass. Keep real-user launch blocked until all release prerequisites are met, including resolution of critical and high-severity security findings.
+- **Phase 3.** Deploy from `main` only after mandatory checks pass and the project owner approves production deployment. Keep real-user launch blocked until all release prerequisites are met, including resolution of critical and high-severity security findings.
 
 ## Approved Phase 0 scope
 
@@ -44,7 +44,7 @@ Screen design planning is complete under [Decision 10](DECISIONS.md#decision-10-
 
 ## Remaining Phase 0 milestones
 
-1. Continue [Decision 12 planning](DECISIONS.md#remaining-decision-12-discussions) with 12.4–12.5, starting with quality gates, Codex task decomposition, context management and competition evidence. Plan the [remaining technical validation](ARCHITECTURE.md#pending-decisions), including [provider checks](OPERATIONS.md#free-tier-planning-reference) and [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
+1. Continue [Decision 12 planning](DECISIONS.md#remaining-decision-12-discussions) with 12.5 on infrastructure provisioning and operational readiness. Plan the [remaining technical validation](ARCHITECTURE.md#pending-decisions), including [provider checks](OPERATIONS.md#free-tier-planning-reference) and [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
 2. Agree on Phase 1 completion criteria under Decision 12.6 and obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.

@@ -300,7 +300,124 @@ Resolve these topics through targeted discussions at the checkpoints below. Pres
 
 See the [shared Decision 03 questions](REQUIREMENTS.md#deferred-decision-03-product-refinements), [refund allocation](requirements/reconciliation.md#deferred-decision-03-product-refinements), [recurring occurrence retention](requirements/recurring-transactions.md#deferred-decision-03-product-refinements), [statement import refinements](requirements/statement-imports.md#deferred-decision-03-product-refinements) and [export and recovery prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
 
-Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decisions 12.4–12.6](DECISIONS.md#remaining-decision-12-discussions) remain pending.
+Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decisions 12.5–12.6](DECISIONS.md#remaining-decision-12-discussions) remain pending.
+
+## Quality gates
+
+[Decision 12.4](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) applies three gates throughout Phase 1.
+
+| Gate | Required verification |
+|---|---|
+| Task completion | Implementation, applicable tests, linting, build and self-review |
+| PR merge | Mandatory CI checks, security scans, human review and approval |
+| Milestone completion | Integrated functionality, acceptance criteria, responsive verification, documentation and representative evidence |
+
+Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) continuously. Prioritise financial integrity, security, privacy and critical journeys. Add regression tests for confirmed defects where practical. Mock external services in routine tests. Use only synthetic data, excluding all production-derived records, even anonymised ones.
+
+- Use JUnit and Mockito for backend unit tests, Testcontainers with PostgreSQL for database integration, and MockMvc and Spring Security Test for APIs and security.
+- Use Vitest and Vue Test Utils for frontend tests, Playwright for critical journeys, and axe-core plus manual checks for [accessibility](ARCHITECTURE.md#browser-and-accessibility-verification). Exercise backup and restoration with synthetic data.
+- Use JaCoCo and Vitest V8 reports to identify gaps. Coverage percentages are informational and carry no arbitrary thresholds.
+
+Before merging into `main`, require human review, explicit project owner approval and passing [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). These cover documentation and links, backend compilation, unit and integration tests, migration validation, frontend linting, tests and builds, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
+
+[Phase 2 release-readiness validation and Phase 3 production deployment](ROADMAP.md#development-and-release-verification) remain separate. Production deployment requires project owner approval. Unresolved critical or high-severity security findings block real-user releases.
+
+## Codex workflow
+
+### Tasks and branches
+
+Immediately before each milestone begins, define its detailed tasks and create the corresponding GitHub Issues. Give each task an identifier of the form `M<milestone-number>-T<task-number>`, for example `M04-T01`. Keep tasks small, coherent and independently reviewable. Deliver related database, server, client and test changes together. Avoid speculative backlogs, oversized pull requests and unnecessary splits.
+
+Follow the [Git workflow](../AGENTS.md#git-workflow). Example branch names include the following.
+
+- `feature/m04-t01-account-management`
+- `feature/m04-t02-account-lifecycle`
+- `fix/m04-account-validation`
+- `chore/m01-development-environment`
+- `refactor/shared-financial-calculations`
+
+### Responsibilities and environments
+
+- ChatGPT and the project owner work together on product decisions, architecture, milestone planning and task decomposition. The project owner approves material decisions, PR merges and production deployments.
+- Codex handles approved implementation, automated tests, documentation and initial code review within the [approval boundaries](#open-requirements-and-approvals).
+- Google Stitch supplies [approved visual references](#google-stitch-integration). Local Codex and the project owner verify the rendered UI in a browser.
+
+| Activity | Preferred environment |
+|---|---|
+| Documentation | Local or cloud |
+| Backend implementation | Local or cloud |
+| Frontend implementation | Local preferred |
+| Visual verification | Local |
+| PostgreSQL integration testing | Local or GitHub Actions, cloud if supported |
+| Full-stack Playwright testing | Local or GitHub Actions |
+| Source code security review | Local or cloud |
+| Infrastructure configuration | Local or cloud without real credentials |
+| Production operations | Authorised human or restricted deployment automation |
+
+Verify environment capabilities before testing. Report unsupported or unexecuted checks and explain why they did not run. Never count them as passed. Apply the [AI-agent access restrictions](../AGENTS.md#ai-agent-access) in every environment.
+
+### Context and task prompts
+
+Follow the [three stages of context loading](../AGENTS.md#load-project-context-in-stages). Start with mandatory project context, then read the task-specific plan, requirements, decisions and dependencies. Load only the technical references, code and tests needed for the task. Keep common policies in `AGENTS.md`.
+
+Use these fields in order for each implementation handoff.
+
+1. Task ID
+2. Milestone
+3. Objective
+4. Approved requirement references
+5. Implementation scope
+6. Acceptance criteria
+7. Out-of-scope items
+8. Expected validation
+9. Documentation updates
+
+## Progress tracking
+
+| Area | Source |
+|---|---|
+| Requirements | docs/requirements/ |
+| Decisions | docs/DECISIONS.md |
+| Milestone plan | docs/IMPLEMENTATION.md |
+| Development status | docs/STATUS.md |
+| Implementation tasks | GitHub Issues |
+| Code changes | GitHub Pull Requests |
+| Automated verification | GitHub Actions |
+| Competition evidence | Separate local evidence folder |
+
+GitHub Projects is optional. Introduce another project management platform only if a demonstrated need arises.
+
+## Competition evidence
+
+From M01, collect representative evidence continuously in a separate local folder outside the public repository. Use this recommended layout.
+
+```text
+finventory-evidence/
+├── 00-project-overview/
+├── 01-planning-and-decisions/
+├── 02-design-and-stitch/
+├── 03-architecture/
+├── 04-implementation/
+│   ├── M01/
+│   ├── M02/
+│   └── ...
+├── 05-testing-and-quality/
+├── 06-bug-fixes-and-reviews/
+├── 07-deployment/
+├── 08-final-demonstration/
+└── EVIDENCE_INDEX.md
+```
+
+- Retain approved decisions, representative handoff prompts, changes in architecture and design, implementation summaries, commit and PR references, significant AI-assisted fixes and reviews.
+- Capture available Codex task links and local and cloud session references before access expires. Record actual model names where known. Never invent missing model information or task references.
+- Save representative test results and synthetic UI screenshots. Copy selected CI artifacts separately before the initial seven-day retention period expires.
+
+Record each item in `EVIDENCE_INDEX.md` using these fields.
+
+| Evidence ID | Milestone | AI tool | Model (if known) | Task reference | PR reference | Evidence file |
+| --- | --- | --- | --- | --- | --- | --- |
+
+Before publication, check all evidence for credentials, sensitive information and [privacy violations](PRIVACY.md#public-repository-safeguards). The official competition requirements determine the final submission format.
 
 ## Milestone completion
 
@@ -308,6 +425,6 @@ Mark a milestone complete only when all applicable conditions are met.
 
 - The increment satisfies approved requirements and acceptance criteria, including financial integrity.
 - Required migrations are applied and verified, and the UI is integrated with the backend and data model.
-- Automated tests and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Security, privacy and accessibility checks are complete.
+- Automated tests and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Security, privacy and accessibility checks are complete. Verify responsive behaviour on mobile, tablet and desktop.
 - Affected documentation is current and representative competition evidence is collected.
 - All pull requests for the milestone have been reviewed and merged into `main`.

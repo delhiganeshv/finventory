@@ -343,12 +343,12 @@ Run Chromium desktop and mobile viewport checks on application pull requests. In
 Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by changed paths within workflows that report all required branch-protection checks. Ensure each required check reaches a conclusion even when its associated work does not apply.
 
 - Validate documentation and relevant links.
-- Compile the backend and run unit and integration tests.
+- Compile the backend and run unit and integration tests. Validate [Flyway migrations](IMPLEMENTATION.md#database-migration-sequencing) on fresh databases and relevant schema upgrades.
 - Run frontend ESLint, unit tests and production builds.
 - Run critical Playwright journeys and applicable browser and accessibility checks.
 - Apply the [Decision 11.10 security scans and workflow safeguards](#infrastructure-and-repository-safeguards). Build Docker images and scan them with Trivy.
 
-Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
+Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Require [project owner approval](IMPLEMENTATION.md#quality-gates) for production deployment. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
 
 Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
 

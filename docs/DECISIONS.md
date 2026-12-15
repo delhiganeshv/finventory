@@ -320,11 +320,14 @@ The project owner explicitly approved the layer-based organisation amendments to
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [shared foundations and financial dependencies](IMPLEMENTATION.md#shared-application-foundations), [Stitch integration and source precedence](IMPLEMENTATION.md#google-stitch-integration) and [deferred requirement checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). The checkpoints preserve existing human approval obligations. Phase 0 remains documentation-only.
 
+## Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [task, PR and milestone gates](IMPLEMENTATION.md#quality-gates), [Codex responsibilities, environments and context management](IMPLEMENTATION.md#codex-workflow), [progress tracking](IMPLEMENTATION.md#progress-tracking) and [competition evidence guidance](IMPLEMENTATION.md#competition-evidence). The project owner retains approval of material decisions, PR merges and production deployments. Phase 0 remains documentation-only.
+
 ## Remaining Decision 12 discussions
 
 | Decision | Discussion | Status |
 | --- | --- | --- |
-| 12.4 | Quality gates, Codex task decomposition, context management and competition evidence | Pending |
 | 12.5 | Infrastructure provisioning and operational readiness | Pending |
 | 12.6 | Phase 1 completion criteria, Phase 0 closure and development approval | Pending |
 
