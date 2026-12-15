@@ -80,7 +80,7 @@ Defer database sharding, read replicas, distributed caching, high-availability i
 
 ## Authentication and authorisation
 
-[Decision 11.4](DECISIONS.md#decision-114--authentication-and-authorisation) is **Approved**. Manage email and password authentication in the Spring Boot application with Spring Security. Prefer a shared origin for the frontend and API, subject to hosting approval.
+[Decision 11.4](DECISIONS.md#decision-114--authentication-and-authorisation) is **Approved**. Manage email and password authentication in the Spring Boot application with Spring Security. Serve the frontend and API under the [same HTTPS origin](#hosting-and-deployment).
 
 ### Sessions and access control
 
@@ -99,18 +99,42 @@ Defer database sharding, read replicas, distributed caching, high-availability i
 
 Defer JWT-based authentication, external identity providers, Keycloak, OAuth social login, MFA, passkeys, Redis and complex role and permission hierarchies.
 
+## Hosting and deployment
+
+[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Avoid Kubernetes, paid container registries, dedicated staging infrastructure and unnecessary cloud services.
+
+### Application deployment
+
+- Keep Vue and Spring Boot sources independently organised. Use a multi-stage Docker build with ARM64-compatible images. Package the compiled Vue SPA with Spring Boot so it serves both the SPA and REST API under one HTTPS origin. Keep the deployment portable between OCI and Render.
+- Prefer Oracle Cloud Infrastructure (OCI) Always Free. Target an ARM64-compatible Ubuntu LTS VM with 1 OCPU and 4 GB RAM, subject to regional free-tier capacity. Use Docker Compose to manage containers and Caddy as the reverse proxy and HTTPS endpoint on the VM.
+- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
+
+### Availability and recovery
+
+OCI may reclaim idle instances and regional capacity may limit replacements. Plan for interruptions. After restarts or outages, [recover eligible missed occurrences](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) chronologically, including while users are logged out. Preserve original scheduled dates for automatic records and prevent duplicate or partial writes.
+
+Render Free is the fallback. Resolve its recurring execution, resource and privacy limitations before treating it as equivalent to OCI.
+
+### Operations and transactional email
+
+- Maintain VM firewall rules, OS security updates, secure TLS configuration and restricted administrative access. Keep financial information and authentication secrets out of infrastructure and application logs, including proxy and URL logs.
+- Send transactional email through the Brevo Free HTTPS API. Disable tracking and stored email previews wherever supported. Before deploying to real users, verify how Brevo handles authentication tokens and email content against the [authentication privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
 
 - Detailed database schema, indexes and integrity constraints.
-- Database region and applicable data-processing requirements.
-- Transactional email provider, sending domain and associated costs.
-- Final deployment origin and cookie configuration within the approved safeguards, detailed rate-limit implementation and authentication backup and restoration mechanisms.
-- Backend hosting provider, production operating costs, supported platform details and exact compatible stable dependency versions.
-- Recurring transaction scheduling and detailed financial calculation architecture, including calculation precision and rounding rules.
+- OCI home region, corresponding Neon database region and actual Always Free capacity.
+- Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
+- Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
+- Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
+- Detailed rate-limit implementation and authentication backup and restoration mechanisms.
+- Actual operating costs, supported platform details and exact compatible stable dependency versions.
+- **Decision 11.9 — Pending.** Recurring transaction scheduling and missed-execution recovery mechanisms.
+- Detailed financial calculation architecture, including calculation precision and rounding rules.
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
 - Export and deletion implementation.
-- **Decision 11.11 — Pending.** Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. All existing policy requirements remain in force.
+- **Decision 11.11 — Pending.** Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
 - Remaining security controls and validation methods for the approved data flows.

@@ -18,6 +18,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.3 — Database and Data Access](#decision-113--database-and-data-access) | [Architecture](ARCHITECTURE.md#database-and-data-access) |
 | Approved | [Hobby-project planning principle](#hobby-project-planning-principle) | [Initial operating model](PRODUCT.md#initial-operating-model) |
 | Approved | [Decision 11.4 — Authentication and Authorisation](#decision-114--authentication-and-authorisation) | [Architecture](ARCHITECTURE.md#authentication-and-authorisation) |
+| Approved | [Decision 11.5 — Hosting and Deployment](#decision-115--hosting-and-deployment) | [Architecture](ARCHITECTURE.md#hosting-and-deployment) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -252,6 +253,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.4 — Authentication and Authorisation
 
 **Approved by the project owner on 15 December 2026.** Use application-managed email and password authentication with Spring Security, PostgreSQL-backed sessions and server-side ownership checks. Apply the [authentication architecture](ARCHITECTURE.md#authentication-and-authorisation), [user management requirements and acceptance criteria](requirements/user-management.md#061-authentication-and-session-management) and [privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
+## Decision 11.5 — Hosting and Deployment
+
+**Approved by the project owner on 15 December 2026.** Prefer Oracle Cloud Infrastructure (OCI) Always Free for the combined Vue and Spring Boot deployment, with Render Free as a conditional fallback. Use Neon Free for PostgreSQL, Brevo Free for transactional email and GitHub Actions for CI/CD. See the [deployment boundaries and provider limitations](ARCHITECTURE.md#hosting-and-deployment).
 
 ## Approved Git workflow
 
