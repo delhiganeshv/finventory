@@ -66,7 +66,7 @@ finventory/
 │   │   ├── specs/
 │   │   ├── pages/
 │   │   ├── support/
-│   │   └── playwright.config.js
+│   │   └── playwright.config.ts
 │   └── fixtures/
 │       ├── data/
 │       └── files/
@@ -84,7 +84,9 @@ finventory/
 
 ### Client organisation
 
-Group Vue files by technical responsibility. Add functional subdirectories only within layers as needed. Centralise HTTP communication, session handling and reusable logic. Follow the [frontend architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) for JavaScript, Vue reactivity and composables without Pinia, Bootstrap SCSS and approved design tokens. Process statements on device. The server remains authoritative for financial calculations and business validation.
+Group Vue files by technical responsibility. Add functional subdirectories only within layers as needed. Centralise HTTP communication, session handling and reusable logic. Follow the [frontend architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) for strict TypeScript, Vue reactivity and composables without Pinia, Bootstrap SCSS and approved design tokens. Process statements on device. Java and PostgreSQL remain authoritative for financial calculations. Preserve server-side business validation and the [decimal-string API and exact integer paise arithmetic](ARCHITECTURE.md#monetary-representation).
+
+Use TypeScript for application modules, composables, services, utilities, workers and applicable tests. Create `client/src/types/` only when shared types are needed. Prefer TypeScript for Vite, Vitest and Playwright configuration where supported and practical. Keep JavaScript configuration where tooling requires it.
 
 ```text
 client/
@@ -99,18 +101,22 @@ client/
 │   ├── services/
 │   ├── styles/
 │   ├── constants/
+│   ├── types/          # When shared types are needed
 │   ├── utils/
 │   ├── workers/
 │   ├── App.vue
-│   └── main.js
+│   └── main.ts
 ├── tests/
 │   ├── unit/
-│   └── setup.js
+│   └── setup.ts
 ├── index.html
 ├── package.json
 ├── package-lock.json
-├── vite.config.js
-├── vitest.config.js
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+├── vite.config.ts
+├── vitest.config.ts
 ├── eslint.config.js
 └── Dockerfile
 ```
@@ -158,13 +164,14 @@ server/
 
 ## M01 application initialisation
 
-After development approval, establish the [development environment](ARCHITECTURE.md#development-environment) in M01.
+Establish the [development environment](ARCHITECTURE.md#development-environment) in M01.
 
-1. Initialise Vue 3 with Vite, JavaScript, Vue Router, Bootstrap and SCSS. Initialise Spring Boot with Java 25 LTS and the Maven Wrapper.
+1. Initialise Vue 3 with Vite, strict TypeScript, Vue Router, Bootstrap and SCSS. Initialise Spring Boot with Java 25 LTS and the Maven Wrapper.
 2. Configure local PostgreSQL with Docker Compose, Flyway and Hibernate schema validation.
-3. Set up ESLint, JUnit, Testcontainers, Vitest, Playwright and GitHub Actions for continuous checks.
+3. Configure strict type checking for application code, Vue templates, tests and tooling. Ensure `vue-tsc --noEmit` checks the application and its templates.
+4. Set up ESLint with typescript-eslint, JUnit, Testcontainers, Vitest, Vue Test Utils, Playwright and GitHub Actions for the [mandatory checks](ARCHITECTURE.md#mandatory-ci-checks).
 
-Verify dependency compatibility and security patches, pin supported runtime versions and commit dependency lockfiles. Install feature-specific dependencies only when needed.
+Verify compatible stable dependency versions and security patches, pin supported runtime versions and commit dependency lockfiles. Install feature-specific dependencies only when needed.
 
 ### Development and deployment
 
@@ -261,7 +268,7 @@ Maintain one authoritative implementation of each financial rule across [depende
 
 - Keep [authoritative calculations](ARCHITECTURE.md#financial-calculation-architecture) in Java and PostgreSQL with exact monetary precision. Use approved temporary on-device previews for financial results.
 - Use the [per-user workspace write lock and atomic mutations](ARCHITECTURE.md#integrity-and-concurrent-writes). Refetch affected client data after successful financial mutations. Avoid redundant financial summary tables and duplicated client state.
-- Verify independent JavaScript and Java [financial text sanitisation](PRIVACY.md#financial-text-validation) against shared synthetic fixtures. Keep [statement processing on device](PRIVACY.md#statement-import-privacy).
+- Verify independent TypeScript and Java [financial text sanitisation](PRIVACY.md#financial-text-validation) against shared synthetic fixtures. Keep [statement processing on device](PRIVACY.md#statement-import-privacy).
 
 ## Google Stitch integration
 
@@ -316,7 +323,7 @@ Milestone placement grants no approval for unresolved behaviour. Obtain human ap
 
 | Gate | Required verification |
 |---|---|
-| Task completion | Implementation, applicable tests, linting, build and self-review |
+| Task completion | Implementation, applicable tests, linting, frontend type checking, build and self-review |
 | PR merge | Mandatory CI checks, security scans, human review and approval |
 | Milestone completion | Integrated functionality, acceptance criteria, responsive verification, documentation and representative evidence |
 
@@ -326,7 +333,7 @@ Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) con
 - Use Vitest and Vue Test Utils for frontend tests, Playwright for critical journeys, and axe-core plus manual checks for [accessibility](ARCHITECTURE.md#browser-and-accessibility-verification). Exercise backup and restoration with synthetic data.
 - Use JaCoCo and Vitest V8 reports to identify gaps. Coverage percentages are informational and carry no arbitrary thresholds.
 
-Before merging into `main`, require human review, explicit project owner approval and passing [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). These cover documentation and links, backend compilation, unit and integration tests, migration validation, frontend linting, tests and builds, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
+Before merging into `main`, require human review, explicit project owner approval and passing [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). These cover documentation and links, backend compilation, unit and integration tests, migration validation, ESLint with typescript-eslint, TypeScript and Vue template checks with `vue-tsc --noEmit`, Vitest and the frontend production build, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL for Java and JavaScript/TypeScript, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
 
 [Phase 2 release-readiness validation and Phase 3 production deployment](ROADMAP.md#development-and-release-verification) remain separate. Production deployment requires project owner approval. Unresolved critical or high-severity security findings block real-user releases.
 

@@ -244,9 +244,20 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 ## Decision 11.1 — Frontend Framework and PWA Architecture
 
-**Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
+**Approved by the project owner on 15 December 2026.** Use Vue 3 with [strict TypeScript](#decision-111a1--typescript-adoption), Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
 
 **Amended by [Decision 12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing).** The project owner replaced the original feature-based frontend organisation with a layer-based Vue application.
+
+## Decision 11.1.A1 — TypeScript Adoption
+
+**Approved explicitly by the project owner on 15 December 2026.** Before frontend initialisation, replace JavaScript with TypeScript in strict mode as the primary frontend development language. This amendment affects four decisions.
+
+- [11.1](#decision-111--frontend-framework-and-pwa-architecture) adopts the [TypeScript implementation standards](ARCHITECTURE.md#application-structure-and-quality) within the existing Vue 3 layers.
+- [11.12](#decision-1112--testing-and-development-workflows) requires ESLint with typescript-eslint and TypeScript and Vue template checks in [CI](ARCHITECTURE.md#mandatory-ci-checks).
+- [12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) updates the [client structure](IMPLEMENTATION.md#client-organisation) and [M01 initialisation](IMPLEMENTATION.md#m01-application-initialisation).
+- [12.4](#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) makes `vue-tsc --noEmit` a mandatory [frontend quality check](IMPLEMENTATION.md#quality-gates).
+
+All other approved technologies and decisions remain in force, including runtime validation, automated testing, financial integrity and privacy safeguards.
 
 ## Decision 11.2 — Backend Architecture
 
