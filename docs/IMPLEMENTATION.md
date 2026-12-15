@@ -173,6 +173,19 @@ Establish the [development environment](ARCHITECTURE.md#development-environment)
 
 Verify compatible stable dependency versions and security patches, pin supported runtime versions and commit dependency lockfiles. Install feature-specific dependencies only when needed.
 
+### M01 tasks
+
+| Task ID | Scope |
+|---|---|
+| M01-T01 | Initialise repository and Vue TypeScript client |
+| M01-T02 | Initialise Spring Boot and local PostgreSQL |
+| M01-T03 | Integrate local full-stack development and container builds |
+| M01-T04 | Establish GitHub Actions and repository quality gates |
+| M01-T05 | Verify OCI and Neon infrastructure feasibility |
+| M01-T06 | Verify M01 integration and close milestone |
+
+See [Status](STATUS.md) for current progress.
+
 ### Development and deployment
 
 - **Local development.** Run Vite and Spring Boot natively with PostgreSQL in Docker.
@@ -341,9 +354,9 @@ Before merging into `main`, require human review, explicit project owner approva
 
 ### Tasks and branches
 
-Immediately before each milestone begins, define its detailed tasks and create the corresponding GitHub Issues. Give each task an identifier of the form `M<milestone-number>-T<task-number>`, for example `M04-T01`. Keep tasks small, coherent and independently reviewable. Deliver related database, server, client and test changes together. Avoid speculative backlogs, oversized pull requests and unnecessary splits.
+Immediately before each milestone begins, break it down into tasks and record them in this plan under the milestone. Give each task an identifier of the form `M<milestone-number>-T<task-number>`, for example `M04-T01`. Keep tasks small, coherent and independently reviewable. Deliver related database, server, client and test changes together. Avoid speculative backlogs, oversized pull requests and unnecessary splits.
 
-Follow the [Git workflow](../AGENTS.md#git-workflow). Example branch names include the following.
+Use a dedicated branch for each task. Use the task ID to link relevant commits and the pull request to the plan. Follow the [Git workflow](../AGENTS.md#git-workflow) and obtain explicit project owner approval before merging. Example branch names include the following.
 
 - `feature/m04-t01-account-management`
 - `feature/m04-t02-account-lifecycle`
@@ -393,14 +406,13 @@ Use these fields in order for each implementation handoff.
 |---|---|
 | Requirements | docs/requirements/ |
 | Decisions | docs/DECISIONS.md |
-| Milestone plan | docs/IMPLEMENTATION.md |
-| Development status | docs/STATUS.md |
-| Implementation tasks | GitHub Issues |
-| Code changes | GitHub Pull Requests |
+| Milestones, task IDs and scope | docs/IMPLEMENTATION.md |
+| Current milestone and task progress | [docs/STATUS.md](STATUS.md) |
+| Implementation and review history | Commits and pull requests |
 | Automated verification | GitHub Actions |
 | Competition evidence | Separate local evidence folder |
 
-GitHub Projects is optional. Introduce another project management platform only if a demonstrated need arises.
+Update [Status](STATUS.md) as tasks progress, using the task IDs from this plan. Under [Decision 12.4.A1](DECISIONS.md#decision-124a1--simplified-development-workflow), routine tasks require no GitHub Issue. GitHub Issues are optional for significant bugs, technical blockers, future enhancements and user feedback. Do not introduce another project management tool.
 
 ## Competition evidence
 

@@ -335,6 +335,12 @@ The project owner explicitly approved the layer-based organisation amendments to
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [task, PR and milestone gates](IMPLEMENTATION.md#quality-gates), [Codex responsibilities, environments and context management](IMPLEMENTATION.md#codex-workflow), [progress tracking](IMPLEMENTATION.md#progress-tracking) and [competition evidence guidance](IMPLEMENTATION.md#competition-evidence). The project owner retains approval of material decisions, PR merges and production deployments. Phase 0 remains documentation-only.
 
+## Decision 12.4.A1 — Simplified Development Workflow
+
+**Explicitly approved by the project owner on 15 December 2026.** This amendment to [Decision 12.4](#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) removes mandatory GitHub Issue creation for routine implementation tasks. Track [progress](IMPLEMENTATION.md#progress-tracking) through `docs/IMPLEMENTATION.md`, `docs/STATUS.md`, commits and pull requests. GitHub Issues are optional for significant bugs, technical blockers, future enhancements and user feedback. Do not introduce another project management tool.
+
+Retain pre-milestone task decomposition, milestone and task identifiers, dedicated branches, pull requests and explicit project owner approval before merging. Automated tests, quality gates, competition evidence collection and all approved architecture, privacy and security policies remain in force.
+
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.

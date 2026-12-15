@@ -2,6 +2,8 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) will use strict TypeScript for the frontend.
 
+**M01-T01 through M01-T06 remain planned.** With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+
 | Area | Status |
 | --- | --- |
 | Finventory product name, Personal Finance Manager vision and Expense Tracker Phase 0 scope | Approved |
@@ -68,6 +70,7 @@
 | [Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) | Approved by the project owner, including amendments to 11.1 and 11.2. The [planned structure](IMPLEMENTATION.md#repository-structure) awaits implementation in M01. |
 | [Decision 12.3 — Shared Application Foundations, Financial Feature Dependencies and Stitch Integration](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) | Approved by the project owner. See the [implementation plan](IMPLEMENTATION.md#shared-application-foundations) and [open checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). |
 | [Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) | Approved by the project owner. [Quality gates](IMPLEMENTATION.md#quality-gates) and [workflow](IMPLEMENTATION.md#codex-workflow) are documented. |
+| [Decision 12.4.A1 — Simplified Development Workflow](DECISIONS.md#decision-124a1--simplified-development-workflow) | Explicitly approved by the project owner. [Routine progress tracking](IMPLEMENTATION.md#progress-tracking) uses the implementation plan, this status document, commits and pull requests. |
 | [Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) | Approved by the project owner. [Provisioning and readiness verification](IMPLEMENTATION.md#infrastructure-provisioning-sequence) remain pending for Phase 1, with formal validation in Phase 2. |
 | [Decision 12.6 — Phase 1 Completion Criteria, Phase 0 Closure and Development Approval](DECISIONS.md#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval) | Approved by the project owner. All six planning decisions are complete. See the [completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
