@@ -23,6 +23,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.7 — Financial Calculation Architecture](#decision-117--financial-calculation-architecture) | [Architecture](ARCHITECTURE.md#financial-calculation-architecture) |
 | Approved | [Decision 11.8 — Local Statement Processing and Sanitisation](#decision-118--local-statement-processing-and-sanitisation) | [Architecture](ARCHITECTURE.md#on-device-statement-processing) |
 | Approved | [Decision 11.9 — Recurring Transaction Execution](#decision-119--recurring-transaction-execution) | [Architecture](ARCHITECTURE.md#recurring-transaction-execution) |
+| Approved | [Decision 11.10 — Security and Privacy Enforcement](#decision-1110--security-and-privacy-enforcement) | [Architecture](ARCHITECTURE.md#security-and-privacy-enforcement) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -277,6 +278,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.9 — Recurring Transaction Execution
 
 **Approved by the project owner on 15 December 2026.** Use native Spring scheduling and PostgreSQL execution state for recurring transactions and recovery. Share the cycle with budget renewal, approved in-app reminders and authentication cleanup. See the [execution architecture](ARCHITECTURE.md#recurring-transaction-execution) and [recurring acceptance criteria](requirements/recurring-transactions.md#acceptance-criteria).
+
+## Decision 11.10 — Security and Privacy Enforcement
+
+**Approved by the project owner on 15 December 2026.** Apply defence in depth using the existing stack. Enforce the [security controls and release checks](ARCHITECTURE.md#security-and-privacy-enforcement), [operational logging restrictions](PRIVACY.md#operational-logging) and [AI-agent access boundaries](../AGENTS.md#ai-agent-access). Unresolved critical or high-severity security findings block releases to real users.
 
 ## Approved Git workflow
 

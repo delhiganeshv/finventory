@@ -19,6 +19,18 @@
 - Require HTTPS, server-side authentication and resource-level authorisation to isolate each user's financial data. Require recent authentication for sensitive operations, including email changes, financial data export and account deletion.
 - Prohibit offline access to financial records. Keep financial records and authenticated responses out of persistent browser caches, including service worker caches. Clear temporary financial information and unsaved drafts on logout or session expiry. Invalidate all existing authenticated sessions after a successful password reset.
 
+## Browser privacy
+
+Apply the [browser controls](ARCHITECTURE.md#api-and-browser-controls) and [PWA cache restrictions](ARCHITECTURE.md#installation-caching-and-session-privacy). Revalidate authentication with the server before revealing financial information on pages restored from browser history. Block financial access offline. During recoverable network interruptions, preserve [unsaved entries](#unsaved-transaction-information) and [import review data](#temporary-processing-and-file-safety) only in memory while the session remains valid. Clear temporary financial state and drafts on logout or expiry.
+
+## Operational logging
+
+Apply an allowlist for structured operational logs across the application, database, reverse proxy, containers and infrastructure. Permit only non-sensitive fields such as application lifecycle events, sanitised error codes, response status, duration and aggregate resource utilisation.
+
+- Exclude financial amounts, balances, descriptions, search queries, report filters, statement contents, extracted information and financial export contents.
+- Exclude request and response bodies, authentication secrets, cookies, credentials, SQL parameter values and sensitive URL parameters, including on error paths.
+- Rotate application-controlled operational logs automatically and expire them after seven days. Verify provider-managed logging and retention before introducing real users. [AI agents](../AGENTS.md#ai-agent-access) must never access live application logs.
+
 ## Onboarding privacy
 
 - [Decision 06.2](requirements/user-management.md#062-user-onboarding) requires email verification before workspace initialisation. Onboarding collects no additional personal information, financial profiles, location information or banking credentials and includes no surveys or tracking permission requests.
@@ -134,7 +146,7 @@ Apply the approved financial data and privacy validation rules to recurring rule
 
 ## Public repository safeguards
 
-- Use exclusively synthetic financial data in repository examples, fixtures, screenshots and demos.
+- Use exclusively synthetic financial data in repository examples, fixtures, competition evidence packs, screenshots and demonstrations.
 - Never commit credentials, secrets, personal information or actual financial records. Keep them out of issues, pull requests, review comments and attachments.
 - Review staged changes before committing. Keep sensitive local files out of Git and use the [ignore rules](../.gitignore) as a safeguard against accidental staging.
 

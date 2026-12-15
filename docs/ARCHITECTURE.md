@@ -228,6 +228,43 @@ Keep signed account balances separate from statement billing. A dedicated Java c
 
 Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queues, external cloud schedulers and exact-time recurring execution.
 
+## Security and privacy enforcement
+
+[Decision 11.10](DECISIONS.md#decision-1110--security-and-privacy-enforcement) is **Approved**. Apply defence in depth across the existing stack, targeting ₹0 in additional security infrastructure costs under the [initial operating model](PRODUCT.md#initial-operating-model). Preserve financial integrity, data minimisation and all [privacy policies](PRIVACY.md).
+
+### API and browser controls
+
+- Deny access by default. Explicitly allow only necessary public endpoints and static resources. Retain same-origin requests, [session authentication and CSRF protection](#sessions-and-access-control). Restrict OpenAPI documentation and management endpoints in real-user environments.
+- Use explicit request and response DTOs. Never expose persistence entities. Allow only authorised field changes, limit request sizes and validate inputs and ownership on the server. Return safe errors without financial values, credentials, SQL statements or stack traces.
+- Enforce HTTP Strict Transport Security, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and a restrictive Permissions-Policy disabling camera, microphone and geolocation. Send `Cache-Control: no-store` on authenticated responses and retain `Secure`, `HttpOnly`, `SameSite=Lax` session cookies.
+- Use a restrictive Content Security Policy (CSP) with `frame-ancestors 'none'`. Prohibit unsafe JavaScript evaluation and arbitrary HTML rendering. Permit only required Web Worker and document-processing capabilities. Validate the final policy against Vue, Bootstrap, PDF.js and other approved dependencies. Apply [history restoration and offline safeguards](PRIVACY.md#browser-privacy).
+
+### Database and secrets
+
+- Keep database access server-side. Use parameterised SQL, application ownership checks and [composite ownership foreign keys](#integrity-and-concurrent-writes) to prevent cross-user relationships. Require TLS with certificate and hostname verification. Keep migration and runtime roles separate and restricted. Never grant the runtime role superuser privileges.
+- Use Neon-managed encryption at rest. Authorisation remains mandatory because provider-managed encryption cannot protect against every privileged compromise.
+- Store runtime secrets in restricted server configuration, authorised deployment credentials in GitHub Actions secrets and local development credentials in Git-ignored configuration. Protect SSH keys and restrict their use. Keep backup encryption keys in separate protected storage under Decision 11.11.
+- Never embed secrets in source code, frontend builds, container images, documentation or logs. Rotate compromised credentials and revoke unused ones. Follow the [AI-agent access restrictions](../AGENTS.md#ai-agent-access).
+
+### Infrastructure and repository safeguards
+
+- Apply OCI network restrictions and host firewall rules. Expose only necessary HTTP and HTTPS application ports. Keep Spring Boot ports internal. Never publicly expose Docker management interfaces, database administration services or management endpoints.
+- Restrict SSH to authorised sources with key-based authentication. Disable root SSH login and password-based SSH authentication. Require MFA for cloud administrators. Apply automatic Ubuntu security updates and run the application container as a non-root user with minimum privileges.
+- Apply the [operational logging allowlist and retention rules](PRIVACY.md#operational-logging) across all layers.
+- Use GitHub Dependabot, GitHub CodeQL for Java and JavaScript, GitHub Secret Scanning, GitHub Push Protection, GitHub Dependency Review and Trivy for container vulnerability scanning. Validate security-related dependency updates with automated tests before deployment.
+- Pin third-party GitHub Actions to reviewed commit SHAs. Restrict workflow permissions and prevent untrusted pull requests from accessing deployment secrets.
+
+### Essential security release checks
+
+Use relevant OWASP ASVS controls as a verification reference without requiring formal certification. Use exclusively synthetic financial records and statements. **Block real-user releases while any critical or high-severity security finding remains unresolved.**
+
+- Verify cross-user isolation for reads, writes, linked resources and exports. Check rejection of unauthorised field changes and protection against SQL injection, XSS and CSRF.
+- Verify authentication rate limits, generic responses that prevent account enumeration, session expiry and revocation, including [browser history restoration](requirements/ui-ux.md#pwa-acceptance-criteria).
+- Verify [malicious file handling](requirements/statement-imports.md#acceptance-criteria) and rejection of [sanitisation bypass attempts](PRIVACY.md#acceptance-criteria) without partial persistence.
+- Check for financial data leakage through logs, browser storage, caches and exports. Verify that exports contain only authorised data. Check source, builds, images, workflows and logs for exposed credentials. Review dependency and container vulnerability findings.
+
+Defer PostgreSQL Row-Level Security, application-level field encryption, HashiCorp Vault, a dedicated WAF, SIEM and external security monitoring platforms.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -244,5 +281,7 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
 - Export and deletion implementation.
-- **Decision 11.11 — Pending.** Resolve physical storage for the deletion registry. Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
-- Remaining security controls and validation methods for the approved data flows.
+- **Decision 11.11 — Pending.** Resolve backup encryption and key management and physical storage for the deletion registry. Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
+- Final CSP configuration, provider-controlled logging and retention, and applicable data protection obligations.
+- **Decision 11.12 — Pending.** Detailed security testing and CI enforcement.
+- **Decision 11.13 — Pending.** Operational monitoring.

@@ -58,7 +58,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.7 — Financial Calculation Architecture](DECISIONS.md#decision-117--financial-calculation-architecture) | Complete. The project owner approved the [financial calculation architecture](ARCHITECTURE.md#financial-calculation-architecture). |
 | [Decision 11.8 — Local Statement Processing and Sanitisation](DECISIONS.md#decision-118--local-statement-processing-and-sanitisation) | Complete. The project owner approved the [local processing architecture](ARCHITECTURE.md#on-device-statement-processing) and [import safeguards](requirements/statement-imports.md#0382-statement-processing-and-privacy). |
 | [Decision 11.9 — Recurring Transaction Execution](DECISIONS.md#decision-119--recurring-transaction-execution) | Complete. The project owner approved the [scheduling and recovery architecture](ARCHITECTURE.md#recurring-transaction-execution). |
-| Decision 11.10 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
+| [Decision 11.10 — Security and Privacy Enforcement](DECISIONS.md#decision-1110--security-and-privacy-enforcement) | Complete. The project owner approved the [security architecture and release checks](ARCHITECTURE.md#security-and-privacy-enforcement). Implementation and verification remain pending. |
+| Decision 11.11 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Exact sanitisation patterns, algorithms and accuracy criteria | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

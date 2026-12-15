@@ -22,6 +22,7 @@ Use a minimal, premium, Apple-inspired design with neutral monochrome surfaces, 
 ### PWA acceptance criteria
 
 - Verify installation where supported. With synthetic records open, disconnect and confirm that the offline state hides financial data, including on previously visited screens.
+- Restore a previously authenticated page using browser history after logout, session expiry or revocation. Verify that no synthetic financial information appears, even briefly. With a valid session, reveal it only after [server revalidation](../PRIVACY.md#browser-privacy) succeeds.
 - Verify that authenticated responses carry `Cache-Control: no-store` and that persistent browser and service worker caches contain only permitted assets. Check [session cleanup](user-management.md#061-authentication-and-session-management) on logout and expiry.
 
 ## 02.4 Appearance and theme

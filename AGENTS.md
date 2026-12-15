@@ -7,6 +7,11 @@
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
 
+## AI-agent access
+
+- Limit AI-agent access to approved source code, documentation, synthetic fixtures and appropriately restricted synthetic development environments. Never grant access to real-user databases, customer financial records, real statements or exports, live application logs, or production or deployment credentials.
+- Authorised deployment automation may use restricted credentials without exposing their values to AI agents. Apply the [security and privacy controls](docs/ARCHITECTURE.md#security-and-privacy-enforcement) to all development and evaluation work.
+
 ## Load project context in stages
 
 Repository documentation is the single source of truth for approved decisions. Before making changes, load context in this order.
@@ -70,7 +75,7 @@ MVP trade-offs must preserve financial calculation accuracy, transaction and rel
 
 ## Public repository safeguards
 
-- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, screenshots, demos and debugging.
+- The repository remains public for competition participation and evaluation. Use exclusively synthetic financial data in fixtures, examples, competition evidence packs, screenshots, demonstrations and debugging. Apply the same access and privacy restrictions to these materials.
 - Never commit credentials, secrets, personal information or actual financial records. Keep these out of issues, pull requests, review comments and attachments.
 - Review staged files and their contents before every commit. Keep sensitive local files out of Git and never force-add them through [ignore rules](.gitignore).
 - Select an open-source licence only with explicit user approval.
