@@ -39,9 +39,25 @@ Use Bootstrap primarily for styling and Vue for interactive behaviour. Compile S
 
 On the server, revalidate submitted financial fields, duplicate risks and relationships under the [workspace write lock](#integrity-and-concurrent-writes). Commit records and associations atomically under the [import history, recovery and rollback rules](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback).
 
+### M01-T01 client toolchain
+
+Verified locally on 15 December 2026 with [Node.js 24.24.0 LTS and npm 11.21.3](https://nodejs.org/en/download/archive/v24.24.0). Run the [client commands](../README.md#run-the-client) against the [npm lockfile](../client/package-lock.json).
+
+| Area | Verified versions |
+| --- | --- |
+| Client | Vue 3.5.47, Vue Router 5.7.1, Vite 8.4.4 and @vitejs/plugin-vue 6.1.1 |
+| Styles | Bootstrap 5.3.9 SCSS and Dart Sass 1.109.0 |
+| Type checks | TypeScript 6.0.3 and vue-tsc 3.4.1 |
+| Lint | ESLint 10.17.0, @vue/eslint-config-typescript 14.9.0, typescript-eslint 8.76.0 and eslint-plugin-vue 10.13.0 |
+| Unit tests | Vitest 5.1.2, Vue Test Utils 2.6.0 and jsdom 31.3.0 |
+
+The [create-vue](https://github.com/vuejs/create-vue) TypeScript template uses the 6.0 line. Vue accepts TypeScript 6.0.3 and vue-tsc requires 5.0 or newer. The [typescript-eslint support range](https://typescript-eslint.io/users/dependency-versions/) excludes TypeScript 7. The client checks application templates and tests with separate `vue-tsc --noEmit` projects and checks tooling with `tsc --noEmit`. The production build runs these checks before Vite bundles the client.
+
+Bootstrap supplies only the SCSS needed for root variables, Reboot and responsive containers. npm resolves Popper as Bootstrap's required peer. The client imports neither Bootstrap JavaScript nor Popper. See [verification and warnings](STATUS.md#m01-t01-client-initialisation).
+
 ### Deferred selections
 
-Verify compatible stable frontend dependency versions during [M01](IMPLEMENTATION.md#m01-application-initialisation). Obtain approval before adding validation libraries, API code generators or state management libraries. Pinia, Nuxt, Tailwind CSS, BootstrapVueNext, additional UI, charting and form libraries, and offline financial operations and synchronisation remain deferred and require separate approval.
+Obtain approval before adding validation libraries, API code generators or state management libraries. Pinia, Nuxt, Tailwind CSS, BootstrapVueNext, additional UI, charting and form libraries, and offline financial operations and synchronisation remain deferred and require separate approval.
 
 ## Backend architecture
 

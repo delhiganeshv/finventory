@@ -1,8 +1,20 @@
 # Status
 
-**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) will use strict TypeScript for the frontend.
+**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 through M01-T06 remain planned.** With explicit project owner approval, GitHub Issues #21–26 were closed as tracking items only. All [six implementation tasks](IMPLEMENTATION.md#m01-tasks) remain open in the plan. Do not recreate the issues.
+**[M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned.** The project owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate the issues.
+
+## M01-T01 client initialisation
+
+Implemented and verified locally on 15 December 2026. **Pending** independent review, pull request and owner approval for merge. The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a technical placeholder at `/`. Product screens and the design system remain outside this task.
+
+- `npm ci`, ESLint, strict application, template, test and tooling checks, both unit tests and the production build passed. Temporary type errors confirmed that all four areas are checked.
+- Local Chrome checks passed on the dev server and production preview at 390 × 844, 768 × 1024 and 1440 × 900. Bootstrap spacing applied. No external requests, browser errors, axe violations or horizontal overflow at 200% root font size were observed. These checks cover only the placeholder.
+- `npm audit --omit=dev` reported zero findings. `npm audit` reported five moderate findings through Vue Test Utils, js-beautify, editorconfig, glob and minimatch. The suggested Vue Test Utils downgrade still produced findings in an isolated lockfile. Recheck when compatible fixes are published.
+- npm warned about deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass reported deprecated imports, legacy `if()`, global built-ins and colour functions in the Bootstrap 5.3 integration. No warning filters or peer overrides were added.
+- CI setup remains planned for M01-T04. Local results do not establish the mandatory merge checks.
+
+## Decision status
 
 | Area | Status |
 | --- | --- |
@@ -62,12 +74,12 @@
 | [Decision 11.9 — Recurring Transaction Execution](DECISIONS.md#decision-119--recurring-transaction-execution) | Complete. The project owner approved the [scheduling and recovery architecture](ARCHITECTURE.md#recurring-transaction-execution). |
 | [Decision 11.10 — Security and Privacy Enforcement](DECISIONS.md#decision-1110--security-and-privacy-enforcement) | Complete. The project owner approved the [security architecture and release checks](ARCHITECTURE.md#security-and-privacy-enforcement). Implementation and verification remain pending. |
 | [Decision 11.11 — Export, Deletion, Backup and Recovery](DECISIONS.md#decision-1111--export-deletion-backup-and-recovery) | Complete. The project owner approved the [architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery). Operational compliance remains unverified pending implementation and [release checks](ARCHITECTURE.md#recovery-release-prerequisites). |
-| [Decision 11.12 — Testing and Development Workflows](DECISIONS.md#decision-1112--testing-and-development-workflows) | Complete. The project owner approved the [testing and development workflows](ARCHITECTURE.md#testing-and-development-workflows). Tool setup and execution remain pending. |
+| [Decision 11.12 — Testing and Development Workflows](DECISIONS.md#decision-1112--testing-and-development-workflows) | Complete. The project owner approved the [testing and development workflows](ARCHITECTURE.md#testing-and-development-workflows). M01-T01 covers local client checks. Remaining tooling and CI are pending. |
 | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) | Complete. The project owner approved the [operating plan](OPERATIONS.md). Operational compliance remains unverified. |
 | Decision 11 — Technical Architecture | Complete. All 13 subdecisions (11.1–11.13) are approved. [Technical validation](ARCHITECTURE.md#pending-decisions) remains open. |
 | [Decision 11.1.A1 — TypeScript Adoption](DECISIONS.md#decision-111a1--typescript-adoption) | Explicitly approved by the project owner before frontend initialisation. Strict TypeScript and mandatory Vue template type checking apply from M01. |
 | [Decision 12.1 — Implementation Sequence and Milestone Structure](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure) | Approved by the project owner. The [implementation plan](IMPLEMENTATION.md) covers M01–M12. |
-| [Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) | Approved by the project owner, including amendments to 11.1 and 11.2. The [planned structure](IMPLEMENTATION.md#repository-structure) awaits implementation in M01. |
+| [Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) | Approved by the project owner, including amendments to 11.1 and 11.2. M01-T01 establishes the client layers in the [planned structure](IMPLEMENTATION.md#repository-structure). |
 | [Decision 12.3 — Shared Application Foundations, Financial Feature Dependencies and Stitch Integration](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) | Approved by the project owner. See the [implementation plan](IMPLEMENTATION.md#shared-application-foundations) and [open checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). |
 | [Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) | Approved by the project owner. [Quality gates](IMPLEMENTATION.md#quality-gates) and [workflow](IMPLEMENTATION.md#codex-workflow) are documented. |
 | [Decision 12.4.A1 — Simplified Development Workflow](DECISIONS.md#decision-124a1--simplified-development-workflow) | Explicitly approved by the project owner. [Routine progress tracking](IMPLEMENTATION.md#progress-tracking) uses the implementation plan, this status document, commits and pull requests. |

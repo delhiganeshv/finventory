@@ -31,6 +31,16 @@ backups/
 *.log
 
 # Local editor and operating system files
+.idea/
+.vscode/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Client dependencies and generated output
+node_modules/
+client/dist/
+client/coverage/
+*.tsbuildinfo
+.eslintcache
+*.timestamp-*-*.mjs
