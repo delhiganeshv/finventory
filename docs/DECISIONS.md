@@ -24,6 +24,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.8 — Local Statement Processing and Sanitisation](#decision-118--local-statement-processing-and-sanitisation) | [Architecture](ARCHITECTURE.md#on-device-statement-processing) |
 | Approved | [Decision 11.9 — Recurring Transaction Execution](#decision-119--recurring-transaction-execution) | [Architecture](ARCHITECTURE.md#recurring-transaction-execution) |
 | Approved | [Decision 11.10 — Security and Privacy Enforcement](#decision-1110--security-and-privacy-enforcement) | [Architecture](ARCHITECTURE.md#security-and-privacy-enforcement) |
+| Approved | [Decision 11.11 — Export, Deletion, Backup and Recovery](#decision-1111--export-deletion-backup-and-recovery) | [Architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -147,7 +148,7 @@ On 11 December 2026, the project owner explicitly approved Decision 07.1 — Dat
 | 07.2 — Data Deletion | Approved | The project owner explicitly approved individual record deletion, permanent user account deletion, and the security and recovery requirements in the Decision 07.2 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#072-data-deletion) and [deletion privacy policy](PRIVACY.md#data-deletion-privacy). |
 | 07.3 — Backup and Retention | Approved | The project owner explicitly approved daily disaster recovery backups, the 30-day retention maximum and deletion-aware restoration safeguards in the Decision 07.3 documentation brief on 11 December 2026. See the [requirements and synthetic acceptance criteria](requirements/data-management.md#073-backup-and-retention) and [backup privacy policy](PRIVACY.md#backup-and-retention-privacy). |
 
-Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Decision 10.8 approves the data management designs. Technical mechanisms and recovery target feasibility remain open at their designated stages.
+Decision 07 — Data Management is complete. The project owner explicitly approved Decisions 07.1–07.3, and each decision has essential acceptance criteria. The targeted consistency review found no material contradictions in financial integrity, privacy, security or restoration. Active-system deletion and export exclusions apply independently of backup expiry. Restored systems reapply deletions, validate financial relationships and balances, invalidate restored sessions and verify user isolation before reopening access. Decision 10.8 approves the data management designs. Decision 11.11 approves the architecture. Recovery target feasibility still requires measurement.
 
 ## Decision 08 — MVP Scope Consolidation
 
@@ -249,7 +250,7 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 ## Decision 11.3 — Database and Data Access
 
-**Approved by the project owner on 15 December 2026.** Start with Neon Free for managed PostgreSQL and use the [approved data access stack and safeguards](ARCHITECTURE.md#database-and-data-access). Decision 11.11 must address the remaining [backup and restoration requirements](requirements/data-management.md#073-backup-and-retention).
+**Approved by the project owner on 15 December 2026.** Start with Neon Free for managed PostgreSQL and use the [approved data access stack and safeguards](ARCHITECTURE.md#database-and-data-access). [Decision 11.11](#decision-1111--export-deletion-backup-and-recovery) addresses the backup gap at the design level.
 
 ## Hobby-project planning principle
 
@@ -282,6 +283,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.10 — Security and Privacy Enforcement
 
 **Approved by the project owner on 15 December 2026.** Apply defence in depth using the existing stack. Enforce the [security controls and release checks](ARCHITECTURE.md#security-and-privacy-enforcement), [operational logging restrictions](PRIVACY.md#operational-logging) and [AI-agent access boundaries](../AGENTS.md#ai-agent-access). Unresolved critical or high-severity security findings block releases to real users.
+
+## Decision 11.11 — Export, Deletion, Backup and Recovery
+
+**Approved by the project owner on 15 December 2026.** Generate authenticated exports in bounded memory. Use encrypted daily PostgreSQL backups and a separate deletion registry in private OCI Object Storage buckets. The [approved architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) resolves Decision 11.3’s design gap. Implementation and [recovery verification](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration) remain prerequisites for real-user deployment.
 
 ## Approved Git workflow
 

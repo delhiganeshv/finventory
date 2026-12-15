@@ -265,6 +265,52 @@ Use relevant OWASP ASVS controls as a verification reference without requiring f
 
 Defer PostgreSQL Row-Level Security, application-level field encryption, HashiCorp Vault, a dedicated WAF, SIEM and external security monitoring platforms.
 
+## Export, deletion, backup and recovery
+
+[Decision 11.11](DECISIONS.md#decision-1111--export-deletion-backup-and-recovery) is **Approved**. Target ₹0 in additional monthly infrastructure costs under the [initial operating model](PRODUCT.md#initial-operating-model). Neon native recovery is supplementary. The independent backup design below addresses the gap in Decision 11.3.
+
+### Authenticated exports
+
+Generate UTF-8 CSVs with Apache Commons CSV and assemble complete ZIP downloads with Java `ZipOutputStream` in bounded temporary memory. Use one read-only PostgreSQL `REPEATABLE READ` snapshot per export. Reuse financial calculations, filters and authorisation checks. Preserve precision and internal relationships, prevent CSV formula injection and enforce the [export exclusions](PRIVACY.md#data-export-privacy). Require recent authentication and deliver directly in the authenticated HTTPS response. Never persist exports, publish download links or deliver by email.
+
+### Durable deletion workflow
+
+PostgreSQL and OCI Object Storage do not share an ordinary atomic transaction. Use a durable, retryable workflow for [permanent deletions](requirements/data-management.md#072-data-deletion). Keep database transactions short and release workspace locks before external requests.
+
+1. Under the [workspace write lock](#integrity-and-concurrent-writes), revalidate authorisation, confirmation, eligibility and applicable dependencies. For whole-account deletion require recent authentication, entry of `DELETE` and explicit confirmation. Durably record acceptance and freeze affected workspace operations. Mark a closing workspace as undergoing deletion, block financial access and writes and stop recurring processing.
+2. Write and verify the required entries in a separate private OCI Object Storage bucket before destructive changes. This encrypted, access-restricted [deletion registry](PRIVACY.md#backup-and-retention-privacy) must survive PostgreSQL restoration and VM loss. Include applicable deleted associations and occurrence deletion markers using only approved metadata.
+3. Reacquire the lock and check pending state before applying the deletion. Prevent concurrent or retried writes from recreating deleted data. For account deletion, permanently remove the entire workspace and authentication account and invalidate all sessions. Use no recycle bin, financial revision history or generic soft deletion.
+4. Resume interrupted accepted operations safely. Keep partially deleted workspaces inaccessible. Report success only after verifying active-system removal and completion of all required steps. Backup expiry is separate.
+
+### Daily encrypted backups
+
+- Schedule an Ubuntu systemd timer independently of Spring Boot. Stream compressed PostgreSQL `pg_dump` custom-format output through the open-source `age` utility for public-key encryption before upload. Avoid plaintext backup files on the VM.
+- Keep the public encryption key on the backup host, the private decryption key in protected offline storage and a recovery copy under separate protection. Transfer backups over HTTPS to a private OCI Object Storage bucket with OCI-managed encryption in addition to client-side encryption. Separate write and restore permissions wherever practical.
+- Apply the [retention and monitoring policy](requirements/data-management.md#backup-policy). A systemd timer cannot run while the VM is unavailable or reclaimed. The 24-hour recovery point and recovery time objectives are best-effort targets subject to measurement, with no guaranteed service level.
+
+### Controlled restoration
+
+1. Disable application access and suspend scheduled processing.
+2. Retrieve and verify the encrypted backup.
+3. Decrypt and restore PostgreSQL with `pg_restore`.
+4. Verify the independent deletion registry for completeness and integrity.
+5. Reapply permanent deletions, remove affected associations and enforce occurrence deletion markers.
+6. Invalidate restored sessions and outstanding authentication tokens.
+7. Validate financial integrity, recalculated balances, user isolation and recurring occurrence relationships.
+8. Resume eligible scheduled processing with [duplicate protection](#atomic-execution-and-duplicate-prevention).
+9. Reopen access only after all safeguards pass. Fail closed if registry completeness, restoration integrity or user isolation cannot be verified. Never recover intentionally deleted records or accounts for use.
+
+### Recovery release prerequisites
+
+Before introducing real users, resolve and successfully verify the following with exclusively synthetic financial data. Design approval alone establishes no operational compliance.
+
+- Exact CSV schemas, filenames and export memory limits, and the permitted recurring occurrence fields retained after deletion.
+- Cross-service deletion failure recovery and independent registry completeness checks.
+- Independent detection of missed backups during VM outages, provider-controlled retention and privacy compatibility.
+- Encryption key recovery procedures and measured backup and restoration performance against the [recovery acceptance criteria](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration).
+
+Defer dedicated backup platforms, continuous point-in-time recovery infrastructure, multi-region disaster recovery and user-managed workspace restoration. Persistent export storage remains prohibited.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -273,15 +319,14 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
 - Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
 - Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
-- Detailed rate-limit implementation and authentication backup and restoration mechanisms.
+- Detailed rate-limit implementation.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.
 - Retry backoff, bounded batch sizes, authentication cleanup frequency, Render fallback scheduling and validation of scheduling performance and actual Neon compute consumption.
 - [Exact occurrence fields retained after deletion](requirements/recurring-transactions.md#deferred-decision-03-product-refinements).
 - Detailed same-day credit card allocation ordering remains pending implementation planning. Preserve the [open refund allocation questions](requirements/reconciliation.md#deferred-decision-03-product-refinements).
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
-- Export and deletion implementation.
-- **Decision 11.11 — Pending.** Resolve backup encryption and key management and physical storage for the deletion registry. Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
+- [Export, deletion and recovery release prerequisites](#recovery-release-prerequisites).
 - Final CSP configuration, provider-controlled logging and retention, and applicable data protection obligations.
 - **Decision 11.12 — Pending.** Detailed security testing and CI enforcement.
 - **Decision 11.13 — Pending.** Operational monitoring.
