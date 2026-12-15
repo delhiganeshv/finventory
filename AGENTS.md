@@ -20,6 +20,8 @@ Repository documentation is the single source of truth for approved decisions. B
 2. **Task-specific context.** Consult the [implementation plan](docs/IMPLEMENTATION.md) for milestone scope, [shared foundations](docs/IMPLEMENTATION.md#shared-application-foundations), [Stitch integration](docs/IMPLEMENTATION.md#google-stitch-integration) and [approval checkpoints](docs/IMPLEMENTATION.md#open-requirements-and-approvals). Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
 3. **Technical context.** Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
 
+Use [native delegation and skills](docs/IMPLEMENTATION.md#delegation-and-skills) selectively after reviewing applicable requirements and architecture. Only the primary agent delegates, to at most three concurrent children with disjoint edits. Apply the same access and privacy rules to all agents, skills and evaluations. Never widen permissions or install third-party skills.
+
 ## Approved decision documentation
 
 Document each human-approved product or architectural decision and its effects in the same change.
@@ -72,7 +74,7 @@ Use local or cloud Codex environments for documentation, approved implementation
 2. For Phase 1 tasks, follow the [task and handoff guidance](docs/IMPLEMENTATION.md#codex-workflow). Create a dedicated branch under the [Git workflow](#git-workflow).
 3. Implement only the approved scope. In Phase 1, follow the [layered repository structure](docs/IMPLEMENTATION.md#repository-structure) and [migration sequence](docs/IMPLEMENTATION.md#database-migration-sequencing). Create files and directories only as needed.
 4. Verify [environment capabilities](docs/IMPLEMENTATION.md#responsibilities-and-environments) before testing. Add or update relevant automated tests and apply the [quality gates](docs/IMPLEMENTATION.md#quality-gates).
-5. Review security, privacy, financial integrity and unnecessary complexity.
+5. Self-review security, privacy, financial integrity and complexity. For application changes require [independent review](docs/IMPLEMENTATION.md#independent-review) of every candidate SHA in fresh read-only context on a model distinct from all implementers. Block on missing isolation or model evidence. Require security review for sensitive changes, agent permissions, executable skills and deployment configuration.
 6. Update affected documentation.
 7. Report results, test evidence and unresolved issues. Identify checks that could not run and explain why. Never report an unexecuted check as passed.
 8. Submit a pull request targeting `main` without independently merging it.

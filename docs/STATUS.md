@@ -2,19 +2,25 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**[M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned.** The project owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate the issues.
+**M01-T01 is implemented locally and remains unmerged.** [M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
-Implemented and verified locally on 15 December 2026. **Pending** independent review, pull request and owner approval for merge. The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a technical placeholder at `/`. Product screens and the design system remain outside this task.
+The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a technical placeholder at `/`. Product screens and design tokens remain outside this task. The following checks ran locally on 15 December 2026 after integrating [PR #28](https://github.com/delhiganeshv/finventory/pull/28).
 
-- `npm ci`, ESLint, strict application, template, test and tooling checks, both unit tests and the production build passed. Temporary type errors confirmed that all four areas are checked.
-- Local Chrome checks passed on the dev server and production preview at 390 × 844, 768 × 1024 and 1440 × 900. Bootstrap spacing applied. No external requests, browser errors, axe violations or horizontal overflow at 200% root font size were observed. These checks cover only the placeholder.
-- `npm audit --omit=dev` reported zero findings. `npm audit` reported five moderate findings through Vue Test Utils, js-beautify, editorconfig, glob and minimatch. The suggested Vue Test Utils downgrade still produced findings in an isolated lockfile. Recheck when compatible fixes are published.
-- npm warned about deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass reported deprecated imports, legacy `if()`, global built-ins and colour functions in the Bootstrap 5.3 integration. No warning filters or peer overrides were added.
-- CI setup remains planned for M01-T04. Local results do not establish the mandatory merge checks.
+- The clean lockfile install with strict peer checks, ESLint, strict application, Vue template, unit test and tooling type checks, both Vitest tests and the production build passed.
+- Chrome displayed the placeholder with Bootstrap spacing on the development server and production preview at 390 × 844, 768 × 1024 and 1440 × 900. No external requests, browser errors, axe violations or horizontal overflow at 200% root font size were observed.
+- `npm audit --omit=dev` reported zero findings. The full audit reported five moderate findings in the Vue Test Utils development chain through js-beautify, editorconfig, glob and minimatch. A compatible audit fix left all five. The suggested downgrade to Vue Test Utils 2.4.11 left four in an isolated lockfile. The tests use fixed inputs. **Pending** a compatible fix or explicit owner acceptance of the remaining risk.
+- npm flagged deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass warned about deprecated imports, legacy `if()`, global built-ins and colour functions in Bootstrap 5.3. No warning filters or dependency overrides were added.
+- **Pending** merge. Check the task PR for the [independent verdict](IMPLEMENTATION.md#independent-review) on the final commit, security review and owner approval. GitHub Actions setup belongs to M01-T04. Local results do not establish the mandatory CI checks.
 
-## Decision status
+## AI workflow
+
+- **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management) merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) on 15 December 2026. This satisfies the workflow prerequisite for [M01-T01 verification](IMPLEMENTATION.md#m01-t01-merge-dependency).
+- Codex CLI 0.177.4 rediscovered all six roles and twelve enabled skills with complete descriptions on the integrated branch. The [delegation limits](IMPLEMENTATION.md#delegation-and-skills) remain the primary agent’s responsibility.
+- PR #28 records the synthetic role checks and isolated local security review of the workflow. That review covers the workflow only. Cloud review access remains unverified after HTTP 403.
+
+## Project status
 
 | Area | Status |
 | --- | --- |
