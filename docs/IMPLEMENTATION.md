@@ -300,7 +300,7 @@ Resolve these topics through targeted discussions at the checkpoints below. Pres
 
 See the [shared Decision 03 questions](REQUIREMENTS.md#deferred-decision-03-product-refinements), [refund allocation](requirements/reconciliation.md#deferred-decision-03-product-refinements), [recurring occurrence retention](requirements/recurring-transactions.md#deferred-decision-03-product-refinements), [statement import refinements](requirements/statement-imports.md#deferred-decision-03-product-refinements) and [export and recovery prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
 
-Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decisions 12.5–12.6](DECISIONS.md#remaining-decision-12-discussions) remain pending.
+Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decision 12.6](DECISIONS.md#remaining-decision-12-discussions) remains pending.
 
 ## Quality gates
 
@@ -418,6 +418,59 @@ Record each item in `EVIDENCE_INDEX.md` using these fields.
 | --- | --- | --- | --- | --- | --- | --- |
 
 Before publication, check all evidence for credentials, sensitive information and [privacy violations](PRIVACY.md#public-repository-safeguards). The official competition requirements determine the final submission format.
+
+## Infrastructure provisioning sequence
+
+[Decision 12.5](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) calls for local development first in Phase 1. Check feasibility in M01 and provision each cloud service only when its dependency arises. Follow the [provider and access checks](OPERATIONS.md#provisioning-and-access) before provisioning.
+
+| Infrastructure | Provisioning milestone |
+|---|---|
+| Local PostgreSQL and Docker Compose | M01 |
+| GitHub Actions | M01 |
+| OCI account, region and capacity verification | M01 |
+| Neon account and regional compatibility verification | M01 |
+| Brevo transactional email | M03 |
+| OCI Object Storage | Before dependent deletion implementation |
+| OCI VM | Early feasibility verification, provision when required |
+| Neon PostgreSQL | When cloud deployment validation begins |
+| Caddy and HTTPS | Alongside cloud deployment |
+| Healthchecks.io | M07 onwards |
+| Encrypted backup automation | M11 |
+| OCI Monitoring and Notifications | Alongside cloud deployment |
+| Complete recovery verification | M11–M12 |
+
+Implement the [durable deletion safeguards](ARCHITECTURE.md#durable-deletion-workflow), including the independent registry, before any destructive financial operation that depends on them. Backup automation follows in M11.
+
+### Environment strategy
+
+Use exclusively synthetic data for local development, Codex cloud, GitHub Actions and controlled pre-release validation on the intended production infrastructure. Start without a permanent staging environment. Complete the [pre-launch cleanup](OPERATIONS.md#pre-launch-cleanup) and verify a clean environment before launch. Allow approved user financial records in production only after the project owner authorises the Phase 3 launch.
+
+### Production deployment workflow
+
+Use GitHub Actions for [manually authorised deployment](ARCHITECTURE.md#application-deployment).
+
+1. Verify that all [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) passed for the release commit.
+2. Confirm that reviewed and approved changes have merged into `main`.
+3. Build and scan the ARM64-compatible application image.
+4. Identify the release by commit SHA and immutable image reference.
+5. Obtain manual production deployment authorisation from the project owner for that release.
+6. Apply required Flyway migrations with restricted migration credentials.
+7. Deploy the identified image through Docker Compose.
+8. Verify application health and run essential smoke tests.
+
+On failure, follow the [deployment recovery procedure](OPERATIONS.md#recovery-runbooks). Never reverse database migrations automatically.
+
+### Operational readiness
+
+Complete operational implementation and synthetic recovery verification across M11–M12. Verify each of the following.
+
+- Reproduce the infrastructure from documented configuration. Verify HTTPS, restricted network access, database permissions and separate migration and runtime roles.
+- Exercise deployment and application recovery, scheduled execution and missed-job recovery without duplicate writes.
+- Use the [synthetic recovery exercises](OPERATIONS.md#backup-and-recovery-verification) to verify encrypted backup creation, upload, retention, restoration, deletion replay, financial integrity and user isolation.
+- Test [monitoring and failure notifications](OPERATIONS.md#monitoring-and-alert-privacy), including independent detection of missed jobs and delivery to the project owner.
+- Verify provider costs, privacy compatibility and isolation of credentials and recovery keys from AI agents. Check operational documentation and recovery runbooks against the exercises.
+
+[Phase 2](ROADMAP.md#development-and-release-verification) still requires formal release-readiness verification, including security, privacy, financial integrity and [recovery release prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
 
 ## Milestone completion
 

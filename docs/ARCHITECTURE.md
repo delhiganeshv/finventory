@@ -111,19 +111,20 @@ Defer JWT-based authentication, external identity providers, Keycloak, OAuth soc
 
 ## Hosting and deployment
 
-[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Avoid Kubernetes, paid container registries, dedicated staging infrastructure and unnecessary cloud services.
+[Decision 11.5](DECISIONS.md#decision-115--hosting-and-deployment) is **Approved**. Target ₹0 per month for infrastructure under the [hobby-project operating model](PRODUCT.md#initial-operating-model). Run one application instance with [Neon Free managed PostgreSQL](#database-and-data-access). Require demonstrated need and explicit human approval for separate frontend hosting, Kubernetes, paid container registries, Terraform or Ansible.
 
 ### Application deployment
 
 - Keep Vue and Spring Boot sources independently organised. Use a multi-stage Docker build with ARM64-compatible images. Package the compiled Vue SPA with Spring Boot so it serves both the SPA and REST API under one HTTPS origin. Keep the deployment portable between OCI and Render.
 - Prefer Oracle Cloud Infrastructure (OCI) Always Free. Target an ARM64-compatible Ubuntu LTS VM with 1 OCPU and 4 GB RAM, subject to regional free-tier capacity. Use Docker Compose to manage containers and Caddy as the reverse proxy and HTTPS endpoint on the VM.
-- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
+- Reuse the intended production infrastructure for [synthetic pre-release validation](IMPLEMENTATION.md#environment-strategy) without permanent staging initially. Require [cleanup](OPERATIONS.md#pre-launch-cleanup) and Phase 3 launch authorisation before accepting real-user data.
+- Use GitHub Actions for CI/CD. Deploy from `main` only after all mandatory CI checks pass. Production deployments require [manual project owner authorisation](IMPLEMENTATION.md#production-deployment-workflow). Store secrets securely outside the repository and use [separate restricted database credentials](#schema-and-connection-management) for migrations and runtime access.
 
 ### Availability and recovery
 
 OCI may reclaim idle instances and regional capacity may limit replacements. Plan for interruptions. After restarts or outages, [recover eligible missed occurrences](requirements/recurring-transactions.md#0374-execution-and-missed-occurrences) chronologically, including while users are logged out. Preserve original scheduled dates for automatic records and prevent duplicate or partial writes.
 
-Render Free is the fallback. Resolve its recurring execution, resource and privacy limitations before treating it as equivalent to OCI.
+Render Free is a conditional fallback. Verify recurring execution, backups, resource limits and privacy compatibility before treating it as equivalent to OCI.
 
 ### Operations and transactional email
 
@@ -366,7 +367,7 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 
 - OCI home region, corresponding Neon database region and actual Always Free capacity.
 - Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
-- Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
+- Exact Ubuntu LTS and compatible container image versions, detailed deployment automation and infrastructure configuration.
 - Provider privacy terms and applicable data-processing requirements. Resolve these before introducing real users.
 - Detailed rate-limit implementation.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.

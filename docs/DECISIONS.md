@@ -324,11 +324,14 @@ The project owner explicitly approved the layer-based organisation amendments to
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [task, PR and milestone gates](IMPLEMENTATION.md#quality-gates), [Codex responsibilities, environments and context management](IMPLEMENTATION.md#codex-workflow), [progress tracking](IMPLEMENTATION.md#progress-tracking) and [competition evidence guidance](IMPLEMENTATION.md#competition-evidence). The project owner retains approval of material decisions, PR merges and production deployments. Phase 0 remains documentation-only.
 
+## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
+
 ## Remaining Decision 12 discussions
 
 | Decision | Discussion | Status |
 | --- | --- | --- |
-| 12.5 | Infrastructure provisioning and operational readiness | Pending |
 | 12.6 | Phase 1 completion criteria, Phase 0 closure and development approval | Pending |
 
 ## Approved Git workflow

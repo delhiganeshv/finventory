@@ -44,7 +44,8 @@ Screen design planning is complete under [Decision 10](DECISIONS.md#decision-10-
 
 ## Remaining Phase 0 milestones
 
-1. Continue [Decision 12 planning](DECISIONS.md#remaining-decision-12-discussions) with 12.5 on infrastructure provisioning and operational readiness. Plan the [remaining technical validation](ARCHITECTURE.md#pending-decisions), including [provider checks](OPERATIONS.md#free-tier-planning-reference) and [recovery target feasibility](requirements/data-management.md#deferred-and-future-work-for-backup-and-retention).
-2. Agree on Phase 1 completion criteria under Decision 12.6 and obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
+The [infrastructure sequence and operational readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence) are approved. [Technical verification](ARCHITECTURE.md#pending-decisions) remains outstanding.
+
+Agree on Phase 1 completion criteria under [Decision 12.6](DECISIONS.md#remaining-decision-12-discussions) and obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.

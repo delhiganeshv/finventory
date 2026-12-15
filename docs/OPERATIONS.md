@@ -6,7 +6,13 @@
 
 Target ₹0 per month for the [non-commercial hobby project](PRODUCT.md#initial-operating-model). Start with one OCI ARM application instance (1 OCPU, 4 GB RAM) and one primary Neon PostgreSQL database. Accept reasonable cold starts and best-effort availability. Preserve financial integrity, privacy, security and backups even if free capacity proves insufficient.
 
-Exclude existing AI subscriptions and domain registration from this estimate. Track domain registration and renewal costs separately from any unresolved sender-domain and transactional email delivery costs.
+Track existing AI subscriptions and domain costs separately from the infrastructure target. Track domain registration and renewal costs separately from any unresolved sender-domain and transactional email delivery costs.
+
+### Provisioning and access
+
+Follow the [provisioning sequence](IMPLEMENTATION.md#infrastructure-provisioning-sequence) approved under [Decision 12.5](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness). Before provisioning each service, check current official allowances, account eligibility, regional capacity, privacy compatibility and potential costs. In M01, check the OCI home region and VM capacity against compatible Neon regions. If OCI capacity is unavailable, continue local development while evaluating the [conditional Render Free fallback](ARCHITECTURE.md#availability-and-recovery).
+
+The project owner manages cloud accounts, service selection, credentials, recovery keys and production access. Codex develops configuration, scripts, tests and deployment automation within the [AI-agent access boundaries](../AGENTS.md#ai-agent-access). Only authorised humans or restricted deployment automation perform production operations. Automation may use restricted credentials without exposing their values to AI agents. Never expose real financial records, production credentials, recovery private keys or live application logs to AI agents.
 
 ### Free-tier planning reference
 
@@ -69,12 +75,23 @@ Missing heartbeats can reveal interrupted execution even when the VM is down. Th
 
 Also verify every backup run and complete the [pre-launch recovery checks](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration).
 
+## Backup and recovery verification
+
+Implement [Decision 11.11](ARCHITECTURE.md#daily-encrypted-backups) with documented restoration scripts and the [recovery runbooks](#recovery-runbooks). Using only synthetic data, verify that the daily job triggered by the Ubuntu systemd timer streams `pg_dump` through `age` public-key encryption and uploads the encrypted backup to its private OCI Object Storage bucket. Verify the separate private deletion registry bucket survives database restoration and VM loss.
+
+Check actual expiry under the [14-day lifecycle and independent 30-day ceiling](PRIVACY.md#backup-and-retention-privacy). Simulate failed uploads and outages to verify [Healthchecks.io alerts](#independent-job-monitoring). Run the [controlled restoration](ARCHITECTURE.md#controlled-restoration), replay deletions and verify financial integrity and user isolation before restoring access. Measure recoverable data age and time to reopen against the best-effort 24-hour RPO and 24-hour RTO.
+
+## Pre-launch cleanup
+
+Before admitting real users, remove synthetic records and test accounts, revoke and remove test credentials, and remove test backups. Verify the intended production environment is clean. Apply [deletion and retention safeguards](PRIVACY.md#backup-and-retention-privacy) throughout. Keep deletion markers until all affected backups have actually expired. Keep launch blocked until cleanup and the [release checks](IMPLEMENTATION.md#quality-gates) are complete.
+
 ## Recovery runbooks
 
 Keep credentials and customer financial information out of procedures, incident notes and alerts. Keep affected access closed whenever integrity or isolation is uncertain.
 
 | Incident | Recovery procedure |
 | --- | --- |
+| Failed deployment or smoke test | Stop the rollout. Check sanitised errors, the deployed image reference and actual Flyway schema state. Redeploy a known-good image only if compatible with the current schema. Otherwise prepare a reviewed fix. Route either recovery through the [deployment workflow](IMPLEMENTATION.md#production-deployment-workflow). Never automatically reverse migrations. Verify health, essential smoke tests and data integrity before reopening access. |
 | Application crash | Check container health, resource pressure and sanitised error codes. Restart or redeploy a known-good compatible image. Verify private health, public reachability and scheduled catch-up without duplicate writes. |
 | OCI VM reclamation | Confirm reclamation and free capacity. Rebuild the approved host with restricted access, redeploy and reconnect to the existing database and independent buckets. Reinstate timers and checks. Verify missed jobs and take a verified backup if overdue. |
 | Neon outage or exhausted quota | Check service status and Neon Console limits. Stop avoidable retries, protect pending writes and check backup age. Restore connectivity or resolve the quota under the approval policy. Reconcile uncertain outcomes before retrying and verify scheduled recovery. |

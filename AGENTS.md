@@ -10,7 +10,7 @@
 ## AI-agent access
 
 - Limit AI-agent access to approved source code, documentation, synthetic fixtures and appropriately restricted synthetic development environments. Never grant access to real-user databases, customer financial records, real statements or exports, live application logs, or production or deployment credentials.
-- Authorised deployment automation may use restricted credentials without exposing their values to AI agents. Apply the [security and privacy controls](docs/ARCHITECTURE.md#security-and-privacy-enforcement) to all development and evaluation work.
+- Follow the [infrastructure ownership and access rules](docs/OPERATIONS.md#provisioning-and-access). Authorised deployment automation may use restricted credentials without exposing their values to AI agents. Apply the [security and privacy controls](docs/ARCHITECTURE.md#security-and-privacy-enforcement) to all development and evaluation work.
 
 ## Load project context in stages
 
