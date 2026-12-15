@@ -10,9 +10,10 @@ Finventory’s long-term vision is a **Personal Finance Manager**. The **Expense
 
 ### Application structure and quality
 
-- Build a client-rendered single-page application organised by [technical layer](IMPLEMENTATION.md#client-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
+- Build a client-rendered single-page application organised by [technical layer](IMPLEMENTATION.md#client-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Vue 3, Vite and TypeScript ES modules with `strict: true` under [Decision 11.1.A1](DECISIONS.md#decision-111a1--typescript-adoption). Use the Composition API in Vue single-file components with `<script setup lang="ts">`.
 - Use Vue Router for navigation and Vue reactivity and composables for state management. Centralise HTTP communication, session handling and reusable logic. Bundle dependencies locally and avoid external CDNs.
-- Use ESLint for code quality and JSDoc for critical function contracts. Validate financial inputs and relationships at runtime. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
+- Define types as features are implemented. Prefer inference where practical and explicitly type API contracts, financial models, component props, emitted events and Web Worker messages. Avoid unnecessary `any`, unsafe type assertions and complex type abstractions.
+- TypeScript checks code at compile time. Runtime validation and automated testing remain mandatory. Validate inputs, API data and financial relationships at runtime and enforce authorisation on the server. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
 
 ### Design and interaction
 
@@ -32,7 +33,7 @@ Use Bootstrap primarily for styling and Vue for interactive behaviour. Compile S
 
 1. Validate file contents locally and unlock protected PDFs on-device. Use Papa Parse for CSV, SheetJS Community Edition for XLSX and Mozilla PDF.js for text-based PDFs, including password-protected files. Bundle security-patched stable releases from official distribution sources locally, load them on demand and keep them updated.
 2. Confirm spreadsheet column mappings and use institution-specific PDF adapters. Reject unsupported layouts without guessing. Extract transactions into a common in-memory candidate structure and normalise dates and amounts. Disable automatic numeric conversions that risk precision loss. Enforce [processing limits and parser safeguards](requirements/statement-imports.md#processing-limits) throughout.
-3. Sanitise financial text before categorisation. Implement deterministic sanitisation and validation independently in JavaScript and Java. Verify both against shared synthetic fixtures under the [financial text validation policy](PRIVACY.md#financial-text-validation).
+3. Sanitise financial text before categorisation. Implement deterministic sanitisation and validation independently in TypeScript and Java. Verify both against shared synthetic fixtures under the [financial text validation policy](PRIVACY.md#financial-text-validation).
 4. Match in memory against authorised existing records using exact integer paise with JavaScript `BigInt`. Apply the [duplicate rules](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources) for account, date, amount, direction and description. Preserve one-to-one matches and legitimate identical transactions. Resolve [transfer, refund and recurring relationships](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) locally. Never transmit unapproved candidates for matching.
 5. Preview financial effects, review candidates and obtain explicit approval on-device. Submit only approved, sanitised transactions and permitted metadata. Generate a unique internal operation UUID for each approved submission. Check uncertain outcomes before retrying and reuse the same UUID to prevent duplicate persistence.
 
@@ -40,7 +41,7 @@ On the server, revalidate submitted financial fields, duplicate risks and relati
 
 ### Deferred selections
 
-Select compatible stable dependency versions during Phase 1, after explicit Phase 0 closure and development approval. TypeScript, Pinia, Nuxt, Tailwind CSS, BootstrapVueNext, additional UI, charting and form libraries, and offline financial operations and synchronisation remain deferred and require separate approval.
+Verify compatible stable frontend dependency versions during [M01](IMPLEMENTATION.md#m01-application-initialisation). Obtain approval before adding validation libraries, API code generators or state management libraries. Pinia, Nuxt, Tailwind CSS, BootstrapVueNext, additional UI, charting and form libraries, and offline financial operations and synchronisation remain deferred and require separate approval.
 
 ## Backend architecture
 
@@ -254,7 +255,7 @@ Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queu
 - Apply OCI network restrictions and host firewall rules. Expose only necessary HTTP and HTTPS application ports. Keep Spring Boot ports internal. Never publicly expose Docker management interfaces, database administration services or management endpoints.
 - Restrict SSH to authorised sources with key-based authentication. Disable root SSH login and password-based SSH authentication. Require MFA for cloud administrators. Apply automatic Ubuntu security updates and run the application container as a non-root user with minimum privileges.
 - Apply the [operational logging allowlist and retention rules](PRIVACY.md#operational-logging) across all layers.
-- Use GitHub Dependabot, GitHub CodeQL for Java and JavaScript, GitHub Secret Scanning, GitHub Push Protection, GitHub Dependency Review and Trivy for container vulnerability scanning. Validate security-related dependency updates with automated tests before deployment.
+- Use GitHub Dependabot, GitHub CodeQL for Java and JavaScript/TypeScript, GitHub Secret Scanning, GitHub Push Protection, GitHub Dependency Review and Trivy for container vulnerability scanning. Validate security-related dependency updates with automated tests before deployment.
 - Pin third-party GitHub Actions to reviewed commit SHAs. Restrict workflow permissions and prevent untrusted pull requests from accessing deployment secrets.
 
 ### Essential security release checks
@@ -333,7 +334,7 @@ Use the [feature acceptance criteria](REQUIREMENTS.md#feature-requirements) to s
 | Frontend and imports | Use Vitest and Vue Test Utils for component behaviour, statement parsing, sanitisation and malicious inputs. |
 | User journeys | Use Playwright for critical workflows, including financial exports and permanent deletion. Verify backup and disaster recovery through [full synthetic restoration exercises](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration). |
 
-Keep deterministic synthetic fixtures under version control. Share [sanitisation fixtures](PRIVACY.md#acceptance-criteria) between JavaScript and Java. Include synthetic CSV, XLSX, PDF and malformed statements. Use injectable clocks and deterministic identifiers where needed. Mock external email and storage services in routine tests. Exclude all production-derived data, including anonymised records.
+Keep deterministic synthetic fixtures under version control. Share [sanitisation fixtures](PRIVACY.md#acceptance-criteria) between TypeScript and Java. Include synthetic CSV, XLSX, PDF and malformed statements. Use injectable clocks and deterministic identifiers where needed. Mock external email and storage services in routine tests. Exclude all production-derived data, including anonymised records.
 
 ### Browser and accessibility verification
 
@@ -345,7 +346,7 @@ Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by chang
 
 - Validate documentation and relevant links.
 - Compile the backend and run unit and integration tests. Validate [Flyway migrations](IMPLEMENTATION.md#database-migration-sequencing) on fresh databases and relevant schema upgrades.
-- Run frontend ESLint, unit tests and production builds.
+- Run ESLint with typescript-eslint, check TypeScript and Vue templates with `vue-tsc --noEmit`, run Vitest with Vue Test Utils for component tests and build the frontend for production.
 - Run critical Playwright journeys and applicable browser and accessibility checks.
 - Apply the [Decision 11.10 security scans and workflow safeguards](#infrastructure-and-repository-safeguards). Build Docker images and scan them with Trivy.
 
