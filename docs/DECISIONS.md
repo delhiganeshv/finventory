@@ -14,6 +14,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt the documentation architecture and progressive AI context loading workflow. Keep global constraints, decision mappings, cross-feature dependencies and shared planning in the requirements index. Maintain feature details, acceptance criteria and feature-specific deferrals in the relevant modules. | Project owner approval in the documentation refactor brief. See the [requirements index](REQUIREMENTS.md) and [context loading instructions](../AGENTS.md#load-project-context-in-stages). |
 | Approved | Consolidate the target audience, first-release scope and MVP success criteria. | Project owner approval. See [Decision 08](#decision-08--mvp-scope-consolidation). |
 | Approved | [Decision 11.1 — Frontend Framework and PWA Architecture](#decision-111--frontend-framework-and-pwa-architecture) | [Architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) |
+| Approved | [Decision 11.2 — Backend Architecture](#decision-112--backend-architecture) | [Architecture](ARCHITECTURE.md#backend-architecture) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -232,6 +233,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.1 — Frontend Framework and PWA Architecture
 
 **Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
+
+## Decision 11.2 — Backend Architecture
+
+**Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
 
 ## Approved Git workflow
 

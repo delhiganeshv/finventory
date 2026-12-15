@@ -50,7 +50,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 10 — Screen Designs](DECISIONS.md#decision-10--screen-designs) | Approved by the project owner. All eight batches are complete. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing remain pending. |
 | Production accessibility compliance | Pending Phase 2 verification |
 | [Decision 11.1 — Frontend Framework and PWA Architecture](DECISIONS.md#decision-111--frontend-framework-and-pwa-architecture) | Complete. The project owner approved the [frontend stack and PWA architecture](ARCHITECTURE.md#frontend-and-pwa-architecture). |
-| Decision 11.2 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
+| [Decision 11.2 — Backend Architecture](DECISIONS.md#decision-112--backend-architecture) | Complete. The project owner approved the [backend architecture](ARCHITECTURE.md#backend-architecture). |
+| Decision 11.3 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Technical sanitisation mechanisms | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 
