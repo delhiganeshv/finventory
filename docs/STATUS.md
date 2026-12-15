@@ -8,9 +8,10 @@
 
 - **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management), 15 December 2026.
 - **Configured** — Six roles, twelve repository skills, model preferences and [review gates](IMPLEMENTATION.md#independent-review) on the setup branch.
-- **Validated** — Cloud workspace CLI prompt discovery and synthetic Sol-to-Astra defect detection in a fresh Cloud conversation. A metadata-only evaluation selected the expected skills for Vue, documentation and migration tasks and none for an unrelated prompt. These were separate checks.
-- **Pending** — Isolated security review, target-client activation, concurrency and depth enforcement, owner review, CI and setup merge.
-- **Blocked** — Enforced read-only review remains unverified. The nested sandbox failed to start and the bundled offline CLI catalogue omitted the preferred reviewer. Verify in a capable session before relying on review. M01-T01 awaits setup merge and subsequent independent verification.
+- **Validated** — The Cloud workspace CLI discovered all six roles and twelve skill descriptions. Three concurrent Cloud children manually consulted repository metadata. Two loaded only the relevant Vue or documentation skill and the unrelated task selected none. A separate fresh Cloud Astra evaluation detected both seeded Sol defects.
+- **Isolation tested** — Codex CLI 0.172.0-alpha.2 initialised an ephemeral thread with the security reviewer instructions, requested `gpt-6.3-astra` at medium and reported zero prior turns, read-only execution, network off for sandbox commands, approvals disabled, memories/apps/plugins off and zero MCP servers. Applying that policy to a disposable file allowed reading and denied appending with a read-only filesystem error. Contents remained unchanged.
+- **Blocked** — The authenticated CLI received HTTP 403 from the model service over both WebSocket and HTTPS. No isolated Astra security verdict is available. Cloud delegation lacks equivalent permission controls. Keep PR #28 in draft and M01-T01 unmerged.
+- **Pending** — Verify configured role execution and automatic skill activation on a connected client. Three concurrent children demonstrate capacity only. Enforcement of the fourth-child limit, nesting restrictions and local workstation compatibility remain unverified. Follow the [runtime checks](IMPLEMENTATION.md#runtime-checks) before relying on these controls. CI, owner review and setup merge remain pending.
 
 ## Project status
 
