@@ -120,11 +120,59 @@ Render Free is the fallback. Resolve its recurring execution, resource and priva
 - Maintain VM firewall rules, OS security updates, secure TLS configuration and restricted administrative access. Keep financial information and authentication secrets out of infrastructure and application logs, including proxy and URL logs.
 - Send transactional email through the Brevo Free HTTPS API. Disable tracking and stored email previews wherever supported. Before deploying to real users, verify how Brevo handles authentication tokens and email content against the [authentication privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
 
+## Data model and financial integrity
+
+[Decision 11.6](DECISIONS.md#decision-116--data-model-and-financial-integrity) is **Approved**. Use a normalised relational PostgreSQL model within the [approved data access architecture](#database-and-data-access). The following entities describe logical responsibilities and relationships. Define physical tables, columns, constraints and indexes in Phase 1.
+
+### Logical entities and authoritative records
+
+| Logical entities | Information and relationships |
+| --- | --- |
+| `users`, `user_preferences` | Each user owns an individual workspace and its approved preferences. |
+| Spring Session tables, `auth_tokens`, `rate_limits` | Persist [server-side sessions](#authentication-and-authorisation), verification and recovery token hashes and minimal expiring throttle state. |
+| `accounts` | Store opening balances as account initialisation data, outside transaction history. |
+| `categories`, `subcategories` | Preserve the [two-level hierarchy](requirements/categories.md#hierarchy-and-attributes). A subcategory requires a parent and inherits its type. Transactions may use the parent alone. |
+| `transactions` | Use one table for Income, Expense, Transfer, Refund and Balance Adjustment. Apply the [transaction rules](requirements/transactions.md#031-transaction-management-and-transaction-types) and links below. |
+| `credit_card_statements`, `credit_card_allocations` | Persist user-confirmed statement amounts and due dates and retain allocation decisions under the [billing and allocation rules](requirements/reconciliation.md#0366-credit-card-payment-allocation-and-billing-edge-cases). |
+| `budgets`, `budget_periods` | Persist budget scope, limits and historical periods. Enforce [monthly uniqueness](requirements/budgets.md#051-budget-types-limits-and-periods) per workspace for the overall budget and each eligible parent expense category. |
+| `recurring_rules`, `recurring_occurrences` | Persist rules and uniquely identified occurrences. Associate each fulfilled occurrence with its recorded transaction. |
+| `import_batches`, `import_transaction_links` | Keep only [approved batch metadata](requirements/statement-imports.md#minimal-import-history) and internal links distinguishing newly imported records from matched existing transactions. |
+| `categorisation_rules` | Store only explicitly approved rules with validated keywords or phrases and permitted account and category references. |
+| `notifications` | Keep approved in-app notifications scoped to the user and prevent duplicates on retry. |
+| `deletion_registry` | Retain only internal identifiers, record types and deletion timestamps for [restoration safeguards](requirements/data-management.md#restoration-safeguards). |
+
+Store each transfer as one logical record referencing its source and destination accounts. Link a charge as a separate Expense and a reversal as a reverse Transfer. Link each Refund to its original Expense and derive its category and subcategory from that expense, including after edits. Apply the [reconciliation and dependency rules](requirements/reconciliation.md#036-refund-transfer-and-reconciliation-edge-cases).
+
+Derive account balances, financial position, income and expense totals, budget utilisation, refund statuses, calculated credit card metrics and future recurring projections from authoritative records. Avoid redundant balance and reporting summary tables.
+
+### Data types
+
+- Use UUIDs for application-generated record identifiers. Persist Java enums as strings with database constraints for system-controlled values.
+- Use PostgreSQL `NUMERIC` and Java `BigDecimal` for money. Reject inputs with more than two decimal places before storage, without silent rounding.
+- Map financial dates to `DATE` and `LocalDate`, optional transaction times to `TIME` and `LocalTime`, and system timestamps to `TIMESTAMPTZ` and `Instant`.
+
+### Integrity and concurrent writes
+
+- Use primary keys, foreign keys, unique constraints and check constraints. Include ownership in composite foreign keys to prevent cross-user links and orphaned records. Enforce business rules in Spring services, including category eligibility, budget uniqueness and duplicate recurring execution prevention.
+- Within a Spring `@Transactional` operation, acquire a PostgreSQL row-level lock for the workspace before revalidating current state and applying conflicting financial writes atomically. Use the same protocol for manual entry, imports and rollback, refunds, transfers, reconciliation, recurring execution and destructive operations.
+- Keep transactions short. Never hold locks while waiting for external services or user input. If concurrent changes require renewed approval, end the transaction and release the lock before asking. Revalidate under the lock on resubmission.
+
+### Deletion and privacy
+
+- Archiving preserves records and their relationships. Use explicit [dependency-aware permanent deletion](requirements/data-management.md#individual-record-deletion). Avoid generic soft deletion, unrestricted cascades and financial audit-history copies.
+- On transaction deletion, remove the occurrence link and retain only [permitted occurrence information](requirements/recurring-transactions.md#record-deleted-and-manual-recovery). Preserve the approved rollback exception. Apply [import history and rollback rules](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback), including independent history deletion without deleting financial records.
+- Never persist original statement files, prohibited identifiers or unsanitised financial information. Apply the [statement import privacy policy](PRIVACY.md#statement-import-privacy) and [deletion registry retention rules](PRIVACY.md#backup-and-retention-privacy).
+
+### Indexing and deferred architecture
+
+Start with PostgreSQL B-tree indexes for user-scoped transaction dates, account and category lookups, transfer destinations, linked transactions, recurring occurrence uniqueness and scheduling, budget scope and monthly uniqueness, import history and foreign-key relationships. Add indexes only for demonstrated query needs.
+
+Defer a double-entry accounting engine, event sourcing, redundant financial summary tables, financial audit-history tables, distributed locking, table partitioning, materialised views and dedicated search infrastructure.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
 
-- Detailed database schema, indexes and integrity constraints.
 - OCI home region, corresponding Neon database region and actual Always Free capacity.
 - Application domain, HTTPS configuration, final cookie settings within the approved safeguards, email sending domain and associated costs.
 - Exact Ubuntu LTS and compatible container image versions, deployment automation and infrastructure configuration.
@@ -132,9 +180,9 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Detailed rate-limit implementation and authentication backup and restoration mechanisms.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.
 - **Decision 11.9 — Pending.** Recurring transaction scheduling and missed-execution recovery mechanisms.
-- Detailed financial calculation architecture, including calculation precision and rounding rules.
+- **Decision 11.7 — Pending.** Detailed financial calculations, exact monetary precision, maximum amounts and rounding rules.
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
 - Export and deletion implementation.
-- **Decision 11.11 — Pending.** Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
+- **Decision 11.11 — Pending.** Resolve physical storage for the deletion registry. Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
 - Remaining security controls and validation methods for the approved data flows.

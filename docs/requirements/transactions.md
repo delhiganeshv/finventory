@@ -87,7 +87,7 @@ See [Decision 03.2](#032-transaction-fields-and-validation) for how category sel
 
 ### System-managed information
 
-Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, [entry source](#entry-source-classification), and transaction relationships for transfers and refunds. See [Decision 03.7](recurring-transactions.md#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. These requirements describe application behaviour. Database schema design remains an architecture decision.
+Automatically maintain a unique transaction identifier, transaction type, creation timestamp, last modification timestamp, [entry source](#entry-source-classification), and transaction relationships for transfers and refunds. See [Decision 03.7](recurring-transactions.md#0372-supported-transaction-types-and-fields) for recurring links and recording modes and [Decision 03.8](statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) for imported transactions that fulfil an occurrence. Follow the [Decision 11.6 logical model](../ARCHITECTURE.md#logical-entities-and-authoritative-records) for persistence. Detailed physical schema definitions remain for Phase 1.
 
 ### Validation rules
 

@@ -75,9 +75,9 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 
 ### Deferred Decision 03 technical design
 
-- Remaining stack and architecture choices, infrastructure, schemas, data flows and storage. See [Architecture](ARCHITECTURE.md).
+- Follow the [Decision 11.6 logical data model and integrity rules](ARCHITECTURE.md#data-model-and-financial-integrity). Detailed physical schema definitions remain for Phase 1. See [pending architecture decisions](ARCHITECTURE.md#pending-decisions) for remaining infrastructure, data flows and storage choices.
 - Exact sanitisation patterns, algorithms, shared validation mechanisms and measurable verification criteria. See the [financial text validation policy](PRIVACY.md#financial-text-validation).
-- Atomic writes, operation identifiers, retry recovery and dependency integrity, including how to report concurrent changes and obtain renewed approval without transmitting unapproved candidates.
+- Apply the [approved atomic write and locking protocol](ARCHITECTURE.md#integrity-and-concurrent-writes). Resolve operation identifiers, retry recovery and detailed dependency checks, including how to report concurrent changes and obtain renewed approval without transmitting unapproved candidates.
 
 See the technical design topics for [transaction history](requirements/transactions.md#deferred-decision-03-technical-design), [recurring transactions](requirements/recurring-transactions.md#deferred-decision-03-technical-design) and [statement imports](requirements/statement-imports.md#deferred-decision-03-technical-design).
 
