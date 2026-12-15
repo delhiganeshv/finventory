@@ -316,11 +316,14 @@ Phase 0 remains documentation-only. Existing human approval requirements remain 
 
 The project owner explicitly approved the layer-based organisation amendments to [Decision 11.1](#decision-111--frontend-framework-and-pwa-architecture) and [Decision 11.2](#decision-112--backend-architecture). All other architecture, technology, privacy and financial integrity decisions remain in force. Phase 0 remains documentation-only.
 
+## Decision 12.3 — Shared Application Foundations, Financial Feature Dependencies and Stitch Integration
+
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [shared foundations and financial dependencies](IMPLEMENTATION.md#shared-application-foundations), [Stitch integration and source precedence](IMPLEMENTATION.md#google-stitch-integration) and [deferred requirement checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). The checkpoints preserve existing human approval obligations. Phase 0 remains documentation-only.
+
 ## Remaining Decision 12 discussions
 
 | Decision | Discussion | Status |
 | --- | --- | --- |
-| 12.3 | Shared foundations, financial feature dependencies and Stitch integration | Pending |
 | 12.4 | Quality gates, Codex task decomposition, context management and competition evidence | Pending |
 | 12.5 | Infrastructure provisioning and operational readiness | Pending |
 | 12.6 | Phase 1 completion criteria, Phase 0 closure and development approval | Pending |

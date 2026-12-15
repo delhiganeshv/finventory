@@ -192,16 +192,115 @@ Introduce deletion registry structures and financial integrity safeguards earlie
 - Keep separate restricted migration and runtime database roles. Enable Hibernate schema validation and disable automatic schema creation and modification under the [database controls](ARCHITECTURE.md#schema-and-connection-management).
 - Test fresh database creation and relevant schema upgrades. Keep synthetic fixtures separate from production migrations.
 
+## Shared application foundations
+
+[Decision 12.3](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) introduces shared functionality progressively within the [layered client and server structure](#repository-structure). Define API contracts alongside each feature. Reuse existing components, services and utilities. Avoid speculative abstractions, unnecessary dependencies and internal frameworks.
+
+### Client foundations
+
+| Foundation | Milestone |
+|---|---|
+| Bootstrap and SCSS customisation | M01–M02 |
+| Design tokens, typography and themes | M02 |
+| Responsive layouts and navigation | M02 |
+| Reusable UI components | M02 onwards |
+| Loading, empty, error and offline states | M02 |
+| PWA manifest and safe asset caching | M02 |
+| Centralised API communication | M03 |
+| Authentication state and route guards | M03 |
+| Currency, date and financial formatting | M03–M05 |
+| Reusable financial input components | M04–M05 |
+| Charts and reporting components | M08 |
+| Web Workers and statement processing | M09 |
+
+### Server foundations
+
+| Foundation | Milestone |
+|---|---|
+| Environment configuration and database connectivity | M01 |
+| Flyway migration management | M01 |
+| Consistent API error responses | M03 |
+| Authentication and session management | M03 |
+| User ownership and authorisation | M03 |
+| Input validation and sanitisation | M03 onwards |
+| Financial precision and date utilities | M04–M05 |
+| Workspace locking and atomic mutations | M04–M05 |
+| Shared financial calculation logic | M05–M06 |
+| Scheduling infrastructure | M07 |
+| Export and durable deletion mechanisms | As required, complete by M10 |
+
+### M03 authentication and workspace provisioning
+
+Use this general implementation order and add tests throughout.
+
+1. User schema and authentication configuration.
+2. Registration and email verification.
+3. Login, logout and session management.
+4. Password recovery and reset.
+5. Terms and Privacy Policy acceptance.
+6. Atomic workspace provisioning.
+7. Onboarding and welcome guidance.
+8. Authentication guards and workspace isolation.
+9. Security and integration verification.
+
+Enforce [authentication, authorisation and activation rules](requirements/user-management.md#061-authentication-and-session-management) from the first relevant endpoint. Require both policy acceptances before activation. Only after activation and email verification may automatic provisioning begin. Create the [approved workspace defaults](requirements/user-management.md#default-workspace) once, atomically. Keep partial workspaces inaccessible and [retries safe](requirements/user-management.md#provisioning-integrity), including during concurrent logins. Apply [session security and privacy](PRIVACY.md#authentication-and-session-privacy) throughout.
+
+Mock email delivery for routine development and tests. Validate Brevo integration separately with controlled test accounts.
+
+### Shared financial responsibilities
+
+Maintain one authoritative implementation of each financial rule across [dependent workflows](REQUIREMENTS.md#cross-feature-dependencies). Share transaction validation and persistence, account balance calculations, category eligibility, income and net expense calculations, transaction filtering, financial period calculations, credit card allocation, financial text sanitisation and dependency-aware deletion. These responsibilities can share service classes.
+
+- Keep [authoritative calculations](ARCHITECTURE.md#financial-calculation-architecture) in Java and PostgreSQL with exact monetary precision. Use approved temporary on-device previews for financial results.
+- Use the [per-user workspace write lock and atomic mutations](ARCHITECTURE.md#integrity-and-concurrent-writes). Refetch affected client data after successful financial mutations. Avoid redundant financial summary tables and duplicated client state.
+- Verify independent JavaScript and Java [financial text sanitisation](PRIVACY.md#financial-text-validation) against shared synthetic fixtures. Keep [statement processing on device](PRIVACY.md#statement-import-privacy).
+
+## Google Stitch integration
+
+| Approved design batch | Implementation milestone |
+|---|---|
+| [Batch 1 — Shell, Navigation and Dashboard](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard) | M02, M05–M08 |
+| [Batch 2 — Authentication and Onboarding](../DESIGN.md#batch-2--authentication-and-onboarding) | M03 |
+| [Batch 3 — Accounts and Credit Cards](../DESIGN.md#batch-3--accounts-and-credit-card-management) | M04, M06 |
+| [Batch 4 — Transactions and Categories](../DESIGN.md#batch-4--transactions-and-categories) | M04–M06 |
+| [Batch 5 — Budgets and Reports](../DESIGN.md#batch-5--budgets-and-reports) | M08 |
+| [Batch 6 — Recurring Transactions](../DESIGN.md#batch-6--recurring-transactions) | M07 |
+| [Batch 7 — Statement Imports](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection) | M09 |
+| [Batch 8 — Settings and Data Management](../DESIGN.md#batch-8--settings-and-data-management) | M03 onwards, completed in M10 |
+
+When sources differ, apply them in descending order of precedence.
+
+1. Approved functional, financial integrity, security and privacy requirements.
+2. [DESIGN.md](../DESIGN.md) and approved design decisions.
+3. Approved batch-specific adaptation guides.
+4. Archived Stitch-generated HTML and screenshots.
+
+Use generated HTML only as a visual reference. Recreate the approved designs in Vue, Bootstrap and SCSS. Exclude Stitch-generated code, its dependencies and frameworks, and any unapproved workflows from production. Regenerate Stitch designs only when a material design change requires it.
+
+For each screen, load the relevant requirements and archived references. Reuse components where practical, implement responsive layouts and approved interactions, and connect API operations and application states. Keep non-functional actions hidden from real users.
+
+Verify [browser-rendered behaviour](ARCHITECTURE.md#browser-and-accessibility-verification) during each milestone. Check each screen for accessibility and appearance modes, giving mobile, tablet and desktop equal priority. Use exclusively synthetic data for development and testing. Collect representative synthetic screenshots as [competition evidence](../AGENTS.md#competition-evidence) outside the public repository.
+
 ## Open requirements and approvals
 
-Keep all [pending requirements and designs](REQUIREMENTS.md#pending-requirements-and-designs) and [technical validation](ARCHITECTURE.md#pending-decisions) at their documented resolution stages. Obtain human approval before implementing affected deferred behaviour. In particular, account for these dependencies during planning.
+Resolve these topics through targeted discussions at the checkpoints below. Preserve the existing [pending requirements](REQUIREMENTS.md#pending-requirements-and-designs) and [technical validation obligations](ARCHITECTURE.md#pending-decisions). Avoid repeating comprehensive requirements or architecture reviews.
 
-- M04 and M09 share open questions on [categorisation rule dependencies](REQUIREMENTS.md#deferred-decision-03-product-refinements).
-- M06 depends on [refund allocation after changes](requirements/reconciliation.md#deferred-decision-03-product-refinements) and same-day credit card allocation ordering.
-- M07 depends on [which occurrence fields may remain after deletion](requirements/recurring-transactions.md#deferred-decision-03-product-refinements).
-- M09 also depends on [recurring associations and concurrent imports](REQUIREMENTS.md#deferred-decision-03-product-refinements), as well as [initial statement compatibility and transfer charges during rollback](requirements/statement-imports.md#deferred-decision-03-product-refinements).
+| Pending topic | Resolution checkpoint |
+|---|---|
+| Categorisation rule lifecycle dependencies | Before M04, revisit as necessary in M09 |
+| Same-day credit card allocation ordering | Before M06 |
+| Refund allocation after historical changes | Before M06 |
+| Retained recurring occurrence fields after deletion | Before M07 |
+| Recurring associations during imports | Before M09 |
+| Concurrent import duplicate handling | Before M09 |
+| Initial supported institutions and PDF layouts | Before M09 |
+| Transfer charges during import rollback | Before M09 |
+| Exact export schemas and memory limits | Before affected export implementation |
+| Deletion registry and recovery specifications | Before dependent implementation |
 
-[Decisions 12.3–12.6](DECISIONS.md#remaining-decision-12-discussions) are pending. Milestone placement grants no additional approval.
+See the [shared Decision 03 questions](REQUIREMENTS.md#deferred-decision-03-product-refinements), [refund allocation](requirements/reconciliation.md#deferred-decision-03-product-refinements), [recurring occurrence retention](requirements/recurring-transactions.md#deferred-decision-03-product-refinements), [statement import refinements](requirements/statement-imports.md#deferred-decision-03-product-refinements) and [export and recovery prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
+
+Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decisions 12.4–12.6](DECISIONS.md#remaining-decision-12-discussions) remain pending.
 
 ## Milestone completion
 
