@@ -28,7 +28,15 @@ Use Bootstrap primarily for styling and Vue for interactive behaviour. Compile S
 
 ### On-device statement processing
 
-Use browser APIs and, where necessary, Web Workers for processing financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Keep customer financial data out of AI agents, external AI services, analytics and application logs. See the [statement import privacy policy](PRIVACY.md#statement-import-privacy) and [processing requirements](requirements/statement-imports.md#0382-statement-processing-and-privacy).
+[Decision 11.8](DECISIONS.md#decision-118--local-statement-processing-and-sanitisation) is **Approved**. Use browser APIs and dedicated Web Workers for resource-intensive tasks. Never provide a server-side statement upload or parsing endpoint. Apply the [statement import privacy policy](PRIVACY.md#statement-import-privacy) throughout.
+
+1. Validate file contents locally and unlock protected PDFs on-device. Use Papa Parse for CSV, SheetJS Community Edition for XLSX and Mozilla PDF.js for text-based PDFs, including password-protected files. Bundle security-patched stable releases from official distribution sources locally, load them on demand and keep them updated.
+2. Confirm spreadsheet column mappings and use institution-specific PDF adapters. Reject unsupported layouts without guessing. Extract transactions into a common in-memory candidate structure and normalise dates and amounts. Disable automatic numeric conversions that risk precision loss. Enforce [processing limits and parser safeguards](requirements/statement-imports.md#processing-limits) throughout.
+3. Sanitise financial text before categorisation. Implement deterministic sanitisation and validation independently in JavaScript and Java. Verify both against shared synthetic fixtures under the [financial text validation policy](PRIVACY.md#financial-text-validation).
+4. Match in memory against authorised existing records using exact integer paise with JavaScript `BigInt`. Apply the [duplicate rules](requirements/statement-imports.md#0385-duplicate-detection-across-entry-sources) for account, date, amount, direction and description. Preserve one-to-one matches and legitimate identical transactions. Resolve [transfer, refund and recurring relationships](requirements/statement-imports.md#0386-transfer-refund-and-recurring-transaction-matching) locally. Never transmit unapproved candidates for matching.
+5. Preview financial effects, review candidates and obtain explicit approval on-device. Submit only approved, sanitised transactions and permitted metadata. Generate a unique internal operation UUID for each approved submission. Check uncertain outcomes before retrying and reuse the same UUID to prevent duplicate persistence.
+
+On the server, revalidate submitted financial fields, duplicate risks and relationships under the [workspace write lock](#integrity-and-concurrent-writes). Commit records and associations atomically under the [import history, recovery and rollback rules](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback).
 
 ### Deferred selections
 
@@ -49,7 +57,7 @@ Route all financial operations from the Vue frontend through the Spring Boot RES
 ### Security and financial integrity
 
 - Use Spring Security to enforce server-side authentication and resource-level authorisation. Validate inputs on the server with Jakarta Bean Validation and enforce financial and privacy rules even when client checks are bypassed.
-- Keep [statement processing entirely on-device](#on-device-statement-processing). Submit only explicitly approved, sanitised transaction records for import. The API revalidates every submitted record before saving the batch atomically. A failed validation leaves no partial records or associations.
+- Enforce the [on-device processing and import submission boundary](#on-device-statement-processing). Failed validation leaves no partial records or associations.
 - Keep financial data and authentication secrets out of application logs, analytics, AI agents and AI services. Apply the [session privacy rules](PRIVACY.md#authentication-and-session-privacy) and [authenticated response caching restrictions](#installation-caching-and-session-privacy).
 
 ### Deferred backend technologies
@@ -209,7 +217,7 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - **Decision 11.9 — Pending.** Recurring transaction scheduling and missed-execution recovery mechanisms.
 - Detailed same-day credit card allocation ordering remains pending implementation planning. Preserve the [open refund allocation questions](requirements/reconciliation.md#deferred-decision-03-product-refinements).
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
-- Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
+- Exact sanitisation patterns and detection algorithms, measurable accuracy criteria and [remaining parser compatibility and benchmarking work](requirements/statement-imports.md#deferred-decision-03-technical-design).
 - Export and deletion implementation.
 - **Decision 11.11 — Pending.** Resolve physical storage for the deletion registry. Neon Free alone does not meet all [approved backup and recovery requirements](requirements/data-management.md#073-backup-and-retention). Resolve automated daily encrypted backups, automatic expiry within 30 days and restoration safeguards, including reapplying permanent deletions before reopening access. OCI Object Storage is a candidate only. Its suitability as backup storage remains unapproved. All existing policy requirements remain in force.
 - Remaining security controls and validation methods for the approved data flows.

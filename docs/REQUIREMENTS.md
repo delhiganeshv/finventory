@@ -30,7 +30,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Categories](requirements/categories.md) | 03.3, [10.4 category designs](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management), [10.4 transfers and refunds](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Recurring transactions](requirements/recurring-transactions.md) | 03.7, [10.5.1 cross-period projections](requirements/recurring-transactions.md#cross-period-recurring-projections), [10.6 recurring designs](../DESIGN.md#batch-6--recurring-transactions) |
-| [Statement imports](requirements/statement-imports.md) | 03.8, [10.7 import designs](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection), [10.7.1 workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements) |
+| [Statement imports](requirements/statement-imports.md) | 03.8, [10.7 import designs](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection), [10.7.1 workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements), [11.8 local processing](ARCHITECTURE.md#on-device-statement-processing) |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard), [10.5 Reports](../DESIGN.md#batch-5--budgets-and-reports), [10.5.1 final refinements](DECISIONS.md#decision-1051--final-reporting-refinements) |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved, [10.5 Budgets](../DESIGN.md#batch-5--budgets-and-reports) |
 | [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design), [10.8 Settings](../DESIGN.md#batch-8--settings-and-data-management), [11.4 Authentication and Authorisation](ARCHITECTURE.md#authentication-and-authorisation) |
@@ -76,8 +76,8 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 ### Deferred Decision 03 technical design
 
 - Follow the [Decision 11.6 logical data model and integrity rules](ARCHITECTURE.md#data-model-and-financial-integrity). Detailed physical schema definitions remain for Phase 1. See [pending architecture decisions](ARCHITECTURE.md#pending-decisions) for remaining infrastructure, data flows and storage choices.
-- Exact sanitisation patterns, algorithms, shared validation mechanisms and measurable verification criteria. See the [financial text validation policy](PRIVACY.md#financial-text-validation).
-- Apply the [approved atomic write and locking protocol](ARCHITECTURE.md#integrity-and-concurrent-writes). Resolve operation identifiers, retry recovery and detailed dependency checks, including how to report concurrent changes and obtain renewed approval without transmitting unapproved candidates.
+- Exact sanitisation patterns, detection algorithms and measurable verification criteria. See the [financial text validation policy](PRIVACY.md#financial-text-validation).
+- Apply the [approved atomic write and locking protocol](ARCHITECTURE.md#integrity-and-concurrent-writes). Use the [approved import retry rules](requirements/statement-imports.md#failure-recovery). Resolve remaining retry and dependency details, including how to report concurrent changes and obtain renewed approval without transmitting unapproved candidates.
 
 See the technical design topics for [transaction history](requirements/transactions.md#deferred-decision-03-technical-design), [recurring transactions](requirements/recurring-transactions.md#deferred-decision-03-technical-design) and [statement imports](requirements/statement-imports.md#deferred-decision-03-technical-design).
 

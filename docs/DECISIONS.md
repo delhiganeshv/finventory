@@ -21,6 +21,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.5 — Hosting and Deployment](#decision-115--hosting-and-deployment) | [Architecture](ARCHITECTURE.md#hosting-and-deployment) |
 | Approved | [Decision 11.6 — Data Model and Financial Integrity](#decision-116--data-model-and-financial-integrity) | [Architecture](ARCHITECTURE.md#data-model-and-financial-integrity) |
 | Approved | [Decision 11.7 — Financial Calculation Architecture](#decision-117--financial-calculation-architecture) | [Architecture](ARCHITECTURE.md#financial-calculation-architecture) |
+| Approved | [Decision 11.8 — Local Statement Processing and Sanitisation](#decision-118--local-statement-processing-and-sanitisation) | [Architecture](ARCHITECTURE.md#on-device-statement-processing) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -267,6 +268,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.7 — Financial Calculation Architecture
 
 **Approved by the project owner on 15 December 2026.** Use exact decimal arithmetic and shared financial rules. The Spring Boot API supplies authoritative results using Java business logic and PostgreSQL aggregations. See the [calculation architecture](ARCHITECTURE.md#financial-calculation-architecture) and [synthetic acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria).
+
+## Decision 11.8 — Local Statement Processing and Sanitisation
+
+**Approved by the project owner on 15 December 2026.** Process statements entirely on-device through explicit user approval. Revalidate approved submissions on the server and persist them atomically. See the [parser and persistence architecture](ARCHITECTURE.md#on-device-statement-processing), [import limits and acceptance criteria](requirements/statement-imports.md#processing-limits) and [financial text safeguards](PRIVACY.md#financial-text-validation).
 
 ## Approved Git workflow
 
