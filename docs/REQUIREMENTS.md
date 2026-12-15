@@ -25,7 +25,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | Feature | Decisions |
 | --- | --- |
 | [Accounts](requirements/accounts.md) | 01.1–01.6, 06.2 (default Cash account), [10.3 screen design](requirements/accounts.md#103-accounts-and-credit-card-management-screen-design) |
-| [UI and UX](requirements/ui-ux.md) | 02.1–02.6, [09.1–09.6](requirements/ui-ux.md#091096-screen-inventory-and-navigation-planning), [10.1](requirements/ui-ux.md#101-application-shell-navigation-and-dashboard) |
+| [UI and UX](requirements/ui-ux.md) | 02.1–02.6, [09.1–09.6](requirements/ui-ux.md#091096-screen-inventory-and-navigation-planning), [10.1](requirements/ui-ux.md#101-application-shell-navigation-and-dashboard), [11.1 frontend and PWA architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) |
 | [Transactions](requirements/transactions.md) | 03.1, 03.2, 03.4, 03.5, [10.4 transaction entry and history](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Categories](requirements/categories.md) | 03.3, [10.4 category designs](../DESIGN.md#batch-4--transactions-and-categories) |
 | [Reconciliation](requirements/reconciliation.md) | 03.6, [10.3 reconciliation and credit card designs](../DESIGN.md#batch-3--accounts-and-credit-card-management), [10.4 transfers and refunds](../DESIGN.md#batch-4--transactions-and-categories) |
@@ -57,7 +57,7 @@ Follow the links in each feature module for the applicable rules. Use these entr
 ## Pending requirements and designs
 
 - [Browser-rendered verification for Batches 1–8 and production accessibility verification](../DESIGN.md#pending-verification).
-- Technical architecture and implementation specifications. The approved PWA direction defines the product experience while technical platform support details remain open.
+- Remaining technical architecture, platform support details and implementation specifications.
 
 ### Deferred Decision 03 product refinements
 
@@ -75,7 +75,7 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 
 ### Deferred Decision 03 technical design
 
-- Stack, architecture, infrastructure, schemas, data flows and storage. See [Architecture](ARCHITECTURE.md).
+- Remaining stack and architecture choices, infrastructure, schemas, data flows and storage. See [Architecture](ARCHITECTURE.md).
 - Exact sanitisation patterns, algorithms, shared validation mechanisms and measurable verification criteria. See the [financial text validation policy](PRIVACY.md#financial-text-validation).
 - Atomic writes, operation identifiers, retry recovery and dependency integrity, including how to report concurrent changes and obtain renewed approval without transmitting unapproved candidates.
 

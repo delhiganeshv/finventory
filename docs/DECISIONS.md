@@ -13,7 +13,8 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | Adopt mandatory MVP and anti-overengineering principles for product decisions, requirements prioritisation and completion, architecture, development, testing and code review. Preserve existing safeguards and human approval requirements. | Project owner approval. See [contributor and agent guidance](../AGENTS.md#mvp-product-decisions). |
 | Approved | Adopt the documentation architecture and progressive AI context loading workflow. Keep global constraints, decision mappings, cross-feature dependencies and shared planning in the requirements index. Maintain feature details, acceptance criteria and feature-specific deferrals in the relevant modules. | Project owner approval in the documentation refactor brief. See the [requirements index](REQUIREMENTS.md) and [context loading instructions](../AGENTS.md#load-project-context-in-stages). |
 | Approved | Consolidate the target audience, first-release scope and MVP success criteria. | Project owner approval. See [Decision 08](#decision-08--mvp-scope-consolidation). |
-| Pending | Technology stack, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
+| Approved | [Decision 11.1 — Frontend Framework and PWA Architecture](#decision-111--frontend-framework-and-pwa-architecture) | [Architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) |
+| Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
 
@@ -227,6 +228,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 **Approved by the project owner on 14 December 2026.** Batch 8 covers the Settings overview, account and email verification, passwords and sessions, appearance and financial preferences, timezone selection, Data & Privacy, complete ZIP and filtered CSV exports, permanent user account deletion, processing, recovery, completion, backup retention disclosure and responsive and appearance guidance. See the [archived designs](../DESIGN.md#batch-8--settings-and-data-management) and [implementation considerations](../DESIGN.md#batch-8-implementation-considerations).
 
 [Decision 06.3](requirements/user-management.md#063-user-settings), [Decisions 07.1–07.3](requirements/data-management.md) and the [privacy policy](PRIVACY.md) remain in force. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing remain pending.
+
+## Decision 11.1 — Frontend Framework and PWA Architecture
+
+**Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
 
 ## Approved Git workflow
 

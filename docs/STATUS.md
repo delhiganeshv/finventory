@@ -49,7 +49,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Google Stitch Batch 8 — Settings and Data Management | Complete. The project owner approved [Decision 10.8](DECISIONS.md#decision-108--settings-and-data-management). The [references and guide](../DESIGN.md#batch-8--settings-and-data-management) are archived. |
 | [Decision 10 — Screen Designs](DECISIONS.md#decision-10--screen-designs) | Approved by the project owner. All eight batches are complete. Browser-rendered accessibility, responsiveness, functional behaviour, financial integrity, privacy and security testing remain pending. |
 | Production accessibility compliance | Pending Phase 2 verification |
-| Technology stack, architecture and data flows | Pending. [Technical architecture planning](ROADMAP.md#remaining-phase-0-milestones) is next. |
+| [Decision 11.1 — Frontend Framework and PWA Architecture](DECISIONS.md#decision-111--frontend-framework-and-pwa-architecture) | Complete. The project owner approved the [frontend stack and PWA architecture](ARCHITECTURE.md#frontend-and-pwa-architecture). |
+| Decision 11.2 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Technical sanitisation mechanisms | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 
