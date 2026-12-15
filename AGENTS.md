@@ -18,7 +18,7 @@ Repository documentation is the single source of truth for approved decisions. B
 
 1. Read this file, any mandatory instructions that apply to the files in scope, the [privacy policy](docs/PRIVACY.md), [current status](docs/STATUS.md) and the [requirements index](docs/REQUIREMENTS.md).
 2. Use the index to identify the affected features. Read the relevant records in the [decision log](docs/DECISIONS.md) and the applicable feature requirements, acceptance criteria and deferred items. Follow cross-feature links in the index and modules when the task touches shared behaviour or data.
-3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
+3. Retrieve the relevant [architecture](docs/ARCHITECTURE.md), [operations reference](docs/OPERATIONS.md) for costs, monitoring, maintenance or recovery, [design](DESIGN.md), source code and tests as the task requires. Leave unrelated detailed requirements unread. Always account for applicable financial integrity, security, privacy and accessibility constraints, including those in linked modules.
 
 ## Approved decision documentation
 
@@ -59,7 +59,7 @@ A product decision is sufficiently complete when its core behaviour is clear, si
 ## Architecture and development
 
 - Apply the [approved hobby-project operating model](docs/PRODUCT.md#initial-operating-model) to remaining architecture decisions. Plan for a handful of users, one backend instance and one application database. Target ₹0 per month for infrastructure. Prefer free tiers, open-source technologies and conventional architecture. Accept reasonable cold starts and best-effort availability.
-- Require evidence from actual usage before introducing paid infrastructure, scaling or performance optimisations. Avoid designing for hypothetical scale. Preserve all financial integrity, security, privacy, export, permanent deletion and backup requirements.
+- Require evidence from actual usage before introducing paid infrastructure, scaling or performance optimisations. Obtain explicit human approval before adding paid services or scaling infrastructure. Verify [current provider limits](docs/OPERATIONS.md#free-tier-planning-reference) against official documentation before provisioning. Avoid designing for hypothetical scale. Preserve all financial integrity, security, privacy, export, permanent deletion and backup requirements.
 - Make technology and architecture choices once the relevant requirements are understood and approved. Avoid premature abstractions and optimisations, unnecessary design patterns or layers, and microservices or infrastructure without a demonstrated need.
 - Prefer established, maintainable solutions. Introduce dependencies or external services only when justified by approved requirements. Prefer open-source technologies and cost-effective services where practical, weighing development effort, operating costs, performance and long-term maintenance.
 - Allow reasonable extensibility within the approved scope. Avoid speculative functionality, unrelated refactoring and scope expansion.

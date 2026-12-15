@@ -350,6 +350,14 @@ Cache dependencies, cancel superseded runs and initially retain synthetic test a
 
 Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
 
+## Operational costs, monitoring and maintenance
+
+[Decision 11.13](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) is **Approved**. Retain the [single-instance deployment](#application-deployment) and follow the [operations reference](OPERATIONS.md) for free-tier allowances, quota thresholds, paid infrastructure approval, maintenance and incident recovery.
+
+- Use Spring Boot Actuator privately for application health and Docker health checks for containers. Use OCI Monitoring for infrastructure metrics and OCI synthetic monitoring for availability. Probe only a minimal public status without exposing management endpoints or unnecessarily waking Neon.
+- Track database consumption in Neon Console. Use Healthchecks.io Free for [independent job monitoring](OPERATIONS.md#independent-job-monitoring) and OCI Notifications for applicable alerts. Send alerts only to the authorised project owner. Retain the [GitHub security tools](#infrastructure-and-repository-safeguards) for dependency and code checks.
+- Defer Prometheus, Grafana, Sentry, ELK, distributed tracing, dedicated monitoring servers, automated scaling and enterprise observability infrastructure.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -368,4 +376,4 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - [Export, deletion and recovery release prerequisites](#recovery-release-prerequisites).
 - Final CSP configuration, provider-controlled logging and retention, and applicable data protection obligations.
 - Validate Codex cloud Docker and Testcontainers compatibility, physical device availability and GitHub Actions artifact storage consumption. Detailed CI workflow configuration and exact compatible dependency versions remain open.
-- **Decision 11.13 — Pending.** Operational monitoring.
+- Verify [provider allowances](OPERATIONS.md#free-tier-planning-reference), monitoring privacy, probe behaviour, measured backup transfer and independent alert delivery. Test the [recovery runbooks](OPERATIONS.md#recovery-runbooks) using synthetic data.
