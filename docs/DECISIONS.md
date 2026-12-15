@@ -308,7 +308,7 @@ All thirteen technical architecture decisions (11.1–11.13) are approved. Opera
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 implementation plan](IMPLEMENTATION.md), including milestones M01–M12, the [five delivery groups](ROADMAP.md#phase-1-delivery-groups), dependencies and milestone completion rules. Deliver small, focused end-to-end increments in dependency order without fixed calendar deadlines. Test continuously, enforce security and privacy throughout and collect competition evidence from M01.
 
-Phase 0 remains documentation-only. Existing human approval requirements remain in force. Phase 0 closure and development approval are pending.
+Phase 0 remains documentation-only. Existing human approval requirements remain in force. [Decision 12.6](#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval) defines when closure and development authorisation take effect.
 
 ## Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing
 
@@ -328,11 +328,13 @@ The project owner explicitly approved the layer-based organisation amendments to
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
 
-## Remaining Decision 12 discussions
+## Decision 12.6 — Phase 1 Completion Criteria, Phase 0 Closure and Development Approval
 
-| Decision | Discussion | Status |
-| --- | --- | --- |
-| 12.6 | Phase 1 completion criteria, Phase 0 closure and development approval | Pending |
+**Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria), Phase 0 closure and [Phase 1 development authorisation](IMPLEMENTATION.md#development-authorisation). This completes Decision 12 planning (12.1–12.6).
+
+Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development without another approval cycle. No implementation may begin before the merge. The first activity afterwards is M01 — Repository initialisation, development environment and CI.
+
+The approval preserves [deferred requirements and their checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals), separate approval for PR merges and production deployment, and all [release prerequisites](ROADMAP.md#development-and-release-verification).
 
 ## Approved Git workflow
 

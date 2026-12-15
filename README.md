@@ -2,7 +2,7 @@
 
 Finventory is a privacy-first product for the Indian market. The long-term vision is a **Personal Finance Manager**, with an **Expense Tracker** as the Phase 0 scope.
 
-Phase 0 is documentation-only. The technology stack and architecture are approved. Implementation planning is in progress. Development begins only after explicit Phase 0 closure and project owner approval.
+[Implementation planning](docs/IMPLEMENTATION.md) is complete. Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development, starting with [M01 — Repository initialisation, development environment and CI](docs/IMPLEMENTATION.md#m01-application-initialisation).
 
 | Document | Purpose |
 | --- | --- |

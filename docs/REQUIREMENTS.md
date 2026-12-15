@@ -81,4 +81,4 @@ Feature-specific questions, statuses and resolution stages are recorded in [reco
 
 See the technical design topics for [transaction history](requirements/transactions.md#deferred-decision-03-technical-design), [recurring transactions](requirements/recurring-transactions.md#deferred-decision-03-technical-design) and [statement imports](requirements/statement-imports.md#deferred-decision-03-technical-design).
 
-See also the [Decision 04 future enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements), the [product's deferred and future scope](PRODUCT.md#deferred-and-future-scope), the [pending privacy decisions](PRIVACY.md#pending-decisions) and the [remaining Phase 0 milestones](ROADMAP.md#remaining-phase-0-milestones).
+See also the [Decision 04 future enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements), the [product's deferred and future scope](PRODUCT.md#deferred-and-future-scope), the [pending privacy decisions](PRIVACY.md#pending-decisions) and the [Phase 0 closure and Phase 1 activation rules](ROADMAP.md#phase-0-closure-and-phase-1-activation).

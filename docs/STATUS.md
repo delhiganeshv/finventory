@@ -1,6 +1,6 @@
 # Status
 
-Phase 0 is in progress and remains documentation-only. Application development begins in Phase 1 after explicit Phase 0 closure and development approval.
+**Decision 12 planning is complete.** Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development without further approval. The first activity after the merge is [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation).
 
 | Area | Status |
 | --- | --- |
@@ -8,7 +8,7 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | Indian market and privacy-first direction | Approved in the Phase 0 brief |
 | Mandatory privacy and development policies | Approved in the Phase 0 brief |
 | Development phase structure (Phases 0–4) | Explicitly approved by the project owner. See the [development roadmap](ROADMAP.md#approved-development-phases). |
-| Phase 0 closure and Phase 1 development approval | Pending |
+| Phase 0 closure and Phase 1 development approval | Approved by the project owner, effective on the [Decision 12 merge](ROADMAP.md#phase-0-closure-and-phase-1-activation). |
 | Financial account decisions 01.1–01.6 and UI/UX decisions 02.1–02.4 | Approved |
 | Design system and component styling (02.5) | Approved |
 | Refined design tokens and component specifications (02.6) | Approved in the [design specification](../DESIGN.md#approved-specifications) |
@@ -63,12 +63,12 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.12 — Testing and Development Workflows](DECISIONS.md#decision-1112--testing-and-development-workflows) | Complete. The project owner approved the [testing and development workflows](ARCHITECTURE.md#testing-and-development-workflows). Tool setup and execution remain pending. |
 | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) | Complete. The project owner approved the [operating plan](OPERATIONS.md). Operational compliance remains unverified. |
 | Decision 11 — Technical Architecture | Complete. All 13 subdecisions (11.1–11.13) are approved. [Technical validation](ARCHITECTURE.md#pending-decisions) remains open. |
-| [Decision 12.1 — Implementation Sequence and Milestone Structure](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure) | Approved by the project owner. The [implementation plan](IMPLEMENTATION.md) covers M01–M12. Development has not started. |
+| [Decision 12.1 — Implementation Sequence and Milestone Structure](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure) | Approved by the project owner. The [implementation plan](IMPLEMENTATION.md) covers M01–M12. |
 | [Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) | Approved by the project owner, including amendments to 11.1 and 11.2. The [planned structure](IMPLEMENTATION.md#repository-structure) awaits Phase 1. |
 | [Decision 12.3 — Shared Application Foundations, Financial Feature Dependencies and Stitch Integration](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) | Approved by the project owner. See the [implementation plan](IMPLEMENTATION.md#shared-application-foundations) and [open checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals). |
-| [Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) | Approved by the project owner. [Quality gates](IMPLEMENTATION.md#quality-gates) and [workflow](IMPLEMENTATION.md#codex-workflow) are documented. Phase 1 has not started. |
+| [Decision 12.4 — Quality Gates, Codex Workflow, Context Management and Competition Evidence](DECISIONS.md#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) | Approved by the project owner. [Quality gates](IMPLEMENTATION.md#quality-gates) and [workflow](IMPLEMENTATION.md#codex-workflow) are documented. |
 | [Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) | Approved by the project owner. [Provisioning and readiness verification](IMPLEMENTATION.md#infrastructure-provisioning-sequence) remain pending for Phase 1, with formal validation in Phase 2. |
-| [Decision 12.6](DECISIONS.md#remaining-decision-12-discussions) | Pending. The project owner still needs to approve Phase 1 completion criteria, close Phase 0 and authorise development. |
+| [Decision 12.6 — Phase 1 Completion Criteria, Phase 0 Closure and Development Approval](DECISIONS.md#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval) | Approved by the project owner. All six planning decisions are complete. See the [completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Exact sanitisation patterns, algorithms and accuracy criteria | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

@@ -1,7 +1,7 @@
 # Contributor and agent instructions
 
 - Mark decisions as **Approved**, **Proposed** or **Pending**. Record human approvals in the decision log and update the affected documents in the same change. Do not independently finalise requirements or architecture.
-- Keep Phase 0 documentation-only. Document technology and architecture decisions with human approval. Do not independently select a stack. Framework initialisation, application dependency installation, feature implementation and infrastructure provisioning begin in Phase 1 after explicit Phase 0 closure and development approval. See the [approved development phases](docs/ROADMAP.md#approved-development-phases).
+- Keep Phase 0 documentation-only until the consolidated Decision 12 pull request merges into `main`. Do not begin implementation before that merge. The merge closes Phase 0 and immediately authorises Phase 1 development from M01 without another approval cycle. Follow the [development authorisation boundaries](docs/IMPLEMENTATION.md#development-authorisation). Document technology and architecture decisions with human approval. Do not independently select a stack.
 - Do not collect or store PAN, Aadhaar, KYC documents, bank account numbers, card numbers, financial credentials or OTPs.
 - Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
@@ -66,7 +66,7 @@ A product decision is sufficiently complete when its core behaviour is clear, si
 
 ## Codex implementation workflow
 
-Use local or cloud Codex environments for documentation, approved implementation and supported tests within the [AI-agent access boundaries](#ai-agent-access). After Phase 0 closure and development approval, routine implementation details within approved scope need no repeated approval. Changes to approved requirements, architecture or privacy policies require explicit human approval.
+Use local or cloud Codex environments for documentation, approved implementation and supported tests within the [AI-agent access boundaries](#ai-agent-access). After Phase 0 closure, routine implementation within approved scope needs no repeated approval. Obtain explicit human approval for unresolved or deferred product behaviour and changes to approved requirements, architecture, privacy or security policies. PR merges and production deployments require explicit project owner approval.
 
 1. Read `AGENTS.md` and [load the relevant approved context](#load-project-context-in-stages).
 2. For Phase 1 tasks, follow the [task and handoff guidance](docs/IMPLEMENTATION.md#codex-workflow). Create a dedicated branch under the [Git workflow](#git-workflow).

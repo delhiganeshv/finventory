@@ -1,6 +1,14 @@
 # Phase 1 implementation plan
 
-This is the authoritative plan for the sequence, dependencies and milestone completion rules approved in [Decision 12.1](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure). Phase 0 remains documentation-only. Start M01 only after the project owner explicitly closes Phase 0 and approves development.
+This is the authoritative plan for the sequence, dependencies and milestone completion rules approved in [Decision 12.1](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure).
+
+## Development authorisation
+
+Under [Decision 12.6](DECISIONS.md#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval), Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. The merge closes Phase 0 and immediately authorises Phase 1 development, starting with M01. No implementation is authorised before the merge.
+
+After the merge, Codex may initialise approved frameworks, install approved dependencies, design physical schemas, create Flyway migrations, implement features, run automated tests, correct defects and perform routine refactoring within approved boundaries without repeated approval. Follow the [AI-agent access restrictions](../AGENTS.md#ai-agent-access) and use exclusively synthetic financial data for development and testing.
+
+Explicit human approval remains mandatory for unresolved or deferred product behaviour, changes to approved requirements or architecture, changes to privacy or security policies, paid infrastructure and scaling. The project owner must explicitly approve each pull request merge and production deployment.
 
 ## Delivery approach
 
@@ -27,7 +35,7 @@ The [roadmap](ROADMAP.md#phase-1-delivery-groups) groups the milestones by outco
 | M09 | Statement imports, duplicate detection and rollback | Match against established manual, linked and recurring records on device. Submit only explicitly approved, sanitised records for server revalidation. Verify [rollback](requirements/statement-imports.md#0388-import-history-failure-recovery-and-rollback) and recalculation across features. |
 | M10 | Settings, complete data export and permanent deletion | Complete [Settings](requirements/user-management.md#063-user-settings) and integrate [exports and permanent user account deletion](requirements/data-management.md) across the workspace, including import history. |
 | M11 | Infrastructure, encrypted backups, recovery and monitoring | Complete the [operational setup](OPERATIONS.md). Exercise encrypted backup, restoration, deletion replay, isolation checks and monitoring with synthetic data. |
-| M12 | Application integration and Phase 1 completion | Verify integrated journeys and financial integrity across features. Apply the Phase 1 completion criteria once approved under Decision 12.6. [Phase 2 release validation](ROADMAP.md#development-and-release-verification) remains separate. |
+| M12 | Application integration and Phase 1 completion | Check integrated journeys and financial integrity across features against the [Phase 1 completion criteria](#phase-1-completion-criteria). [Phase 2 release validation](ROADMAP.md#development-and-release-verification) remains separate. |
 
 ## Repository structure
 
@@ -300,7 +308,7 @@ Resolve these topics through targeted discussions at the checkpoints below. Pres
 
 See the [shared Decision 03 questions](REQUIREMENTS.md#deferred-decision-03-product-refinements), [refund allocation](requirements/reconciliation.md#deferred-decision-03-product-refinements), [recurring occurrence retention](requirements/recurring-transactions.md#deferred-decision-03-product-refinements), [statement import refinements](requirements/statement-imports.md#deferred-decision-03-product-refinements) and [export and recovery prerequisites](ARCHITECTURE.md#recovery-release-prerequisites).
 
-Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour and explicit human approval for changes to approved requirements, architecture or privacy policies. After development approval, routine implementation decisions within approved boundaries need no further approval. [Decision 12.6](DECISIONS.md#remaining-decision-12-discussions) remains pending.
+Milestone placement grants no approval for unresolved behaviour. Obtain human approval before implementing deferred product behaviour under the [development authorisation rules](#development-authorisation).
 
 ## Quality gates
 
@@ -481,3 +489,18 @@ Mark a milestone complete only when all applicable conditions are met.
 - Automated tests and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Security, privacy and accessibility checks are complete. Verify responsive behaviour on mobile, tablet and desktop.
 - Affected documentation is current and representative competition evidence is collected.
 - All pull requests for the milestone have been reviewed and merged into `main`.
+
+## Phase 1 completion criteria
+
+Phase 1 is complete only when all of the following conditions hold.
+
+- **Delivery.** All [milestones M01–M12](#milestones) meet the [milestone completion rules](#milestone-completion). All [Essential MVP functionality](REQUIREMENTS.md#requirement-classifications) is implemented. All milestone pull requests have been reviewed and merged into `main`.
+- **Financial integrity.** Required database migrations and integrity constraints are implemented and tested. Financial calculations and transaction relationships are verified.
+- **Access and privacy.** Authentication, session management and workspace isolation are implemented. All [privacy policies](PRIVACY.md), including on-device statement processing, are enforced. Financial data export and permanent deletion are implemented and tested.
+- **User experience.** All [eight approved Stitch batches](#google-stitch-integration) are implemented and browser-tested. Mobile, tablet and desktop experiences are supported.
+- **Operations.** The approved deployment infrastructure is configured. [Synthetic backup restoration and deletion replay exercises](OPERATIONS.md#backup-and-recovery-verification) are complete.
+- **Verification and records.** All applicable [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) pass. Requirements, architecture and operational documentation are current. Representative [competition evidence](#competition-evidence) has been collected.
+
+Unresolved defects or requirements affecting Essential functionality, financial integrity, security or privacy block completion. Document the justification for deferring any non-essential refinement and obtain human approval where required.
+
+Completing Phase 1 finishes development. Production readiness still requires validation. [Phase 2](ROADMAP.md#development-and-release-verification) requires formal integrated security, performance, accessibility, privacy and disaster recovery validation. Prohibit real-user access until all release prerequisites are satisfied and the project owner authorises the Phase 3 launch.

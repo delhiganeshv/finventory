@@ -12,7 +12,7 @@ The project owner approved the following phase structure. The approved product r
 | Phase 3 — Production deployment and MVP launch | Deploy to production and launch the MVP. |
 | Phase 4 — Feedback, enhancements and monetisation | Gather early-user feedback to validate practical usefulness and improve the product. Plan monetisation and subscriptions, define quantitative growth, retention and revenue targets, and pursue monetisation. |
 
-Application development begins in Phase 1 only after the project owner explicitly closes Phase 0 and approves development. The project owner approved [Decisions 11.1–11.13](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance), completing technical architecture selection. Routine implementation details within approved requirements, architecture and policies proceed under the development approval. Changes to approved requirements, architecture or privacy policies follow the existing [human approval rules](../AGENTS.md#safeguards).
+The project owner approved [Decisions 11.1–11.13](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance), completing technical architecture selection. See the [Phase 0 closure and Phase 1 activation rules](#phase-0-closure-and-phase-1-activation) before starting development.
 
 ## Phase 1 delivery groups
 
@@ -28,9 +28,9 @@ The project owner approved [Decision 12.1](DECISIONS.md#decision-121--implementa
 
 ## Development and release verification
 
-- **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones.
-- **Phase 2.** Validate integrated critical journeys, performance and [browser and accessibility behaviour](ARCHITECTURE.md#browser-and-accessibility-verification). Complete the [security checks](ARCHITECTURE.md#essential-security-release-checks) and verify [deletion and disaster recovery](ARCHITECTURE.md#recovery-release-prerequisites) with synthetic data before real-user launch.
-- **Phase 3.** Deploy from `main` only after mandatory checks pass and the project owner approves production deployment. Keep real-user launch blocked until all release prerequisites are met, including resolution of critical and high-severity security findings.
+- **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones. Meeting the [Phase 1 completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria) completes development only.
+- **Phase 2.** Formally validate integrated critical journeys, privacy, performance and [browser and accessibility behaviour](ARCHITECTURE.md#browser-and-accessibility-verification). Complete the [security checks](ARCHITECTURE.md#essential-security-release-checks) and verify [deletion and disaster recovery](ARCHITECTURE.md#recovery-release-prerequisites) with synthetic data before real-user launch.
+- **Phase 3.** Deploy from `main` only after mandatory checks pass and the project owner approves production deployment. Prohibit real-user access until the project owner authorises launch and all release prerequisites are met, including resolution of critical and high-severity security findings.
 
 ## Approved Phase 0 scope
 
@@ -42,10 +42,10 @@ Screen inventory and navigation planning are complete under [Decision 09](DECISI
 
 Screen design planning is complete under [Decision 10](DECISIONS.md#decision-10--screen-designs). All [eight design batches](../DESIGN.md#google-stitch-design-sequence) are approved. [Browser-rendered checks](../DESIGN.md#pending-verification) remain pending. Production accessibility verification remains in Phase 2.
 
-## Remaining Phase 0 milestones
+## Phase 0 closure and Phase 1 activation
 
 The [infrastructure sequence and operational readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence) are approved. [Technical verification](ARCHITECTURE.md#pending-decisions) remains outstanding.
 
-Agree on Phase 1 completion criteria under [Decision 12.6](DECISIONS.md#remaining-decision-12-discussions) and obtain explicit Phase 0 closure and Phase 1 development approval from the project owner.
+Under [Decision 12.6](DECISIONS.md#decision-126--phase-1-completion-criteria-phase-0-closure-and-development-approval), the project owner approved Phase 0 closure effective when the consolidated Decision 12 pull request merges into `main`. Until then, only documentation work is authorised. Immediately upon closure, [Phase 1 development authorisation](IMPLEMENTATION.md#development-authorisation) takes effect without another approval cycle. Begin with M01 — Repository initialisation, development environment and CI.
 
 Review deferred refinements at their designated stages and obtain human approval before implementing deferred product behaviour. See the [Decision 03 refinements](REQUIREMENTS.md#deferred-decision-03-product-refinements) for pending questions. [Decision 04 enhancements](requirements/dashboard-reporting.md#future-reporting-enhancements) are outside the MVP.
