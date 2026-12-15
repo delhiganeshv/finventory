@@ -10,8 +10,8 @@ Finventory’s long-term vision is a **Personal Finance Manager**. The **Expense
 
 ### Application structure and quality
 
-- Build a client-rendered single-page application organised by feature. Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
-- Use Vue Router for navigation and Vue reactivity and composables for state management. Bundle dependencies locally and avoid external CDNs.
+- Build a client-rendered single-page application organised by [technical layer](IMPLEMENTATION.md#client-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Vue 3 with JavaScript ES modules, Vite, Vue Single-File Components and the Composition API with `<script setup>`.
+- Use Vue Router for navigation and Vue reactivity and composables for state management. Centralise HTTP communication, session handling and reusable logic. Bundle dependencies locally and avoid external CDNs.
 - Use ESLint for code quality and JSDoc for critical function contracts. Validate financial inputs and relationships at runtime. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
 
 ### Design and interaction
@@ -44,15 +44,17 @@ Select compatible stable dependency versions during Phase 1, after explicit Phas
 
 ## Backend architecture
 
-[Decision 11.2](DECISIONS.md#decision-112--backend-architecture) is **Approved**. Build a single deployable Spring Boot application with Java 25 LTS. Organise this modular monolith into packages by feature. Use Maven with the Maven Wrapper for builds and Docker for deployment packaging. Avoid unnecessary abstraction layers and premature optimisation.
+[Decision 11.2](DECISIONS.md#decision-112--backend-architecture) is **Approved**. Build a single deployable Spring Boot application with Java 25 LTS. Organise the monolith as a [single Maven module with packages by layer](IMPLEMENTATION.md#server-organisation) under [Decision 12.2](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing). Use Maven with the Maven Wrapper for builds and Docker for deployment packaging. Avoid unnecessary abstraction layers and premature optimisation.
 
 ### API and database boundaries
 
 Route all financial operations from the Vue frontend through the Spring Boot REST API over HTTPS. The frontend must never access PostgreSQL directly. Keep database credentials exclusively on the server. Maintain independence from database and hosting providers where practical.
 
-- **Controllers** handle HTTP requests and responses with Spring MVC. Document the REST API with OpenAPI.
-- **Services** enforce business rules and coordinate database transactions. Use Java `BigDecimal` for monetary calculations and preserve the [approved INR input rules](requirements/transactions.md#032-transaction-fields-and-validation).
+- **Controllers** handle HTTP requests and responses with Spring MVC. Delegate business operations to services. Controllers must never access repositories directly. Document the REST API with OpenAPI.
+- **Services** own business logic, authorisation, financial integrity and transaction boundaries. Reuse services across workflows to keep one authoritative implementation of each business rule. Use Java `BigDecimal` for monetary calculations and preserve the [approved INR input rules](requirements/transactions.md#032-transaction-fields-and-validation).
 - **Repositories** handle persistence in PostgreSQL. Use database constraints alongside transactions to protect financial records and their relationships.
+
+Keep request and response DTOs separate from persistence entities. Start with manual DTO mapping. Avoid circular dependencies, unnecessary interfaces, generic abstractions and speculative packages.
 
 ### Security and financial integrity
 

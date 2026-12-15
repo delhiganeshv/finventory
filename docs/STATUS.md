@@ -64,7 +64,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](DECISIONS.md#decision-1113--operational-costs-monitoring-and-maintenance) | Complete. The project owner approved the [operating plan](OPERATIONS.md). Operational compliance remains unverified. |
 | Decision 11 — Technical Architecture | Complete. All 13 subdecisions (11.1–11.13) are approved. [Technical validation](ARCHITECTURE.md#pending-decisions) remains open. |
 | [Decision 12.1 — Implementation Sequence and Milestone Structure](DECISIONS.md#decision-121--implementation-sequence-and-milestone-structure) | Approved by the project owner. The [implementation plan](IMPLEMENTATION.md) covers M01–M12. Development has not started. |
-| [Decisions 12.2–12.6](DECISIONS.md#remaining-decision-12-discussions) | Pending. Next is 12.2 — Repository structure, application initialisation and database migration sequencing. |
+| [Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing](DECISIONS.md#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing) | Approved by the project owner, including amendments to 11.1 and 11.2. The [planned structure](IMPLEMENTATION.md#repository-structure) awaits Phase 1. |
+| [Decisions 12.3–12.6](DECISIONS.md#remaining-decision-12-discussions) | Pending. Next is 12.3 — Shared foundations, financial feature dependencies and Stitch integration. |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Exact sanitisation patterns, algorithms and accuracy criteria | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

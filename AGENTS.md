@@ -70,7 +70,7 @@ Use local or cloud Codex environments for documentation, approved implementation
 
 1. Read `AGENTS.md` and [load the relevant approved context](#load-project-context-in-stages).
 2. Create a dedicated branch under the [Git workflow](#git-workflow).
-3. Implement only the approved scope.
+3. Implement only the approved scope. In Phase 1, follow the [layered repository structure](docs/IMPLEMENTATION.md#repository-structure) and [migration sequence](docs/IMPLEMENTATION.md#database-migration-sequencing). Create files and directories only as needed.
 4. Add or update relevant automated tests and run the applicable [quality checks](docs/ARCHITECTURE.md#mandatory-ci-checks).
 5. Review security, privacy, financial integrity and unnecessary complexity.
 6. Update affected documentation.

@@ -2,14 +2,15 @@
 
 Finventory is a privacy-first product for the Indian market. The long-term vision is a **Personal Finance Manager**, with an **Expense Tracker** as the Phase 0 scope.
 
-Phase 0 is documentation-only. Financial account, UI/UX, transaction management, and dashboard and reporting decisions are approved. Remaining feature requirements, detailed design deliverables, the technology stack and architecture are pending approval.
+Phase 0 is documentation-only. The technology stack and architecture are approved. Implementation planning is in progress. Development begins only after explicit Phase 0 closure and project owner approval.
 
 | Document | Purpose |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Instructions for contributors and agents |
 | [Product](docs/PRODUCT.md) | Product direction and open product questions |
 | [Requirements index](docs/REQUIREMENTS.md) | Global constraints, feature modules, decision mappings and pending requirements |
-| [Architecture](docs/ARCHITECTURE.md) | Approved design constraints and pending architecture decisions |
+| [Architecture](docs/ARCHITECTURE.md) | Approved technology stack, application layers and technical constraints |
+| [Implementation plan](docs/IMPLEMENTATION.md) | Phase 1 milestones, planned repository structure and migration sequence |
 | [Privacy](docs/PRIVACY.md) | Mandatory data-handling policies |
 | [Decisions](docs/DECISIONS.md) | Record of approved, proposed and pending decisions |
 | [Roadmap](docs/ROADMAP.md) | Approved development phases and Phase 0 follow-on work |

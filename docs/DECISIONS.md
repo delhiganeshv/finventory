@@ -246,9 +246,13 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 **Approved by the project owner on 15 December 2026.** Use Vue 3 with JavaScript, Vite and customised Bootstrap SCSS for a client-rendered, online-first, installable PWA. The [approved architecture](ARCHITECTURE.md#frontend-and-pwa-architecture) defines the tooling, state management, caching boundaries and deferred selections. Preserve the framework-independent [design system and all eight Google Stitch batches](../DESIGN.md), approved requirements and [privacy policies](PRIVACY.md).
 
+**Amended by [Decision 12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing).** The project owner replaced the original feature-based frontend organisation with a layer-based Vue application.
+
 ## Decision 11.2 — Backend Architecture
 
 **Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
+
+**Amended by [Decision 12.2](#decision-122--repository-structure-application-initialisation-and-database-migration-sequencing).** The project owner replaced the original package-by-feature backend organisation with packages by layer in a single Maven module.
 
 ## Decision 11.3 — Database and Data Access
 
@@ -306,11 +310,16 @@ All thirteen technical architecture decisions (11.1–11.13) are approved. Opera
 
 Phase 0 remains documentation-only. Existing human approval requirements remain in force. Phase 0 closure and development approval are pending.
 
+## Decision 12.2 — Repository Structure, Application Initialisation and Database Migration Sequencing
+
+**Approved by the project owner on 15 December 2026.** Follow the [Phase 1 repository structure](IMPLEMENTATION.md#repository-structure), [M01 initialisation, development, deployment and CI/CD plan](IMPLEMENTATION.md#m01-application-initialisation) and [Flyway migration sequence](IMPLEMENTATION.md#database-migration-sequencing).
+
+The project owner explicitly approved the layer-based organisation amendments to [Decision 11.1](#decision-111--frontend-framework-and-pwa-architecture) and [Decision 11.2](#decision-112--backend-architecture). All other architecture, technology, privacy and financial integrity decisions remain in force. Phase 0 remains documentation-only.
+
 ## Remaining Decision 12 discussions
 
 | Decision | Discussion | Status |
 | --- | --- | --- |
-| 12.2 | Repository structure, application initialisation and database migration sequencing | Pending |
 | 12.3 | Shared foundations, financial feature dependencies and Stitch integration | Pending |
 | 12.4 | Quality gates, Codex task decomposition, context management and competition evidence | Pending |
 | 12.5 | Infrastructure provisioning and operational readiness | Pending |
