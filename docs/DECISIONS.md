@@ -359,6 +359,29 @@ Phase 0 remains documentation-only until the consolidated Decision 12 pull reque
 
 The approval preserves [deferred requirements and their checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals), separate approval for PR merges and production deployment, and all [release prerequisites](ROADMAP.md#development-and-release-verification).
 
+## M01-T01 development dependency risk
+
+**Approved** — On 15 December 2026 the project owner explicitly accepted the residual risk of the five moderate npm findings below for M01-T01, based on the independent security review’s **Low** exposure assessment. This acceptance covers only these findings in the [client lockfile](../client/package-lock.json). All other security requirements and the separate merge and deployment approvals remain in force.
+
+The five package findings trace to four distinct advisories. npm also reports packages that depend on the affected libraries.
+
+| Locked package | Advisory or dependency path |
+| --- | --- |
+| `@vue/test-utils` 2.6.0 | Test dependency that brings in `js-beautify` |
+| `js-beautify` 2.0.3 | Depends on `editorconfig` and `glob` |
+| `editorconfig` 3.0.2 | Depends on the affected `minimatch` |
+| `glob` 13.0.7 | [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) (CVE-2026-137196) covers excessive expansion of ignore patterns. [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) (CVE-2026-144291) covers incorrect handling of absolute ignore patterns. Also depends on the affected `minimatch`. |
+| `minimatch` 10.2.6 under both `editorconfig` and `glob` | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (CVE-2026-118764) covers excessive resource use during pattern processing. [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (CVE-2026-140006) covers incorrect matching after escaping. |
+
+**Exposure and remediation.** The tests use fixed, controlled synthetic inputs. The review found no path from browser input to the affected operations. The packages were absent from the production dependency tree and compiled client JavaScript. In isolated lockfile copies, a compatible `npm audit fix` left all five findings and npm’s suggested Vue Test Utils 2.4.11 downgrade left four.
+
+**Conditions**
+
+- Retain the existing compatible versions. Do not force upgrades, downgrade packages, override dependencies or suppress findings.
+- Restrict the affected packages to development and testing, exclude them from production deployment and continue using controlled synthetic test inputs.
+- Reassess when compatible security fixes become available, during [M01-T04 dependency scanning setup](IMPLEMENTATION.md#github-actions) and [before production release](IMPLEMENTATION.md#operational-readiness). Verify any fix with a clean installation, the dependency tree, both audits, tests and the production build.
+- Reopen the assessment if dependency usage, input exposure or deployment boundaries change.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

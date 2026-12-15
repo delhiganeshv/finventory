@@ -200,6 +200,8 @@ Keep real credentials outside Git and inaccessible to AI agents. Use exclusively
 
 ### GitHub Actions
 
+During M01-T04 dependency scanning setup, reassess the [five M01-T01 development dependency findings](DECISIONS.md#m01-t01-development-dependency-risk). Keep the findings visible and check for compatible fixes.
+
 Use `ci.yml` for central orchestration, `client.yml` and `server.yml` for their respective checks, `e2e.yml` for end-to-end checks and `release.yml` for release automation. Reuse workflows where practical. Filter work by path within workflows so every [required branch-protection check](ARCHITECTURE.md#mandatory-ci-checks) reaches a conclusion.
 
 ## Database migration sequencing
@@ -540,6 +542,8 @@ Use GitHub Actions for [manually authorised deployment](ARCHITECTURE.md#applicat
 On failure, follow the [deployment recovery procedure](OPERATIONS.md#recovery-runbooks). Never reverse database migrations automatically.
 
 ### Operational readiness
+
+Before production release, reassess the [M01-T01 dependency risk](DECISIONS.md#m01-t01-development-dependency-risk) and verify that the deployment excludes the affected development and test packages.
 
 Complete operational implementation and synthetic recovery verification across M11–M12. Verify each of the following.
 

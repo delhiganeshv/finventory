@@ -10,9 +10,9 @@ The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a 
 
 - The clean lockfile install with strict peer checks, ESLint, strict application, Vue template, unit test and tooling type checks, both Vitest tests and the production build passed.
 - Chrome displayed the placeholder with Bootstrap spacing on the development server and production preview at 390 × 844, 768 × 1024 and 1440 × 900. No external requests, browser errors, axe violations or horizontal overflow at 200% root font size were observed.
-- `npm audit --omit=dev` reported zero findings. The full audit reported five moderate findings in the Vue Test Utils development chain through js-beautify, editorconfig, glob and minimatch. A compatible audit fix left all five. The suggested downgrade to Vue Test Utils 2.4.11 left four in an isolated lockfile. The tests use fixed inputs. **Pending** a compatible fix or explicit owner acceptance of the remaining risk.
+- `npm audit --omit=dev` reported zero findings. The full audit still reports five moderate findings in the Vue Test Utils development chain. **Approved** — The owner accepted the [M01-T01 development dependency risk](DECISIONS.md#m01-t01-development-dependency-risk) on 15 December 2026 under the recorded conditions. Independent security review rated exposure Low. The locked versions remain unchanged.
 - npm flagged deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass warned about deprecated imports, legacy `if()`, global built-ins and colour functions in Bootstrap 5.3. No warning filters or dependency overrides were added.
-- **Pending** merge. Check the task PR for the [independent verdict](IMPLEMENTATION.md#independent-review) on the final commit, security review and owner approval. GitHub Actions setup belongs to M01-T04. Local results do not establish the mandatory CI checks.
+- **Pending** merge. See [PR #29](https://github.com/delhiganeshv/finventory/pull/29) for the [independent verdict](IMPLEMENTATION.md#independent-review) on the final commit and security checks. GitHub Actions setup belongs to M01-T04. Mandatory CI and explicit owner approval for merge remain outstanding.
 
 ## AI workflow
 
