@@ -78,13 +78,35 @@ Run PostgreSQL in Docker for local development. Use exclusively synthetic financ
 
 Defer database sharding, read replicas, distributed caching, high-availability infrastructure and horizontal scaling. Defer provider-side connection pooling unless necessary.
 
+## Authentication and authorisation
+
+[Decision 11.4](DECISIONS.md#decision-114--authentication-and-authorisation) is **Approved**. Manage email and password authentication in the Spring Boot application with Spring Security. Prefer a shared origin for the frontend and API, subject to hosting approval.
+
+### Sessions and access control
+
+- Use stateful authentication with Spring Session JDBC and PostgreSQL. Issue securely generated opaque session identifiers in cookies with `Secure`, `HttpOnly` and `SameSite=Lax`. Enable Spring Security CSRF and session fixation protection.
+- Enforce the [session limits and logout rules](requirements/user-management.md#sessions-and-financial-access) on the server. Preserve valid sessions across backend restarts without resetting their expiry. Invalidate restored sessions under the [restoration safeguards](requirements/data-management.md#restoration-safeguards).
+- Derive identity from the server-side security context. Require verified email and acceptance of the applicable Terms of Service and Privacy Policy for financial access. Enforce the [recent authentication window](requirements/user-management.md#security-and-privacy) for sensitive operations.
+- Apply [user isolation](#persistence-and-isolation) to every financial query and referenced resource. Never accept a client-supplied user identifier as proof of ownership. Provide no administrative access to customer financial records.
+
+### Passwords, tokens and throttling
+
+- Use Argon2id through Spring Security’s `PasswordEncoder`. Start with OWASP’s recommended minimum Argon2id parameters and benchmark on the selected host. Enforce the [password policy](requirements/user-management.md#password-policy) locally.
+- Generate cryptographically secure random single-use tokens for registration verification, password resets and email changes. Persist only token hashes. Enforce [token lifetimes and invalidation](requirements/user-management.md#verification-and-recovery) and deliver messages through a transactional email API over HTTPS.
+- Apply the [configurable account and IP throttling rules](requirements/user-management.md#initial-rate-limits) and [authentication privacy safeguards](PRIVACY.md#authentication-and-session-privacy).
+
+### Deferred authentication technologies
+
+Defer JWT-based authentication, external identity providers, Keycloak, OAuth social login, MFA, passkeys, Redis and complex role and permission hierarchies.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
 
 - Detailed database schema, indexes and integrity constraints.
 - Database region and applicable data-processing requirements.
-- Authentication provider, session architecture and persistence for authentication and sessions.
+- Transactional email provider, sending domain and associated costs.
+- Final deployment origin and cookie configuration within the approved safeguards, detailed rate-limit implementation and authentication backup and restoration mechanisms.
 - Backend hosting provider, production operating costs, supported platform details and exact compatible stable dependency versions.
 - Recurring transaction scheduling and detailed financial calculation architecture, including calculation precision and rounding rules.
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.

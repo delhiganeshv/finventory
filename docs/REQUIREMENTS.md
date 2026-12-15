@@ -33,7 +33,7 @@ All previously approved Essential requirements from Decisions 01–07 remain in 
 | [Statement imports](requirements/statement-imports.md) | 03.8, [10.7 import designs](../DESIGN.md#batch-7--statement-imports-and-duplicate-detection), [10.7.1 workflow refinements](requirements/statement-imports.md#final-import-workflow-refinements) |
 | [Dashboard and reporting](requirements/dashboard-reporting.md) | 04.1–04.3, [10.1 Dashboard design](../DESIGN.md#batch-1--application-shell-navigation-and-dashboard), [10.5 Reports](../DESIGN.md#batch-5--budgets-and-reports), [10.5.1 final refinements](DECISIONS.md#decision-1051--final-reporting-refinements) |
 | [Budget management](requirements/budgets.md) | 05.1–05.3 Approved, [10.5 Budgets](../DESIGN.md#batch-5--budgets-and-reports) |
-| [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design), [10.8 Settings](../DESIGN.md#batch-8--settings-and-data-management) |
+| [User management](requirements/user-management.md) | 06.1–06.3 Approved, [10.2 Authentication and Onboarding screen design](requirements/user-management.md#102-authentication-and-onboarding-screen-design), [10.8 Settings](../DESIGN.md#batch-8--settings-and-data-management), [11.4 Authentication and Authorisation](ARCHITECTURE.md#authentication-and-authorisation) |
 | [Data management](requirements/data-management.md) | 07.1–07.3 Approved, [10.8 export, deletion and retention disclosure](../DESIGN.md#batch-8--settings-and-data-management) |
 
 ## Cross-feature dependencies
