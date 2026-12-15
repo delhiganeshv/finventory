@@ -31,7 +31,7 @@
 
 ### Financial integrity and usability
 
-- Export financially accurate values and relationships from a consistent snapshot. Keep each complete export coherent across datasets, including when records change during generation. Keep export read-only for source records, balances and relationships.
+- Export financially accurate values and relationships from a [consistent read-only snapshot](../ARCHITECTURE.md#calculation-consistency). Keep each complete export coherent across datasets, including when records change during generation. Keep export read-only for source records, balances and relationships.
 - Clearly indicate export or download failure and provide a retry. A failed or incomplete export must not be presented as a successful download.
 - Provide equivalent complete and filtered export functionality, privacy notices and failure recovery on mobile and desktop. Apply the [approved responsive and accessibility requirements](ui-ux.md#approved-ui-and-ux-requirements).
 
@@ -48,7 +48,7 @@
 
 | Classification | Scope |
 | --- | --- |
-| Deferred | Exact CSV schemas, file naming, generation mechanisms, resource limits, and implementation of snapshot consistency and failure recovery at the technical design stage. |
+| Deferred | Exact CSV schemas, file naming, generation mechanisms, resource limits and failure recovery at the technical design stage. |
 | Future | PDF, XLSX and JSON exports, dedicated formatted report downloads, export re-import, workspace restoration, scheduled exports and cloud storage integrations. |
 
 ## 07.2 Data Deletion

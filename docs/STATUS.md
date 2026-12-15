@@ -55,7 +55,8 @@ Phase 0 is in progress and remains documentation-only. Application development b
 | [Decision 11.4 — Authentication and Authorisation](DECISIONS.md#decision-114--authentication-and-authorisation) | Complete. The project owner approved the [authentication and authorisation architecture](ARCHITECTURE.md#authentication-and-authorisation). |
 | [Decision 11.5 — Hosting and Deployment](DECISIONS.md#decision-115--hosting-and-deployment) | Complete. The project owner approved the [hosting architecture and deployment constraints](ARCHITECTURE.md#hosting-and-deployment). |
 | [Decision 11.6 — Data Model and Financial Integrity](DECISIONS.md#decision-116--data-model-and-financial-integrity) | Complete. The project owner approved the [logical data model and financial integrity rules](ARCHITECTURE.md#data-model-and-financial-integrity). |
-| Decision 11.7 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
+| [Decision 11.7 — Financial Calculation Architecture](DECISIONS.md#decision-117--financial-calculation-architecture) | Complete. The project owner approved the [financial calculation architecture](ARCHITECTURE.md#financial-calculation-architecture). |
+| Decision 11.8 | Pending. Next in [Phase 0 technical architecture planning](ROADMAP.md#remaining-phase-0-milestones). |
 | Layered financial text validation, financial timezone preference, deleted-record handling and import provenance | Approved in the [privacy policy](PRIVACY.md#financial-text-validation) |
 | Technical sanitisation mechanisms | Pending in the [privacy policy](PRIVACY.md#pending-decisions) |
 

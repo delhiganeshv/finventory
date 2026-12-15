@@ -148,7 +148,7 @@ Derive account balances, financial position, income and expense totals, budget u
 ### Data types
 
 - Use UUIDs for application-generated record identifiers. Persist Java enums as strings with database constraints for system-controlled values.
-- Use PostgreSQL `NUMERIC` and Java `BigDecimal` for money. Reject inputs with more than two decimal places before storage, without silent rounding.
+- Use PostgreSQL `NUMERIC(19,2)` and Java `BigDecimal` for persisted money under the [monetary rules](#monetary-representation).
 - Map financial dates to `DATE` and `LocalDate`, optional transaction times to `TIME` and `LocalTime`, and system timestamps to `TIMESTAMPTZ` and `Instant`.
 
 ### Integrity and concurrent writes
@@ -169,6 +169,33 @@ Start with PostgreSQL B-tree indexes for user-scoped transaction dates, account 
 
 Defer a double-entry accounting engine, event sourcing, redundant financial summary tables, financial audit-history tables, distributed locking, table partitioning, materialised views and dedicated search infrastructure.
 
+## Financial calculation architecture
+
+[Decision 11.7](DECISIONS.md#decision-117--financial-calculation-architecture) is **Approved**. The Spring Boot API provides authoritative financial results. Java handles validation, business rules, complex calculations, credit card allocations and recurring projections. PostgreSQL aggregates account balances, financial summaries, category totals and period totals on demand. Vue presents results and may calculate temporary on-device previews.
+
+### Monetary representation
+
+- Apply the [approved data types](#data-types). Keep monetary arithmetic exact to two decimal places. Reject inputs exceeding two decimal places or the field range before persistence. Never silently round invalid inputs or use floating-point arithmetic for authoritative monetary calculations.
+- Exchange monetary values as decimal strings across API boundaries. When exact client-side arithmetic is needed, use integer paise with JavaScript `BigInt`. Format INR with `Intl.NumberFormat` using Indian grouping without losing precision.
+- Evaluate thresholds using exact values. For display only, round percentages to at most two decimal places using `RoundingMode.HALF_UP`. Preserve the existing rules for suppressing percentages and bounding visual indicators.
+
+### Shared calculations and periods
+
+- Derive each [account balance](requirements/accounts.md#013-balance-calculation-and-transfers) from its opening balance and recorded effects through the requested date. Validate account and transaction eligibility before applying direction. For ordinary asset accounts, Income, Refund and incoming Transfer increase the balance. Expense and outgoing Transfer decrease it. Reverse those effects for signed card liabilities. Apply Balance Adjustment in its explicit increase or decrease direction.
+- Reuse calculations and filters across Dashboard, Reports, Transaction History, Budgets and exports. Apply [summary rules](requirements/transactions.md#summary-calculations) to the full matching dataset. Count each logical transfer once. Respect financial exclusions, archived history and signed totals. Count direct category and subcategory activity once and deduct refunds on their own dates. Derive refundable and reversible amounts by subtracting linked refunds or reversals from the original amount.
+- Use the same eligible expenses less refunds for net expenses and [budget utilisation](requirements/budgets.md#budget-metrics) within each scope. Subtract net expenses from income for net savings and utilisation from the limit for remaining budget. Calculate current net financial position as assets less liabilities independently of activity filters. Count excess card credit once and exclude available credit from assets.
+- Use `LocalDate` for financial dates, `Instant` for system timestamps and an injectable Java `Clock` for deterministic tests. Apply the user's [IANA financial timezone](requirements/recurring-transactions.md#financial-timezone) without shifting historical transaction dates. The Indian financial year runs from 1 April through 31 March. Attribute [recurring actuals and projections](requirements/recurring-transactions.md#cross-period-recurring-projections) to saved transaction dates and scheduled occurrence dates respectively.
+
+### Credit card billing
+
+Keep signed account balances separate from statement billing. A dedicated Java component handles [billing cycles, payments and confirmed refund allocations](requirements/reconciliation.md#0366-credit-card-payment-allocation-and-billing-edge-cases). Exclude opening liabilities from automatic statement allocation. Balance adjustments affect the signed balance and leave confirmed dues unchanged. Recompute derived allocations after applicable historical changes, preserve user-confirmed statement values and allocation decisions, and flag discrepancies for review.
+
+### Calculation consistency
+
+- Apply [atomic mutations and the per-user workspace write lock](#integrity-and-concurrent-writes). Recalculate affected historical and current balances after changes. Refetch affected Vue data after successful mutations. Avoid redundant balance tables and balance synchronisation jobs.
+- Run each multi-query report or export in a single read-only PostgreSQL `REPEATABLE READ` transaction so every query sees the same snapshot. Verify the [calculation acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria) with synthetic records.
+- Defer persistent calculation caches, redundant financial summary tables, materialised views, background recalculation queues, Redis and separate financial calculation services.
+
 ## Pending decisions
 
 See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-03-technical-design) for shared design questions and links to feature-specific work.
@@ -180,7 +207,7 @@ See the [Decision 03 technical design topics](REQUIREMENTS.md#deferred-decision-
 - Detailed rate-limit implementation and authentication backup and restoration mechanisms.
 - Actual operating costs, supported platform details and exact compatible stable dependency versions.
 - **Decision 11.9 — Pending.** Recurring transaction scheduling and missed-execution recovery mechanisms.
-- **Decision 11.7 — Pending.** Detailed financial calculations, exact monetary precision, maximum amounts and rounding rules.
+- Detailed same-day credit card allocation ordering remains pending implementation planning. Preserve the [open refund allocation questions](requirements/reconciliation.md#deferred-decision-03-product-refinements).
 - Detailed data flows and any storage or synchronisation model within the approved processing boundaries.
 - Local sanitisation and server revalidation mechanisms, supported parser libraries and resource limits.
 - Export and deletion implementation.

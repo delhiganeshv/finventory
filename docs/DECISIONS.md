@@ -20,6 +20,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.4 — Authentication and Authorisation](#decision-114--authentication-and-authorisation) | [Architecture](ARCHITECTURE.md#authentication-and-authorisation) |
 | Approved | [Decision 11.5 — Hosting and Deployment](#decision-115--hosting-and-deployment) | [Architecture](ARCHITECTURE.md#hosting-and-deployment) |
 | Approved | [Decision 11.6 — Data Model and Financial Integrity](#decision-116--data-model-and-financial-integrity) | [Architecture](ARCHITECTURE.md#data-model-and-financial-integrity) |
+| Approved | [Decision 11.7 — Financial Calculation Architecture](#decision-117--financial-calculation-architecture) | [Architecture](ARCHITECTURE.md#financial-calculation-architecture) |
 | Pending | Remaining technology choices, architecture and data flows. | [Architecture](ARCHITECTURE.md) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -262,6 +263,10 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 ## Decision 11.6 — Data Model and Financial Integrity
 
 **Approved by the project owner on 15 December 2026.** Use a normalised PostgreSQL model with a unified transaction table. Enforce ownership and financial integrity through database constraints, service validation and atomic writes serialised within each workspace. See the [logical entities, relationships and deletion rules](ARCHITECTURE.md#data-model-and-financial-integrity). Detailed physical schema definitions remain for Phase 1.
+
+## Decision 11.7 — Financial Calculation Architecture
+
+**Approved by the project owner on 15 December 2026.** Use exact decimal arithmetic and shared financial rules. The Spring Boot API supplies authoritative results using Java business logic and PostgreSQL aggregations. See the [calculation architecture](ARCHITECTURE.md#financial-calculation-architecture) and [synthetic acceptance criteria](requirements/transactions.md#calculation-acceptance-criteria).
 
 ## Approved Git workflow
 
