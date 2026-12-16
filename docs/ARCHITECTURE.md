@@ -89,7 +89,17 @@ The `server/` Maven module uses Eclipse Temurin [25.0.5.1+2](https://github.com/
 
 Compose and Testcontainers use the official [PostgreSQL `18.7-alpine3.25` image](https://hub.docker.com/_/postgres). The Alpine variant has fewer operating-system findings in the local image scan. Compose publishes PostgreSQL on IPv4 loopback using `FINVENTORY_DB_PORT` (default 5432) and persists the PostgreSQL 18 cluster under the `/var/lib/postgresql` volume. The local bootstrap creates restricted login roles. The migration role can create objects in `public`. The runtime role can use the schema and needs explicit object grants. The bootstrap password stays in a separate local secret file.
 
-The default JDBC configuration requires certificate and hostname verification (`sslmode=verify-full`). Only the `dev` profile and disposable PostgreSQL tests use unencrypted local connections. Hibernate validates schemas, SQL initialisation is disabled, and Flyway validates migrations with clean disabled. M01-T02 contains only a test-classpath migration. Spring Security denies every request until a later approved task introduces authentication or a public route. See [local setup and verification](../README.md#run-the-backend-locally).
+The default JDBC configuration requires certificate and hostname verification (`sslmode=verify-full`). The `dev` profile, local packaged Compose service and disposable PostgreSQL tests use unencrypted connections to their synthetic databases. Hibernate validates schemas, SQL initialisation is disabled, and Flyway validates migrations with clean disabled. M01-T02 contains only a test-classpath migration. See [local setup and verification](../README.md#run-the-backend-locally).
+
+### M01-T03 full-stack integration
+
+Vite and Spring Boot run independently for development. The Vite server proxies `/api` and its subpaths to Spring Boot on loopback and keeps the browser on the Vite origin. No CORS allowances are required.
+
+The [multi-stage build](../server/Dockerfile) installs the committed npm lockfile in a Node 24 image and copies the compiled Vue output to Spring Boot's classpath static directory before the Maven Wrapper packages the executable JAR. The Node build, Temurin JDK build and Temurin JRE runtime images use pinned multi-platform digests. The runtime stage copies only the executable JAR from the build stages and runs as UID and GID 10001.
+
+Spring Boot serves the Vue entry point at `/` and `/index.html` and allows GET and HEAD for generated JavaScript and CSS under `/assets/`. The root is the only current Vue route. Additional client routes need an explicit allowlist as their features are implemented. Error dispatches retain their HTTP status and API requests remain deny-by-default. The packaged response applies the browser security headers and Spring Security retains CSRF protection.
+
+The [packaged Compose profile](../README.md#run-the-packaged-application-locally) shares the existing PostgreSQL volume and roles and binds app and database host ports to IPv4 loopback. The app receives the runtime and migration credentials at startup and never receives the bootstrap credential. The image checks Actuator health on its separate container loopback listener, which returns only aggregate status. The management port is disabled in the standalone backend by default.
 
 ## Database and data access
 

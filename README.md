@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The root route shows a technical placeholder headed **Finventory**. It needs no backend, credentials or environment file. Use only synthetic data for development and testing.
+Open the local URL printed by Vite. The root route shows a technical placeholder headed **Finventory** and works by itself. To run the full stack during development, start PostgreSQL and Spring Boot separately as described below. Use relative `/api` URLs from the browser. Vite proxies `/api` and its subpaths to Spring Boot on `127.0.0.1:8080`. If you set `SERVER_PORT` for Spring Boot, set the same value in the Vite process environment. Use only synthetic data for development and testing.
 
 ## Validate the client
 
@@ -56,13 +56,27 @@ mkdir -p secrets
 openssl rand -hex 32 | tr -d '\n' > secrets/postgres-bootstrap-password
 ```
 
-Keep these files readable only by your local account. Compose loads `.env` into the local PostgreSQL container. A fresh database volume requires three distinct, nonempty passwords for PostgreSQL bootstrap, runtime and migration. If invalid credentials interrupted initialisation, correct the password files and recreate the failed disposable volume before retrying. If port 5432 is reserved or in use, add `FINVENTORY_DB_PORT=15432` (or another free port) to `.env` before starting Compose and Spring Boot. Both use this host port on `127.0.0.1`. Use `docker compose config --quiet` to validate the configuration without displaying expanded values. Start PostgreSQL with `docker compose up -d --wait postgres` and check its status with `docker compose ps postgres`.
+Keep these files readable only by your local account. Compose reads the runtime and migration passwords from `.env` and mounts the bootstrap password file only in PostgreSQL. A fresh database volume requires three distinct, nonempty passwords. If invalid credentials interrupted initialisation, correct the password files and recreate the failed disposable volume before retrying. If port 5432 is reserved or in use, add `FINVENTORY_DB_PORT=15432` (or another free port) to `.env` before starting Compose and Spring Boot. Both use this host port on `127.0.0.1`. Use `docker compose config --quiet` to validate the configuration without displaying expanded values. Start PostgreSQL with `docker compose up -d --wait postgres` and check its status with `docker compose ps postgres`.
 
-From `server/`, run `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`. In PowerShell use `./mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=dev'`. The `dev` profile reads `../.env`, binds HTTP to loopback, and disables database TLS only for the loopback synthetic database. The server denies HTTP access by default. Use its startup message to confirm it is running.
+From `server/`, run `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`. In PowerShell use `./mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=dev'`. The `dev` profile reads `../.env`, binds HTTP to loopback, and disables database TLS for the synthetic development database. The standalone backend denies unauthorised API requests with HTTP 403. Open the Vite URL for the client.
 
 Run `./mvnw clean verify` from `server/` (`./mvnw.cmd clean verify` in PowerShell). Maven runs the web security tests and PostgreSQL Testcontainers tests, packages the executable jar under `target/`, and writes the JaCoCo report to `target/site/jacoco/index.html`. The tests use a local Docker engine to create a disposable database on a randomly assigned IPv4 loopback port. Use `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
 
 Stop Spring Boot with Ctrl+C. From the repository root, run `docker compose down` to stop the database and retain its local data. Role credentials are set when the volume is first initialised. Changing `.env` later requires updating the roles in the existing database or intentionally recreating the disposable synthetic database and its volume.
+
+## Run the packaged application locally
+
+Create the same Git-ignored `.env` and bootstrap password file using the steps above. Stop the standalone Spring Boot process first, or set `FINVENTORY_APP_PORT` in `.env` to another free host port. Validate and start the stack from the repository root on Windows or POSIX.
+
+```sh
+docker compose --profile packaged config --quiet
+docker compose --profile packaged up -d --build --wait
+docker compose --profile packaged ps
+```
+
+Open `http://127.0.0.1:8080/` or the configured app port. Spring Boot serves both the Vue SPA and `/api` on that origin. The only current Vue route is `/`. An unauthorised API request returns HTTP 403, and the private container health endpoint is checked through Compose status. The local containers communicate with PostgreSQL over the Compose network using the two restricted login roles.
+
+Run `docker compose --profile packaged down` to stop the stack and retain the PostgreSQL volume.
 
 ## Project documentation
 

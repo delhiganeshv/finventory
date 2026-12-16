@@ -190,6 +190,14 @@ Verify compatible stable dependency versions and security patches, pin supported
 
 Use the [bootstrap quality gates](#bootstrap-quality-gates) for M01-T01 through M01-T03 only until M01-T04 begins. See [Status](STATUS.md) for current progress.
 
+#### M01-T03 verification
+
+- Run the M01-T01 client gates and M01-T02 Maven and PostgreSQL tests. Verify HTTP requests through Vite preserve the Spring response and reach Spring on loopback.
+- Validate Compose with and without the packaged profile. Verify the root SPA and its assets in a browser, deny unauthorised API requests, and check that missing assets retain their error status.
+- Check container health, loopback exposure, non-root execution and restart with the existing PostgreSQL volume. Inspect build inputs, the executable JAR, image metadata and synthetic logs for credential exclusion.
+- Retain unfiltered dependency and image scan reports with applicability and remediation notes. Record the platform actually executed and distinguish ARM64 emulation from registry manifest inspection and native execution.
+- Record the candidate SHA for both independent reviews and the existing remote checks under the [bootstrap quality gates](#bootstrap-quality-gates). M01-T04 will establish and run the deferred CI checks.
+
 ### Development and deployment
 
 - **Local development.** Run Vite and Spring Boot natively with PostgreSQL in Docker.

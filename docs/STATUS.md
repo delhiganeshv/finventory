@@ -2,7 +2,7 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 is complete. M01-T02 is implemented and pending merge, subject to independent reviews and the [bootstrap merge gates](IMPLEMENTATION.md#bootstrap-quality-gates).** [M01-T03 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 and M01-T02 are complete. M01-T03 is in progress under the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates).** [M01-T04 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
@@ -21,7 +21,13 @@ The [backend foundation](ARCHITECTURE.md#m01-t02-backend-toolchain) adds Spring 
 
 Isolated Compose configuration validation passed. PostgreSQL became healthy, restricted login succeeded, and both dev starts passed with HTTP 403 responses from the tested endpoints. The [local setup](../README.md#run-the-backend-locally) allows a loopback PostgreSQL port override for hosts where 5432 is reserved.
 
-The Alpine image scan completed and reported one Critical and 25 High matches in the `gosu` Go standard library and zero Critical or High matches in OS packages. Triage of the `gosu` findings is pending independent review.
+The Alpine image scan reported one Critical and 25 High matches in the `gosu` Go standard library and zero Critical or High matches in OS packages. The private M01-T02 evidence retains all 85 findings and their reachability triage for the tested Linux AMD64 image. The triage inspected linked functions and the bootstrap invocation of `gosu` to assess applicability to synthetic local use. Update the image when the upstream packages are patched and reassess any change of image digest, platform or deployment scope.
+
+**Completed** — [PR #30](https://github.com/delhiganeshv/finventory/pull/30) merged on 16 December 2026 at `a7e2c0906f7f992c51f5575a7d7f219534a06cd5`. Its private evidence records separate code and security review passes on `3540d3289f2d3d9c222979782ed496b1675cbc0a`. GitGuardian passed on the final PR head. Its [PR comment](https://github.com/delhiganeshv/finventory/pull/30#issuecomment-7773166538) records that earlier alerts were cleared from the PR.
+
+## M01-T03 full-stack integration
+
+The [development proxy and packaged Compose profile](ARCHITECTURE.md#m01-t03-full-stack-integration) are implemented. The client lint, type checks, two unit tests and build passed. Maven verification passed with eleven web security cases and one disposable PostgreSQL integration test. The AMD64 Compose smoke verified database-only startup, the packaged SPA and assets, API denial, missing asset status, loopback health, non-root execution, restart and credential exclusion. Private evidence holds the browser checks and full scan reports. See the [candidate verification gates](IMPLEMENTATION.md#m01-t03-verification).
 
 ## AI workflow
 
