@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": ["tests/**/*.ts", "tests/**/*.vue"],
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  }
+}

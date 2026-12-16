@@ -347,6 +347,16 @@ Retain pre-milestone task decomposition, milestone and task identifiers, dedicat
 
 Require [fresh read-only cross-model review](IMPLEMENTATION.md#independent-review) of application candidates alongside the existing quality gates. [Merge this setup before M01-T01](IMPLEMENTATION.md#m01-t01-merge-dependency), then update and independently verify that branch before requesting merge approval.
 
+## Decision 12.4.A3 — Bootstrap Quality Gates
+
+**Approved** — The project owner explicitly approved this temporary amendment to [Decision 12.4](#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) on 16 December 2026. GitHub Actions and the complete repository gates are scheduled for M01-T04. Only M01-T01, M01-T02 and M01-T03 may merge before then with CI checks deferred, and only if those checks have yet to be established.
+
+Apply the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates). All applicable local automated tests, linting, type checks, builds and security checks remain mandatory. Require independent code and security reviews under [Decision 12.4.A2](#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management), passing results for every existing and available remote check, human review and explicit project owner approval for each merge.
+
+Never bypass or modify branch protection, waive a failed check or leave a security finding unresolved. The separate [M01-T01 development dependency risk acceptance](#m01-t01-development-dependency-risk) retains its exact scope and conditions. Architecture, privacy, security, financial integrity and deployment policies remain unchanged.
+
+The exception expires automatically when M01-T04 begins. M01-T04 must establish the approved CI infrastructure and validate the cumulative implementation of M01-T01 through M01-T03. M01 can close only after all [mandatory milestone gates](IMPLEMENTATION.md#milestone-completion) pass.
+
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
@@ -358,6 +368,29 @@ Require [fresh read-only cross-model review](IMPLEMENTATION.md#independent-revie
 Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development without another approval cycle. No implementation may begin before the merge. The first activity afterwards is M01 — Repository initialisation, development environment and CI.
 
 The approval preserves [deferred requirements and their checkpoints](IMPLEMENTATION.md#open-requirements-and-approvals), separate approval for PR merges and production deployment, and all [release prerequisites](ROADMAP.md#development-and-release-verification).
+
+## M01-T01 development dependency risk
+
+**Approved** — On 15 December 2026 the project owner explicitly accepted the residual risk of the five moderate npm findings below for M01-T01, based on the independent security review’s **Low** exposure assessment. This acceptance covers only these findings in the [client lockfile](../client/package-lock.json). All other security requirements and the separate merge and deployment approvals remain in force.
+
+The five package findings trace to four distinct advisories. npm also reports packages that depend on the affected libraries.
+
+| Locked package | Advisory or dependency path |
+| --- | --- |
+| `@vue/test-utils` 2.6.0 | Test dependency that brings in `js-beautify` |
+| `js-beautify` 2.0.3 | Depends on `editorconfig` and `glob` |
+| `editorconfig` 3.0.2 | Depends on the affected `minimatch` |
+| `glob` 13.0.7 | [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) (CVE-2026-137196) covers excessive expansion of ignore patterns. [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) (CVE-2026-144291) covers incorrect handling of absolute ignore patterns. Also depends on the affected `minimatch`. |
+| `minimatch` 10.2.6 under both `editorconfig` and `glob` | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (CVE-2026-118764) covers excessive resource use during pattern processing. [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (CVE-2026-140006) covers incorrect matching after escaping. |
+
+**Exposure and remediation.** The tests use fixed, controlled synthetic inputs. The review found no path from browser input to the affected operations. The packages were absent from the production dependency tree and compiled client JavaScript. In isolated lockfile copies, a compatible `npm audit fix` left all five findings and npm’s suggested Vue Test Utils 2.4.11 downgrade left four.
+
+**Conditions**
+
+- Retain the existing compatible versions. Do not force upgrades, downgrade packages, override dependencies or suppress findings.
+- Restrict the affected packages to development and testing, exclude them from production deployment and continue using controlled synthetic test inputs.
+- Reassess when compatible security fixes become available, during [M01-T04 dependency scanning setup](IMPLEMENTATION.md#github-actions) and [before production release](IMPLEMENTATION.md#operational-readiness). Verify any fix with a clean installation, the dependency tree, both audits, tests and the production build.
+- Reopen the assessment if dependency usage, input exposure or deployment boundaries change.
 
 ## Approved Git workflow
 

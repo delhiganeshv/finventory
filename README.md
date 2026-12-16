@@ -2,7 +2,36 @@
 
 Finventory is a privacy-first product for the Indian market. The long-term vision is a **Personal Finance Manager**, with an **Expense Tracker** as the Phase 0 scope.
 
-[Implementation planning](docs/IMPLEMENTATION.md) is complete. Phase 0 remains documentation-only until the consolidated Decision 12 pull request merges into `main`. That merge closes Phase 0 and immediately authorises Phase 1 development, starting with [M01 — Repository initialisation, development environment and CI](docs/IMPLEMENTATION.md#m01-application-initialisation).
+Phase 0 is complete. Phase 1 starts with [M01 — Repository initialisation, development environment and CI](docs/IMPLEMENTATION.md#m01-application-initialisation).
+
+## Run the client
+
+Use Node.js **24.24.0 LTS** with its bundled **npm 11.21.3**. The client pins these versions in [package.json](client/package.json). With a compatible version manager, use [client/.nvmrc](client/.nvmrc) to select Node.
+
+```sh
+cd client
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The root route shows a technical placeholder headed **Finventory**. It needs no backend, credentials or environment file. Use only synthetic data for development and testing.
+
+## Validate the client
+
+Run these commands from `client/`. Stop the development or preview server with Ctrl+C.
+
+```sh
+npm run lint
+npm run type-check
+npm run test:unit
+npm run build
+npm audit
+npm run preview
+```
+
+The type check covers source, Vue templates, unit tests and tooling. Tests run once. The build repeats type checking before generating `client/dist/`. Preview serves that build locally. See [current verification and warnings](docs/STATUS.md#m01-t01-client-initialisation) for known audit and tooling findings.
+
+## Project documentation
 
 | Document | Purpose |
 | --- | --- |
