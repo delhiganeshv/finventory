@@ -1,16 +1,20 @@
 \set ON_ERROR_STOP on
+\set bootstrap_password ''
 \set runtime_password ''
 \set migration_password ''
+\getenv bootstrap_password POSTGRES_PASSWORD
 \getenv runtime_password FINVENTORY_DB_RUNTIME_PASSWORD
 \getenv migration_password FINVENTORY_DB_MIGRATION_PASSWORD
 
-SELECT (:'runtime_password' <> '' AND :'migration_password' <> ''
-        AND :'runtime_password' <> :'migration_password') AS valid_role_passwords
+SELECT (:'bootstrap_password' <> '' AND :'runtime_password' <> '' AND :'migration_password' <> ''
+        AND :'bootstrap_password' <> :'runtime_password'
+        AND :'bootstrap_password' <> :'migration_password'
+        AND :'runtime_password' <> :'migration_password') AS valid_database_passwords
 \gset
-\if :valid_role_passwords
+\if :valid_database_passwords
 \else
 DO $$ BEGIN
-    RAISE EXCEPTION 'Set distinct, nonempty passwords for the runtime and migration roles.';
+    RAISE EXCEPTION 'Set distinct, nonempty passwords for PostgreSQL bootstrap, runtime and migration.';
 END; $$;
 \endif
 

@@ -14,6 +14,10 @@ services:
     command:
       - postgres
       - -c
+      - log_min_messages=log
+      - -c
+      - log_error_verbosity=terse
+      - -c
       - log_statement=none
       - -c
       - log_min_error_statement=panic

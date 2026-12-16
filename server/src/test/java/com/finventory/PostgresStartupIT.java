@@ -8,7 +8,10 @@ import com.github.dockerjava.api.model.ExposedPort;
 import com.github.dockerjava.api.model.Ports;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.support.TestPropertySourceUtils;
 import org.testcontainers.junit.jupiter.Container;
@@ -20,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Testcontainers
+@ExtendWith(OutputCaptureExtension.class)
 class PostgresStartupIT {
 
     private static final String RUNTIME_PASSWORD = UUID.randomUUID().toString();
@@ -33,6 +37,13 @@ class PostgresStartupIT {
             .withUsername("postgres")
             .withPassword(UUID.randomUUID().toString())
             .withUrlParam("sslmode", "disable")
+            .withCommand("postgres", "-c", "fsync=off",
+                    "-c", "log_min_messages=log",
+                    "-c", "log_error_verbosity=terse",
+                    "-c", "log_statement=none",
+                    "-c", "log_min_error_statement=panic",
+                    "-c", "log_parameter_max_length=0",
+                    "-c", "log_parameter_max_length_on_error=0")
             .withCreateContainerCmdModifier(command -> command.getHostConfig()
                     .withPortBindings(new Ports(POSTGRES_PORT, Ports.Binding.bindIp(LOOPBACK))))
             .withEnv("POSTGRES_INITDB_ARGS", "--auth-host=scram-sha-256")
@@ -42,7 +53,7 @@ class PostgresStartupIT {
                     "/docker-entrypoint-initdb.d/10-init-roles.sql");
 
     @Test
-    void migratesValidatesAndRestartsWithRestrictedDatabaseRoles() throws SQLException {
+    void migratesValidatesAndRestartsWithRestrictedDatabaseRoles(CapturedOutput output) throws SQLException {
         var bindings = POSTGRES.getCurrentContainerInfo().getNetworkSettings().getPorts().getBindings();
         var mappedPort = POSTGRES.getMappedPort(POSTGRES_PORT.getPort());
         assertThat(bindings).containsOnlyKeys(POSTGRES_PORT);
@@ -51,9 +62,17 @@ class PostgresStartupIT {
             assertThat(binding.getHostPortSpec()).isEqualTo(mappedPort.toString());
         });
 
+        var boundMarker = "synthetic-invalid-integer-value";
+        var queryMarker = "synthetic_invalid_cast_probe";
         try (var application = startApplication()) {
             assertMigrationAndConnectivity(application);
             var dataSource = application.getBean(DataSource.class);
+            try (var connection = dataSource.getConnection();
+                 var statement = connection.prepareStatement("SELECT CAST(? AS integer) AS " + queryMarker)) {
+                statement.setString(1, boundMarker);
+                var error = assertThrows(SQLException.class, statement::executeQuery);
+                assertThat(error.getSQLState()).isEqualTo("22P02");
+            }
             assertPermissionDenied(dataSource, "CREATE TABLE runtime_owned (id integer)");
             assertPermissionDenied(dataSource, "CREATE TEMP TABLE runtime_temporary (id integer)");
             assertPermissionDenied(dataSource, "DROP TABLE synthetic_probe");
@@ -71,6 +90,11 @@ class PostgresStartupIT {
         try (var application = startApplication()) {
             assertMigrationAndConnectivity(application);
         }
+
+        assertThat(POSTGRES.getLogs())
+                .contains("database system is ready to accept connections")
+                .doesNotContain(boundMarker, queryMarker);
+        assertThat(output.getAll()).doesNotContain(boundMarker, queryMarker);
     }
 
     private static ConfigurableApplicationContext startApplication() {
