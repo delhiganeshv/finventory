@@ -1,6 +1,7 @@
 # Local credentials and key material
 .env
 .env.*
+!/.env.example
 .envrc
 .netrc
 .npmrc
@@ -44,3 +45,6 @@ client/coverage/
 *.tsbuildinfo
 .eslintcache
 *.timestamp-*-*.mjs
+
+# Maven build output
+/server/target/

@@ -83,6 +83,14 @@ Keep request and response DTOs separate from persistence entities. Start with ma
 
 Microservices, Spring WebFlux, Spring Modulith, Kafka and other message brokers, Redis, Kubernetes and Supabase Edge Functions as the application backend require a demonstrated need and explicit approval before adoption.
 
+### M01-T02 backend toolchain
+
+The `server/` Maven module uses Eclipse Temurin [25.0.5.1+2](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2), Java release 25, [Maven 3.10.3](https://maven.apache.org/docs/3.10.3/release-notes.html), [Maven Wrapper 3.3.4](https://maven.apache.org/wrapper/), and Spring Boot 4.1.3, the patch for [CVE-2026-59413](https://spring.io/security/cve-2026-59413/). Spring Boot manages Spring MVC, Security, Validation, JPA, Hibernate, Flyway Community and PostgreSQL support, HikariCP, the PostgreSQL driver, and the test dependencies. [JaCoCo 0.8.16](https://www.jacoco.org/jacoco/trunk/doc/changes.html) generates reports without a coverage threshold.
+
+Compose and Testcontainers use the official [PostgreSQL `18.7-alpine3.25` image](https://hub.docker.com/_/postgres). The Alpine variant has fewer operating-system findings in the local image scan. Compose publishes PostgreSQL on IPv4 loopback using `FINVENTORY_DB_PORT` (default 5432) and persists the PostgreSQL 18 cluster under the `/var/lib/postgresql` volume. The local bootstrap creates restricted login roles. The migration role can create objects in `public`. The runtime role can use the schema and needs explicit object grants. The bootstrap password stays in a separate local secret file.
+
+The default JDBC configuration requires certificate and hostname verification (`sslmode=verify-full`). Only the `dev` profile and disposable PostgreSQL tests use unencrypted local connections. Hibernate validates schemas, SQL initialisation is disabled, and Flyway validates migrations with clean disabled. M01-T02 contains only a test-classpath migration. Spring Security denies every request until a later approved task introduces authentication or a public route. See [local setup and verification](../README.md#run-the-backend-locally).
+
 ## Database and data access
 
 [Decision 11.3](DECISIONS.md#decision-113--database-and-data-access) is **Approved**. Start with Neon Free for one logical PostgreSQL application database under the [initial operating model](PRODUCT.md#initial-operating-model). Use standard PostgreSQL and the PostgreSQL JDBC driver to preserve provider independence.

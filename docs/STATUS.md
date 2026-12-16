@@ -2,7 +2,7 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 is implemented and remains unmerged in [PR #29](https://github.com/delhiganeshv/finventory/pull/29).** [M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 is complete. M01-T02 is implemented and pending merge, subject to independent reviews and the [bootstrap merge gates](IMPLEMENTATION.md#bootstrap-quality-gates).** [M01-T03 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
@@ -13,13 +13,22 @@ The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a 
 - `npm audit --omit=dev` reported zero findings. The full audit still reports five moderate findings in the Vue Test Utils development chain. **Approved** — The owner accepted the [M01-T01 development dependency risk](DECISIONS.md#m01-t01-development-dependency-risk) on 15 December 2026 under the recorded conditions. Independent security review rated exposure Low. The locked versions remain unchanged.
 - npm flagged deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass warned about deprecated imports, legacy `if()`, global built-ins and colour functions in Bootstrap 5.3. No warning filters or dependency overrides were added.
 - **Approved** — The owner approved [Decision 12.4.A3](DECISIONS.md#decision-124a3--bootstrap-quality-gates) on 16 December 2026. Only CI checks yet to be established are temporarily deferred for M01-T01 through M01-T03. The [exception](IMPLEMENTATION.md#bootstrap-quality-gates) expires when M01-T04 starts. M01-T04 must validate all three tasks together before M01 can close.
-- **Pending** merge. Independent code and security reviews passed for `06f0a7b`. See [PR #29](https://github.com/delhiganeshv/finventory/pull/29) for both reviews and available remote checks on the latest candidate. Human review and explicit owner merge approval remain required.
+- **Completed** — [PR #29](https://github.com/delhiganeshv/finventory/pull/29) merged on 16 December 2026. The final reviewed candidate was `44a6d4739f3355cbd8eb504b9fa113873d120326`. The merge commit was `72cfc2d6bbdfc193baaf70482280bcfa3cdd2ec5`.
+
+## M01-T02 backend initialisation
+
+The [backend foundation](ARCHITECTURE.md#m01-t02-backend-toolchain) adds Spring Boot, local PostgreSQL and isolated database tests. The final Windows `mvnw.cmd clean verify` run after the JDBC URL correction exited 0. All four tests passed, including three MVC security cases and one PostgreSQL integration case covering fresh startup, restart, Flyway validation and role permissions. The build produced an executable JAR and a JaCoCo report.
+
+Isolated Compose configuration validation passed. PostgreSQL became healthy, restricted login succeeded, and both dev starts passed with HTTP 403 responses from the tested endpoints. The [local setup](../README.md#run-the-backend-locally) allows a loopback PostgreSQL port override for hosts where 5432 is reserved.
+
+The Alpine image scan completed and reported one Critical and 25 High matches in the `gosu` Go standard library and zero Critical or High matches in OS packages. Triage of the `gosu` findings is pending independent review.
 
 ## AI workflow
 
 - **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management) merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) on 15 December 2026. This satisfies the workflow prerequisite for [M01-T01 verification](IMPLEMENTATION.md#m01-t01-merge-dependency).
 - Codex CLI 0.177.4 rediscovered all six roles and twelve enabled skills with complete descriptions on the integrated branch. The [delegation limits](IMPLEMENTATION.md#delegation-and-skills) remain the primary agent’s responsibility.
 - PR #28 records the synthetic role checks and isolated local security review of the workflow. That review covers the workflow only. Cloud review access remains unverified after HTTP 403.
+- **Approved** — The owner approved [Decision 12.4.A5](DECISIONS.md#decision-124a5--ai-model-defaults-and-escalation) on 16 December 2026, superseding A4. M01-T02 includes contributions from the GPT-6.2 Sol High and Medium sessions. The A5 role patch is applied and all six role files specify Medium reasoning. Native discovery passed for all six roles and twelve skills. Evaluate actual cost, quality and findings over the next three tasks.
 
 ## Project status
 

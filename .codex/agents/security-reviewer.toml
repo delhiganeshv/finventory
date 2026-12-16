@@ -1,4 +1,4 @@
-model = "gpt-6.3-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Follow AGENTS.md. Do not delegate, commit, merge or deploy.
