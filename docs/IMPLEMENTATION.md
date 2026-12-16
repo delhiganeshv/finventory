@@ -14,7 +14,7 @@ Explicit human approval remains mandatory for unresolved or deferred product beh
 
 Follow dependencies and measure progress by completed milestones without fixed calendar deadlines. Split each milestone into small, focused tasks and pull requests. Deliver each increment end to end across the database, backend, frontend and automated tests as applicable. Introduce version-controlled [Flyway migrations](ARCHITECTURE.md#database-and-data-access) alongside the features that need them.
 
-- From M01, run [automated tests and CI checks](ARCHITECTURE.md#testing-and-development-workflows) continuously and collect [competition evidence](../AGENTS.md#competition-evidence) outside the public repository. Use exclusively synthetic financial data throughout development, testing and evidence collection.
+- From M01, run [automated tests and available CI checks](ARCHITECTURE.md#testing-and-development-workflows) continuously and collect [competition evidence](../AGENTS.md#competition-evidence) outside the public repository. Use exclusively synthetic financial data throughout development, testing and evidence collection.
 - Apply [security controls](ARCHITECTURE.md#security-and-privacy-enforcement) and [privacy policies](PRIVACY.md) from the first increment. Enforce ownership, workspace isolation and [deletion rules](requirements/data-management.md#individual-record-deletion) as each feature is introduced, including the [durable deletion workflow](ARCHITECTURE.md#durable-deletion-workflow) where applicable.
 - Validate [infrastructure feasibility](OPERATIONS.md#free-tier-planning-reference) early in Phase 1. Check capacity, costs and recovery assumptions. Provision services when a dependency requires them, even before M11. Obtain explicit human approval for paid services or scaling.
 
@@ -184,11 +184,11 @@ Verify compatible stable dependency versions and security patches, pin supported
 | M01-T01 | Initialise repository and Vue TypeScript client |
 | M01-T02 | Initialise Spring Boot and local PostgreSQL |
 | M01-T03 | Integrate local full-stack development and container builds |
-| M01-T04 | Establish GitHub Actions and repository quality gates |
+| M01-T04 | Establish GitHub Actions and repository quality gates and validate M01-T01 through M01-T03 together |
 | M01-T05 | Verify OCI and Neon infrastructure feasibility |
 | M01-T06 | Verify M01 integration and close milestone |
 
-See [Status](STATUS.md) for current progress.
+Use the [bootstrap quality gates](#bootstrap-quality-gates) for M01-T01 through M01-T03 only until M01-T04 begins. See [Status](STATUS.md) for current progress.
 
 ### Development and deployment
 
@@ -343,7 +343,7 @@ Milestone placement grants no approval for unresolved behaviour. Obtain human ap
 | Gate | Required verification |
 |---|---|
 | Task completion | Implementation, applicable tests, linting, frontend type checking, build and self-review |
-| PR merge | [Candidate review](#independent-review), mandatory CI checks, security scans, human review and approval |
+| PR merge | [Candidate review](#independent-review), mandatory CI checks subject to the [bootstrap exception](#bootstrap-quality-gates), security scans, human review and approval |
 | Milestone completion | Integrated functionality, acceptance criteria, responsive verification, documentation and representative evidence |
 
 Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) continuously. Prioritise financial integrity, security, privacy and critical journeys. Add regression tests for confirmed defects where practical. Mock external services in routine tests. Use only synthetic data, excluding all production-derived records, even anonymised ones.
@@ -352,9 +352,19 @@ Follow the [risk-based testing strategy](ARCHITECTURE.md#risk-based-testing) con
 - Use Vitest and Vue Test Utils for frontend tests, Playwright for critical journeys, and axe-core plus manual checks for [accessibility](ARCHITECTURE.md#browser-and-accessibility-verification). Exercise backup and restoration with synthetic data.
 - Use JaCoCo and Vitest V8 reports to identify gaps. Coverage percentages are informational and carry no arbitrary thresholds.
 
-Before merging into `main`, require human review, explicit project owner approval and passing [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). These cover documentation and links, backend compilation, unit and integration tests, migration validation, ESLint with typescript-eslint, TypeScript and Vue template checks with `vue-tsc --noEmit`, Vitest and the frontend production build, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL for Java and JavaScript/TypeScript, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
+Before merging into `main`, require human review and explicit project owner approval. All [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks) must pass unless explicitly deferred under the [bootstrap quality gates](#bootstrap-quality-gates). These checks cover documentation and links, backend compilation, unit and integration tests, migration validation, ESLint with typescript-eslint, TypeScript and Vue template checks with `vue-tsc --noEmit`, Vitest and the frontend production build, critical Playwright journeys and applicable browser and accessibility checks. Retain the [repository safeguards](ARCHITECTURE.md#infrastructure-and-repository-safeguards), including CodeQL for Java and JavaScript/TypeScript, Dependabot, Dependency Review, Secret Scanning, Push Protection and Trivy image scans.
 
 [Phase 2 release-readiness validation and Phase 3 production deployment](ROADMAP.md#development-and-release-verification) remain separate. Production deployment requires project owner approval. Unresolved critical or high-severity security findings block real-user releases.
+
+### Bootstrap quality gates
+
+**Approved** — Under [Decision 12.4.A3](DECISIONS.md#decision-124a3--bootstrap-quality-gates), only M01-T01, M01-T02 and M01-T03 may merge without CI checks that have yet to be established. Apply these rules before M01-T04 begins.
+
+1. Run all applicable local automated tests, linting, type checks, builds and security checks. Require separate [independent code and security reviews](#independent-review) of the final SHA under Decision 12.4.A2.
+2. Verify the remote SHA and require every existing and available remote check to pass. Report passed, failed, pending and temporarily deferred checks separately in the PR. A failed, pending or skipped existing check cannot use this exception.
+3. Preserve branch protection. Never waive failed checks or unresolved security findings. Keep the [M01-T01 dependency acceptance](DECISIONS.md#m01-t01-development-dependency-risk) separate and report the full audit result. Require human review and explicit project owner approval for each PR merge.
+
+The exception expires automatically when M01-T04 starts, including for any unmerged PR. In M01-T04, establish the [approved CI checks](ARCHITECTURE.md#mandatory-ci-checks) and run them against the combined M01-T01 through M01-T03 implementation. Record the results and resolve failures. All [milestone gates](#milestone-completion) must pass before M01 closes. Release and deployment gates remain unchanged.
 
 ## Codex workflow
 
@@ -413,7 +423,7 @@ After mandatory context, task criteria and relevant requirements and architectur
 2. For application changes start a separate fresh read-only review with a verified model different from **every** implementation model. Reasoning changes do not count. Supply task, approved criteria, architecture, base and candidate SHAs, complete diff and test evidence. Permit related source and test inspection. Exclude implementation conversations, reasoning and prior session memory. Require an independent assessment. Add a separate security review for sensitive or high-risk changes.
 3. Report material findings with severity, path and lines, defect, cause, impact, correction and applicable policy. Critical and High block merge until fixed. Resolve Medium or record explicit owner acceptance. Fix or document Low. Informational suggestions are optional. No quotas.
 4. Implementation owners fix confirmed defects, add regression coverage where applicable, rerun checks and commit. Reviewers never edit. Update documentation and capture evidence. Every subsequent commit requires fresh verification of the new SHA, scoped to changes and interactions while retaining coverage of the complete candidate. Record task, model IDs, base and head, checks, findings, resolutions, blockers and verdict outside the commit to avoid changing it again.
-5. Submit the PR with outstanding gates visible. Block merge on incomplete required reviews. Check the final remote SHA, mandatory CI and explicit owner approval separately.
+5. Submit the PR with outstanding gates visible. Block merge on incomplete required reviews. Check the final remote SHA, [applicable merge gates](#quality-gates) and explicit owner approval separately.
 
 #### Runtime checks
 
@@ -434,7 +444,7 @@ Keep the separate implementation session undisturbed. M01-T01 cannot merge until
 1. Fetch latest main, update the M01-T01 branch from it and resolve conflicts preserving approved documentation and implementation.
 2. Start fresh, reload roles and relevant skills, identify all actual implementation models and verify a different reviewer.
 3. Review the entire task against approved scope. Resolve findings, rerun applicable gates and independently verify the final commit.
-4. Require passing CI and explicit project owner merge approval.
+4. Apply the [PR merge gates](#quality-gates), including the [temporary bootstrap exception](#bootstrap-quality-gates) while active. Require explicit project owner merge approval.
 
 ### Context and task prompts
 

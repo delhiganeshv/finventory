@@ -2,17 +2,18 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 is implemented locally and remains unmerged.** [M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 is implemented and remains unmerged in [PR #29](https://github.com/delhiganeshv/finventory/pull/29).** [M01-T02 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
-The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a technical placeholder at `/`. Product screens and design tokens remain outside this task. The following checks ran locally on 15 December 2026 after integrating [PR #28](https://github.com/delhiganeshv/finventory/pull/28).
+The [Vue TypeScript client](ARCHITECTURE.md#m01-t01-client-toolchain) renders a technical placeholder at `/`. Product screens and design tokens remain outside this task. Local checks were repeated on 16 December 2026.
 
 - The clean lockfile install with strict peer checks, ESLint, strict application, Vue template, unit test and tooling type checks, both Vitest tests and the production build passed.
 - Chrome displayed the placeholder with Bootstrap spacing on the development server and production preview at 390 × 844, 768 × 1024 and 1440 × 900. No external requests, browser errors, axe violations or horizontal overflow at 200% root font size were observed.
 - `npm audit --omit=dev` reported zero findings. The full audit still reports five moderate findings in the Vue Test Utils development chain. **Approved** — The owner accepted the [M01-T01 development dependency risk](DECISIONS.md#m01-t01-development-dependency-risk) on 15 December 2026 under the recorded conditions. Independent security review rated exposure Low. The locked versions remain unchanged.
 - npm flagged deprecated glob 13.0.7 and the unlisted install script for @parcel/watcher 2.6.0. Dart Sass warned about deprecated imports, legacy `if()`, global built-ins and colour functions in Bootstrap 5.3. No warning filters or dependency overrides were added.
-- **Pending** merge. See [PR #29](https://github.com/delhiganeshv/finventory/pull/29) for the [independent verdict](IMPLEMENTATION.md#independent-review) on the final commit and security checks. GitHub Actions setup belongs to M01-T04. Mandatory CI and explicit owner approval for merge remain outstanding.
+- **Approved** — The owner approved [Decision 12.4.A3](DECISIONS.md#decision-124a3--bootstrap-quality-gates) on 16 December 2026. Only CI checks yet to be established are temporarily deferred for M01-T01 through M01-T03. The [exception](IMPLEMENTATION.md#bootstrap-quality-gates) expires when M01-T04 starts. M01-T04 must validate all three tasks together before M01 can close.
+- **Pending** merge. Independent code and security reviews passed for `06f0a7b`. See [PR #29](https://github.com/delhiganeshv/finventory/pull/29) for both reviews and available remote checks on the latest candidate. Human review and explicit owner merge approval remain required.
 
 ## AI workflow
 
