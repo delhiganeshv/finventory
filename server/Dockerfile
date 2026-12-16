@@ -20,6 +20,6 @@ COPY --from=server /build/server/target/finventory-server-*.jar /app/finventory.
 USER 10001:10001
 ENV FINVENTORY_MANAGEMENT_PORT=8081
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=5 \
+HEALTHCHECK --interval=10s --timeout=3s --start-period=120s --retries=5 \
     CMD ["bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8081; printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3; read -r protocol status reason <&3; test \"$status\" = 200"]
 ENTRYPOINT ["java", "-jar", "/app/finventory.jar"]
