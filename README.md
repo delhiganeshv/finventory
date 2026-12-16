@@ -4,21 +4,116 @@ Finventory is a privacy-first product for the Indian market. The long-term visio
 
 Phase 0 is complete. Phase 1 starts with [M01 — Repository initialisation, development environment and CI](docs/IMPLEMENTATION.md#m01-application-initialisation).
 
+## Set up locally
+
+Use only synthetic data for development and testing. Choose the [packaged app](#run-the-packaged-application-locally) to run everything in Docker, or the [development stack](#run-the-backend-locally) to run Spring Boot and Vite in separate terminals.
+
+1. Install Git and Docker with Docker Compose. Start Docker and check that the engine and Compose are available.
+
+   ```sh
+   git --version
+   docker info --format '{{.ServerVersion}}'
+   docker compose version
+   ```
+
+2. Clone the repository and change to its root. If it is already checked out, open a terminal in that checkout.
+
+   ```sh
+   git clone https://github.com/delhiganeshv/finventory.git
+   cd finventory
+   ```
+
+3. Create local database credentials once, before starting PostgreSQL. Run the block for your shell from the repository root. It creates `.env` using the keys in [.env.example](.env.example) and a separate bootstrap password file. Keep both Git-ignored files readable only by your local account. Reuse them for subsequent runs so they still match the database volume.
+
+   **Windows PowerShell**
+
+   ```powershell
+   New-Item -ItemType Directory -Force secrets | Out-Null
+   @(
+       "FINVENTORY_DB_RUNTIME_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+       "FINVENTORY_DB_MIGRATION_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+   ) | Set-Content -Encoding ascii .env
+   [guid]::NewGuid().ToString('N') | Set-Content -Encoding ascii -NoNewline secrets/postgres-bootstrap-password
+   ```
+
+   **macOS or Linux with OpenSSL**
+
+   ```sh
+   umask 077
+   mkdir -p secrets
+   {
+       printf 'FINVENTORY_DB_RUNTIME_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+       printf 'FINVENTORY_DB_MIGRATION_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+   } > .env
+   openssl rand -hex 32 | tr -d '\r\n' > secrets/postgres-bootstrap-password
+   ```
+
+4. If local port 5432 is already in use, add `FINVENTORY_DB_PORT=15432` or another free port to `.env`. Compose and the Spring Boot development profile both use that host port.
+
+A new database volume requires three distinct, nonempty passwords. If invalid credentials interrupted initialisation, correct the files and recreate the failed disposable volume before retrying. Changing the passwords later requires updating the existing database roles or intentionally recreating the disposable volume.
+
+## Run the packaged application locally
+
+1. Complete [local setup](#set-up-locally). Docker builds the client and server using their pinned toolchains. If port 8080 is in use, set `FINVENTORY_APP_PORT=18080` or another free port in `.env`.
+2. From the repository root, validate, build and start the stack.
+
+   ```sh
+   docker compose --profile packaged config --quiet
+   docker compose --profile packaged up -d --build --wait
+   docker compose --profile packaged ps
+   ```
+
+3. When both services are healthy, open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) or use your configured app port. The browser should show the **Finventory** placeholder. Spring Boot serves the SPA and API on that origin. An unauthorised API request returns HTTP 403.
+4. Run `docker compose --profile packaged down` from the repository root to stop the stack and keep the PostgreSQL volume.
+
+## Run the backend locally
+
+1. Complete [local setup](#set-up-locally). Install Eclipse Temurin **25.0.5.1+2** and point `JAVA_HOME` at the JDK. On macOS or Linux, install `unzip` for the Maven Wrapper. For the frontend, install the pinned [Node and npm versions](#run-the-client).
+2. From the repository root, start PostgreSQL and confirm it is healthy.
+
+   ```sh
+   docker compose config --quiet
+   docker compose up -d --wait postgres
+   docker compose ps postgres
+   ```
+
+3. Open a new terminal at the repository root. Start Spring Boot with the `dev` profile and leave this terminal running.
+
+   **Windows PowerShell**
+
+   ```powershell
+   cd server
+   ./mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=dev'
+   ```
+
+   **macOS or Linux**
+
+   ```sh
+   cd server
+   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+   ```
+
+   Spring Boot reads the repository root’s `.env` and listens on `127.0.0.1:8080` by default. Its development profile uses the local synthetic database with TLS disabled.
+
+4. In another terminal at the repository root, [run the client](#run-the-client) and open the URL printed by Vite. Vite proxies relative `/api` requests to Spring Boot. If you set `SERVER_PORT` for Spring Boot, set the same environment variable in the Vite terminal before starting it.
+5. Stop Vite and Spring Boot with Ctrl+C in their terminals. Run `docker compose down` from the repository root to stop PostgreSQL and keep its volume.
+
 ## Run the client
 
-Use Node.js **24.24.0 LTS** with its bundled **npm 11.21.3**. The client pins these versions in [package.json](client/package.json). With a compatible version manager, use [client/.nvmrc](client/.nvmrc) to select Node.
+1. Use Node.js **24.24.0 LTS** with **npm 11.21.3**. With a compatible version manager, select Node using [client/.nvmrc](client/.nvmrc).
+2. From a terminal at the repository root, install the locked dependencies and start Vite.
 
-```sh
-cd client
-npm ci
-npm run dev
-```
+   ```sh
+   cd client
+   npm ci
+   npm run dev
+   ```
 
-Open the local URL printed by Vite. The root route shows a technical placeholder headed **Finventory** and works by itself. To run the full stack during development, start PostgreSQL and Spring Boot separately as described below. Use relative `/api` URLs from the browser. Vite proxies `/api` and its subpaths to Spring Boot on `127.0.0.1:8080`. If you set `SERVER_PORT` for Spring Boot, set the same value in the Vite process environment. Use only synthetic data for development and testing.
+3. Open the local URL printed by Vite, typically [http://localhost:5173/](http://localhost:5173/). The **Finventory** placeholder also runs with Vite alone. Stop Vite with Ctrl+C.
 
 ## Validate the client
 
-Run these commands from `client/`. Stop the development or preview server with Ctrl+C.
+Run these commands from `client/`. Stop the preview server with Ctrl+C.
 
 ```sh
 npm run lint
@@ -29,54 +124,11 @@ npm audit
 npm run preview
 ```
 
-The type check covers source, Vue templates, unit tests and tooling. Tests run once. The build repeats type checking before generating `client/dist/`. Preview serves that build locally. See [current verification and warnings](docs/STATUS.md#m01-t01-client-initialisation) for known audit and tooling findings.
+The type check covers source, Vue templates, unit tests and tooling. The build repeats type checking and writes `client/dist/`, which the preview server serves. See [current verification and warnings](docs/STATUS.md#m01-t01-client-initialisation).
 
-## Run the backend locally
+## Validate the backend
 
-Use Eclipse Temurin **25.0.5.1+2** with `JAVA_HOME` pointing to the JDK, a running Docker engine with Docker Compose, and free loopback ports for PostgreSQL (5432 by default) and Spring Boot (8080). On POSIX systems, install `unzip` before the Maven Wrapper downloads the pinned distribution. The [backend toolchain](docs/ARCHITECTURE.md#m01-t02-backend-toolchain) pins Maven and PostgreSQL. Use this environment exclusively for synthetic development data.
-
-From the repository root, create `.env` using the keys in [.env.example](.env.example) and generate a separate PostgreSQL bootstrap password file. Do this once before creating the database volume. These commands write the credentials quietly to Git-ignored files.
-
-```powershell
-New-Item -ItemType Directory -Force secrets | Out-Null
-@(
-    "FINVENTORY_DB_RUNTIME_PASSWORD=$([guid]::NewGuid().ToString('N'))"
-    "FINVENTORY_DB_MIGRATION_PASSWORD=$([guid]::NewGuid().ToString('N'))"
-) | Set-Content -Encoding ascii .env
-[guid]::NewGuid().ToString('N') | Set-Content -Encoding ascii -NoNewline secrets/postgres-bootstrap-password
-```
-
-```sh
-umask 077
-mkdir -p secrets
-{
-    printf 'FINVENTORY_DB_RUNTIME_PASSWORD=%s\n' "$(openssl rand -hex 32)"
-    printf 'FINVENTORY_DB_MIGRATION_PASSWORD=%s\n' "$(openssl rand -hex 32)"
-} > .env
-openssl rand -hex 32 | tr -d '\n' > secrets/postgres-bootstrap-password
-```
-
-Keep these files readable only by your local account. Compose reads the runtime and migration passwords from `.env` and mounts the bootstrap password file only in PostgreSQL. A fresh database volume requires three distinct, nonempty passwords. If invalid credentials interrupted initialisation, correct the password files and recreate the failed disposable volume before retrying. If port 5432 is reserved or in use, add `FINVENTORY_DB_PORT=15432` (or another free port) to `.env` before starting Compose and Spring Boot. Both use this host port on `127.0.0.1`. Use `docker compose config --quiet` to validate the configuration without displaying expanded values. Start PostgreSQL with `docker compose up -d --wait postgres` and check its status with `docker compose ps postgres`.
-
-From `server/`, run `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`. In PowerShell use `./mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=dev'`. The `dev` profile reads `../.env`, binds HTTP to loopback, and disables database TLS for the synthetic development database. The standalone backend denies unauthorised API requests with HTTP 403. Open the Vite URL for the client.
-
-Run `./mvnw clean verify` from `server/` (`./mvnw.cmd clean verify` in PowerShell). Maven runs the web security tests and PostgreSQL Testcontainers tests, packages the executable jar under `target/`, and writes the JaCoCo report to `target/site/jacoco/index.html`. The tests use a local Docker engine to create a disposable database on a randomly assigned IPv4 loopback port. Use `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
-
-Stop Spring Boot with Ctrl+C. From the repository root, run `docker compose down` to stop the database and retain its local data. Role credentials are set when the volume is first initialised. Changing `.env` later requires updating the roles in the existing database or intentionally recreating the disposable synthetic database and its volume.
-
-## Run the packaged application locally
-
-Create the same Git-ignored `.env` and bootstrap password file using the steps above. Stop the standalone Spring Boot process first, or set `FINVENTORY_APP_PORT` in `.env` to another free host port. Validate and start the stack from the repository root on Windows or POSIX.
-
-```sh
-docker compose --profile packaged config --quiet
-docker compose --profile packaged up -d --build --wait
-docker compose --profile packaged ps
-```
-
-Open `http://127.0.0.1:8080/` or the configured app port. Spring Boot serves both the Vue SPA and `/api` on that origin. The only current Vue route is `/`. An unauthorised API request returns HTTP 403, and the private container health endpoint is checked through Compose status. The local containers communicate with PostgreSQL over the Compose network using the two restricted login roles.
-
-Run `docker compose --profile packaged down` to stop the stack and retain the PostgreSQL volume.
+Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. It packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
 
 ## Project documentation
 
