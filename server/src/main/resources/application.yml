@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: finventory
+  datasource:
+    url: jdbc:postgresql://${FINVENTORY_DB_HOST}:${FINVENTORY_DB_PORT:5432}/${FINVENTORY_DB_NAME}?sslmode=verify-full
+    username: ${FINVENTORY_DB_RUNTIME_USER}
+    password: ${FINVENTORY_DB_RUNTIME_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      keepalive-time: 0
+  flyway:
+    url: ${spring.datasource.url}
+    user: ${FINVENTORY_DB_MIGRATION_USER}
+    password: ${FINVENTORY_DB_MIGRATION_PASSWORD}
+    clean-disabled: true
+    validate-on-migrate: true
+  jpa:
+    open-in-view: false
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    log-request-details: false
+  sql:
+    init:
+      mode: never
+
+server:
+  tomcat:
+    accesslog:
+      enabled: false
+
+logging:
+  level:
+    org.hibernate.SQL: "OFF"
+    org.hibernate.orm.jdbc.bind: "OFF"
+    org.hibernate.orm.jdbc.extract: "OFF"
+    org.postgresql: WARN
+    com.zaxxer.hikari: INFO

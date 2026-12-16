@@ -425,13 +425,39 @@ After mandatory context, task criteria and relevant requirements and architectur
 4. Implementation owners fix confirmed defects, add regression coverage where applicable, rerun checks and commit. Reviewers never edit. Update documentation and capture evidence. Every subsequent commit requires fresh verification of the new SHA, scoped to changes and interactions while retaining coverage of the complete candidate. Record task, model IDs, base and head, checks, findings, resolutions, blockers and verdict outside the commit to avoid changing it again.
 5. Submit the PR with outstanding gates visible. Block merge on incomplete required reviews. Check the final remote SHA, [applicable merge gates](#quality-gates) and explicit owner approval separately.
 
+#### Model preferences
+
+[Decision 12.4.A5](DECISIONS.md#decision-124a5--ai-model-defaults-and-escalation) sets these defaults. Use Medium reasoning and Standard speed for each role.
+
+| Role | Model ID | Reasoning effort |
+| --- | --- | --- |
+| Primary orchestrator | `gpt-6.2-sol` | Medium |
+| Frontend developer | `gpt-6.1-terra` | Medium |
+| Backend developer | `gpt-6.2-sol` | Medium |
+| Database developer | `gpt-6.2-sol` | Medium |
+| QA engineer | `gpt-6.2-sol` | Medium |
+| Code reviewer | `gpt-6.1-terra` | Medium |
+| Security reviewer | `gpt-6.2-sol` | Medium |
+
+Use GPT-6 Luna Medium for bounded documentation, boilerplate, synthetic fixtures and repetitive tasks. Use GPT-6.2 Sol Medium for complex frontend work. Escalate based on actual complexity, significant risk, unresolved findings or failed attempts. Sensitive technical categories alone do not trigger escalation. Reserve Astra for exceptional cases where lower-cost eligible models cannot adequately perform the work. Obtain explicit owner approval for exceptional premium implementation and for Extra High reasoning.
+
+Select each reviewer from verified models distinct from every implementation model for the candidate. Prefer these pairings for candidates with a single implementation model. For mixed-model candidates, select verified models that meet the same independence rule.
+
+| Implementation model | Code reviewer | Security reviewer |
+| --- | --- | --- |
+| GPT-6 Luna | GPT-6.1 Terra | GPT-6.2 Sol |
+| GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Sol |
+| GPT-6.2 Sol | GPT-6.1 Terra | GPT-6.1 Sol |
+
+Use GPT-6.1 Sol as the security fallback when GPT-6.2 Sol contributed to implementation, subject to the same independence rule. Use Medium reasoning for all reviews. Run code and security reviews in separate isolated read-only sessions even when both use the same model. Evaluate actual cost, quality and review findings over the next three tasks.
+
 #### Runtime checks
 
-The project requests `gpt-6.2-sol` at medium for orchestration and writers, high for database work, and `gpt-6.3-astra` at medium for reviewers. Verify effective IDs, effort and account access in each environment. A configured or catalogued model may be unavailable. If implementation provenance, a distinct model or isolation cannot be verified, keep review pending and report the blocker. Never silently substitute.
+Verify effective model IDs, reasoning effort, speed and availability in each execution environment. Record the actual contributing models and review evidence for every candidate SHA. Repository settings and catalogue entries express preferences only. Never silently substitute models. Keep review pending when implementation provenance, a distinct reviewer model or reviewer isolation cannot be verified.
 
 Use a fresh trusted checkout session. Check role discovery against [.codex/config.toml](../.codex/config.toml) and the [Codex schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json). Some hosts control delegation directly. Native max_depth applies to V1 only. Enforce one level and three concurrent children through the orchestrator even when host limits differ.
 
-The [role loader](https://github.com/openai/codex/blob/main/codex-rs/core/src/agent/role.rs) can inherit parent permissions. Never launch reviewers from a writable parent. Start a new session, for example `codex --sandbox read-only --ask-for-approval never --model gpt-6.3-astra`, after disabling memory and mutating connectors separately. The command alone does not disable them. Verify the effective policy and a denied harmless write in a disposable fixture before review. Use the matching role from that isolated session or apply its instructions and skill directly when role selection is unavailable. If Cloud cannot enforce isolation, use a verified read-only environment elsewhere.
+The [role loader](https://github.com/openai/codex/blob/main/codex-rs/core/src/agent/role.rs) can inherit parent permissions. Never launch reviewers from a writable parent. Disable memory and mutating connectors separately, then start a new session with the eligible model, for example `codex --sandbox read-only --ask-for-approval never --model gpt-6.1-terra -c 'model_reasoning_effort="medium"'`. Verify the effective policy and a denied harmless write in a disposable fixture before review. Use the matching role from that isolated session or apply its instructions and skill directly when role selection is unavailable. If Cloud cannot enforce isolation, use a verified read-only environment elsewhere.
 
 Check the tools actually exposed to the reviewer. Disabling shell access alone can leave patching available. Disable editing, delegation and write-capable connections, verify the remaining tools and stop if isolation is uncertain. On Windows, confirm sandbox readiness in the installed app context before testing the fixture.
 
@@ -439,12 +465,7 @@ On each target client, check six roles and twelve complete skill descriptions in
 
 ### M01-T01 merge dependency
 
-Keep the separate implementation session undisturbed. M01-T01 cannot merge until the owner approves and merges this workflow PR. The next session after merge must complete these steps.
-
-1. Fetch latest main, update the M01-T01 branch from it and resolve conflicts preserving approved documentation and implementation.
-2. Start fresh, reload roles and relevant skills, identify all actual implementation models and verify a different reviewer.
-3. Review the entire task against approved scope. Resolve findings, rerun applicable gates and independently verify the final commit.
-4. Apply the [PR merge gates](#quality-gates), including the [temporary bootstrap exception](#bootstrap-quality-gates) while active. Require explicit project owner merge approval.
+The workflow prerequisite merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) before M01-T01 was reviewed and merged in [PR #29](https://github.com/delhiganeshv/finventory/pull/29). See [M01-T01 status](STATUS.md#m01-t01-client-initialisation) for the final reviewed candidate and merge SHA.
 
 ### Context and task prompts
 

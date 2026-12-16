@@ -27,6 +27,8 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.11 — Export, Deletion, Backup and Recovery](#decision-1111--export-deletion-backup-and-recovery) | [Architecture](ARCHITECTURE.md#export-deletion-backup-and-recovery) |
 | Approved | [Decision 11.12 — Testing and Development Workflows](#decision-1112--testing-and-development-workflows) | [Architecture](ARCHITECTURE.md#testing-and-development-workflows) |
 | Approved | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](#decision-1113--operational-costs-monitoring-and-maintenance) | [Operations](OPERATIONS.md) |
+| Approved (superseded by A5) | [Decision 12.4.A4 — Cost-Optimised AI Model Allocation](#decision-124a4--cost-optimised-ai-model-allocation) | Historical allocation |
+| Approved | [Decision 12.4.A5 — AI Model Defaults and Escalation](#decision-124a5--ai-model-defaults-and-escalation) | [Model preferences](IMPLEMENTATION.md#model-preferences) |
 | Pending | Implementation details, validation and remaining data flows. | [Architecture](ARCHITECTURE.md#pending-decisions) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -356,6 +358,18 @@ Apply the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates). 
 Never bypass or modify branch protection, waive a failed check or leave a security finding unresolved. The separate [M01-T01 development dependency risk acceptance](#m01-t01-development-dependency-risk) retains its exact scope and conditions. Architecture, privacy, security, financial integrity and deployment policies remain unchanged.
 
 The exception expires automatically when M01-T04 begins. M01-T04 must establish the approved CI infrastructure and validate the cumulative implementation of M01-T01 through M01-T03. M01 can close only after all [mandatory milestone gates](IMPLEMENTATION.md#milestone-completion) pass.
+
+## Decision 12.4.A4 — Cost-Optimised AI Model Allocation
+
+**Approved** — The project owner explicitly approved this amendment to [Decision 12.4](#decision-124--quality-gates-codex-workflow-context-management-and-competition-evidence) on 16 December 2026. Use GPT-6.2 Sol for orchestration, implementation, testing and documentation. Use High reasoning for backend and database work because it carries authentication, authorisation, permissions, financial integrity and privacy risks. Reserve GPT-6.2 Astra with High reasoning for independent code and security reviews. GPT-6.3 Astra with High reasoning requires owner confirmation for exceptional blockers.
+
+Under A4, M01-T02 used a task-specific preference for GPT-6.2 Sol with High reasoning in the primary session. The default primary preference was Medium. A4 required verification of model provenance, effort and access at runtime. Reviewer isolation and the merge gates under Decisions 12.4.A2 and 12.4.A3 continued to apply. [Decision 12.4.A5](#decision-124a5--ai-model-defaults-and-escalation) supersedes A4.
+
+## Decision 12.4.A5 — AI Model Defaults and Escalation
+
+**Approved** — The project owner approved this final amendment on 16 December 2026. Use the [role defaults, reviewer pairings and escalation rules](IMPLEMENTATION.md#model-preferences). All defaults use Medium reasoning at Standard speed. The owner approved GPT-6.2 Sol Medium as the primary session for continuing M01-T02 and authorised retaining the earlier GPT-6.2 Sol High edits.
+
+Preserve Decisions 12.4.A2 and 12.4.A3, including reviewer independence and isolation, the bootstrap gates and explicit merge approval. Evaluate actual cost, quality and review findings over the next three tasks.
 
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 
