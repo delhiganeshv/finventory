@@ -103,6 +103,12 @@ Spring Boot serves the Vue entry point at `/` and `/index.html` and allows GET a
 
 The [packaged Compose profile](../README.md#run-the-packaged-application-locally) shares the existing PostgreSQL volume and roles and binds app and database host ports to IPv4 loopback. The app receives the runtime and migration credentials at startup and never receives the bootstrap credential. The image checks Actuator health on its separate container loopback listener, which returns only aggregate status. The management port is disabled in the standalone backend by default.
 
+#### M01-T03 runtime advisory scope
+
+The [M01-T03 security assessment](https://github.com/delhiganeshv/finventory/pull/31) applies to the exact scanned Noble application images and their packaged Compose configuration for synthetic local use. The application starts Java directly, publishes its HTTP port on host loopback and uses PostgreSQL without TLS on the local Compose network. Its health check runs a fixed Bash command against the private management port. The current application exposes no feature that invokes a shell, parses caller-supplied XML or configures native TLS.
+
+Keep unfiltered scan reports and distinguish package matches from application exposure. Confirm linkage and runtime use on both architectures before assessing a component as non-applicable. Reassess on changes to the image, native dependencies, shell commands, routes, accepted inputs, character encodings, TLS configuration or deployment exposure.
+
 ## Database and data access
 
 [Decision 11.3](DECISIONS.md#decision-113--database-and-data-access) is **Approved**. Start with Neon Free for one logical PostgreSQL application database under the [initial operating model](PRODUCT.md#initial-operating-model). Use standard PostgreSQL and the PostgreSQL JDBC driver to preserve provider independence.

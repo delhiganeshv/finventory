@@ -29,6 +29,8 @@ The Alpine image scan reported one Critical and 25 High matches in the `gosu` Go
 
 The [development proxy and packaged Compose profile](ARCHITECTURE.md#m01-t03-full-stack-integration) are implemented. The client lint, type checks, two unit tests and build passed. Maven verification passed with eleven web security cases and one disposable PostgreSQL integration test. The AMD64 Compose smoke verified database-only startup, the packaged SPA and assets, API denial, missing asset status, loopback health, non-root execution, restart and credential exclusion. Private evidence holds the browser checks and full scan reports. See the [candidate verification gates](IMPLEMENTATION.md#m01-t03-verification).
 
+The [runtime advisory assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) records the scope for [PR #31](https://github.com/delhiganeshv/finventory/pull/31). The Noble patch cleared the `login` and `passwd` High findings on both architectures. All 85 AMD64 and 66 ARM64 PostgreSQL scan rows have documented dispositions for the tested images. Of the 37 previously unresolved application Medium rows, 31 are non-applicable to the verified synthetic Compose workload. The remaining six glibc rows cover two advisories. **Pending** — remediation, further evidence of non-applicability, or explicit owner risk acceptance for those rows. Human review and merge approval are separate gates.
+
 ## AI workflow
 
 - **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management) merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) on 15 December 2026. This satisfies the workflow prerequisite for [M01-T01 verification](IMPLEMENTATION.md#m01-t01-merge-dependency).
