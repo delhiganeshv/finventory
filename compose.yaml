@@ -3,9 +3,9 @@ services:
     image: postgres:18.7-alpine3.25
     ports:
       - "127.0.0.1:${FINVENTORY_DB_PORT:-5432}:5432"
-    env_file:
-      - .env
     environment:
+      FINVENTORY_DB_RUNTIME_PASSWORD:
+      FINVENTORY_DB_MIGRATION_PASSWORD:
       POSTGRES_DB: finventory
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_bootstrap_password
@@ -36,6 +36,23 @@ services:
       timeout: 3s
       retries: 10
       start_period: 10s
+
+  app:
+    profiles: [packaged]
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "127.0.0.1:${FINVENTORY_APP_PORT:-8080}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/finventory?sslmode=disable
+      FINVENTORY_DB_RUNTIME_USER: finventory_runtime
+      FINVENTORY_DB_RUNTIME_PASSWORD:
+      FINVENTORY_DB_MIGRATION_USER: finventory_migration
+      FINVENTORY_DB_MIGRATION_PASSWORD:
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:

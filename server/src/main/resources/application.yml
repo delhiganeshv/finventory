@@ -1,6 +1,9 @@
 spring:
   application:
     name: finventory
+  security:
+    filter:
+      dispatcher-types: request, async, error, forward
   datasource:
     url: jdbc:postgresql://${FINVENTORY_DB_HOST}:${FINVENTORY_DB_PORT:5432}/${FINVENTORY_DB_NAME}?sslmode=verify-full
     username: ${FINVENTORY_DB_RUNTIME_USER}
@@ -30,6 +33,21 @@ server:
   tomcat:
     accesslog:
       enabled: false
+
+management:
+  server:
+    address: 127.0.0.1
+    port: ${FINVENTORY_MANAGEMENT_PORT:-1}
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: false
 
 logging:
   level:

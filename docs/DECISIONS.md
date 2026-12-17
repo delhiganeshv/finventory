@@ -29,6 +29,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](#decision-1113--operational-costs-monitoring-and-maintenance) | [Operations](OPERATIONS.md) |
 | Approved (superseded by A5) | [Decision 12.4.A4 — Cost-Optimised AI Model Allocation](#decision-124a4--cost-optimised-ai-model-allocation) | Historical allocation |
 | Approved | [Decision 12.4.A5 — AI Model Defaults and Escalation](#decision-124a5--ai-model-defaults-and-escalation) | [Model preferences](IMPLEMENTATION.md#model-preferences) |
+| Approved | [M01-T03 glibc residual risk](#m01-t03-glibc-residual-risk) | [Runtime advisory scope](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) |
 | Pending | Implementation details, validation and remaining data flows. | [Architecture](ARCHITECTURE.md#pending-decisions) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -405,6 +406,23 @@ The five package findings trace to four distinct advisories. npm also reports pa
 - Restrict the affected packages to development and testing, exclude them from production deployment and continue using controlled synthetic test inputs.
 - Reassess when compatible security fixes become available, during [M01-T04 dependency scanning setup](IMPLEMENTATION.md#github-actions) and [before production release](IMPLEMENTATION.md#operational-readiness). Verify any fix with a clean installation, the dependency tree, both audits, tests and the production build.
 - Reopen the assessment if dependency usage, input exposure or deployment boundaries change.
+
+## M01-T03 glibc residual risk
+
+**Approved.** On 17 December 2026, the project owner explicitly accepted the residual risk of [CVE-2026-121757](https://ubuntu.com/security/CVE-2026-121757) (CP949 conversion) and [CVE-2026-145112](https://ubuntu.com/security/CVE-2026-145112) (POSIX regular expression error handling) in [PR #31](https://github.com/delhiganeshv/finventory/pull/31). This covers six Medium findings per architecture across `libc-bin`, `libc6` and `locales` at `2.39-0ubuntu8.13`.
+
+The approval applies only to synthetic local use of the packaged Compose configuration with these exact tested application image manifest digests.
+
+| Architecture | Image manifest digest |
+| --- | --- |
+| AMD64 | `sha256:e5584e0fa410520b7afaca0fa6c3407f474f0c0e0135d5732446363be387d447` |
+| ARM64 | `sha256:8917076fa424375b0e2289eeaa06722fa67711c7252ceee6c20a558ac2ad7eea` |
+
+The [runtime assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) found no affected operation during the verified workload. glibc is active, and native calls to its conversion and regular expression functions leave residual uncertainty. The configured stable Noble repositories offered no compatible fix at the time of assessment. The accepted workload retains loopback-only host access, non-root execution, deny-by-default API access, synthetic inputs and a fixed Bash health command.
+
+- Reassess when Canonical publishes a compatible Noble fix or either image digest changes. Verify a fix by rebuilding and rescanning both architectures and rerunning affected checks.
+- Reassess if the shell or health command, native libraries, accepted inputs, locale or character encodings, TLS, network exposure or workload changes. Reassess before any real-user release or deployment.
+- Keep both advisories visible in unfiltered scan results. Human review and explicit project owner merge approval remain separate requirements.
 
 ## Approved Git workflow
 

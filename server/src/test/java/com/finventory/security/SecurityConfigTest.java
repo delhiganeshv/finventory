@@ -1,5 +1,6 @@
 package com.finventory.security;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest
@@ -20,9 +24,24 @@ class SecurityConfigTest {
     private MockMvc mvc;
 
     @ParameterizedTest
-    @ValueSource(strings = {"/", "/actuator/health", "/error"})
+    @ValueSource(strings = {"/api", "/api/unknown", "/api/index.html", "/api/assets/index-Test.js",
+            "/actuator/health", "/actuator/env", "/error", "/unknown", "/assets/index-Test.js.map"})
     void deniesUnauthenticatedAccess(String path) throws Exception {
-        mvc.perform(get(path)).andExpect(status().isForbidden());
+        mvc.perform(get(path).accept("text/html")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void neverAllowsWritesToApiOrSpa() throws Exception {
+        mvc.perform(post("/api/unknown")).andExpect(status().isForbidden());
+        mvc.perform(post("/index.html")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void preservesMissingAssetStatusAndSecurityHeaders() throws Exception {
+        mvc.perform(head("/assets/index-Test.js"))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Referrer-Policy", "no-referrer"));
     }
 
     @TestConfiguration(proxyBeanMethods = false)
