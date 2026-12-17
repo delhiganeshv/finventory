@@ -120,6 +120,7 @@ npm run lint
 npm run type-check
 npm run test:unit
 npm run build
+npm audit --omit=dev
 npm audit
 npm run preview
 ```
@@ -129,6 +130,12 @@ The type check covers source, Vue templates, unit tests and tooling. The build r
 ## Validate the backend
 
 Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. It packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
+
+## Validate the packaged stack and CI
+
+Start the [packaged Compose stack](#run-the-packaged-application-locally) with synthetic data. From `client/`, install Chromium with `npm exec -- playwright install chromium` and run `npm run test:e2e`. Set `FINVENTORY_E2E_URL` to the local packaged application URL if you changed the port.
+
+From the repository root, run `python .github/scripts/check-doc-links.py` and `actionlint` to validate tracked Markdown links and Actions workflows. The [CI workflow](.github/workflows/ci.yml) runs the checks for pushes and pull requests on `main`. See the aggregate check and individual jobs on the pull request. Full npm audit and Trivy reports are available from the workflow run for seven days. See the [CI execution and registration sequence](docs/IMPLEMENTATION.md#github-actions).
 
 ## Project documentation
 

@@ -1,0 +1,122 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  paths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      client: ${{ steps.paths.outputs.client }}
+      server: ${{ steps.paths.outputs.server }}
+      stack: ${{ steps.paths.outputs.stack }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            git diff --no-renames --name-only -z "$BASE" HEAD > "$RUNNER_TEMP/changed"
+          else
+            printf '.github/\0' > "$RUNNER_TEMP/changed"
+          fi
+          python3 .github/scripts/ci-paths.py "$RUNNER_TEMP/changed" >> "$GITHUB_OUTPUT"
+
+  documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/check-doc-links.py
+      - name: Validate Actions workflows
+        run: |
+          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
+
+  client:
+    needs: paths
+    if: needs.paths.outputs.client == 'true'
+    uses: ./.github/workflows/client.yml
+
+  server:
+    needs: paths
+    if: needs.paths.outputs.server == 'true'
+    uses: ./.github/workflows/server.yml
+
+  stack:
+    needs: paths
+    if: needs.paths.outputs.stack == 'true'
+    uses: ./.github/workflows/e2e.yml
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+
+  codeql:
+    needs: paths
+    if: needs.paths.outputs.stack == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: java-kotlin,javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+
+  required:
+    name: Finventory CI
+    if: always()
+    needs: [paths, documentation, client, server, stack, dependency-review, codeql]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require success for applicable jobs
+        env:
+          JOBS: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          jq -e --arg event "$EVENT" '
+            def conclusion($runs): if $runs then "success" else "skipped" end;
+            .paths.outputs as $paths
+            | .paths.result == "success"
+              and .documentation.result == "success"
+              and .client.result == conclusion($paths.client == "true")
+              and .server.result == conclusion($paths.server == "true")
+              and .stack.result == conclusion($paths.stack == "true")
+              and .codeql.result == conclusion($paths.stack == "true")
+              and .["dependency-review"].result == conclusion($event == "pull_request")
+          ' <<< "$JOBS"

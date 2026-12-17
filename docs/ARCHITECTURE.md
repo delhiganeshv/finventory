@@ -423,6 +423,10 @@ Use standard GitHub-hosted Linux runners in GitHub Actions. Select work by chang
 
 Cache dependencies, cancel superseded runs and initially retain synthetic test artifacts for seven days. Deploy only from `main` after all mandatory checks pass. Require [project owner approval](IMPLEMENTATION.md#quality-gates) for production deployment. Enforce the [security release gates](#essential-security-release-checks) and [recovery prerequisites](#recovery-release-prerequisites).
 
+M01-T04 uses Ubuntu 24.04 hosted runners, lockfile-keyed npm downloads and Maven dependency caching. The Compose job generates disposable database credentials on its runner, validates Compose in quiet mode and leaves the credentials out of logs, caches and artifacts. It checks the non-root application, restricted management endpoint and restart, then runs Chromium and axe on the packaged application.
+
+Dependency Review checks pull request changes and CodeQL analyzes Java and JavaScript/TypeScript when application or CI paths change. Only the CodeQL job receives security-event write permission. The production npm audit must succeed. The full npm audit keeps the existing development findings visible and checks the exact approved versions and advisories. Trivy retains full vulnerability reports for the application and PostgreSQL images and fails on High or Critical findings. Findings at other severities still require review. Earlier image dispositions must be reassessed against the tested digests and workload. The full npm and Trivy reports have seven-day artifact retention.
+
 Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.
 
 ## Operational costs, monitoring and maintenance

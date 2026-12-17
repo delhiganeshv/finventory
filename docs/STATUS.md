@@ -2,7 +2,7 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 and M01-T02 are complete. M01-T03 is in progress under the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates).** [M01-T04 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 through M01-T03 are complete. M01-T04 is in progress, and the [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T05 and M01-T06 remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
@@ -30,6 +30,14 @@ The Alpine image scan reported one Critical and 25 High matches in the `gosu` Go
 The [development proxy and packaged Compose profile](ARCHITECTURE.md#m01-t03-full-stack-integration) are implemented. The client lint, type checks, two unit tests and build passed. Maven verification passed with eleven web security cases and one disposable PostgreSQL integration test. The AMD64 Compose smoke verified database-only startup, the packaged SPA and assets, API denial, missing asset status, loopback health, non-root execution, restart and credential exclusion. Private evidence holds the browser checks and full scan reports. See the [candidate verification gates](IMPLEMENTATION.md#m01-t03-verification).
 
 The [runtime advisory assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) records the scope for [PR #31](https://github.com/delhiganeshv/finventory/pull/31). The Noble patch cleared the `login` and `passwd` High findings on both architectures. All 85 AMD64 and 66 ARM64 PostgreSQL scan rows have documented dispositions for the tested images. Of the 37 previously unresolved application Medium rows per architecture, 31 are non-applicable to the verified synthetic Compose workload. **Approved** — The owner [accepted the residual risk for the two glibc advisories](DECISIONS.md#m01-t03-glibc-residual-risk) covering the remaining six rows per architecture, limited to the exact tested application images and synthetic local Compose. Human review and merge approval remain separate gates.
+
+**Completed** — [PR #31](https://github.com/delhiganeshv/finventory/pull/31) merged on 17 December 2026 at `f95b4a172432a7230ff74e9eaa3460bf0a08a3a4`. Its documentation follow-up [PR #32](https://github.com/delhiganeshv/finventory/pull/32) merged at `d863a807477ea86ce8de4d6254b005b101505a81` with GitGuardian passing on the PR head.
+
+## M01-T04 repository quality gates
+
+The [CI workflows and initial registration sequence](IMPLEMENTATION.md#github-actions) are in the task candidate. **Pending** — Cumulative hosted verification, current image dispositions, independent reviews and owner approval for any branch rule changes.
+
+The owner authorised enabling the free dependency graph, Dependabot alerts and Dependabot security updates on 17 December 2026. The graph returned an SBOM, and both Dependabot settings are enabled. GitHub Actions, Secret Scanning and repository Push Protection were already enabled.
 
 ## AI workflow
 

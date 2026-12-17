@@ -212,6 +212,12 @@ During M01-T04 dependency scanning setup, reassess the [five M01-T01 development
 
 Use `ci.yml` for central orchestration, `client.yml` and `server.yml` for their respective checks, `e2e.yml` for end-to-end checks and `release.yml` for release automation. Reuse workflows where practical. Filter work by path within workflows so every [required branch-protection check](ARCHITECTURE.md#mandatory-ci-checks) reaches a conclusion.
 
+The CI workflow runs on pull requests into `main` and pushes to `main`. Its first pull request changes the workflow paths and runs the complete suite. Documentation and Actions validation run on every invocation. The aggregate job verifies each applicable result and accepts a skipped job only when the event and changed paths make it inapplicable.
+
+**Proposed** — After one full hosted run registers the checks, add `Finventory CI` (GitHub Actions) and `GitGuardian Security Checks` (GitGuardian) to the existing `main` ruleset as required checks. Verify the exact API contexts and app sources on the PR before configuring them. Require the branch to be current, keep pull requests and review-thread resolution mandatory, and preserve the deletion and non-fast-forward restrictions. Keep human sign-off and explicit owner merge approval. Enable the CodeQL merge protection rule after successful Java and JavaScript/TypeScript analyses are available. Apply settings only with owner approval. The existing ruleset has no required checks and requires zero GitHub approvals, so verify reviewer eligibility before requiring a GitHub approval in a single-maintainer repository.
+
+The manual release-candidate workflow verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
+
 ## Database migration sequencing
 
 | Milestone | Migration scope |
