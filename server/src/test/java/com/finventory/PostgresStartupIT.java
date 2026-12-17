@@ -1,5 +1,6 @@
 package com.finventory;
 
+import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.UUID;
 import javax.sql.DataSource;
@@ -14,6 +15,7 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.support.TestPropertySourceUtils;
+import org.testcontainers.images.builder.ImageFromDockerfile;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -32,25 +34,32 @@ class PostgresStartupIT {
     private static final ExposedPort POSTGRES_PORT = ExposedPort.tcp(PostgreSQLContainer.POSTGRESQL_PORT);
 
     @Container
-    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:18.7-alpine3.25")
-            .withDatabaseName("finventory")
-            .withUsername("postgres")
-            .withPassword(UUID.randomUUID().toString())
-            .withUrlParam("sslmode", "disable")
-            .withCommand("postgres", "-c", "fsync=off",
-                    "-c", "log_min_messages=log",
-                    "-c", "log_error_verbosity=terse",
-                    "-c", "log_statement=none",
-                    "-c", "log_min_error_statement=panic",
-                    "-c", "log_parameter_max_length=0",
-                    "-c", "log_parameter_max_length_on_error=0")
-            .withCreateContainerCmdModifier(command -> command.getHostConfig()
-                    .withPortBindings(new Ports(POSTGRES_PORT, Ports.Binding.bindIp(LOOPBACK))))
-            .withEnv("POSTGRES_INITDB_ARGS", "--auth-host=scram-sha-256")
-            .withEnv("FINVENTORY_DB_RUNTIME_PASSWORD", RUNTIME_PASSWORD)
-            .withEnv("FINVENTORY_DB_MIGRATION_PASSWORD", MIGRATION_PASSWORD)
-            .withCopyFileToContainer(MountableFile.forHostPath("../local/postgres/init-roles.sql"),
-                    "/docker-entrypoint-initdb.d/10-init-roles.sql");
+    private static final PostgreSQLContainer POSTGRES = postgres();
+
+    private static PostgreSQLContainer postgres() {
+        var postgres = new PostgreSQLContainer("postgres")
+                .withDatabaseName("finventory")
+                .withUsername("postgres")
+                .withPassword(UUID.randomUUID().toString())
+                .withUrlParam("sslmode", "disable")
+                .withCommand("postgres", "-c", "fsync=off",
+                        "-c", "log_min_messages=log",
+                        "-c", "log_error_verbosity=terse",
+                        "-c", "log_statement=none",
+                        "-c", "log_min_error_statement=panic",
+                        "-c", "log_parameter_max_length=0",
+                        "-c", "log_parameter_max_length_on_error=0")
+                .withCreateContainerCmdModifier(command -> command.getHostConfig()
+                        .withPortBindings(new Ports(POSTGRES_PORT, Ports.Binding.bindIp(LOOPBACK))))
+                .withEnv("POSTGRES_INITDB_ARGS", "--auth-host=scram-sha-256")
+                .withEnv("FINVENTORY_DB_RUNTIME_PASSWORD", RUNTIME_PASSWORD)
+                .withEnv("FINVENTORY_DB_MIGRATION_PASSWORD", MIGRATION_PASSWORD)
+                .withCopyFileToContainer(MountableFile.forHostPath("../local/postgres/init-roles.sql"),
+                        "/docker-entrypoint-initdb.d/10-init-roles.sql");
+        // Use the same PostgreSQL Dockerfile as the packaged stack.
+        postgres.setImage(new ImageFromDockerfile().withDockerfile(Path.of("../local/postgres/Dockerfile")));
+        return postgres;
+    }
 
     @Test
     void migratesValidatesAndRestartsWithRestrictedDatabaseRoles(CapturedOutput output) throws SQLException {

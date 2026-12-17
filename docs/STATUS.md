@@ -39,6 +39,8 @@ The [CI workflows and initial registration sequence](IMPLEMENTATION.md#github-ac
 
 The owner authorised enabling the free dependency graph, Dependabot alerts and Dependabot security updates on 17 December 2026. The graph returned an SBOM, and both Dependabot settings are enabled. GitHub Actions, Secret Scanning and repository Push Protection were already enabled.
 
+The [first hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50108244187) passed the client, server, documentation, Chromium and accessibility checks, Dependency Review and CodeQL. GitGuardian passed on the pull request head. Trivy blocked the aggregate check on one Critical and 30 High findings in the official PostgreSQL image's gosu binary. The owner [approved image remediation](DECISIONS.md#m01-t04-synthetic-postgresql-image-remediation) for the synthetic environments. The earlier glibc risk acceptance does not cover the application images rebuilt in CI.
+
 ## AI workflow
 
 - **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management) merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) on 15 December 2026. This satisfies the workflow prerequisite for [M01-T01 verification](IMPLEMENTATION.md#m01-t01-merge-dependency).

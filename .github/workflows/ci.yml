@@ -79,8 +79,6 @@ jobs:
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
 
   codeql:
-    needs: paths
-    if: needs.paths.outputs.stack == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -117,6 +115,6 @@ jobs:
               and .client.result == conclusion($paths.client == "true")
               and .server.result == conclusion($paths.server == "true")
               and .stack.result == conclusion($paths.stack == "true")
-              and .codeql.result == conclusion($paths.stack == "true")
+              and .codeql.result == "success"
               and .["dependency-review"].result == conclusion($event == "pull_request")
           ' <<< "$JOBS"

@@ -1,2 +1,3 @@
 /server/mvnw text eol=lf
 /server/mvnw.cmd text eol=crlf
+/.github/scripts/*.sh text eol=lf

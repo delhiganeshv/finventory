@@ -424,6 +424,10 @@ The [runtime assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) found n
 - Reassess if the shell or health command, native libraries, accepted inputs, locale or character encodings, TLS, network exposure or workload changes. Reassess before any real-user release or deployment.
 - Keep both advisories visible in unfiltered scan results. Human review and explicit project owner merge approval remain separate requirements.
 
+## M01-T04 synthetic PostgreSQL image remediation
+
+**Approved.** On 17 December 2026 the project owner authorised remediating the synthetic PostgreSQL image in M01-T04, including a small derivative if a compatible patched upstream image was unavailable. The [first CI run](https://github.com/delhiganeshv/finventory/actions/runs/50108244187) reported one Critical and 30 High findings in the bundled gosu binary. Compose and Testcontainers use the same [derived image](../local/postgres/Dockerfile), retaining the upstream PostgreSQL entrypoint and replacing gosu with the same upstream source rebuilt against a patched Go standard library. The Trivy gate and full scan retention apply to the resulting image. This approval covers synthetic environments and does not change deployment or existing risk dispositions.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

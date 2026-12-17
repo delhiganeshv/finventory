@@ -13,7 +13,7 @@ updates:
     schedule:
       interval: weekly
   - package-ecosystem: docker
-    directory: /server
+    directories: [/server, /local/postgres]
     schedule:
       interval: weekly
   - package-ecosystem: docker-compose

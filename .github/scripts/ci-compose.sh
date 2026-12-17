@@ -10,7 +10,7 @@ openssl rand -hex 32 > secrets/postgres-bootstrap-password
 } > .env
 
 docker compose --profile packaged config --quiet
-docker compose up -d --wait postgres
+docker compose up -d --build --wait postgres
 docker compose --profile packaged up -d --build --wait --wait-timeout 180 app
 
 app="$(docker compose ps -q app)"

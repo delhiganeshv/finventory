@@ -73,7 +73,7 @@ A new database volume requires three distinct, nonempty passwords. If invalid cr
 
    ```sh
    docker compose config --quiet
-   docker compose up -d --wait postgres
+   docker compose up -d --build --wait postgres
    docker compose ps postgres
    ```
 
@@ -129,7 +129,7 @@ The type check covers source, Vue templates, unit tests and tooling. The build r
 
 ## Validate the backend
 
-Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. It packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
+Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. Testcontainers builds the same synthetic database image as Compose from [the PostgreSQL Dockerfile](local/postgres/Dockerfile). Maven packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
 
 ## Validate the packaged stack and CI
 
