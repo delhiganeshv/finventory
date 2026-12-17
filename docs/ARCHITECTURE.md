@@ -109,6 +109,8 @@ The [M01-T03 security assessment](https://github.com/delhiganeshv/finventory/pul
 
 Keep unfiltered scan reports and distinguish package matches from application exposure. Confirm linkage and runtime use on both architectures before assessing a component as non-applicable. Reassess on changes to the image, native dependencies, shell commands, routes, accepted inputs, character encodings, TLS configuration or deployment exposure.
 
+The [owner's glibc risk acceptance](DECISIONS.md#m01-t03-glibc-residual-risk) records the two covered advisories, exact application image digests and conditions for reassessment.
+
 ## Database and data access
 
 [Decision 11.3](DECISIONS.md#decision-113--database-and-data-access) is **Approved**. Start with Neon Free for one logical PostgreSQL application database under the [initial operating model](PRODUCT.md#initial-operating-model). Use standard PostgreSQL and the PostgreSQL JDBC driver to preserve provider independence.
