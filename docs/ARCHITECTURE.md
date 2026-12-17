@@ -294,6 +294,27 @@ Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queu
 - Store runtime secrets in restricted server configuration, authorised deployment credentials in GitHub Actions secrets and local development credentials in Git-ignored configuration. Protect SSH keys and restrict their use. Keep backup encryption keys in separate protected storage under Decision 11.11.
 - Never embed secrets in source code, frontend builds, container images, documentation or logs. Rotate compromised credentials and revoke unused ones. Follow the [AI-agent access restrictions](../AGENTS.md#ai-agent-access).
 
+#### Local Compose credential references
+
+Use an explicit, value-free `environment` mapping for the two PostgreSQL role passwords, as verified in [M01-T03 PR #31](https://github.com/delhiganeshv/finventory/pull/31). Compose resolves these keys from the local project environment, including the Git-ignored project `.env`. Keep the bootstrap password in its separate file mount on PostgreSQL. [Compose container specification](https://docs.docker.com/reference/compose-file/container-spec/#environment)
+
+```yaml
+environment:
+  FINVENTORY_DB_RUNTIME_PASSWORD:
+  FINVENTORY_DB_MIGRATION_PASSWORD:
+```
+
+The explicit keys deliver the two role values to PostgreSQL bootstrap and the application without forwarding unrelated `.env` entries. On fresh volumes, [the bootstrap SQL](../local/postgres/init-roles.sql) rejects missing, empty or reused credentials before creating roles. Runtime and Flyway use their separate [Spring datasource properties](../server/src/main/resources/application.yml). Verify with synthetic values and use `docker compose config --quiet` to avoid showing the resolved credentials.
+
+GitGuardian reported **Generic Password** on the password fields when their YAML values used Compose's required-value expression `${VAR:?message}`. In both cases `VAR` was the same name as the YAML key. The checked-in message texts and recovery evidence were:
+
+| Task | Exact message texts | Correction and check evidence |
+| --- | --- | --- |
+| M01-T02 | `Set a synthetic runtime password in .env` and `Set a synthetic migration password in .env` | The message-bearing commit `73199d0` and the bare required-value follow-up `71a333be` both failed. The follow-up still included the earlier commit, so a standalone detection of `${VAR:?}` was not established. The historical correction used `env_file` with PostgreSQL-side validation and passed on `38449af`. Local recovery ref `refs/finventory-evidence/pr30-before-credential-correction`. [PR #30](https://github.com/delhiganeshv/finventory/pull/30) |
+| M01-T03 | `Set a local runtime password in .env` and `Set a local migration password in .env` | The two keys appeared in both `postgres` and `app` at `5cc5df2`. The value-free correction at `dc016c7` still failed while the earlier commit remained in the PR. The corrected candidate `ef226a6` passed. Local recovery ref `refs/finventory-evidence/pr31-before-credential-correction`. [PR #31 GitGuardian evidence](https://github.com/delhiganeshv/finventory/pull/31#issuecomment-7774407991) |
+
+These are observations from the two PRs. A scanner alert still requires inspection of the exact source and affected commit before classification.
+
 ### Infrastructure and repository safeguards
 
 - Apply OCI network restrictions and host firewall rules. Expose only necessary HTTP and HTTPS application ports. Keep Spring Boot ports internal. Never publicly expose Docker management interfaces, database administration services or management endpoints.
@@ -301,6 +322,12 @@ Defer Quartz Scheduler, ShedLock, Redis, distributed job execution, message queu
 - Apply the [operational logging allowlist and retention rules](PRIVACY.md#operational-logging) across all layers.
 - Use GitHub Dependabot, GitHub CodeQL for Java and JavaScript/TypeScript, GitHub Secret Scanning, GitHub Push Protection, GitHub Dependency Review and Trivy for container vulnerability scanning. Validate security-related dependency updates with automated tests before deployment.
 - Pin third-party GitHub Actions to reviewed commit SHAs. Restrict workflow permissions and prevent untrusted pull requests from accessing deployment secrets.
+
+#### Proposed local pre-push scanning
+
+**Proposed** — Pilot ggshield in a single owner-controlled checkout against approved repository changes. The pre-push hook scans commits about to be pushed through the GitGuardian API and normally skips pushes above its documented 50-commit default. The hook supplements the existing remote checks. A human can authenticate to a GitGuardian workspace with `ggshield auth login` or provision a personal access token with the `scan` scope. Keep the token outside the repository and away from AI agents. Scan only approved source code and synthetic fixtures. The SaaS scan API receives submitted content and logs detections and request metadata. [Pre-push hook](https://docs.gitguardian.com/internal-repositories-monitoring/integrations/git_hooks/pre_push) · [Authentication](https://docs.gitguardian.com/api-docs/authentication) · [API data handling](https://docs.gitguardian.com/api-docs/usage-and-quotas#what-the-scan-api-stores)
+
+GitGuardian's Free plan advertises 10,000 API scan requests per workspace per rolling month, shared across tokens, with a personal token rate limit of 50 requests per minute. The proposed pilot fits the ₹0 target within those limits. If approved, compare the historical interpolation and the value-free mapping in separate synthetic commits and confirm the hook reports a vendor-provided test secret. Installation, authentication and a live scan are pending owner approval for the pilot. Establish CI integration only in M01-T04 under the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates). [Pricing](https://www.gitguardian.com/pricing) · [API quotas](https://docs.gitguardian.com/api-docs/usage-and-quotas#quotas)
 
 ### Essential security release checks
 

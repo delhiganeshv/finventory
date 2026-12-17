@@ -14,6 +14,12 @@ Read docs/PRIVACY.md and the relevant enforcement sections of docs/ARCHITECTURE.
 - For tooling, inspect sandbox inheritance, approval settings, scripts, external connections and write-capable connectors. Check that generated instructions cannot grant broader access.
 - For dependency findings, examine affected versions, reachability and evidence for the correction.
 
+## Review Compose credential references
+
+- Inspect tracked credential fields and their sources before any expanded configuration. Follow the [verified local Compose pattern](../../../docs/ARCHITECTURE.md#local-compose-credential-references). Flag literal or default credential values and message-bearing required-value interpolation on password fields.
+- Use synthetic values to check that Compose resolves only the named role credentials, the bootstrap file reaches PostgreSQL only, and missing, empty or reused credentials still fail at the appropriate boundary. Use `docker compose config --quiet` and compare any needed expanded values in memory without printing them.
+- For a scanner alert, verify the exact tracked syntax and flagged commit. Record the detector, SHA, path and remediation without copying sensitive payloads. Treat confirmed exposure as a credential incident and require rotation or revocation when applicable. Preserve scanner checks and independent review.
+
 ## Verify
 
 Stay read-only. Request missing negative tests from QA. Report concrete exposure, affected lines, remediation and retest evidence under docs/IMPLEMENTATION.md. Identify any unverified permission boundary explicitly.
