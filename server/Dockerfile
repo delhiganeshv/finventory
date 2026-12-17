@@ -15,6 +15,13 @@ COPY --from=client /build/client/dist/ src/main/resources/static/
 RUN sh ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
+# Ubuntu USN-9867-1 fixes CVE-2026-150246 in both binaries.
+RUN fixed_version='1:4.13+dfsg1-4ubuntu3.4' \
+    && apt-get update \
+    && apt-get install -y --only-upgrade --no-install-recommends login passwd \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' login)" ge "$fixed_version" \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" ge "$fixed_version" \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=server /build/server/target/finventory-server-*.jar /app/finventory.jar
 USER 10001:10001

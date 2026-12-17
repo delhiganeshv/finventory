@@ -97,6 +97,8 @@ Vite and Spring Boot run independently for development. The Vite server proxies 
 
 The [multi-stage build](../server/Dockerfile) installs the committed npm lockfile in a Node 24 image and copies the compiled Vue output to Spring Boot's classpath static directory before the Maven Wrapper packages the executable JAR. The Node build, Temurin JDK build and Temurin JRE runtime images use pinned multi-platform digests. The runtime stage copies only the executable JAR from the build stages and runs as UID and GID 10001.
 
+The Noble runtime stage upgrades the installed `login` and `passwd` packages and fails the image build if either is older than the published security fix. [Ubuntu USN-9867-1](https://ubuntu.com/security/notices/USN-9867-1)
+
 Spring Boot serves the Vue entry point at `/` and `/index.html` and allows GET and HEAD for generated JavaScript and CSS under `/assets/`. The root is the only current Vue route. Additional client routes need an explicit allowlist as their features are implemented. Error dispatches retain their HTTP status and API requests remain deny-by-default. The packaged response applies the browser security headers and Spring Security retains CSRF protection.
 
 The [packaged Compose profile](../README.md#run-the-packaged-application-locally) shares the existing PostgreSQL volume and roles and binds app and database host ports to IPv4 loopback. The app receives the runtime and migration credentials at startup and never receives the bootstrap credential. The image checks Actuator health on its separate container loopback listener, which returns only aggregate status. The management port is disabled in the standalone backend by default.
