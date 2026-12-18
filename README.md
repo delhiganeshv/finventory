@@ -8,6 +8,8 @@ Phase 0 is complete. Phase 1 starts with [M01 — Repository initialisation, dev
 
 Use only synthetic data for development and testing. Choose the [packaged app](#run-the-packaged-application-locally) to run everything in Docker, or the [development stack](#run-the-backend-locally) to run Spring Boot and Vite in separate terminals.
 
+AMD64 Linux containers are the verified synthetic development and CI baseline. Native ARM64 PostgreSQL image builds are blocked until Alpine publishes the required security updates for that architecture. See the [approved constraint](docs/DECISIONS.md#m01-t04-native-arm64-synthetic-builds).
+
 1. Install Git and Docker with Docker Compose. Start Docker and check that the engine and Compose are available.
 
    ```sh

@@ -427,6 +427,22 @@ M01-T04 uses Ubuntu 24.04 hosted runners, lockfile-keyed npm downloads and Maven
 
 Compose and Testcontainers build PostgreSQL from the same [synthetic-only Dockerfile](../local/postgres/Dockerfile). It keeps the official PostgreSQL 18.7 Alpine base and entrypoint, rebuilds upstream gosu 1.20 with Go 1.27.5 and applies the Alpine BusyBox updates. The application Dockerfile applies compatible Noble updates for `dpkg` and `perl-base` alongside the existing shadow package updates. The [image remediation approval](DECISIONS.md#m01-t04-synthetic-postgresql-image-remediation) does not extend the earlier glibc disposition.
 
+The BusyBox packages must be at least `1.38.0-r13`. The [approved AMD64 synthetic baseline](DECISIONS.md#m01-t04-native-arm64-synthetic-builds) prevents native ARM64 PostgreSQL builds until the patched packages are published for that platform.
+
+For the current synthetic application images, assess each unfiltered finding against the workload. The Java application and fixed Bash health command have no user-callable shell, Perl, package-management, archive extraction or native TLS operations. Native JRE library linkage and service availability were inspected on the rebuilt AMD64 and ARM64 images. The package findings in these groups have no affected operation in the current synthetic workload.
+
+| Component | Current finding disposition |
+| --- | --- |
+| Dash, shadow, gpgv and Perl | The application starts Java directly as UID 10001. The health command invokes Bash with a fixed command. The affected shell expansion, user management, package verification, Perl filesystem and module loading code has no caller in the workload. |
+| libexpat | No caller-supplied XML or native Expat operation is present. |
+| GCC runtime libraries | No application invocation of the affected C++ parallel algorithms, bitset, numeric conversion or stream APIs. |
+| OpenSSL and GnuTLS | The browser and database connections in the packaged synthetic stack use HTTP and non-TLS JDBC. The affected native TLS, certificate, cryptographic and encoding operations are absent. |
+| systemd and udev | The daemon, journal daemon and GPT generator are absent. |
+| glibc | The [separate synthetic CI risk acceptance](DECISIONS.md#m01-t04-synthetic-ci-glibc-disposition) applies only to its documented scope. |
+| PostgreSQL gosu Go module | The remaining Low CVE-2026-39824 affects the Windows implementation. The rebuilt binary is Linux-only. |
+
+Reassess these operation-specific dispositions on workload, image or package changes. The supplementary ARM64 PostgreSQL BusyBox findings are unresolved and the image build now enforces the minimum patched package versions.
+
 Dependency Review checks pull request changes and CodeQL analyzes Java and JavaScript/TypeScript on every CI run so merge protection can evaluate the result for the candidate. Only the CodeQL job receives security-event write permission. The production npm audit must succeed. The full npm audit keeps the existing development findings visible and checks the exact approved versions and advisories. Trivy retains full vulnerability reports for the application and PostgreSQL images and fails on High or Critical findings. Findings at other severities still require review. Earlier image dispositions must be reassessed against the tested digests and workload. The full npm and Trivy reports have seven-day artifact retention.
 
 Defer dedicated staging infrastructure, external testing platforms, mandatory mutation testing, complex visual regression infrastructure and paid coverage services.

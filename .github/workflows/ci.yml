@@ -111,6 +111,7 @@ jobs:
             def conclusion($runs): if $runs then "success" else "skipped" end;
             .paths.outputs as $paths
             | .paths.result == "success"
+              and all([$paths.client, $paths.server, $paths.stack][]; . == "true" or . == "false")
               and .documentation.result == "success"
               and .client.result == conclusion($paths.client == "true")
               and .server.result == conclusion($paths.server == "true")

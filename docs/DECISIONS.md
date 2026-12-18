@@ -428,6 +428,18 @@ The [runtime assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) found n
 
 **Approved.** On 17 December 2026 the project owner authorised remediating the synthetic PostgreSQL image in M01-T04, including a small derivative if a compatible patched upstream image was unavailable. The [first CI run](https://github.com/delhiganeshv/finventory/actions/runs/50108244187) reported one Critical and 30 High findings in the bundled gosu binary. Compose and Testcontainers use the same [derived image](../local/postgres/Dockerfile), retaining the upstream PostgreSQL entrypoint and replacing gosu with the same upstream source rebuilt against a patched Go standard library. The Trivy gate and full scan retention apply to the resulting image. This approval covers synthetic environments and does not change deployment or existing risk dispositions.
 
+## M01-T04 synthetic CI glibc disposition
+
+**Approved.** On 18 December 2026 the project owner accepted a separate, narrowly scoped risk disposition for [CVE-2026-121757](https://ubuntu.com/security/CVE-2026-121757) and [CVE-2026-145112](https://ubuntu.com/security/CVE-2026-145112) in glibc `2.39-0ubuntu8.13` (`libc-bin`, `libc6`, `locales`, six Medium rows). The [remediated hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50109925485) scanned the AMD64 application image ID `sha256:1915e94138bc69f6396f5ea5e28cc8ed83829415fb0d348e28284cb30b885207`. Canonical still reports deferred fixes for Noble.
+
+- Scope is the current synthetic CI workload and reproducible rebuilds using the same pinned base image, package versions, application source and runtime configuration. The packaged application starts Java directly, uses a fixed private health command, serves only the technical placeholder and generated assets, denies API access and uses synthetic local PostgreSQL without TLS.
+- Keep all six rows visible in unfiltered reports. Reassess on changes to the image source or package versions, code, native libraries, shell or health commands, character encodings, accepted inputs, TLS, network exposure or workload. Reassess before real-user use; apply a compatible upstream fix when available. Follow the [runtime advisory scope](ARCHITECTURE.md#m01-t03-runtime-advisory-scope).
+- The existing local-image disposition remains separate. This approval does not waive any failed CI check.
+
+## M01-T04 native ARM64 synthetic builds
+
+**Approved.** On 18 December 2026 the project owner approved AMD64 as the verified synthetic CI and development baseline while native ARM64 PostgreSQL builds remain blocked until the Alpine stable repository provides the patched BusyBox packages. A supplementary ARM64 scan found three High rows for [CVE-2026-124747](https://nvd.nist.gov/vuln/detail/CVE-2026-124747), six Medium rows for CVE-2026-38753 and CVE-2026-38755, and three Low rows for CVE-2025-60876 across BusyBox, busybox-binsh and ssl_client at version `1.38.0-r9`. Alpine's signed ARM64 stable package index still offered r9. The [PostgreSQL Dockerfile](../local/postgres/Dockerfile) requires r13 or later and fails the build if those fixed versions are unavailable. Full findings remain in the private evidence. No ARM64 risk is accepted or failed check waived. Rebuild, rescan and repeat relevant synthetic integration checks once the patched stable packages become available. Production platform selection and deployment remain separate.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

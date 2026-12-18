@@ -35,11 +35,17 @@ The [runtime advisory assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope
 
 ## M01-T04 repository quality gates
 
-The [CI workflows and initial registration sequence](IMPLEMENTATION.md#github-actions) are in the task candidate. **Pending** — Cumulative hosted verification, current image dispositions, independent reviews and owner approval for any branch rule changes.
+The [CI workflows and initial registration sequence](IMPLEMENTATION.md#github-actions) are in the [task PR #33](https://github.com/delhiganeshv/finventory/pull/33). **Pending** — Final-candidate checks, independent reviews and explicit owner merge approval.
 
 The owner authorised enabling the free dependency graph, Dependabot alerts and Dependabot security updates on 17 December 2026. The graph returned an SBOM, and both Dependabot settings are enabled. GitHub Actions, Secret Scanning and repository Push Protection were already enabled.
 
 The [first hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50108244187) passed the client, server, documentation, Chromium and accessibility checks, Dependency Review and CodeQL. GitGuardian passed on the pull request head. Trivy blocked the aggregate check on one Critical and 30 High findings in the official PostgreSQL image's gosu binary. The owner [approved image remediation](DECISIONS.md#m01-t04-synthetic-postgresql-image-remediation) for the synthetic environments. The earlier glibc risk acceptance does not cover the application images rebuilt in CI.
+
+The [remediated hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50109925485) passed every job for candidate `0cce4aef7846207159e37c451700ddf92fd198b4`. The PostgreSQL derivative removed all Critical and High findings and the application package patches removed three Medium rows. Trivy detected 39 Medium and five Low application findings and one Low PostgreSQL finding. The owner [approved the separate synthetic CI glibc disposition](DECISIONS.md#m01-t04-synthetic-ci-glibc-disposition) on 18 December 2026. Full scanner reports are retained privately.
+
+The owner approved and the agent verified required status checks from the original GitHub Actions and GitGuardian apps, strict up-to-date branches and preservation of prior rules. CodeQL merge-protection configuration is [pending the first main analysis](IMPLEMENTATION.md#github-actions).
+
+**Approved** — M01-T04 uses the [AMD64 synthetic baseline](DECISIONS.md#m01-t04-native-arm64-synthetic-builds). A later ARM64 scan exposed three High, six Medium and three Low BusyBox package findings. The AMD64 image built successfully with all three fixed r13 packages. The native ARM64 database build failed at the new minimum as expected. Both application images rebuilt and scanned locally on 18 December with zero Critical or High findings, 43 Medium and five Low findings each. The updated advisory set includes six Perl Medium rows; the current synthetic workload does not invoke Perl. The [runtime dispositions](ARCHITECTURE.md#mandatory-ci-checks) and independent full reports retain all findings.
 
 ## AI workflow
 

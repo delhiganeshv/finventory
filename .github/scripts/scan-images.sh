@@ -20,7 +20,14 @@ for service in app postgres; do
     "$image" > "$reports/$service-image.json"
   if "$RUNNER_TEMP/trivy" image --image-src docker --scanners vuln --timeout 5m \
     --format json --output "$reports/$service.json" "$image"; then
-    if ! jq -e 'all(.Results[]?.Vulnerabilities[]?; .Severity != "HIGH" and .Severity != "CRITICAL")' "$reports/$service.json"; then
+    if ! jq -e --arg image "$image" '
+      .SchemaVersion == 2 and .ArtifactType == "container_image"
+      and .ArtifactName == $image
+      and (.Results | type == "array" and any(.[]; .Class == "os-pkgs"))
+    ' "$reports/$service.json"; then
+      echo "::error::Trivy did not produce a complete image report for $service."
+      status=1
+    elif ! jq -e 'all(.Results[].Vulnerabilities[]?; .Severity != "HIGH" and .Severity != "CRITICAL")' "$reports/$service.json"; then
       echo "::error::Trivy identified High or Critical findings in $service. See the full scan artifact."
       status=1
     fi
