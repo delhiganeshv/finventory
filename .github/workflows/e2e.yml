@@ -1,0 +1,57 @@
+name: Packaged stack checks
+on:
+  workflow_call:
+    inputs:
+      release_browsers:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      COMPOSE_PROJECT_NAME: finventory-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and run packaged Compose stack
+        run: bash .github/scripts/ci-compose.sh
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: client/.nvmrc
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Verify browser and accessibility
+        working-directory: client
+        env:
+          FINVENTORY_E2E_URL: http://127.0.0.1:8080
+          RELEASE_BROWSERS: ${{ inputs.release_browsers }}
+        run: |
+          npm ci --strict-peer-deps
+          if [[ "$RELEASE_BROWSERS" == "true" ]]; then
+            npm exec -- playwright install --with-deps chromium firefox webkit
+            npm run test:e2e -- --browser=all
+          else
+            npm exec -- playwright install --with-deps chromium
+            npm run test:e2e
+          fi
+      - name: Scan application and PostgreSQL images
+        if: always() && !cancelled()
+        run: bash .github/scripts/scan-images.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trivy-image-scans
+          path: ${{ runner.temp }}/trivy-reports/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove disposable stack
+        if: always()
+        run: docker compose --profile packaged down --volumes --remove-orphans

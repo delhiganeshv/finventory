@@ -2,7 +2,7 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 and M01-T02 are complete. M01-T03 is in progress under the [bootstrap quality gates](IMPLEMENTATION.md#bootstrap-quality-gates).** [M01-T04 through M01-T06](IMPLEMENTATION.md#m01-tasks) remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 through M01-T03 are complete. M01-T04 is in progress, and the [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T05 and M01-T06 remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
@@ -30,6 +30,24 @@ The Alpine image scan reported one Critical and 25 High matches in the `gosu` Go
 The [development proxy and packaged Compose profile](ARCHITECTURE.md#m01-t03-full-stack-integration) are implemented. The client lint, type checks, two unit tests and build passed. Maven verification passed with eleven web security cases and one disposable PostgreSQL integration test. The AMD64 Compose smoke verified database-only startup, the packaged SPA and assets, API denial, missing asset status, loopback health, non-root execution, restart and credential exclusion. Private evidence holds the browser checks and full scan reports. See the [candidate verification gates](IMPLEMENTATION.md#m01-t03-verification).
 
 The [runtime advisory assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) records the scope for [PR #31](https://github.com/delhiganeshv/finventory/pull/31). The Noble patch cleared the `login` and `passwd` High findings on both architectures. All 85 AMD64 and 66 ARM64 PostgreSQL scan rows have documented dispositions for the tested images. Of the 37 previously unresolved application Medium rows per architecture, 31 are non-applicable to the verified synthetic Compose workload. **Approved** — The owner [accepted the residual risk for the two glibc advisories](DECISIONS.md#m01-t03-glibc-residual-risk) covering the remaining six rows per architecture, limited to the exact tested application images and synthetic local Compose. Human review and merge approval remain separate gates.
+
+**Completed** — [PR #31](https://github.com/delhiganeshv/finventory/pull/31) merged on 17 December 2026 at `f95b4a172432a7230ff74e9eaa3460bf0a08a3a4`. Its documentation follow-up [PR #32](https://github.com/delhiganeshv/finventory/pull/32) merged at `d863a807477ea86ce8de4d6254b005b101505a81` with GitGuardian passing on the PR head.
+
+## M01-T04 repository quality gates
+
+The [CI workflows and initial registration sequence](IMPLEMENTATION.md#github-actions) are in the [task PR #33](https://github.com/delhiganeshv/finventory/pull/33). **Pending** — Final-candidate checks, independent reviews and explicit owner merge approval.
+
+The owner authorised enabling the free dependency graph, Dependabot alerts and Dependabot security updates on 17 December 2026. The graph returned an SBOM, and both Dependabot settings are enabled. GitHub Actions, Secret Scanning and repository Push Protection were already enabled.
+
+The [first hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50108244187) passed the client, server, documentation, Chromium and accessibility checks, Dependency Review and CodeQL. GitGuardian passed on the pull request head. Trivy blocked the aggregate check on one Critical and 30 High findings in the official PostgreSQL image's gosu binary. The owner [approved image remediation](DECISIONS.md#m01-t04-synthetic-postgresql-image-remediation) for the synthetic environments. The earlier glibc risk acceptance does not cover the application images rebuilt in CI.
+
+The [remediated hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50109925485) passed every job for candidate `0cce4aef7846207159e37c451700ddf92fd198b4`. The PostgreSQL derivative removed all Critical and High findings and the application package patches removed three Medium rows. Trivy detected 39 Medium and five Low application findings and one Low PostgreSQL finding. The owner [approved the separate synthetic CI glibc disposition](DECISIONS.md#m01-t04-synthetic-ci-glibc-disposition) on 18 December 2026. Full scanner reports are retained privately.
+
+The owner approved and the agent verified required status checks from the original GitHub Actions and GitGuardian apps, strict up-to-date branches and preservation of prior rules. CodeQL merge-protection configuration is [pending the first main analysis](IMPLEMENTATION.md#github-actions).
+
+**Approved** — M01-T04 uses the [AMD64 synthetic baseline](DECISIONS.md#m01-t04-native-arm64-synthetic-builds). A later ARM64 scan exposed three High, six Medium and three Low BusyBox package findings. The AMD64 image built successfully with all three fixed r13 packages. The native ARM64 database build failed at the new minimum as expected. Both application images rebuilt and scanned locally on 18 December with zero Critical or High findings, 43 Medium and five Low findings each. The updated advisory set includes six Perl Medium rows; the current synthetic workload does not invoke Perl. The [runtime dispositions](ARCHITECTURE.md#mandatory-ci-checks) and independent full reports retain all findings.
+
+The [hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50308500137) passed every job for `6310dd30c3f9278176b6d5bfed66767c6ab246f8`. Independent code review of that candidate identified two Medium findings. The follow-up routes root Git attribute changes to both component checks, exercises seven routing cases and runs all three browser engines in release validation. All seven routing cases and nine local Playwright cases across Chromium, Firefox and WebKit passed on the rebuilt synthetic stack. Fresh review of the resulting candidate is required.
 
 ## AI workflow
 

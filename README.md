@@ -8,6 +8,8 @@ Phase 0 is complete. Phase 1 starts with [M01 — Repository initialisation, dev
 
 Use only synthetic data for development and testing. Choose the [packaged app](#run-the-packaged-application-locally) to run everything in Docker, or the [development stack](#run-the-backend-locally) to run Spring Boot and Vite in separate terminals.
 
+AMD64 Linux containers are the verified synthetic development and CI baseline. Native ARM64 PostgreSQL image builds are blocked until Alpine publishes the required security updates for that architecture. See the [approved constraint](docs/DECISIONS.md#m01-t04-native-arm64-synthetic-builds).
+
 1. Install Git and Docker with Docker Compose. Start Docker and check that the engine and Compose are available.
 
    ```sh
@@ -73,7 +75,7 @@ A new database volume requires three distinct, nonempty passwords. If invalid cr
 
    ```sh
    docker compose config --quiet
-   docker compose up -d --wait postgres
+   docker compose up -d --build --wait postgres
    docker compose ps postgres
    ```
 
@@ -120,6 +122,7 @@ npm run lint
 npm run type-check
 npm run test:unit
 npm run build
+npm audit --omit=dev
 npm audit
 npm run preview
 ```
@@ -128,7 +131,15 @@ The type check covers source, Vue templates, unit tests and tooling. The build r
 
 ## Validate the backend
 
-Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. It packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
+Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerShell. Maven runs the web security tests and uses Docker Testcontainers for the disposable PostgreSQL integration test. Testcontainers builds the same synthetic database image as Compose from [the PostgreSQL Dockerfile](local/postgres/Dockerfile). Maven packages the executable JAR under `target/` and writes the JaCoCo report to `target/site/jacoco/index.html`. Run `./mvnw test` or `./mvnw.cmd test` for the web tests alone.
+
+## Validate the packaged stack and CI
+
+Start the [packaged Compose stack](#run-the-packaged-application-locally) with synthetic data. From `client/`, install Chromium with `npm exec -- playwright install chromium` and run `npm run test:e2e`. Set `FINVENTORY_E2E_URL` to the local packaged application URL if you changed the port.
+
+For release-browser validation, run `npm exec -- playwright install chromium firefox webkit` followed by `npm run test:e2e -- --browser=all`.
+
+From the repository root, run `python .github/scripts/check-doc-links.py`, `python .github/scripts/test-ci-paths.py` and `actionlint` to validate tracked Markdown links, CI path routing and Actions workflows. The [CI workflow](.github/workflows/ci.yml) runs the checks for pushes and pull requests on `main`. See the aggregate check and individual jobs on the pull request. Full npm audit and Trivy reports are available from the workflow run for seven days. See the [CI execution and registration sequence](docs/IMPLEMENTATION.md#github-actions).
 
 ## Project documentation
 

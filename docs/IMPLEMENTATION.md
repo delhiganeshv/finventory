@@ -212,6 +212,14 @@ During M01-T04 dependency scanning setup, reassess the [five M01-T01 development
 
 Use `ci.yml` for central orchestration, `client.yml` and `server.yml` for their respective checks, `e2e.yml` for end-to-end checks and `release.yml` for release automation. Reuse workflows where practical. Filter work by path within workflows so every [required branch-protection check](ARCHITECTURE.md#mandatory-ci-checks) reaches a conclusion.
 
+The CI workflow runs on pull requests into `main` and pushes to `main`. Its first pull request changes the workflow paths and runs the complete suite. Documentation and Actions validation run on every invocation. The aggregate job verifies each applicable result and accepts a skipped job only when the event and changed paths make it inapplicable.
+
+**Approved and implemented** — After the first successful [hosted CI run](https://github.com/delhiganeshv/finventory/actions/runs/50109925485), the owner approved updating the existing `Protect main` ruleset (ID 28853320) on 18 December 2026. The required checks are `Finventory CI` (GitHub Actions, app ID 15368) and `GitGuardian Security Checks` (GitGuardian, app ID 46505). Strict up-to-date branches, pull requests, review-thread resolution, deletion and non-fast-forward restrictions are enforced, with no bypass actors. The existing zero approving-review count is unchanged. Human review and explicit owner merge approval remain required.
+
+**Pending** — The owner also approved enabling the CodeQL merge-protection rule. GitHub requires results for both the candidate and the reference being updated. The initial CodeQL scans succeeded on the pull request, but `main` has no existing analysis. Enable the rule after the first successful post-merge analysis on `main`, requiring CodeQL with errors and security alerts of Medium or higher. The aggregate CI check already requires successful CodeQL execution on every run. [GitHub rules API](https://docs.github.com/en/rest/repos/rules)
+
+The manual release-candidate workflow verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates with Chromium, Firefox and WebKit. Pull requests run Chromium. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
+
 ## Database migration sequencing
 
 | Milestone | Migration scope |
