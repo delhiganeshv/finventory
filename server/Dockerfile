@@ -5,7 +5,7 @@ RUN npm ci --strict-peer-deps
 COPY client/ ./
 RUN npm run build
 
-FROM eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:0538ad255ad3893e3598b0b46f0314ae258481d483428c28f0ec3743602ac210 AS server
+FROM eclipse-temurin:26.0.2.1_1-jdk-noble@sha256:9c0e8eddecccc0d5679b317b0c90fa7103ad25cae33df1c00280675eb681c7f8 AS server
 WORKDIR /build/server
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 COPY server/.mvn/ .mvn/
@@ -14,7 +14,7 @@ COPY server/src/main/ src/main/
 COPY --from=client /build/client/dist/ src/main/resources/static/
 RUN sh ./mvnw -B -DskipTests package
 
-FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
+FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3
 # Patch the affected Noble runtime packages using the standard Ubuntu repositories.
 RUN shadow_fixed='1:4.13+dfsg1-4ubuntu3.4' \
     && apt-get update \
