@@ -218,7 +218,7 @@ The CI workflow runs on pull requests into `main` and pushes to `main`. Its firs
 
 **Pending** — The owner also approved enabling the CodeQL merge-protection rule. GitHub requires results for both the candidate and the reference being updated. The initial CodeQL scans succeeded on the pull request, but `main` has no existing analysis. Enable the rule after the first successful post-merge analysis on `main`, requiring CodeQL with errors and security alerts of Medium or higher. The aggregate CI check already requires successful CodeQL execution on every run. [GitHub rules API](https://docs.github.com/en/rest/repos/rules)
 
-The manual release-candidate workflow verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
+The manual release-candidate workflow verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates with Chromium, Firefox and WebKit. Pull requests run Chromium. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
 
 ## Database migration sequencing
 

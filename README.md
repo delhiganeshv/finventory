@@ -137,7 +137,9 @@ Run `./mvnw clean verify` from `server/` or `./mvnw.cmd clean verify` in PowerSh
 
 Start the [packaged Compose stack](#run-the-packaged-application-locally) with synthetic data. From `client/`, install Chromium with `npm exec -- playwright install chromium` and run `npm run test:e2e`. Set `FINVENTORY_E2E_URL` to the local packaged application URL if you changed the port.
 
-From the repository root, run `python .github/scripts/check-doc-links.py` and `actionlint` to validate tracked Markdown links and Actions workflows. The [CI workflow](.github/workflows/ci.yml) runs the checks for pushes and pull requests on `main`. See the aggregate check and individual jobs on the pull request. Full npm audit and Trivy reports are available from the workflow run for seven days. See the [CI execution and registration sequence](docs/IMPLEMENTATION.md#github-actions).
+For release-browser validation, run `npm exec -- playwright install chromium firefox webkit` followed by `npm run test:e2e -- --browser=all`.
+
+From the repository root, run `python .github/scripts/check-doc-links.py`, `python .github/scripts/test-ci-paths.py` and `actionlint` to validate tracked Markdown links, CI path routing and Actions workflows. The [CI workflow](.github/workflows/ci.yml) runs the checks for pushes and pull requests on `main`. See the aggregate check and individual jobs on the pull request. Full npm audit and Trivy reports are available from the workflow run for seven days. See the [CI execution and registration sequence](docs/IMPLEMENTATION.md#github-actions).
 
 ## Project documentation
 

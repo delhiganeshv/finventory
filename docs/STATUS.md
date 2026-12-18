@@ -47,6 +47,8 @@ The owner approved and the agent verified required status checks from the origin
 
 **Approved** — M01-T04 uses the [AMD64 synthetic baseline](DECISIONS.md#m01-t04-native-arm64-synthetic-builds). A later ARM64 scan exposed three High, six Medium and three Low BusyBox package findings. The AMD64 image built successfully with all three fixed r13 packages. The native ARM64 database build failed at the new minimum as expected. Both application images rebuilt and scanned locally on 18 December with zero Critical or High findings, 43 Medium and five Low findings each. The updated advisory set includes six Perl Medium rows; the current synthetic workload does not invoke Perl. The [runtime dispositions](ARCHITECTURE.md#mandatory-ci-checks) and independent full reports retain all findings.
 
+The [hosted run](https://github.com/delhiganeshv/finventory/actions/runs/50308500137) passed every job for `6310dd30c3f9278176b6d5bfed66767c6ab246f8`. Independent code review of that candidate identified two Medium findings. The follow-up routes root Git attribute changes to both component checks, exercises seven routing cases and runs all three browser engines in release validation. All seven routing cases and nine local Playwright cases across Chromium, Firefox and WebKit passed on the rebuilt synthetic stack. Fresh review of the resulting candidate is required.
+
 ## AI workflow
 
 - **Approved** — [Decision 12.4.A2](DECISIONS.md#decision-124a2--ai-subagents-custom-skills-independent-code-review-and-context-management) merged in [PR #28](https://github.com/delhiganeshv/finventory/pull/28) on 15 December 2026. This satisfies the workflow prerequisite for [M01-T01 verification](IMPLEMENTATION.md#m01-t01-merge-dependency).

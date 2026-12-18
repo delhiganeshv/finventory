@@ -28,3 +28,5 @@ jobs:
   candidate:
     needs: verify-source
     uses: ./.github/workflows/e2e.yml
+    with:
+      release_browsers: true
