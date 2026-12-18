@@ -376,6 +376,17 @@ Preserve Decisions 12.4.A2 and 12.4.A3, including reviewer independence and isol
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
 
+The [M01-T05 owner-approved deferral](#m01-t05-deferred-infrastructure-verification-and-fallback) supersedes the timing of authenticated OCI and Neon feasibility checks and limits the conditional Render fallback to synthetic use until a separate production decision.
+
+## M01-T05 deferred infrastructure verification and fallback
+
+**Approved —** On 18 December 2026, the project owner confirmed neither OCI nor Neon account existed and explicitly approved deferring account creation and regional verification until required. The owner also authorised documenting the [fallback strategy](OPERATIONS.md#regional-and-fallback-strategy) and completing M01-T05 by pull request. This amends Decision 12.5's M01 account/region checkpoint and clarifies Decision 11.5's conditional Render fallback.
+
+- Continue local development and CI. Retain the approved OCI Always Free and Neon Free architecture and ₹0 operating target. Check eligibility, actual tenancy limits and regional availability as each dependency arises, and confirm the final home/project regions with the owner before registration or project creation.
+- **Proposed —** Regional preference is OCI Mumbai, Hyderabad, then Singapore with Neon Singapore, subject to capacity, privacy compatibility and reassessment before choosing the immutable home region. No region selection has been finalised.
+- Render Free is a conditional synthetic demonstration and testing fallback. Any production alternative requires a separate owner decision resolving privacy, resource, scheduled-processing and backup/recovery limitations. Paid services and automatic paid upgrades remain outside scope.
+- Keep [provider and operational readiness checks](IMPLEMENTATION.md#infrastructure-provisioning-sequence), security, recovery and owner launch authorisation mandatory at their designated stages. The deferral does not establish successful account eligibility, capacity or deployment verification.
+
 ## Decision 12.6 — Phase 1 Completion Criteria, Phase 0 Closure and Development Approval
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved the [Phase 1 completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria), Phase 0 closure and [Phase 1 development authorisation](IMPLEMENTATION.md#development-authorisation). This completes Decision 12 planning (12.1–12.6).

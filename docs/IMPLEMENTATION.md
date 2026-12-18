@@ -549,17 +549,17 @@ Before publication, check all evidence for credentials, sensitive information an
 
 ## Infrastructure provisioning sequence
 
-[Decision 12.5](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) calls for local development first in Phase 1. Check feasibility in M01 and provision each cloud service only when its dependency arises. Follow the [provider and access checks](OPERATIONS.md#provisioning-and-access) before provisioning.
+[Decision 12.5](DECISIONS.md#decision-125--infrastructure-provisioning-sequence-and-operational-readiness) calls for local development first in Phase 1. M01-T05 checks published feasibility. Under the [owner-approved deferral](DECISIONS.md#m01-t05-deferred-infrastructure-verification-and-fallback), create accounts, verify actual regional availability and eligibility, and provision each cloud resource when its dependency arises. Follow the [provider and access checks](OPERATIONS.md#provisioning-and-access) and [regional fallback strategy](OPERATIONS.md#regional-and-fallback-strategy) before provisioning.
 
 | Infrastructure | Provisioning milestone |
 |---|---|
 | Local PostgreSQL and Docker Compose | M01 |
 | GitHub Actions | M01 |
-| OCI account, region and capacity verification | M01 |
-| Neon account and regional compatibility verification | M01 |
+| OCI account, region and capacity verification | Before the first dependent OCI service is needed; verify VM capacity again before launch |
+| Neon account and regional compatibility verification | When cloud deployment validation begins |
 | Brevo transactional email | M03 |
 | OCI Object Storage | Before dependent deletion implementation |
-| OCI VM | Early feasibility verification, provision when required |
+| OCI VM | When required for cloud deployment validation |
 | Neon PostgreSQL | When cloud deployment validation begins |
 | Caddy and HTTPS | Alongside cloud deployment |
 | Healthchecks.io | M07 onwards |
