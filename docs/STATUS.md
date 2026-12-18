@@ -2,7 +2,7 @@
 
 **Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is in progress.
 
-**M01-T01 through M01-T04 are complete. The [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T05 and M01-T06 remain planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
+**M01-T01 through M01-T04 are complete. The [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T05 feasibility assessment is complete for owner-reviewed scope, with PR delivery pending merge. M01-T06 remains planned. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
 ## M01-T01 client initialisation
 
@@ -51,7 +51,13 @@ The [hosted run](https://github.com/delhiganeshv/finventory/actions/runs/5030850
 
 The [final candidate CI run](https://github.com/delhiganeshv/finventory/actions/runs/50309214583) passed all eight jobs and GitGuardian. Independent code review on GPT-6.1 Terra Medium and security review on GPT-6.1 Sol Medium verified the final SHA in separate read-only sessions and confirmed the two Medium findings were resolved, with no new material findings. Private evidence holds the review verdicts and runtime model provenance.
 
-The [post-merge main CI run](https://github.com/delhiganeshv/finventory/actions/runs/50312394062) passed every applicable job. Dependency Review was correctly skipped on the main push. The first CodeQL analysis on main (ID `2436132963`) reported zero results on the merge SHA. Trivy again found zero Critical or High findings, with 43 Medium and five Low rows in the application image and one Low row in PostgreSQL. All rows matched the final candidate dispositions. Production npm audit had zero findings and the full audit matched the five approved development findings. Complete reports are retained privately. The release-candidate workflow is registered and active on main. M01-T05 remains planned.
+The [post-merge main CI run](https://github.com/delhiganeshv/finventory/actions/runs/50312394062) passed every applicable job. Dependency Review was correctly skipped on the main push. The first CodeQL analysis on main (ID `2436132963`) reported zero results on the merge SHA. Trivy again found zero Critical or High findings, with 43 Medium and five Low rows in the application image and one Low row in PostgreSQL. All rows matched the final candidate dispositions. Production npm audit had zero findings and the full audit matched the five approved development findings. Complete reports are retained privately. The release-candidate workflow is registered and active on main.
+
+## M01-T05 infrastructure feasibility
+
+**Assessment complete —** On 18 December 2026, the published OCI and Neon allowances, regions, costs, privacy terms and operational risks were assessed on `main` at `159eff189bb4999a1ba5e7d0cd3b4b0843dce971`. The [feasibility assessment](OPERATIONS.md#m01-t05-feasibility-and-account-checks) supports a conditional ₹0 cost for the approved 1 OCPU/4 GB host and Neon project; estimated hourly processing and daily backup consumption leave compute headroom, while database egress requires close monitoring. The [cloud compatibility findings](ARCHITECTURE.md#m01-t05-cloud-compatibility) reuse M01-T04 application ARM64 evidence and identify frequent aggregate database health queries as a potential compute-quota blocker. The synthetic ARM64 PostgreSQL image build restriction remains in force.
+
+**Approved —** The owner confirmed no accounts exist and [deferred account creation and account-specific regional verification](DECISIONS.md#m01-t05-deferred-infrastructure-verification-and-fallback) until the actual dependencies arise. OCI Mumbai, Hyderabad or Singapore with Neon Singapore remain proposed options; Render Free is conditional for synthetic testing/demonstrations. Actual regional availability, account eligibility/quotas, production provider terms, latency, TLS/roles, health and database usage, backup retention and restoration remain pending at the relevant provisioning and release stages. No cloud resources were created. M01-T06 has not started.
 
 ## AI workflow
 
