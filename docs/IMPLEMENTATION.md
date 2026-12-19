@@ -264,7 +264,7 @@ Introduce deletion registry structures and financial integrity safeguards earlie
 | M02-T04 | PWA installation, safe asset caching and offline behaviour |
 | M02-T05 | Integrated verification and milestone closure |
 
-M02-T01 applies the approved specifications in [DESIGN.md](../DESIGN.md#approved-specifications). Use the existing technical placeholder for appearance verification. The owner approved the narrowly scoped public WOFF2 asset allowlist and security tests to enable the locally bundled font in the packaged application. Reuse these foundations in subsequent M02 tasks. Authenticated appearance synchronisation remains in M03. All mandatory quality gates apply.
+M02-T01 applies the approved specifications in [DESIGN.md](../DESIGN.md#approved-specifications). Use the existing technical placeholder for appearance verification. The owner approved the narrowly scoped public WOFF2 asset allowlist and security tests to enable the locally bundled font in the packaged application. Reuse these foundations in subsequent M02 tasks. Authenticated appearance synchronisation remains in M03. All mandatory quality gates apply. See [Status](STATUS.md#m02-t01-design-system-foundations) for M02-T01 completion and verification evidence.
 
 ## Shared application foundations
 
