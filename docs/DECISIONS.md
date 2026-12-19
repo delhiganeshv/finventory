@@ -29,6 +29,7 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](#decision-1113--operational-costs-monitoring-and-maintenance) | [Operations](OPERATIONS.md) |
 | Approved (superseded by A5) | [Decision 12.4.A4 — Cost-Optimised AI Model Allocation](#decision-124a4--cost-optimised-ai-model-allocation) | Historical allocation |
 | Approved | [Decision 12.4.A5 — AI Model Defaults and Escalation](#decision-124a5--ai-model-defaults-and-escalation) | [Model preferences](IMPLEMENTATION.md#model-preferences) |
+| Approved | [Decision 12.4.A6 — Dependency Maintenance and PR Management](#decision-124a6--dependency-maintenance-and-pr-management) | [Dependency maintenance](IMPLEMENTATION.md#dependency-maintenance) |
 | Approved | [M01-T03 glibc residual risk](#m01-t03-glibc-residual-risk) | [Runtime advisory scope](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) |
 | Pending | Implementation details, validation and remaining data flows. | [Architecture](ARCHITECTURE.md#pending-decisions) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
@@ -371,6 +372,12 @@ Under A4, M01-T02 used a task-specific preference for GPT-6.2 Sol with High reas
 **Approved** — The project owner approved this final amendment on 16 December 2026. Use the [role defaults, reviewer pairings and escalation rules](IMPLEMENTATION.md#model-preferences). All defaults use Medium reasoning at Standard speed. The owner approved GPT-6.2 Sol Medium as the primary session for continuing M01-T02 and authorised retaining the earlier GPT-6.2 Sol High edits.
 
 Preserve Decisions 12.4.A2 and 12.4.A3, including reviewer independence and isolation, the bootstrap gates and explicit merge approval. Evaluate actual cost, quality and review findings over the next three tasks.
+
+## Decision 12.4.A6 — Dependency Maintenance and PR Management
+
+**Approved** — On 19 December 2026, the project owner explicitly approved this amendment during M01-T06 to reduce routine CI, AI usage and PR management overhead. Disable scheduled routine Dependabot version-update PRs. Retain the dependency graph, vulnerability alerts and security-update PRs, and keep automatic merging disabled. Consolidate routine upgrades into on-demand maintenance tasks and preserve the approved runtime and toolchain versions. Major technology upgrades require explicit owner approval.
+
+Close unnecessary or superseded PRs promptly after checking their security relevance. Prefer one active development PR at a time, while permitting urgent security remediation in parallel. All existing CI, security, privacy, branch protection and owner merge approval requirements continue to apply. The owner specifically authorised closing routine PRs #34–38 after verification. See the [implementation workflow](IMPLEMENTATION.md#dependency-maintenance) and [maintenance schedule](OPERATIONS.md#maintenance-schedule). The approval does not cover unresolved container advisories or new dependency risk acceptances.
 
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 

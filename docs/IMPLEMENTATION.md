@@ -224,6 +224,12 @@ The CI workflow runs on pull requests into `main` and pushes to `main`. Its firs
 
 The manual release-candidate workflow is registered and active on `main`. It verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates with Chromium, Firefox and WebKit. Pull requests run Chromium. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
 
+### Dependency maintenance
+
+Under [Decision 12.4.A6](DECISIONS.md#decision-124a6--dependency-maintenance-and-pr-management), keep the existing [Dependabot configuration](../.github/dependabot.yml) ecosystems and manifest directories, with `open-pull-requests-limit: 0` per entry. GitHub documents this setting as applying to routine version-update PRs; security updates use a separate mechanism. Keep the repository's dependency graph, vulnerability alerts and automated security updates enabled, along with all mandatory checks. [GitHub configuration guidance](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/customizing-dependabot-security-prs)
+
+Assess routine updates together in on-demand tasks following the [maintenance schedule](OPERATIONS.md#maintenance-schedule). Keep toolchain and runtime versions within approved scope, obtain owner approval for major technology upgrades, and apply the normal review, test, security and merge gates to maintenance PRs. Prefer one active development PR; security updates may proceed in parallel when necessary. Before closing an unnecessary or superseded dependency PR, confirm it is unnecessary for an outstanding vulnerability. Record the reason and preserve any associated alerts. Keep automatic merging disabled.
+
 ## Database migration sequencing
 
 | Milestone | Migration scope |
