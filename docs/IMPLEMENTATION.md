@@ -198,6 +198,10 @@ Use the [bootstrap quality gates](#bootstrap-quality-gates) for M01-T01 through 
 - Retain unfiltered dependency and image scan reports with applicability and remediation notes. Record the platform actually executed and distinguish ARM64 emulation from registry manifest inspection and native execution.
 - Record the candidate SHA for both independent reviews and the existing remote checks under the [bootstrap quality gates](#bootstrap-quality-gates). M01-T04 will establish and run the deferred CI checks.
 
+#### M01-T06 verification
+
+Verify the merged M01-T01 through M01-T05 work and the exact eligible `main` SHA. Reuse passing check evidence for unchanged inputs, run the manual release-candidate workflow, verify all three requested viewport sizes, reassess unfiltered current security results against their approved scope and preserve representative private evidence. See [M01-T06 milestone integration verification](STATUS.md#m01-t06-milestone-integration-verification) for the executed checks, reused evidence, security dispositions, infrastructure deferrals and remaining closure gates. Complete the milestone only after the M01-T06 PR is reviewed, explicitly approved, merged and verified on `main` under the [milestone completion criteria](#milestone-completion).
+
 ### Development and deployment
 
 - **Local development.** Run Vite and Spring Boot natively with PostgreSQL in Docker.
