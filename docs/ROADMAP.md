@@ -26,7 +26,7 @@ The project owner approved [Decision 12.1](DECISIONS.md#decision-121--implementa
 | D | Imports and data ownership | M09–M10 |
 | E | Operational readiness | M11–M12 |
 
-Group A is in progress. M01-T01 through M01-T05 are complete, and [M01-T06 integration and closure verification](STATUS.md#m01-t06-milestone-integration-verification) is in progress. M02 awaits M01 closure.
+Group A is in progress. [M01 is complete](STATUS.md#milestone-closure) following integration, review, owner-approved merge and successful post-merge verification. M02 is ready to begin under the approved sequence and has not started.
 
 ## Development and release verification
 
