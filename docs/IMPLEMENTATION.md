@@ -198,6 +198,10 @@ Use the [bootstrap quality gates](#bootstrap-quality-gates) for M01-T01 through 
 - Retain unfiltered dependency and image scan reports with applicability and remediation notes. Record the platform actually executed and distinguish ARM64 emulation from registry manifest inspection and native execution.
 - Record the candidate SHA for both independent reviews and the existing remote checks under the [bootstrap quality gates](#bootstrap-quality-gates). M01-T04 will establish and run the deferred CI checks.
 
+#### M01-T06 verification
+
+Verify the merged M01-T01 through M01-T05 work and the exact eligible `main` SHA. Reuse passing check evidence for unchanged inputs, run the manual release-candidate workflow, verify all three requested viewport sizes, reassess unfiltered current security results against their approved scope and preserve representative private evidence. See [M01-T06 milestone integration verification](STATUS.md#m01-t06-milestone-integration-verification) for the executed checks, reused evidence, security dispositions, infrastructure deferrals and remaining closure gates. Complete the milestone only after the M01-T06 PR is reviewed, explicitly approved, merged and verified on `main` under the [milestone completion criteria](#milestone-completion).
+
 ### Development and deployment
 
 - **Local development.** Run Vite and Spring Boot natively with PostgreSQL in Docker.
@@ -219,6 +223,12 @@ The CI workflow runs on pull requests into `main` and pushes to `main`. Its firs
 **Approved and implemented** — On 18 December 2026, the [first main CI run](https://github.com/delhiganeshv/finventory/actions/runs/50312394062) passed and CodeQL reported zero results on the PR #33 merge SHA. The previously approved CodeQL merge-protection rule was then enabled in the active `Protect main` ruleset (ID 28853320). The rule requires CodeQL results and blocks errors and security alerts of Medium or higher. All existing rules and the empty bypass list were verified unchanged. The aggregate CI check also requires successful CodeQL execution on every invocation. [GitHub rules API](https://docs.github.com/en/rest/repos/rules)
 
 The manual release-candidate workflow is registered and active on `main`. It verifies a successful `CI` push run for the selected `main` SHA and runs the same packaged-stack gates with Chromium, Firefox and WebKit. Pull requests run Chromium. It uses no deployment environment, registry publishing or infrastructure credentials. Production release and deployment remain subject to the separate [deployment workflow](#production-deployment-workflow).
+
+### Dependency maintenance
+
+Under [Decision 12.4.A6](DECISIONS.md#decision-124a6--dependency-maintenance-and-pr-management), keep the existing [Dependabot configuration](../.github/dependabot.yml) ecosystems and manifest directories, with `open-pull-requests-limit: 0` per entry. GitHub documents this setting as applying to routine version-update PRs; security updates use a separate mechanism. Keep the repository's dependency graph, vulnerability alerts and automated security updates enabled, along with all mandatory checks. [GitHub configuration guidance](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/customizing-dependabot-security-prs)
+
+Assess routine updates together in on-demand tasks following the [maintenance schedule](OPERATIONS.md#maintenance-schedule). Keep toolchain and runtime versions within approved scope, obtain owner approval for major technology upgrades, and apply the normal review, test, security and merge gates to maintenance PRs. Prefer one active development PR; security updates may proceed in parallel when necessary. Before closing an unnecessary or superseded dependency PR, confirm it is unnecessary for an outstanding vulnerability. Record the reason and preserve any associated alerts. Keep automatic merging disabled.
 
 ## Database migration sequencing
 

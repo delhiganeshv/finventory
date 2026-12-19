@@ -2,21 +2,26 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: npm
     directory: /client
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: maven
     directory: /server
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: docker
     directories: [/server, /local/postgres]
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
   - package-ecosystem: docker-compose
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly

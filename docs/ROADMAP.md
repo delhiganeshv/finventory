@@ -26,6 +26,8 @@ The project owner approved [Decision 12.1](DECISIONS.md#decision-121--implementa
 | D | Imports and data ownership | M09–M10 |
 | E | Operational readiness | M11–M12 |
 
+Group A is in progress. M01-T01 through M01-T05 are complete, and [M01-T06 integration and closure verification](STATUS.md#m01-t06-milestone-integration-verification) is in progress. M02 awaits M01 closure.
+
 ## Development and release verification
 
 - **Phase 1.** Establish the [approved development environment](ARCHITECTURE.md#development-environment) and [mandatory CI checks](ARCHITECTURE.md#mandatory-ci-checks). Test changes continuously, review coverage and collect [competition evidence](../AGENTS.md#competition-evidence) at meaningful milestones. Meeting the [Phase 1 completion criteria](IMPLEMENTATION.md#phase-1-completion-criteria) completes development only.

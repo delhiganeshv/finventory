@@ -119,6 +119,8 @@ Missing heartbeats can reveal interrupted execution even when the VM is down. Th
 | Monthly | Review costs, current provider allowances and resource utilisation. |
 | Quarterly | Perform a full synthetic disaster recovery exercise, verify recovery key availability and review infrastructure access. |
 
+Apply [Decision 12.4.A6](DECISIONS.md#decision-124a6--dependency-maintenance-and-pr-management) during the weekly dependency review. Assess version currency and compatibility, consolidate routine upgrades into the [on-demand dependency maintenance workflow](IMPLEMENTATION.md#dependency-maintenance) when needed, and address security alerts promptly. Continue OS security updates and container vulnerability scanning. Review fixed upstream image packages and reassess existing security dispositions before deployment and when their scope changes.
+
 Also verify every backup run and complete the [pre-launch recovery checks](requirements/data-management.md#essential-acceptance-criteria-for-backup-and-restoration).
 
 ## Backup and recovery verification

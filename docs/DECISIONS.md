@@ -29,7 +29,9 @@ Repository documentation is the single source of truth for approved decisions. *
 | Approved | [Decision 11.13 — Operational Costs, Monitoring and Maintenance](#decision-1113--operational-costs-monitoring-and-maintenance) | [Operations](OPERATIONS.md) |
 | Approved (superseded by A5) | [Decision 12.4.A4 — Cost-Optimised AI Model Allocation](#decision-124a4--cost-optimised-ai-model-allocation) | Historical allocation |
 | Approved | [Decision 12.4.A5 — AI Model Defaults and Escalation](#decision-124a5--ai-model-defaults-and-escalation) | [Model preferences](IMPLEMENTATION.md#model-preferences) |
+| Approved | [Decision 12.4.A6 — Dependency Maintenance and PR Management](#decision-124a6--dependency-maintenance-and-pr-management) | [Dependency maintenance](IMPLEMENTATION.md#dependency-maintenance) |
 | Approved | [M01-T03 glibc residual risk](#m01-t03-glibc-residual-risk) | [Runtime advisory scope](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) |
+| Approved | [M01-T06 synthetic glibc residual risks](#m01-t06-synthetic-glibc-residual-risks) | [Milestone verification](STATUS.md#security-findings) |
 | Pending | Implementation details, validation and remaining data flows. | [Architecture](ARCHITECTURE.md#pending-decisions) |
 | Pending | Remaining permitted fields and sanitisation rules. | [Privacy](PRIVACY.md) |
 | Pending | Open-source licence selection requires explicit user approval. | Phase 0 follow-up |
@@ -372,6 +374,12 @@ Under A4, M01-T02 used a task-specific preference for GPT-6.2 Sol with High reas
 
 Preserve Decisions 12.4.A2 and 12.4.A3, including reviewer independence and isolation, the bootstrap gates and explicit merge approval. Evaluate actual cost, quality and review findings over the next three tasks.
 
+## Decision 12.4.A6 — Dependency Maintenance and PR Management
+
+**Approved** — On 19 December 2026, the project owner explicitly approved this amendment during M01-T06 to reduce routine CI, AI usage and PR management overhead. Disable scheduled routine Dependabot version-update PRs. Retain the dependency graph, vulnerability alerts and security-update PRs, and keep automatic merging disabled. Consolidate routine upgrades into on-demand maintenance tasks and preserve the approved runtime and toolchain versions. Major technology upgrades require explicit owner approval.
+
+Close unnecessary or superseded PRs promptly after checking their security relevance. Prefer one active development PR at a time, while permitting urgent security remediation in parallel. All existing CI, security, privacy, branch protection and owner merge approval requirements continue to apply. The owner specifically authorised closing routine PRs #34–38 after verification. See the [implementation workflow](IMPLEMENTATION.md#dependency-maintenance) and [maintenance schedule](OPERATIONS.md#maintenance-schedule). The approval does not cover unresolved container advisories or new dependency risk acceptances.
+
 ## Decision 12.5 — Infrastructure Provisioning Sequence and Operational Readiness
 
 **Approved by the project owner on 15 December 2026.** The project owner explicitly approved [local-first provisioning, environment use, manual deployment authorisation and readiness criteria](IMPLEMENTATION.md#infrastructure-provisioning-sequence). Follow the [ownership and access rules](OPERATIONS.md#provisioning-and-access) and [recovery procedures](OPERATIONS.md#recovery-runbooks). Phase 0 remains documentation-only. Provisioning, verification and launch authorisation remain outstanding.
@@ -450,6 +458,17 @@ The [runtime assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) found n
 ## M01-T04 native ARM64 synthetic builds
 
 **Approved.** On 18 December 2026 the project owner approved AMD64 as the verified synthetic CI and development baseline while native ARM64 PostgreSQL builds remain blocked until the Alpine stable repository provides the patched BusyBox packages. A supplementary ARM64 scan found three High rows for [CVE-2026-124747](https://nvd.nist.gov/vuln/detail/CVE-2026-124747), six Medium rows for CVE-2026-38753 and CVE-2026-38755, and three Low rows for CVE-2025-60876 across BusyBox, busybox-binsh and ssl_client at version `1.38.0-r9`. Alpine's signed ARM64 stable package index still offered r9. The [PostgreSQL Dockerfile](../local/postgres/Dockerfile) requires r13 or later and fails the build if those fixed versions are unavailable. Full findings remain in the private evidence. No ARM64 risk is accepted or failed check waived. Rebuild, rescan and repeat relevant synthetic integration checks once the patched stable packages become available. Production platform selection and deployment remain separate.
+
+## M01-T06 synthetic glibc residual risks
+
+**Approved** — On 19 December 2026, following separate independent security assessment, the project owner explicitly approved the scoped synthetic residual risk of each of the following two advisories. The approvals cover the six Medium Trivy rows in `libc-bin`, `libc6` and `locales` at `2.39-0ubuntu8.13` in the AMD64 application image verified by [release run 50439512401](https://github.com/delhiganeshv/finventory/actions/runs/50439512401) (image ID `sha256:93eff0b6ce4cb5c58fb1c2005bd98f21efd47847f6af31c5f14f67600a6aefdd`) and the same package inventory, pinned base, application source and runtime configuration used for this synthetic workload. Canonical prioritises both as Medium, reports High CVSS scores of 7.0 and 7.4 respectively, and lists Noble as vulnerable with no published fix at the approval date.
+
+| Advisory | Separately approved residual risk and exposure |
+| --- | --- |
+| [CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837) | **Approved** — Native locale message-catalog handling can cause process failure or possible code execution with attacker control of `LANG` and a crafted message catalog. The current workload has no demonstrated application-facing locale control or catalog upload; native catalog lookup and call reachability remain uncertain. |
+| [CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838) | **Approved** — Incorrect buffer sizing during native CP1255/CP1258 wide-character conversion can cause memory corruption and process failure. The current workload has no demonstrated affected conversion route; native conversion calls and their inputs remain uncertain. |
+
+Retain only the tested synthetic M01 workload with loopback-only published ports, direct Java startup as UID 10001, fixed private health command, deny-by-default API and synthetic data. Keep these advisories visible in unfiltered scans. Reassess if a compatible fix is published, the base or package inventory, workload, locale or encoding handling, native libraries, network exposure or deployment scope changes, and before real-user use. Apply compatible upstream remediation when available and verify with a rebuild, scan and affected tests. The earlier glibc dispositions retain their separate scope. The approvals do not waive failed checks or authorise merge or production deployment.
 
 ## Approved Git workflow
 

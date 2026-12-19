@@ -448,7 +448,7 @@ For the current synthetic application images, assess each unfiltered finding aga
 | GCC runtime libraries | No application invocation of the affected C++ parallel algorithms, bitset, numeric conversion or stream APIs. |
 | OpenSSL and GnuTLS | The browser and database connections in the packaged synthetic stack use HTTP and non-TLS JDBC. The affected native TLS, certificate, cryptographic and encoding operations are absent. |
 | systemd and udev | The daemon, journal daemon and GPT generator are absent. |
-| glibc | The [separate synthetic CI risk acceptance](DECISIONS.md#m01-t04-synthetic-ci-glibc-disposition) applies only to its documented scope. |
+| glibc | The [M01-T04 synthetic CI risk acceptance](DECISIONS.md#m01-t04-synthetic-ci-glibc-disposition) and the [M01-T06 synthetic glibc residual risk acceptances](DECISIONS.md#m01-t06-synthetic-glibc-residual-risks) apply to their respective advisories and documented synthetic scopes. |
 | PostgreSQL gosu Go module | The remaining Low CVE-2026-39824 affects the Windows implementation. The rebuilt binary is Linux-only. |
 
 Reassess these operation-specific dispositions on workload, image or package changes. The supplementary ARM64 PostgreSQL BusyBox findings are unresolved and the image build now enforces the minimum patched package versions.
