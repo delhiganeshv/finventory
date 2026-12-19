@@ -33,12 +33,19 @@ for (const width of [390, 639, 640, 768, 1023, 1024, 1440]) {
       await expect(select).toHaveCSS('outline-color', appearance === 'light' ? 'rgb(44, 101, 77)' : 'rgb(155, 203, 171)')
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
       const interLoaded = await page.evaluate(async () => {
-        const faces = await document.fonts.load('600 1rem "Inter Variable"', 'Finventory ₹')
+        const faces = (await Promise.all([400, 500, 600].map((weight) =>
+          document.fonts.load(`${weight} 1rem "Inter Variable"`, 'Finventory ₹'),
+        ))).flat()
         return faces.length > 0 && faces.every((face) => face.status === 'loaded')
       })
       expect(interLoaded).toBe(true)
       expect(fontStatuses.length).toBeGreaterThan(0)
       expect(fontStatuses.every((status) => status === 200 || status === 304)).toBe(true)
+      const fontUrl = requests.find((url) => url.endsWith('.woff2'))
+      expect(fontUrl).toBeDefined()
+      if (fontUrl) {
+        expect((await page.request.head(fontUrl)).status()).toBe(200)
+      }
       expect(requests.every((url) => new URL(url).origin === new URL(baseUrl).origin)).toBe(true)
       expect(browserErrors).toEqual([])
       // Root-relative font and spacing tokens must remain usable when text doubles.
@@ -53,6 +60,13 @@ for (const width of [390, 639, 640, 768, 1023, 1024, 1440]) {
       await expect(page.getByText('₹1,24,58,900.00')).toBeVisible()
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await expect(select).toBeVisible()
+      const bounds = await select.boundingBox()
+      expect(bounds).not.toBeNull()
+      if (bounds) {
+        expect(bounds.x).toBeGreaterThanOrEqual(0)
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
+        expect(bounds.height).toBeGreaterThanOrEqual(44)
+      }
     })
   }
 }
@@ -78,6 +92,22 @@ test('manual appearance persists and System reacts to operating system changes',
   await expect(select).toHaveCSS('transition-duration', '0s')
   expect(await page.evaluate(() => Object.entries(localStorage))).toEqual([['finventory.appearance', 'system']])
 })
+
+for (const saved of [null, 'light', 'dark'] as const) {
+  test(`initial appearance before Vue mounts with saved ${saved}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: saved === 'dark' ? 'light' : 'dark' })
+    await page.addInitScript((value) => {
+      if (value) localStorage.setItem('finventory.appearance', value)
+    }, saved)
+    // Delay the application entirely: the blocking same-origin script must set
+    // the correct theme independently of Vue and the composable.
+    await page.route('**/assets/index-*.js', (route) => route.abort())
+    await page.goto(baseUrl)
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', saved ?? 'dark')
+    await expect(page.locator('#app')).toBeEmpty()
+    await expect(page.locator('body')).toHaveCSS('background-color', saved === 'light' ? 'rgb(247, 248, 247)' : 'rgb(20, 22, 20)')
+  })
+}
 
 test('packaged server denies API access and returns 404 for missing assets', async ({ request }) => {
   expect((await request.get(new URL('/api/probe', baseUrl).href)).status()).toBe(403)

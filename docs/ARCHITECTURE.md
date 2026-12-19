@@ -27,7 +27,7 @@ The client defines the approved semantic palettes, typography, spacing, radii an
 
 Inter is bundled as a local, pinned WOFF2 variable font from `@fontsource-variable/inter` with the SIL Open Font License distributed as the public `assets/inter-license.css` notice. System fonts provide the fallback. The [owner-approved asset exception](DECISIONS.md#m02-t01-public-font-assets) admits only GET and HEAD on the existing restricted `/assets/` path for WOFF2 files. The same-origin CSP applies to fonts.
 
-The `useAppearance` composable resolves Light, Dark and System against the current `prefers-color-scheme` media query and sets Bootstrap's `data-bs-theme` on the root element. The technical placeholder hosts the appearance selector until Settings is implemented. Only the allowlisted `finventory.appearance` value is saved on the current browser. Invalid or inaccessible storage falls back to System. Authenticated preference synchronisation is deferred to M03.
+A blocking, same-origin `assets/appearance-init.js` script applies the validated local choice or System before the application stylesheet and Vue load. The `useAppearance` composable resolves Light, Dark and System against the current `prefers-color-scheme` media query and sets Bootstrap's `data-bs-theme` on the root element. The technical placeholder hosts the appearance selector until Settings is implemented. Only the allowlisted `finventory.appearance` value is saved on the current browser. Invalid or inaccessible storage falls back to System. Authenticated preference synchronisation is deferred to M03.
 
 ### Installation, caching and session privacy
 

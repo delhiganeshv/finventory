@@ -10,9 +10,11 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -33,9 +35,10 @@ class SecurityConfigTest {
 
     @Test
     void neverAllowsWritesToApiOrSpa() throws Exception {
-        mvc.perform(post("/api/unknown")).andExpect(status().isForbidden());
-        mvc.perform(post("/index.html")).andExpect(status().isForbidden());
-        mvc.perform(post("/assets/inter-Test.woff2")).andExpect(status().isForbidden());
+        mvc.perform(post("/api/unknown").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(post("/index.html").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(post("/assets/inter-Test.woff2").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(put("/assets/inter-Test.woff2").with(csrf())).andExpect(status().isForbidden());
     }
 
     @Test
