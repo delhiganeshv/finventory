@@ -47,6 +47,8 @@ jobs:
           persist-credentials: false
       - run: python3 .github/scripts/check-doc-links.py
       - run: python3 .github/scripts/test-ci-paths.py
+      - run: python3 .github/scripts/test-inline-javascript.py
+      - run: python3 .github/scripts/check-inline-javascript.py
       - name: Validate Actions workflows
         run: |
           curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"

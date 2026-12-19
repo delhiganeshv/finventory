@@ -15,6 +15,17 @@ Finventory’s long-term vision is a **Personal Finance Manager**. The **Expense
 - Define types as features are implemented. Prefer inference where practical and explicitly type API contracts, financial models, component props, emitted events and Web Worker messages. Avoid unnecessary `any`, unsafe type assertions and complex type abstractions.
 - TypeScript checks code at compile time. Runtime validation and automated testing remain mandatory. Validate inputs, API data and financial relationships at runtime and enforce authorisation on the server. Use meaningful automated tests with exclusively synthetic data to verify calculations, transaction integrity and rejection of invalid inputs.
 
+#### No inline JavaScript
+
+[Decision 11.1.A2](DECISIONS.md#decision-111a2--no-inline-javascript) is **Approved** and applies throughout application code and test fixtures without exceptions.
+
+- HTML documents must load executable scripts through local external files. Prohibit inline executable scripts, inline event-handler attributes and `javascript:` URLs.
+- Vue templates use named event handlers, declarative bindings and computed properties. Prohibit inline mutations, assignments, function calls, arrow functions, multi-statement handlers and business logic in template expressions. Declarative Vue bindings such as `v-model`, property references, simple presentation conditions and class bindings are permitted. Keep markup in linted single-file component templates, including fixtures, and executable logic in typed Vue script sections, TypeScript modules, composables, services or utilities.
+- Preserve the restrictive [Content Security Policy](#api-and-browser-controls). Never enable JavaScript `unsafe-inline` or introduce an evaluation or rendering bypass to support prohibited code. Standalone HTML fixtures and application entry points load local external scripts.
+- Archived Google Stitch references are non-executable design artifacts. Never copy prohibited patterns from them into application or fixture templates. No exceptions, lint suppression comments or bypass mechanisms are permitted.
+
+Enforce these conventions through [quality gates](IMPLEMENTATION.md#quality-gates). Static checks reject identifiable prohibited syntax. Review dynamically constructed markup, URLs, handler objects and domain logic for the same policy because static analysis cannot establish every runtime value or business meaning.
+
 ### Design and interaction
 
 Preserve the framework-independent [design system](../DESIGN.md#approved-specifications) and all [eight approved Google Stitch batches](../DESIGN.md#google-stitch-design-sequence). Maintain feature parity across mobile, tablet and desktop.
@@ -28,6 +39,10 @@ The client defines the approved semantic palettes, typography, spacing, radii an
 Inter is bundled as a local, pinned WOFF2 variable font from `@fontsource-variable/inter` with the SIL Open Font License distributed as the public `assets/inter-license.css` notice. System fonts provide the fallback. The [owner-approved asset exception](DECISIONS.md#m02-t01-public-font-assets) admits only GET and HEAD on the existing restricted `/assets/` path for WOFF2 files. The same-origin CSP applies to fonts. The Docker build context explicitly admits the public licence and appearance initialization script, alongside the existing source allowlist.
 
 A blocking, same-origin `assets/appearance-init.js` script applies the validated local choice or System before the application stylesheet and Vue load. The `useAppearance` composable resolves Light, Dark and System against the current `prefers-color-scheme` media query and sets Bootstrap's `data-bs-theme` on the root element. The technical placeholder hosts the appearance selector until Settings is implemented. Only the allowlisted `finventory.appearance` value is saved on the current browser. Invalid or inaccessible storage falls back to System. Authenticated preference synchronisation is deferred to M03.
+
+#### M02-T02 reusable components
+
+Keep reusable controls and shared application state presentations in `client/src/components/`. Use typed props and events, native controls and dialog semantics, the approved semantic tokens and local appearance settings. Supply confirmation actions explicitly and keep domain validation, financial parsing, persistence and feature-specific lifecycle rules in their respective layers. Exercise the reusable components through a test-only fixture and retain the production placeholder until the application shell task.
 
 ### Installation, caching and session privacy
 
