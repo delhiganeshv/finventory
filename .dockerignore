@@ -2,6 +2,8 @@
 !client/package.json
 !client/package-lock.json
 !client/index.html
+!client/public/assets/appearance-init.js
+!client/public/assets/inter-license.css
 !client/vite.config.ts
 !client/tsconfig*.json
 !client/src/**

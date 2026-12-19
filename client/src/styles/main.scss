@@ -1,9 +1,129 @@
-// Bootstrap 5.3 partials share variables and mixins through Sass imports.
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-@import "bootstrap/scss/maps";
-@import "bootstrap/scss/mixins";
-@import "bootstrap/scss/root";
-@import "bootstrap/scss/reboot";
-@import "bootstrap/scss/containers";
+@use 'sass:map';
+@use 'sass:list';
+@use 'tokens' as tokens;
+
+@import 'bootstrap/scss/functions';
+
+$grid-breakpoints: tokens.$breakpoints;
+$container-max-widths: (lg: tokens.$content-max-width);
+$grid-gutter-width: 2rem;
+$font-family-sans-serif: tokens.$font-family;
+$font-size-base: 1rem;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$body-color: map.get(tokens.$light, on-surface);
+$body-bg: map.get(tokens.$light, canvas);
+$primary: map.get(tokens.$light, primary);
+$success: map.get(tokens.$light, income);
+$danger: map.get(tokens.$light, destructive);
+$warning: map.get(tokens.$light, warning);
+$border-radius: map.get(tokens.$radii, default);
+$border-radius-sm: map.get(tokens.$radii, sm);
+$border-radius-lg: map.get(tokens.$radii, lg);
+$border-radius-xl: map.get(tokens.$radii, xl);
+$border-radius-pill: map.get(tokens.$radii, full);
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+
+@mixin theme($palette) {
+  @each $token, $value in $palette {
+    --#{$token}: #{$value};
+  }
+
+  // Bridge Bootstrap's global semantics to the approved palette.
+  @each $bootstrap, $semantic in (
+    body-bg: canvas, body-color: on-surface, emphasis-color: on-surface,
+    secondary-color: on-surface-muted, secondary-bg: surface,
+    tertiary-color: on-surface-muted, tertiary-bg: surface-subtle,
+    primary: primary, success: income, danger: destructive, warning: warning,
+    link-color: primary, link-hover-color: on-primary-container,
+  ) {
+    --bs-#{$bootstrap}: var(--#{$semantic});
+    --bs-#{$bootstrap}-rgb: #{to-rgb(map.get($palette, $semantic))};
+  }
+  --bs-border-color: var(--outline);
+  --bs-border-color-translucent: var(--divider);
+  --bs-focus-ring-color: var(--focus);
+  --bs-focus-ring-width: 2px;
+  --bs-form-valid-color: var(--income);
+  --bs-form-valid-border-color: var(--income);
+  --bs-form-invalid-color: var(--destructive);
+  --bs-form-invalid-border-color: var(--destructive);
+  --bs-heading-color: var(--on-surface);
+}
+
+:root, [data-bs-theme='light'] {
+  @include theme(tokens.$light);
+  color-scheme: light;
+}
+
+[data-bs-theme='dark'] {
+  @include theme(tokens.$dark);
+  color-scheme: dark;
+}
+
+:root {
+  @each $token, $value in tokens.$spacing { --space-#{$token}: #{$value}; }
+  @each $token, $value in tokens.$radii { --radius-#{$token}: #{$value}; }
+  @each $token, $values in tokens.$typography {
+    --#{$token}-size: #{list.nth($values, 1)};
+    --#{$token}-line-height: #{list.nth($values, 2)};
+    --#{$token}-weight: #{list.nth($values, 3)};
+    --#{$token}-tracking: #{list.nth($values, 4)};
+  }
+  --motion-state-change: 120ms;
+  --motion-state-change-easing: ease-out;
+  --motion-surface-enter: 220ms;
+  --motion-surface-enter-easing: cubic-bezier(.2, 0, 0, 1);
+  --motion-surface-exit: 150ms;
+  --motion-surface-exit-easing: cubic-bezier(.3, 0, 1, 1);
+  --motion-delay: 0ms;
+}
+
+@mixin type($token) {
+  font-size: var(--#{$token}-size);
+  line-height: var(--#{$token}-line-height);
+  font-weight: var(--#{$token}-weight);
+  letter-spacing: var(--#{$token}-tracking);
+}
+
+@each $token, $values in tokens.$typography {
+  .type-#{$token} { @include type($token); }
+}
+
+.type-display-lg, .type-display-lg-mobile { font-feature-settings: 'cv05'; }
+.numeric { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+body { @include type(body-lg); }
+
+.container, .container-fluid {
+  --bs-gutter-x: calc(2 * var(--space-lg));
+  @include media-breakpoint-up(md) { --bs-gutter-x: calc(2 * var(--space-xl)); }
+  @include media-breakpoint-up(lg) { --bs-gutter-x: calc(2 * var(--space-2xl)); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-state-change: 0ms;
+    --motion-surface-enter: 0ms;
+    --motion-surface-exit: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

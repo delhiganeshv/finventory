@@ -470,6 +470,10 @@ The [runtime assessment](ARCHITECTURE.md#m01-t03-runtime-advisory-scope) found n
 
 Retain only the tested synthetic M01 workload with loopback-only published ports, direct Java startup as UID 10001, fixed private health command, deny-by-default API and synthetic data. Keep these advisories visible in unfiltered scans. Reassess if a compatible fix is published, the base or package inventory, workload, locale or encoding handling, native libraries, network exposure or deployment scope changes, and before real-user use. Apply compatible upstream remediation when available and verify with a rebuild, scan and affected tests. The earlier glibc dispositions retain their separate scope. The approvals do not waive failed checks or authorise merge or production deployment.
 
+## M02-T01 public font assets
+
+**Approved** — On 19 December 2026, the project owner explicitly approved a narrow exception to M02-T01's backend-change exclusion for public WOFF2 assets and the corresponding security tests. Extend the existing filename-constrained static asset allowlist to `.woff2` for GET and HEAD so the approved locally bundled Inter font can load in the packaged application. Retain the existing same-origin Content Security Policy and deny other unauthenticated resource access. This is solely the font-serving prerequisite for Decisions 02.2 and 02.6.
+
 ## Approved Git workflow
 
 - Never commit or push changes directly to `main`.

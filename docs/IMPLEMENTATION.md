@@ -254,6 +254,18 @@ Introduce deletion registry structures and financial integrity safeguards earlie
 - Keep separate restricted migration and runtime database roles. Enable Hibernate schema validation and disable automatic schema creation and modification under the [database controls](ARCHITECTURE.md#schema-and-connection-management).
 - Test fresh database creation and relevant schema upgrades. Keep synthetic fixtures separate from production migrations.
 
+## M02 design system, application shell, navigation and PWA foundations
+
+| Task ID | Scope |
+| --- | --- |
+| M02-T01 | Design tokens, typography, themes and Bootstrap customisation |
+| M02-T02 | Reusable UI components and shared application states |
+| M02-T03 | Responsive application shell, navigation and Dashboard shell |
+| M02-T04 | PWA installation, safe asset caching and offline behaviour |
+| M02-T05 | Integrated verification and milestone closure |
+
+M02-T01 applies the approved specifications in [DESIGN.md](../DESIGN.md#approved-specifications). Use the existing technical placeholder for appearance verification. The owner approved the narrowly scoped public WOFF2 asset allowlist and security tests to enable the locally bundled font in the packaged application. Reuse these foundations in subsequent M02 tasks. Authenticated appearance synchronisation remains in M03. All mandatory quality gates apply.
+
 ## Shared application foundations
 
 [Decision 12.3](DECISIONS.md#decision-123--shared-application-foundations-financial-feature-dependencies-and-stitch-integration) introduces shared functionality progressively within the [layered client and server structure](#repository-structure). Define API contracts alongside each feature. Reuse existing components, services and utilities. Avoid speculative abstractions, unnecessary dependencies and internal frameworks.
