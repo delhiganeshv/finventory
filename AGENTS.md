@@ -6,6 +6,7 @@
 - Process financial statements entirely on the user’s device. Never transmit original statements, passwords or unsanitised statement contents to servers. Submit only explicitly approved, sanitised transaction records for persistence and revalidate them at the server boundary. Follow the [statement import privacy policy](docs/PRIVACY.md#statement-import-privacy).
 - Never expose customer financial data to AI agents, external AI services, analytics or application logs. Use exclusively synthetic financial data for development and testing.
 - Support financial data export and permanent deletion, subject to documented backup retention policies.
+- Apply the owner-approved [no-inline-JavaScript coding standard](docs/ARCHITECTURE.md#no-inline-javascript) throughout application code and test fixtures. Prohibit inline executable JavaScript in HTML and Vue templates, inline HTML event handlers, `javascript:` URLs, template mutations, assignments, arrow functions, multi-statement handlers and business logic. Use named event handlers, computed properties and declarative bindings. Keep executable logic in typed Vue script sections or TypeScript modules, composables, services or utilities. Load standalone HTML scripts from local external files. Preserve the restrictive Content Security Policy and never enable JavaScript `unsafe-inline`. Treat archived Google Stitch references as non-executable design artifacts. Never copy prohibited patterns, add exceptions, suppression comments or introduce bypass mechanisms.
 
 ## AI-agent access
 

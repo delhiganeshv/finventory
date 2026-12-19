@@ -1,6 +1,6 @@
 # Status
 
-**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is complete. M02 — Design system, application shell, navigation and PWA foundations — is in progress under the approved sequence. M02-T01 is complete. M02-T02 has not started.
+**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is complete. M02 — Design system, application shell, navigation and PWA foundations — is in progress under the approved sequence. M02-T01 is complete. [M02-T02](#m02-t02-reusable-ui-components-and-shared-application-states) is in progress.
 
 **M01-T01 through M01-T06 are complete. The [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T06 integration, release-candidate verification, the approved security dispositions, independent review, mandatory CI, explicit owner merge approval and post-merge verification are complete. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
@@ -143,7 +143,19 @@ The [approved design foundations](ARCHITECTURE.md#m02-t01-design-foundations) in
 - [Final candidate CI](https://github.com/delhiganeshv/finventory/actions/runs/50447973387) passed after retrying the standalone server job affected by Maven Central HTTP 429. GitGuardian passed. [Post-merge CI](https://github.com/delhiganeshv/finventory/actions/runs/50472361609) passed on the merge SHA, including client, server, CodeQL and packaged browser verification, image scans and the aggregate Finventory CI gate. The dependency-review job was applicable to the pull request and passed there. Local client checks and documentation link validation were repeated successfully on merged main.
 - Post-merge audit and scan artifacts were retained privately. Production npm audit reported zero vulnerabilities; the full audit matched the five approved development findings. Comparing the unfiltered post-merge Trivy reports with M01-T06 post-merge evidence yielded identical application and PostgreSQL package inventories (196 and 57 rows) and vulnerability rows (48 and one). The application report contains 43 Medium and five Low rows; PostgreSQL contains one Low row. Neither report contains High or Critical rows. The reviewed changes add only static resources, the restricted public font route and test-scoped tooling, with no new application-facing native locale, conversion or other affected runtime path. The existing synthetic-only dispositions retain their documented scope and conditions.
 
-The private competition evidence index has been updated with the reviewed candidate, merge, CI artifacts and verification references. M02-T01 is closed. M02-T02 has not started.
+The private competition evidence index has been updated with the reviewed candidate, merge, CI artifacts and verification references. M02-T01 is closed.
+
+## M02-T02 reusable UI components and shared application states
+
+**In progress** — Implement minimal reusable buttons, fields, cards, badges, filter chips, dialogs and shared application state presentations, using the approved M02-T01 foundations. Component verification uses a technical test fixture excluded from the production build. Feature-specific lifecycle behaviour and navigation remain in their approved milestones.
+
+The project owner approved [Decision 11.1.A2](DECISIONS.md#decision-111a2--no-inline-javascript) as part of this task on 19 December 2026. The original `client/index.html`, `App.vue` and `PlaceholderView.vue` contained no prohibited inline JavaScript. The coding standard applies to new application and test templates. The existing ESLint and mandatory CI gates now include automated enforcement and regression checks. The existing CSP is preserved.
+
+Local verification includes ESLint, strict Vue and TypeScript checking, 37 Vitest cases (27 template policy cases), production build, documentation links, CI path-routing cases, 15 repository markup regression cases and npm audit. The production dependency audit returned zero vulnerabilities and the full audit matched the existing owner-approved development findings. Local Chromium exercised 15 component fixture scenarios in both appearances at 390, 639, 640, 768, 1023, 1024 and 1440 px, including 28 axe scans, focus and target geometry, 200% root text scaling, long INR display, keyboard dismissal and restoration, reduced motion, disabled and loading controls, and validation and retry. The local Node/npm versions differ from the repository pins. Docker was unavailable at the local capability check, so packaged stack checks remain for CI.
+
+Initial independent code and security review identified object-form attribute binding and HTML base element enforcement gaps, insufficient direct assertions for font scaling, missing accessible INR text and a negative-tabindex dialog focus issue. The candidate corrects these findings and includes corresponding regression cases. Final candidate review remains required.
+
+Independent review, remote CI, explicit owner merge approval and post-merge verification remain required before completing M02-T02.
 
 ## Project status
 

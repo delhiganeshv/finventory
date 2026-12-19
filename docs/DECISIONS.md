@@ -264,6 +264,12 @@ Count non-transaction rows separately during temporary extraction. Count skips a
 
 All other approved technologies and decisions remain in force, including runtime validation, automated testing, financial integrity and privacy safeguards.
 
+## Decision 11.1.A2 — No Inline JavaScript
+
+**Approved explicitly by the project owner on 19 December 2026** in the M02-T02 implementation instructions. Apply the strict [no-inline-JavaScript coding standard](ARCHITECTURE.md#no-inline-javascript) across the codebase, including application templates and test fixtures, without exceptions. Use typed script sections, named handlers, computed properties, declarative bindings and local external standalone HTML scripts. Preserve the existing Content Security Policy and prohibit JavaScript `unsafe-inline`. Archived Google Stitch references are non-executable design artifacts whose prohibited patterns must never be copied into application templates.
+
+Audit existing templates, correct violations and enforce the standard using existing ESLint rules and practical automated static checks in the [quality gates](IMPLEMENTATION.md#quality-gates). Prohibit suppression comments and bypass mechanisms. This amendment governs implementation conventions and preserves the approved frontend stack and product requirements.
+
 ## Decision 11.2 — Backend Architecture
 
 **Approved by the project owner on 15 December 2026.** Use a Spring Boot modular monolith with Java 25 LTS and PostgreSQL. Route all financial operations through the REST API while preserving [on-device statement processing](PRIVACY.md#statement-import-privacy). See the [approved backend stack and responsibilities](ARCHITECTURE.md#backend-architecture) and [pending technical decisions](ARCHITECTURE.md#pending-decisions).
