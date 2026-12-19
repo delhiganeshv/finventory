@@ -200,7 +200,9 @@ Use the [bootstrap quality gates](#bootstrap-quality-gates) for M01-T01 through 
 
 #### M01-T06 verification
 
-Verify the merged M01-T01 through M01-T05 work and the exact eligible `main` SHA. Reuse passing check evidence for unchanged inputs, run the manual release-candidate workflow, verify all three requested viewport sizes, reassess unfiltered current security results against their approved scope and preserve representative private evidence. See [M01-T06 milestone integration verification](STATUS.md#m01-t06-milestone-integration-verification) for the executed checks, reused evidence, security dispositions, infrastructure deferrals and remaining closure gates. Complete the milestone only after the M01-T06 PR is reviewed, explicitly approved, merged and verified on `main` under the [milestone completion criteria](#milestone-completion).
+Verify the merged M01-T01 through M01-T05 work and the exact eligible `main` SHA. Reuse passing check evidence for unchanged inputs, run the manual release-candidate workflow, verify all three requested viewport sizes, reassess unfiltered current security results against their approved scope and preserve representative private evidence. See [M01-T06 milestone integration verification](STATUS.md#m01-t06-milestone-integration-verification) for the executed checks, reused evidence, security dispositions, infrastructure deferrals and closure evidence. Complete the milestone only after the M01-T06 PR is reviewed, explicitly approved, merged and verified on `main` under the [milestone completion criteria](#milestone-completion).
+
+**Completed — 19 December 2026.** See the [verified M01 closure](STATUS.md#milestone-closure). M02 is ready for task decomposition and development under the approved sequence; no M02 work has begun.
 
 ### Development and deployment
 
