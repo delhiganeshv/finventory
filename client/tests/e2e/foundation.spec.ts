@@ -33,10 +33,10 @@ for (const width of [390, 639, 640, 768, 1023, 1024, 1440]) {
       await expect(select).toHaveCSS('outline-color', appearance === 'light' ? 'rgb(44, 101, 77)' : 'rgb(155, 203, 171)')
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
       const interLoaded = await page.evaluate(async () => {
-        const faces = (await Promise.all([400, 500, 600].map((weight) =>
+        const loadedWeights = await Promise.all([400, 500, 600].map((weight) =>
           document.fonts.load(`${weight} 1rem "Inter Variable"`, 'Finventory ₹'),
-        ))).flat()
-        return faces.length > 0 && faces.every((face) => face.status === 'loaded')
+        ))
+        return loadedWeights.every((faces) => faces.length > 0 && faces.every((face) => face.status === 'loaded'))
       })
       expect(interLoaded).toBe(true)
       expect(fontStatuses.length).toBeGreaterThan(0)
@@ -57,7 +57,20 @@ for (const width of [390, 639, 640, 768, 1023, 1024, 1440]) {
         document.documentElement.style.fontSize = '200%'
       })
       await expect(page.getByText('₹1,24,58,900.00')).toHaveCSS('font-variant-numeric', 'tabular-nums')
-      await expect(page.getByText('₹1,24,58,900.00')).toBeVisible()
+      const amount = page.getByText('₹1,24,58,900.00')
+      await expect(amount).toBeVisible()
+      const amountFits = await amount.evaluate((element) => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        const bounds = element.getBoundingClientRect()
+        return element.scrollHeight <= element.clientHeight
+          && element.scrollWidth <= element.clientWidth
+          && [...range.getClientRects()].every((rect) =>
+            rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
+            && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1,
+          )
+      })
+      expect(amountFits).toBe(true)
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await expect(select).toBeVisible()
       const bounds = await select.boundingBox()
@@ -67,6 +80,10 @@ for (const width of [390, 639, 640, 768, 1023, 1024, 1440]) {
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
         expect(bounds.height).toBeGreaterThanOrEqual(44)
       }
+      await select.scrollIntoViewIfNeeded()
+      await expect(select).toBeInViewport()
+      await select.selectOption(appearance)
+      await expect(select).toHaveValue(appearance)
     })
   }
 }
@@ -111,6 +128,10 @@ for (const saved of [null, 'light', 'dark'] as const) {
 
 test('packaged server denies API access and returns 404 for missing assets', async ({ request }) => {
   expect((await request.get(new URL('/api/probe', baseUrl).href)).status()).toBe(403)
+  expect((await request.get(new URL('/assets/appearance-init.js', baseUrl).href)).status()).toBe(200)
+  const license = await request.get(new URL('/assets/inter-license.css', baseUrl).href)
+  expect(license.status()).toBe(200)
+  expect(await license.text()).toContain('SIL OPEN FONT LICENSE')
   expect((await request.get(new URL('/assets/missing.js', baseUrl).href)).status()).toBe(404)
   expect((await request.get(new URL('/assets/missing.woff2', baseUrl).href)).status()).toBe(404)
   expect((await request.get(new URL('/api/assets/missing.woff2', baseUrl).href)).status()).toBe(403)
