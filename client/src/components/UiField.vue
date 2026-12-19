@@ -12,7 +12,11 @@ const props = withDefaults(defineProps<{
 }>(), {
   kind: 'text'
 })
-const describedBy = computed(() => [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(' ') || undefined)
+const describedBy = computed(() => [
+  props.kind === 'amount' && `${props.id}-currency`,
+  props.hint && `${props.id}-hint`,
+  props.error && `${props.id}-error`,
+].filter(Boolean).join(' ') || undefined)
 const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
@@ -27,6 +31,7 @@ function update(event: Event) {
     <label :for="id">{{ label }} <span v-if="required">(required)</span></label>
     <div class="control" :class="{ invalid: error }">
       <span v-if="kind === 'amount'" aria-hidden="true">₹</span>
+      <span v-if="kind === 'amount'" :id="`${id}-currency`" hidden>Indian rupees</span>
       <select v-if="kind === 'select'" :id="id" :value="modelValue" :required="required"
         :disabled="disabled" :aria-invalid="!!error" :aria-describedby="describedBy" @change="update">
         <slot />

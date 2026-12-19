@@ -1,9 +1,13 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { createServer, type ViteDevServer } from 'vite'
 
 let server: ViteDevServer
 let fixtureUrl: URL
+
+function fontSizeInPixels(locator: Locator) {
+  return locator.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))
+}
 
 test.beforeAll(async () => {
   // Serve the technical fixture only for these tests. The production build uses index.html.
@@ -51,6 +55,8 @@ for (const appearance of ['light', 'dark'] as const) {
 
       await expect(page.getByLabel('Description')).toHaveAttribute('aria-invalid', 'true')
       await expect(page.getByLabel('Description')).toHaveAccessibleDescription(/Required description/)
+      const amountField = page.getByRole('textbox', { name: 'Amount', exact: true })
+      await expect(amountField).toHaveAccessibleDescription(/Indian rupees/)
       await expect(page.getByRole('button', { name: 'Unavailable', exact: true })).toBeDisabled()
       await expect(page.getByRole('button', { name: 'Processing' })).toBeDisabled()
       const loading = page.getByRole('status').filter({ hasText: 'Loading entries' })
@@ -65,7 +71,14 @@ for (const appearance of ['light', 'dark'] as const) {
       await expect(amount).toHaveCSS('font-variant-numeric', 'tabular-nums')
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
+      const dialogTitle = page.getByText('Delete entry?', { exact: true })
+      const dialogMessage = page.getByText('The synthetic entry will be permanently deleted.', { exact: true })
+      const dialogAction = page.getByText('Keep entry', { exact: true })
+      const scalableText = [button, amount, amountField, dialogTitle, dialogMessage, dialogAction]
+      const unscaledFontSizes = await Promise.all(scalableText.map(fontSizeInPixels))
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+      const scaledFontSizes = await Promise.all(scalableText.map(fontSizeInPixels))
+      expect(scaledFontSizes).toEqual(unscaledFontSizes.map((size) => size * 2))
       expect(await amount.evaluate((element) => {
         const bounds = element.getBoundingClientRect()
         const range = document.createRange()
@@ -77,6 +90,17 @@ for (const appearance of ['light', 'dark'] as const) {
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
 
       const open = page.getByRole('button', { name: 'Open confirmation' })
+      for (const control of [button, page.getByLabel('Description'), amountField, page.getByLabel('Date'), page.getByLabel('Account'), page.getByRole('button', { name: 'Retry' }), open]) {
+        await control.scrollIntoViewIfNeeded()
+        await expect(control).toBeInViewport()
+        const bounds = await control.boundingBox()
+        expect(bounds?.height ?? 0).toBeGreaterThanOrEqual(44)
+        expect(bounds?.width ?? 0).toBeGreaterThanOrEqual(44)
+        if (bounds) {
+          expect(bounds.x).toBeGreaterThanOrEqual(0)
+          expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
+        }
+      }
       await open.click()
       const dialog = page.getByRole('dialog', { name: 'Delete entry?' })
       await expect(dialog).toBeVisible()
@@ -94,6 +118,10 @@ for (const appearance of ['light', 'dark'] as const) {
       const confirm = dialog.getByRole('button', { name: 'Delete entry' })
       await expect(cancel).toBeVisible()
       await expect(confirm).toBeVisible()
+      await cancel.scrollIntoViewIfNeeded()
+      await expect(cancel).toBeInViewport()
+      await confirm.scrollIntoViewIfNeeded()
+      await expect(confirm).toBeInViewport()
       expect(await dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
       for (let index = 0; index < 5; index += 1) {
         await page.keyboard.press('Tab')
@@ -139,7 +167,13 @@ test('explicit unsaved-change dismissal, retry and field edits are keyboard acce
   await page.keyboard.press('Escape')
   await expect(dialog).toBeVisible()
   const continueEditing = dialog.getByRole('button', { name: 'Continue editing' })
+  const discard = dialog.getByRole('button', { name: 'Discard changes' })
+  await expect(dialog.getByRole('button', { name: 'Programmatic focus target' })).toHaveAttribute('tabindex', '-1')
   await continueEditing.focus()
+  await page.keyboard.press('Shift+Tab')
+  await expect(discard).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(continueEditing).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(dialog).toBeHidden()
   await expect(leave).toBeFocused()

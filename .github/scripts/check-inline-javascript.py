@@ -22,6 +22,8 @@ class MarkupCheck(HTMLParser):
         self.errors.append((self.getpos()[0], message))
 
     def handle_starttag(self, tag, attrs):
+        if tag == "base":
+            self.report("Base elements can redirect relative script URLs")
         for name, value in attrs:
             if re.match(r"^on[a-z]", name, re.I):
                 self.report(f"Inline event attribute {name}")

@@ -60,9 +60,12 @@ it('associates a field label, supporting text and validation with the input', as
 
 it('preserves raw input values for the amount and date fields', async () => {
   const wrapper = mount(UiField, {
-    props: { id: 'amount', label: 'Amount', modelValue: '', kind: 'amount' },
+    props: { id: 'amount', label: 'Amount', modelValue: '', kind: 'amount', hint: 'Enter the value.', error: 'Required amount' },
   })
   expect(wrapper.text()).toContain('₹')
+  const describedBy = wrapper.get('input').attributes('aria-describedby')?.split(/\s+/) ?? []
+  expect(describedBy).toEqual(['amount-currency', 'amount-hint', 'amount-error'])
+  expect(wrapper.get('[id="amount-currency"]').text()).toBe('Indian rupees')
   await wrapper.get('input').setValue('12458900.001')
   expect(wrapper.emitted('update:modelValue')).toEqual([['12458900.001']])
 

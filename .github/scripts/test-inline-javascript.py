@@ -15,6 +15,7 @@ invalid = [
     ('<script src="/start.js">activate()</script>', False),
     ('<script src="https://example.invalid/start.js"></script>', False),
     ('<script src="//example.invalid/start.js"></script>', False),
+    ('<base href="https://example.invalid/"><script src="./start.js"></script>', False),
     ('<script src=""></script>', False),
     ('<button ONCLICK="activate()">Go</button>', False),
     ('<a href="java&#x09;script:activate()">Go</a>', False),

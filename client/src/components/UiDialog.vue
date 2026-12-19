@@ -41,7 +41,19 @@ function dismiss() {
 
 function trapFocus(event: KeyboardEvent) {
   if (event.key !== 'Tab' || !dialog.value) return
-  const controls = Array.from(dialog.value.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')).filter((element) => element.getClientRects().length > 0)
+  const controls = Array.from(dialog.value.querySelectorAll<HTMLElement>(
+    'button, input, select, textarea, a[href], [tabindex]',
+  )).filter((element) =>
+    element.tabIndex >= 0 &&
+    !element.matches(':disabled') &&
+    !element.closest('[inert]') &&
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility === 'visible',
+  ).sort((first, second) => {
+    const firstOrder = first.tabIndex || Infinity
+    const secondOrder = second.tabIndex || Infinity
+    return firstOrder - secondOrder
+  })
   const first = controls[0]
   const last = controls[controls.length - 1]
   if (!first || !last) {
@@ -64,7 +76,7 @@ function trapFocus(event: KeyboardEvent) {
     <div v-if="sheet" class="handle" aria-hidden="true"></div>
     <button v-if="dismissible" class="close" type="button" aria-label="Close dialog"
       @click="dismiss">×</button>
-    <h2 :id="titleId">{{ title }}</h2>
+    <h2 :id="titleId" class="type-headline-md">{{ title }}</h2>
     <slot />
     <footer>
       <slot name="actions" />

@@ -45,7 +45,12 @@ export default defineConfigWithVueTs(
         { key: '/.*/', value: javascriptUrlPattern },
         { key: 'is', value: '/^script$/i' },
       ],
-      'vue/no-restricted-v-bind': ['error', '/^on[a-z]/i', '/^(srcdoc|innerHTML)$/i'],
+      'vue/no-restricted-v-bind': [
+        'error',
+        '/^on[a-z]/i',
+        '/^(srcdoc|innerHTML|outerHTML)$/i',
+        { argument: null, message: 'Bind explicit attributes and use named event handlers.' },
+      ],
       'vue/no-restricted-syntax': [
         'error',
         {
@@ -59,6 +64,10 @@ export default defineConfigWithVueTs(
         {
           selector: 'VAttribute[directive=true][key.name.name="on"][key.argument=null]',
           message: 'Bind named handlers to explicit events.',
+        },
+        {
+          selector: 'VAttribute[directive=true][key.name.name="bind"][key.argument.type="VExpressionContainer"]',
+          message: 'Bind explicit attribute names.',
         },
         {
           selector: 'VElement[name="template"] VElement[rawName=/^script$/i], VAttribute[directive=true][key.argument.name="is"] Literal[value=/^script$/i]',

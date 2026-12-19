@@ -122,6 +122,7 @@ function retry() {
       <template #actions>
         <UiButton variant="secondary" @click="closeUnsaved">Continue editing</UiButton>
         <UiButton variant="destructive" @click="closeUnsaved">Discard changes</UiButton>
+        <button type="button" tabindex="-1">Programmatic focus target</button>
       </template>
     </UiDialog>
   </main>
