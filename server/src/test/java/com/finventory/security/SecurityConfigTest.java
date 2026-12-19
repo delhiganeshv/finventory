@@ -25,7 +25,8 @@ class SecurityConfigTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"/api", "/api/unknown", "/api/index.html", "/api/assets/index-Test.js",
-            "/actuator/health", "/actuator/env", "/error", "/unknown", "/assets/index-Test.js.map"})
+            "/actuator/health", "/actuator/env", "/error", "/unknown", "/assets/index-Test.js.map",
+            "/api/assets/inter-Test.woff2", "/assets/inter-Test.woff2.map", "/unknown.woff2"})
     void deniesUnauthenticatedAccess(String path) throws Exception {
         mvc.perform(get(path).accept("text/html")).andExpect(status().isForbidden());
     }
@@ -34,6 +35,7 @@ class SecurityConfigTest {
     void neverAllowsWritesToApiOrSpa() throws Exception {
         mvc.perform(post("/api/unknown")).andExpect(status().isForbidden());
         mvc.perform(post("/index.html")).andExpect(status().isForbidden());
+        mvc.perform(post("/assets/inter-Test.woff2")).andExpect(status().isForbidden());
     }
 
     @Test
@@ -42,6 +44,12 @@ class SecurityConfigTest {
                 .andExpect(status().isNotFound())
                 .andExpect(header().string("X-Content-Type-Options", "nosniff"))
                 .andExpect(header().string("Referrer-Policy", "no-referrer"));
+    }
+
+    @Test
+    void allowsOnlyPublicFontAssetReads() throws Exception {
+        mvc.perform(get("/assets/inter-Test.woff2")).andExpect(status().isNotFound());
+        mvc.perform(head("/assets/inter-Test.woff2")).andExpect(status().isNotFound());
     }
 
     @TestConfiguration(proxyBeanMethods = false)

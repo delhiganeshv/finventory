@@ -22,7 +22,8 @@ class SecurityConfig {
                 new DispatcherTypeRequestMatcher(DispatcherType.ERROR), paths.matcher("/error"));
         var health = new AndRequestMatcher(
                 paths.matcher(HttpMethod.GET, "/actuator/health"), EndpointRequest.to("health"));
-        String[] spa = {"/", "/index.html", "/assets/{file:[a-zA-Z0-9_-]+\\.(?:js|css)}"};
+        String[] spa = {"/", "/index.html",
+                "/assets/{file:[a-zA-Z0-9_-]+\\.(?:js|css|woff2)}"};
 
         return http
                 .authorizeHttpRequests(requests -> requests

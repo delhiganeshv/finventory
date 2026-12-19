@@ -1,0 +1,41 @@
+$light: (
+  canvas: #f7f8f7, surface: #fff, surface-subtle: #eef1ee,
+  on-surface: #1d241f, on-surface-muted: #4b584f, divider: #e0e5e1,
+  outline: #747e76, primary: #355e49, on-primary: #fff,
+  primary-container: #e4efe8, on-primary-container: #1d3b2b,
+  income: #2f6046, income-container: #e5f0e9, on-income-container: #214733,
+  expense: #89504c, expense-container: #f7eae9, on-expense-container: #6b3b38,
+  destructive: #9e3b36, on-destructive: #fff,
+  warning: #7a571d, warning-container: #f7f0e2, on-warning-container: #5c4012,
+  focus: #2c654d,
+);
+
+$dark: (
+  canvas: #141614, surface: #1d201e, surface-subtle: #262a27,
+  on-surface: #edf1ee, on-surface-muted: #b4c0b7, divider: #353d37,
+  outline: #79877d, primary: #a6c7b0, on-primary: #17241c,
+  primary-container: #25382c, on-primary-container: #c8e2d0,
+  income: #a6c7b0, income-container: #22362a, on-income-container: #b8d6c1,
+  expense: #e2a7a0, expense-container: #3b2624, on-expense-container: #f0c2bd,
+  destructive: #e2928b, on-destructive: #2d1210,
+  warning: #dec088, warning-container: #362d1d, on-warning-container: #edd6aa,
+  focus: #9bcbab,
+);
+
+$spacing: (xs: .25rem, sm: .5rem, md: .75rem, lg: 1rem, xl: 1.5rem, 2xl: 2rem, section: 3rem);
+$radii: (sm: 6px, default: 10px, md: 12px, lg: 14px, xl: 16px, full: 9999px);
+$typography: (
+  display-lg: (2.25rem, 2.75rem, 600, -.02em),
+  display-lg-mobile: (1.75rem, 2.125rem, 600, -.02em),
+  headline-lg: (1.5rem, 1.875rem, 600, -.015em),
+  headline-md: (1.25rem, 1.625rem, 600, -.01em),
+  title-md: (1rem, 1.375rem, 600, -.005em),
+  body-lg: (1rem, 1.5rem, 400, 0em),
+  body-md: (.875rem, 1.25rem, 400, 0em),
+  label-lg: (.875rem, 1.25rem, 500, 0em),
+  label-md: (.75rem, 1rem, 500, .01em),
+  label-sm: (.75rem, 1rem, 500, .02em),
+);
+$font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$breakpoints: (xs: 0, md: 640px, lg: 1024px);
+$content-max-width: 1200px;

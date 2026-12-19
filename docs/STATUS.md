@@ -1,6 +1,6 @@
 # Status
 
-**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is complete. M02 — Design system, application shell, navigation and PWA foundations — is ready to begin under the approved sequence and has not started.
+**Phase 0 is complete and Phase 1 development is authorised.** The consolidated Decision 12 pull request merged into `main`. [M01 — Repository initialisation, development environment and CI](IMPLEMENTATION.md#m01-application-initialisation) is complete. M02 — Design system, application shell, navigation and PWA foundations — has started with M02-T01 under the approved sequence.
 
 **M01-T01 through M01-T06 are complete. The [bootstrap exception](IMPLEMENTATION.md#bootstrap-quality-gates) has expired.** M01-T06 integration, release-candidate verification, the approved security dispositions, independent review, mandatory CI, explicit owner merge approval and post-merge verification are complete. The owner approved closing GitHub Issues #21–26 as tracking items only. Do not recreate them.
 
@@ -115,7 +115,7 @@ PR #42 merged into `main` at `4af6a392fa74f521c10cc2bc700e3904399d336b` with the
 
 The active main ruleset retained its required Finventory CI and GitGuardian checks, strict status checks, pull request restrictions, CodeQL merge protection and empty bypass list. Dependabot vulnerability alerts and security updates, the dependency graph, Actions, secret scanning and push protection remain enabled. The four accepted development-chain advisory alerts remain open, automatic merging remains disabled, and all five routine version-update limits are zero on `main`. Representative synthetic evidence, owner approval, review records and post-merge scan reports are retained privately. No milestone-blocking issue remains under the approved synthetic risk dispositions and infrastructure deferrals.
 
-M01 meets the [milestone completion criteria](IMPLEMENTATION.md#milestone-completion). M02 is ready under the approved Phase 1 sequence. Task decomposition and implementation have not started, in line with the owner's instruction.
+M01 meets the [milestone completion criteria](IMPLEMENTATION.md#milestone-completion). M02 proceeds under the approved [task decomposition](IMPLEMENTATION.md#m02-design-system-application-shell-navigation-and-pwa-foundations).
 
 ## AI workflow
 
@@ -131,6 +131,10 @@ M01 meets the [milestone completion criteria](IMPLEMENTATION.md#milestone-comple
 - Reusing the unchanged M01-T04 integrated CI, prior native smoke tests and review results avoided repeating those checks, while new release-image scanning identified changed findings despite unchanged code. The final local visual check at the three exact viewports complements the hosted browser suite. The review findings demonstrate the value of targeted independent review and rerunning changing security checks even for a documentation-only milestone closure.
 
 **Proposed —** Retain the A5 allocation and approval gates pending owner evaluation. Record comparable per-task model, effort, measured usage and review findings where available. Prepare the exact base/candidate diff and concise test evidence for review, avoid unnecessary documentation-only application review renewals where the approved workflow permits, and retain unfiltered security scan artifacts before expiry. No AI policy, role configuration or model change is approved by this evaluation.
+
+## M02-T01 design system foundations
+
+**In progress** — Approved tokens, local Inter, Bootstrap customisation, appearance handling and global accessibility foundations are implemented. The owner approved the public WOFF2 asset exception. The initial local client lint, strict type checks, four Vitest tests, production build and 15 Spring MVC security cases passed; the production dependency audit found zero vulnerabilities. The full npm audit matched the five previously approved development-only findings. All 15 local Chromium production-preview checks passed across 390, 639, 640, 768, 1023, 1024 and 1440 px, both appearances, keyboard focus, axe, 200% root text scaling, reduced motion, local font loading and System mode changes. Packaged stack CI, independent code and security reviews, owner merge approval and post-merge verification remain required. M02-T01 is open pending those gates.
 
 ## Project status
 
